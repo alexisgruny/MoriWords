@@ -529,3 +529,10 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       ecrit) en gardant leurs identifiants (progression conservee). Les
       lecons couvrent les 166 kanji N4. Tests du format enrichi partages
       entre N5 et N4 (describe.each).
+104   Lecons module par module (tous les cours) : une partie par ecran, barre
+      de progression cliquable, boutons « Module suivant » / « Precedent »
+      jusqu'a « A retenir et exercices » (modules masques mais gardes dans
+      la page : l'exercice garde son etat). QCM et ecrit : des que
+      l'objectif n'est plus atteignable dans la serie (trop d'erreurs), un
+      encadre propose de recommencer depuis le debut et le compteur de
+      bonnes reponses repart a zero.

@@ -107,6 +107,17 @@ export function LessonExercise({
     }
   }
 
+  // Trop d'erreurs : la série repart du début, le compteur de l'étape aussi.
+  function restartMain() {
+    countRef.current = 0;
+    setCorrectCount(0);
+  }
+
+  function restartWriting() {
+    writingCountRef.current = 0;
+    setWritingCount(0);
+  }
+
   // Objectif et score de l'étape en cours.
   const isWritingStep = step === "writing" && lesson.writing !== undefined;
   const stepGoal = isWritingStep && lesson.writing ? lesson.writing.goal : lesson.goal;
@@ -180,7 +191,7 @@ export function LessonExercise({
       ) : null}
 
       {isWritingStep && lesson.writing ? (
-        <LessonWriting questions={lesson.writing.questions} onAnswered={handleWritten} />
+        <LessonWriting questions={lesson.writing.questions} onAnswered={handleWritten} goal={lesson.writing.goal} onRestart={restartWriting} />
       ) : needsAccount && !isPending && !isLoggedIn ? (
         <div className="panel text-center">
           <p className="text-[var(--ink)]">Les exercices de cette leçon demandent un compte (gratuit).</p>
@@ -196,7 +207,7 @@ export function LessonExercise({
       ) : exercise.kind === "kana" ? (
         <KanaQuiz format="choice" preset={{ script: exercise.script, groups: exercise.groups }} onAnswered={handleAnswered} />
       ) : exercise.kind === "lesson-qcm" ? (
-        <LessonQuiz questions={exercise.questions} onAnswered={handleAnswered} />
+        <LessonQuiz questions={exercise.questions} onAnswered={handleAnswered} goal={lesson.goal} onRestart={restartMain} />
       ) : exercise.kind === "grammar" ? (
         <TranslationExercise source="grammar" focusIn={exercise.patterns} defaultFormat="choice" onAnswered={handleAnswered} />
       ) : exercise.kind === "conjugation" ? (
@@ -228,7 +239,14 @@ export function LessonExercise({
           {/* Questions de compréhension : lire ne suffit plus, il faut avoir compris. */}
           {exercise.questions ? (
             <div className="mt-5">
-              <LessonQuiz questions={exercise.questions} onAnswered={handleAnswered} prompt="Question sur le texte" choicesLang="fr" />
+              <LessonQuiz
+                questions={exercise.questions}
+                onAnswered={handleAnswered}
+                goal={lesson.goal}
+                onRestart={restartMain}
+                prompt="Question sur le texte"
+                choicesLang="fr"
+              />
             </div>
           ) : null}
         </div>

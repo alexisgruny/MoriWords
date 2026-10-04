@@ -28,14 +28,20 @@ function buildSeries(questions: LessonQuestion[], random: boolean): Round[] {
 // compte, sans Claude). Les questions repartent mélangées une fois finies.
 // prompt / choicesLang : « Comment dit-on en japonais ? » et choix en japonais
 // par défaut ; en français pour les questions de compréhension d'un texte.
+// goal / onRestart : dès que l'objectif ne peut plus être atteint dans la
+// série, on repart du début et le compteur de bonnes réponses est remis à zéro.
 export function LessonQuiz({
   questions,
   onAnswered,
+  goal,
+  onRestart,
   prompt = "Comment dit-on en japonais ?",
   choicesLang = "ja",
 }: {
   questions: LessonQuestion[];
   onAnswered: (correct: boolean) => void;
+  goal?: number;
+  onRestart?: () => void;
   prompt?: string;
   choicesLang?: "ja" | "fr";
 }) {
@@ -43,6 +49,7 @@ export function LessonQuiz({
   const [series, setSeries] = useState<Round[]>(() => buildSeries(questions, false));
   const [position, setPosition] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
+  const [mistakes, setMistakes] = useState(0);
 
   const round = series[position];
   const isAnswered = chosen !== null;
@@ -52,12 +59,24 @@ export function LessonQuiz({
       return;
     }
     setChosen(choice);
+    if (choice !== round.question.answer) {
+      setMistakes(mistakes + 1);
+    }
     onAnswered(choice === round.question.answer);
   }
 
+  // Trop d'erreurs : l&apos;objectif n&apos;est plus atteignable dans cette série.
+  const mustRestart = goal !== undefined && mistakes > series.length - goal;
+
   function next() {
     setChosen(null);
-    if (position + 1 >= series.length) {
+    if (mustRestart) {
+      setSeries(buildSeries(questions, true));
+      setPosition(0);
+      setMistakes(0);
+      onRestart?.();
+    } else if (position + 1 >= series.length) {
+      setMistakes(0);
       setSeries(buildSeries(questions, true));
       setPosition(0);
     } else {
@@ -106,11 +125,27 @@ export function LessonQuiz({
             {chosen === round.question.answer ? "Bonne réponse !" : "Pas tout à fait : la bonne réponse est en vert."}
           </p>
           {choicesLang === "ja" ? <SpeakButton text={round.question.answer} label="Écouter la bonne réponse" size="sm" /> : null}
-          <button type="button" onClick={next} className="primary-button ml-auto">
-            Question suivante →
-          </button>
+          {mustRestart ? null : (
+            <button type="button" onClick={next} className="primary-button ml-auto">
+              Question suivante →
+            </button>
+          )}
         </div>
       ) : null}
+      {isAnswered && mustRestart ? <RestartNotice mistakes={mistakes} onRestart={next} /> : null}
+    </div>
+  );
+}
+
+// Série ratée : on l'explique, puis on recommence depuis le début.
+export function RestartNotice({ mistakes, onRestart }: { mistakes: number; onRestart: () => void }) {
+  return (
+    <div className="fade-in-up mt-4 rounded-2xl border border-[var(--accent)] bg-[var(--accent-soft)] p-4" role="alert">
+      <p className="font-bold text-[var(--ink)]">{mistakes} erreurs : l&apos;objectif n&apos;est plus atteignable sur cette série.</p>
+      <p className="mt-1 text-sm text-[var(--ink)]">On reprend depuis le début, et le compteur de bonnes réponses repart à zéro. Relis la leçon si besoin !</p>
+      <button type="button" onClick={onRestart} className="primary-button mt-3">
+        Recommencer depuis le début ↺
+      </button>
     </div>
   );
 }

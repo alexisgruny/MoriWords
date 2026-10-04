@@ -3,17 +3,31 @@
 import { type FormEvent, useState } from "react";
 
 import { KanaInput } from "@/components/games/kana-input";
+import { RestartNotice } from "@/components/lesson-quiz";
 import { SpeakButton } from "@/components/speak-button";
 import type { LessonWriteQuestion } from "@/lib/course/lessons";
 import { isWrittenAnswerCorrect } from "@/lib/course/writing-check";
 
 // Exercice écrit d'une leçon : la phrase française, à écrire en japonais.
 // Le romaji tapé devient des kana ; le clavier japonais (kanji) marche aussi.
-// Corrigé dans le navigateur, sans Claude.
-export function LessonWriting({ questions, onAnswered }: { questions: LessonWriteQuestion[]; onAnswered: (correct: boolean) => void }) {
+// Corrigé dans le navigateur, sans Claude. Comme le QCM : trop d'erreurs pour
+// atteindre goal dans la série, on repart du début (onRestart remet le compteur à zéro).
+export function LessonWriting({
+  questions,
+  onAnswered,
+  goal,
+  onRestart,
+}: {
+  questions: LessonWriteQuestion[];
+  onAnswered: (correct: boolean) => void;
+  goal?: number;
+  onRestart?: () => void;
+}) {
   const [position, setPosition] = useState(0);
   const [input, setInput] = useState("");
   const [result, setResult] = useState<boolean | null>(null);
+  const [mistakes, setMistakes] = useState(0);
+  const mustRestart = goal !== undefined && mistakes > questions.length - goal;
 
   const question = questions[position];
   const expected = question.answers[0];
@@ -26,13 +40,24 @@ export function LessonWriting({ questions, onAnswered }: { questions: LessonWrit
     }
     const correct = isWrittenAnswerCorrect(input, question.answers);
     setResult(correct);
+    if (!correct) {
+      setMistakes(mistakes + 1);
+    }
     onAnswered(correct);
   }
 
   function next() {
     setResult(null);
     setInput("");
-    setPosition((position + 1) % questions.length);
+    if (mustRestart || position + 1 >= questions.length) {
+      setMistakes(0);
+    }
+    if (mustRestart) {
+      setPosition(0);
+      onRestart?.();
+    } else {
+      setPosition((position + 1) % questions.length);
+    }
   }
 
   return (
@@ -72,11 +97,14 @@ export function LessonWriting({ questions, onAnswered }: { questions: LessonWrit
               {kanaVersion}
             </p>
           ) : null}
-          <button type="button" onClick={next} className="primary-button mt-3">
-            Phrase suivante →
-          </button>
+          {mustRestart ? null : (
+            <button type="button" onClick={next} className="primary-button mt-3">
+              Phrase suivante →
+            </button>
+          )}
         </div>
       ) : null}
+      {result !== null && mustRestart ? <RestartNotice mistakes={mistakes} onRestart={next} /> : null}
     </div>
   );
 }
