@@ -544,3 +544,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       l'exercice, navigation point precedent / suivant. La liste ouvre ces
       pages. Tests : couleurs equilibrees, phrases identiques au
       referentiel, lecons existantes, orthographe des pieges.
+106   Cours N3 (/lecons/n3), objectif JLPT N3 : 17 lecons en 4 parties au
+      format enrichi (nuancer ses propos, temps et quantites, causes / buts /
+      conditions, formes et registre) : はず / わけ / に違いない, ようだ /
+      らしい / っぽい, って / という / によると, わけではない / とは限らない,
+      うちに / 最中 / とたん, だけ / しか / ばかり / こそ, ていく / てくる /
+      ことにする, ば～ほど / につれて, おかげで / せいで, ために / ように,
+      なら / ばよかった, たとえ～ても / くせに, させられる / させていただく,
+      敬語 au travail, について / にとって / として, ずに / まま / っぱなし,
+      et un bilan. Les 367 kanji N3 repartis (n3-kanji.ts : d'abord ceux des
+      phrases de la lecon). Pages de grammaire N3 (et 3 points N2) reliees
+      aux lecons N3. Carte « bientot » du hub passee au N2.

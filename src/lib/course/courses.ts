@@ -1,4 +1,5 @@
 import { LESSONS, type Lesson } from "@/lib/course/lessons";
+import { N3_LESSONS, N3_PARTS } from "@/lib/course/n3-lessons";
 import { N4_LESSONS, N4_PARTS } from "@/lib/course/n4-lessons";
 import { N5_LESSONS, N5_PARTS } from "@/lib/course/n5-lessons";
 import type { GrammarLevel } from "@/lib/grammar/points";
@@ -52,6 +53,17 @@ export const COURSES: Course[] = [
     basePath: "/lecons/n4",
     lessons: N4_LESSONS,
     examLevel: "N4",
+  },
+  {
+    id: "n3",
+    title: "Cours N3",
+    level: "N3",
+    summary: "Le programme du JLPT N3 en 17 leçons : certitude et apparences, citations, moments, « seulement », changements, causes, conditions, concessions, causatif-passif, politesse au travail… avec exercices écrits et les 367 kanji N3.",
+    parts: N3_PARTS,
+    goal: "Objectif : être capable de passer le JLPT N3 à la fin du cours.",
+    basePath: "/lecons/n3",
+    lessons: N3_LESSONS,
+    examLevel: "N3",
   },
 ];
 

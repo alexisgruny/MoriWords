@@ -8,6 +8,7 @@ import { ALL_LESSON_IDS, COURSES } from "./courses";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 import { romajiOf, stripMarks } from "./lessons";
 import type { Lesson } from "./lessons";
+import { N3_LESSONS, N3_PARTS } from "./n3-lessons";
 import { N4_LESSONS, N4_PARTS } from "./n4-lessons";
 import { N5_LESSONS, N5_PARTS } from "./n5-lessons";
 
@@ -33,6 +34,7 @@ describe("cours par niveau", () => {
 const ENRICHED_COURSES = [
   { name: "N5", lessons: N5_LESSONS, parts: N5_PARTS, wordLevels: ["N5"] },
   { name: "N4", lessons: N4_LESSONS, parts: N4_PARTS, wordLevels: ["N4", "N5"] },
+  { name: "N3", lessons: N3_LESSONS, parts: N3_PARTS, wordLevels: ["N3", "N4", "N5"] },
 ] as const;
 
 const frenchTexts = (lesson: Lesson) => [

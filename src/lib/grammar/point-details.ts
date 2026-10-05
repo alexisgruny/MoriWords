@@ -257,7 +257,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "日本に来た[ばかり]です。", reading: "にほんにきた[ばかり]です。", romaji: "Nihon ni kita [bakari] desu.", fr: "Je viens d'arriver au Japon." },
     ],
     tip: "Après la forme en た, ばかり veut dire « venir de » ; après la forme en て + いる, « ne faire que ».",
-    lessonId: "n4-temps",
+    lessonId: "n3-seulement",
   },
   "n3-koto-ni-suru": {
     formula: "Verbe (forme dictionnaire / ない) + [ことにする]",
@@ -266,7 +266,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "お酒は飲まない[ことにした]。", reading: "おさけはのまない[ことにした]。", romaji: "Osake wa nomanai [koto ni shita].", fr: "J'ai décidé de ne plus boire d'alcool." },
     ],
     tip: "ことにする = **je** décide ; ことになる = la décision vient d'ailleurs.",
-    lessonId: "n4-but",
+    lessonId: "n3-changer",
   },
   "n3-koto-ni-naru": {
     formula: "Verbe (forme dictionnaire / ない) + [ことになる]",
@@ -275,7 +275,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "この部屋では食事しない[ことになって]いる。", reading: "このへやではしょくじしない[ことになって]いる。", romaji: "Kono heya de wa shokuji shinai [koto ni natte] iru.", fr: "Il est de règle de ne pas manger dans cette pièce." },
     ],
     tip: "ことになっている décrit une règle établie : ここでは靴を脱ぐことになっています.",
-    lessonId: "n4-but",
+    lessonId: "n3-changer",
   },
   "n3-rashii": {
     formula: "Forme neutre + [らしい] / Nom + らしい",
@@ -284,7 +284,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "今日は春[らしい]天気ですね。", reading: "きょうははる[らしい]てんきですね。", romaji: "Kyou wa haru [rashii] tenki desu ne.", fr: "Il fait un temps bien printanier aujourd'hui." },
     ],
     tip: "Nom + らしい peut aussi vouloir dire « typique de » : 春らしい天気 (un temps vraiment printanier).",
-    lessonId: "n4-supposer",
+    lessonId: "n3-apparence",
   },
   "n3-you-da": {
     formula: "Forme neutre (な-adj : ～な / nom : ～の) + [ようだ]",
@@ -293,7 +293,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "彼は疲れている[みたいだ]。", reading: "かれはつかれている[みたいだ]。", romaji: "Kare wa tsukarete iru [mitai da].", fr: "Il a l'air fatigué." },
     ],
     tip: "Avec un nom : 子ども[のよう]だ, mais 子ども[みたい]だ, sans の.",
-    lessonId: "n4-supposer",
+    lessonId: "n3-apparence",
   },
   "n3-hazu-da": {
     formula: "Forme neutre (な-adj : ～な / nom : ～の) + [はずだ]",
@@ -302,6 +302,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "そんな[はず]はありません。", reading: "そんな[はず]はありません。", romaji: "Sonna [hazu] wa arimasen.", fr: "Ça ne peut pas être vrai." },
     ],
     tip: "はず exprime une certitude logique ; はずがない = « c'est impossible ».",
+    lessonId: "n3-certitude",
   },
   "n3-wake-dewa-nai": {
     formula: "Forme neutre + [わけではない]",
@@ -310,6 +311,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "お金がない[わけじゃない]けど、買わない。", reading: "おかねがない[わけじゃない]けど、かわない。", romaji: "Okane ga nai [wake janai] kedo, kawanai.", fr: "Ce n'est pas que je manque d'argent, mais je n'achète pas." },
     ],
     tip: "C'est une négation **partielle** : « ce n'est pas que… », pas « ce n'est pas du tout ».",
+    lessonId: "n3-nier",
   },
   "n3-tame-ni": {
     formula: "Verbe (forme dictionnaire) / Nom + の + [ために]",
@@ -318,7 +320,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "事故の[ために]、電車が遅れました。", reading: "じこの[ために]、でんしゃがおくれました。", romaji: "Jiko no [tame ni], densha ga okuremashita.", fr: "Le train a eu du retard à cause d'un accident." },
     ],
     tip: "Pour un but, le verbe doit être volontaire. Avec un potentiel ou une négation, on emploie [ように].",
-    lessonId: "n4-but",
+    lessonId: "n3-but",
   },
   "n3-ni-yoru-to": {
     formula: "Nom + [によると] + ～そうだ／らしい",
@@ -327,7 +329,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "新聞[によると]、物価が上がるらしい。", reading: "しんぶん[によると]、ぶっかがあがるらしい。", romaji: "Shinbun [ni yoru to], bukka ga agaru rashii.", fr: "Selon le journal, les prix vont augmenter." },
     ],
     tip: "La phrase se termine presque toujours par そうだ ou らしい : on rapporte une information.",
-    lessonId: "n4-supposer",
+    lessonId: "n3-citer",
   },
   "n3-tokoro-da": {
     formula: "Verbe (forme du dictionnaire) / ている / た + [ところだ]",
@@ -336,7 +338,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "ちょうど食べ終わった[ところ]です。", reading: "ちょうどたべおわった[ところ]です。", romaji: "Choudo tabe owatta [tokoro] desu.", fr: "Je viens juste de finir de manger." },
     ],
     tip: "Le temps du verbe change tout : 出る[ところ] (sur le point de), 出た[ところ] (à l'instant).",
-    lessonId: "n4-temps",
+    lessonId: "n3-moment",
   },
   "n3-saseru": {
     formula: "Verbe (forme ない sans ない) + せる／[させる]",
@@ -345,7 +347,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "先生は学生を[帰らせました]。", reading: "せんせいはがくせいを[かえらせました]。", romaji: "Sensei wa gakusei o [kaerasemashita].", fr: "Le professeur a laissé partir les étudiants." },
     ],
     tip: "Celui qu'on fait agir prend に s'il y a déjà un objet en を, sinon souvent を.",
-    lessonId: "n4-causatif",
+    lessonId: "n3-causatif-passif",
   },
   "n3-ni-yotte": {
     formula: "Nom + [によって]",
@@ -354,6 +356,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "この本は夏目漱石[によって]書かれた。", reading: "このほんはなつめそうせき[によって]かかれた。", romaji: "Kono hon wa Natsume Souseki [ni yotte] kakareta.", fr: "Ce livre a été écrit par Natsume Sōseki." },
     ],
     tip: "によって a plusieurs sens : « selon » (人によって), « par » (l'auteur, au passif), « à cause de ».",
+    lessonId: "n3-relations",
   },
   "n2-ni-chigainai": {
     formula: "Forme neutre (nom / な-adj sans だ) + [に違いない]",
@@ -362,6 +365,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "あの店は人気がある[に違いない]。", reading: "あのみせはにんきがある[にちがいない]。", romaji: "Ano mise wa ninki ga aru [ni chigainai].", fr: "Ce magasin doit être très populaire." },
     ],
     tip: "Plus fort que でしょう : une conviction personnelle. Pas de だ avant : 本当[に違いない].",
+    lessonId: "n3-certitude",
   },
   "n2-wake-ni-wa-ikanai": {
     formula: "Verbe (forme dictionnaire) + [わけにはいかない]",
@@ -370,6 +374,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "約束したので、行かない[わけにはいかない]。", reading: "やくそくしたので、いかない[わけにはいかない]。", romaji: "Yakusoku shita node, ikanai [wake ni wa ikanai].", fr: "J'ai promis, je ne peux pas ne pas y aller." },
     ],
     tip: "Une impossibilité morale ou sociale, pas physique : je ne peux pas me le permettre.",
+    lessonId: "n3-nier",
   },
   "n2-zaru-o-enai": {
     formula: "Verbe (forme ない sans ない) + [ざるを得ない] (する → せざるを得ない)",
@@ -386,6 +391,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "兄は明るいの[に対して]、弟は静かだ。", reading: "あにはあかるいの[にたいして]、おとうとはしずかだ。", romaji: "Ani wa akarui no [ni taishite], otouto wa shizuka da.", fr: "Mon grand frère est enjoué, alors que le petit est calme." },
     ],
     tip: "Deux sens : « envers » (客に対して) et « par contraste avec » (のに対して).",
+    lessonId: "n3-relations",
   },
   "n2-ni-oite": {
     formula: "Nom + [において]",

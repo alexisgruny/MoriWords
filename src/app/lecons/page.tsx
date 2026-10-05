@@ -44,10 +44,10 @@ export default function CoursesPage() {
               {COURSES.length + 1}
             </span>
             <span className="flex flex-col">
-              <span className="text-xs font-semibold text-[var(--muted)]">N3 · bientôt</span>
-              <span className="text-lg font-bold text-[var(--ink)]">Cours N3</span>
+              <span className="text-xs font-semibold text-[var(--muted)]">N2 · bientôt</span>
+              <span className="text-lg font-bold text-[var(--ink)]">Cours N2</span>
               <span className="mt-1 text-sm text-[var(--muted)]">
-                En préparation. En attendant, la grammaire N3 est déjà sur la page Grammaire.
+                En préparation. En attendant, la grammaire N2 est déjà sur la page Grammaire.
               </span>
             </span>
           </li>
