@@ -143,9 +143,9 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
   );
 }
 
-// Une partie de la leçon : règle, explications, exemples (partie étudiée en
-// couleur), piège à éviter.
-function SectionPanel({ section, number, showRomaji }: { section: LessonSection; number: number | null; showRomaji: boolean }) {
+// Une partie de leçon (aussi utilisée par les pages de grammaire) : règle,
+// explications, exemples (partie étudiée en couleur), piège à éviter.
+export function SectionPanel({ section, number, showRomaji }: { section: LessonSection; number: number | null; showRomaji: boolean }) {
   return (
     <section className="panel">
       <h2 className="text-lg font-bold text-[var(--ink)]">

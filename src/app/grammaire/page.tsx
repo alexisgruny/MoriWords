@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
-import { Chevron, NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
-import { SpeakButton } from "@/components/speak-button";
+import { NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
 import {
   GRAMMAR_LEVELS,
   type GrammarLevel,
@@ -19,8 +18,8 @@ const counts = Object.fromEntries(
 ) as Record<GrammarLevel, number>;
 
 // Page de référence de grammaire : points classés par niveau JLPT, avec
-// filtre par niveau, recherche libre et exemples traduits. L'exercice de
-// traduction associé vit sur sa propre sous-page (/exercices/grammaire).
+// filtre par niveau et recherche libre ; chaque point a sa page au format des
+// leçons (/grammaire/<id>). L'exercice associé vit sur /exercices/grammaire.
 export default function GrammarPage() {
   const [level, setLevel] = useState<GrammarLevel | "all">("N5");
   const [query, setQuery] = useState("");
@@ -36,8 +35,8 @@ export default function GrammarPage() {
             <p className="eyebrow mb-1">Référence</p>
             <h1 className="text-[var(--ink)]">Grammaire par niveau JLPT</h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-              Les structures à connaître de N5 à N1, avec leur formation et des exemples
-              traduits. Choisis un niveau ou cherche un motif (en japonais ou en français).
+              Les structures à connaître de N5 à N1. Ouvre un point pour sa règle, ses exemples
+              (lecture, romaji, audio) et le piège à éviter. Choisis un niveau ou cherche un motif.
             </p>
           </div>
           <Link href="/exercices/grammaire" className="primary-button shrink-0">
@@ -66,55 +65,28 @@ export default function GrammarPage() {
           {results.length > 0 ? (
             <div className="grid gap-3">
               {results.map((point) => (
-                <details
+                <Link
                   key={point.id}
+                  href={`/grammaire/${point.id}`}
                   title={masteryLabel(mastery[point.pattern])}
-                  className={`token-card group mb-0! ${masteryClass(mastery[point.pattern])}`}
+                  className={`token-card mb-0! flex items-center justify-between gap-3 transition hover:border-[var(--accent)] ${masteryClass(mastery[point.pattern])}`}
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-                    <span className="min-w-0">
-                      <span className="text-xl font-semibold text-[var(--ink)]" lang="ja">
-                        {point.pattern}
-                      </span>
-                      <span className="mt-1 block text-sm text-[var(--muted)]">
-                        {point.meaning}
-                        <MasteryNote stat={mastery[point.pattern]} />
-                      </span>
+                  <span className="min-w-0">
+                    <span className="text-xl font-semibold text-[var(--ink)]" lang="ja">
+                      {point.pattern}
                     </span>
-                    <span className="flex shrink-0 items-center gap-2">
-                      <span className={jlptBadgeClass(point.level)}>{point.level}</span>
-                      <Chevron />
+                    <span className="mt-1 block text-sm text-[var(--muted)]">
+                      {point.meaning}
+                      <MasteryNote stat={mastery[point.pattern]} />
                     </span>
-                  </summary>
-
-                  <div className="mt-4 border-t border-[var(--line)] pt-4">
-                    <p className="eyebrow">Formation</p>
-                    <p className="mt-1 inline-block rounded-lg bg-[var(--tint)] px-3 py-1.5 text-sm text-[var(--ink)]" lang="ja">
-                      {point.formation}
-                    </p>
-                    <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{point.explanation}</p>
-
-                    <Link
-                      href={`/exercices/grammaire?point=${encodeURIComponent(point.id)}`}
-                      className="secondary-button mt-4 inline-flex text-sm!"
-                    >
-                      S&apos;entraîner sur ce point →
-                    </Link>
-
-                    <p className="eyebrow mt-4">Exemples</p>
-                    <ul className="mt-2 flex flex-col gap-2">
-                      {point.examples.map((example) => (
-                        <li key={example.ja} className="border-l-2 border-[var(--accent)] py-1 pl-3">
-                          <p className="flex items-center gap-2 text-base text-[var(--ink)]" lang="ja">
-                            <span>{example.ja}</span>
-                            <SpeakButton text={example.ja} label="Écouter l'exemple" size="sm" />
-                          </p>
-                          <p className="mt-1 text-sm text-[var(--muted)]">{example.fr}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </details>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2">
+                    <span className={jlptBadgeClass(point.level)}>{point.level}</span>
+                    <span className="text-[var(--muted)]" aria-hidden="true">
+                      →
+                    </span>
+                  </span>
+                </Link>
               ))}
             </div>
           ) : (

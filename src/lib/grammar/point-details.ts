@@ -1,0 +1,534 @@
+import type { LessonExample } from "@/lib/course/lessons";
+
+// Détails des points de grammaire, au format des leçons : règle avec la partie
+// importante en couleur ([…]), exemples avec lecture et romaji, piège à
+// éviter, et la leçon des cours qui l'enseigne. Lectures et romaji générés
+// avec kuromoji puis relus et corrigés à la main ; vérifié par points.test.ts.
+export type GrammarPointDetails = { formula: string; examples: LessonExample[]; tip: string; lessonId?: string };
+
+export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
+  "n5-wa-desu": {
+    formula: "Nom + [は] + Nom + [です]",
+    examples: [
+      { ja: "私[は]学生[です]。", reading: "わたし[は]がくせい[です]。", romaji: "Watashi [wa] gakusei [desu].", fr: "Je suis étudiant(e)." },
+      { ja: "これ[は]私の本[です]。", reading: "これ[は]わたしのほん[です]。", romaji: "Kore [wa] watashi no hon [desu].", fr: "Ceci est mon livre." },
+    ],
+    tip: "は se prononce [wa] quand c'est une particule (私は), et non « ha ».",
+    lessonId: "se-presenter",
+  },
+  "n5-wo": {
+    formula: "Nom + [を] + Verbe",
+    examples: [
+      { ja: "水[を]飲みます。", reading: "みず[を]のみます。", romaji: "Mizu [o] nomimasu.", fr: "Je bois de l'eau." },
+      { ja: "毎朝、パン[を]食べます。", reading: "まいあさ、パン[を]たべます。", romaji: "Maiasa, pan [o] tabemasu.", fr: "Je mange du pain tous les matins." },
+    ],
+    tip: "を se prononce « o ». Avec 好き, わかる ou ある, l'objet prend が et non を.",
+    lessonId: "particules",
+  },
+  "n5-ni-he": {
+    formula: "Lieu + [に]／[へ] + Verbe de déplacement",
+    examples: [
+      { ja: "学校[に]行きます。", reading: "がっこう[に]いきます。", romaji: "Gakkou [ni] ikimasu.", fr: "Je vais à l'école." },
+      { ja: "七時[に]起きます。", reading: "しちじ[に]おきます。", romaji: "Shichiji [ni] okimasu.", fr: "Je me lève à sept heures." },
+    ],
+    tip: "に marque aussi un moment précis (七時に), mais pas avec 今日, 明日 ou 毎日.",
+    lessonId: "particules",
+  },
+  "n5-de": {
+    formula: "Nom + [で] + Verbe",
+    examples: [
+      { ja: "図書館[で]勉強します。", reading: "としょかん[で]べんきょうします。", romaji: "Toshokan [de] benkyou shimasu.", fr: "J'étudie à la bibliothèque." },
+      { ja: "バス[で]行きます。", reading: "バス[で]いきます。", romaji: "Basu [de] ikimasu.", fr: "J'y vais en bus." },
+    ],
+    tip: "[で] = lieu où l'on **fait** une action ; に = lieu où l'on **est** ou **va** : 図書館で勉強します, 図書館にいます.",
+    lessonId: "particules",
+  },
+  "n5-ga-suki": {
+    formula: "Nom + [が] + [好きです]",
+    examples: [
+      { ja: "猫[が好きです]。", reading: "ねこ[がすきです]。", romaji: "Neko [ga suki desu].", fr: "J'aime les chats." },
+      { ja: "私は日本の料理[が好きです]。", reading: "わたしはにほんのりょうり[がすきです]。", romaji: "Watashi wa Nihon no ryouri [ga suki desu].", fr: "J'aime la cuisine japonaise." },
+    ],
+    tip: "好き est un adjectif en な : l'objet aimé prend [が], jamais を.",
+    lessonId: "gouts-envies",
+  },
+  "n5-tai": {
+    formula: "Verbe (base en ます sans ます) + [たいです]",
+    examples: [
+      { ja: "日本に行き[たいです]。", reading: "にほんにいき[たいです]。", romaji: "Nihon ni iki[tai desu].", fr: "Je veux aller au Japon." },
+      { ja: "何を食べ[たいです]か。", reading: "なにをたべ[たいです]か。", romaji: "Nani o tabe[tai desu] ka.", fr: "Qu'est-ce que tu veux manger ?" },
+    ],
+    tip: "たい se conjugue comme un adjectif en い : 行きたくないです, 行きたかったです.",
+    lessonId: "n5-envies",
+  },
+  "n5-te-kudasai": {
+    formula: "Verbe (forme て) + [ください]",
+    examples: [
+      { ja: "ここに名前を書い[てください]。", reading: "ここになまえをかい[てください]。", romaji: "Koko ni namae o kai[te kudasai].", fr: "Veuillez écrire votre nom ici." },
+      { ja: "ゆっくり話し[てください]。", reading: "ゆっくりはなし[てください]。", romaji: "Yukkuri hanashi[te kudasai].", fr: "Parlez lentement, s'il vous plaît." },
+    ],
+    tip: "Attention à la forme en て : 行く → [行って], pas 行いて.",
+    lessonId: "n5-forme-te",
+  },
+  "n5-te-iru": {
+    formula: "Verbe (forme て) + [いる]",
+    examples: [
+      { ja: "今、本を読ん[でいます]。", reading: "いま、ほんをよん[でいます]。", romaji: "Ima, hon o yon[de imasu].", fr: "Je suis en train de lire un livre." },
+      { ja: "東京に住ん[でいます]。", reading: "とうきょうにすん[でいます]。", romaji: "Toukyou ni sun[de imasu].", fr: "J'habite à Tokyo." },
+    ],
+    tip: "Le négatif de 知っています est [知りません], pas 知っていません.",
+    lessonId: "n5-en-cours",
+  },
+  "n5-kara": {
+    formula: "Proposition + [から]",
+    examples: [
+      { ja: "忙しいです[から]、行きません。", reading: "いそがしいです[から]、いきません。", romaji: "Isogashii desu [kara], ikimasen.", fr: "Comme je suis occupé, je n'y vais pas." },
+      { ja: "九時[から]仕事です。", reading: "きゅうじ[から]しごとです。", romaji: "Kyuuji [kara] shigoto desu.", fr: "Le travail commence à neuf heures." },
+    ],
+    tip: "La raison vient **avant** から : 忙しいですから、行きません = je n'y vais pas parce que je suis occupé·e.",
+    lessonId: "n5-raison-proposer",
+  },
+  "n5-mashou": {
+    formula: "Verbe (base en ます) + [ましょう]",
+    examples: [
+      { ja: "一緒に食べ[ましょう]。", reading: "いっしょにたべ[ましょう]。", romaji: "Issho ni tabe[mashou].", fr: "Mangeons ensemble." },
+      { ja: "そろそろ帰り[ましょう]。", reading: "そろそろかえり[ましょう]。", romaji: "Sorosoro kaeri[mashou].", fr: "Rentrons, il se fait tard." },
+    ],
+    tip: "Pour une invitation plus douce, qui laisse le choix : [～ませんか] (et si on… ?).",
+    lessonId: "n5-raison-proposer",
+  },
+  "n5-te-mo-ii": {
+    formula: "Verbe (forme て) + [もいいです]",
+    examples: [
+      { ja: "ここで写真を撮っ[てもいいです]か。", reading: "ここでしゃしんをとっ[てもいいです]か。", romaji: "Koko de shashin o tot[te mo ii desu] ka.", fr: "Puis-je prendre des photos ici ?" },
+      { ja: "もう帰っ[てもいいです]。", reading: "もうかえっ[てもいいです]。", romaji: "Mou kaet[te mo ii desu].", fr: "Vous pouvez rentrer maintenant." },
+    ],
+    tip: "Pour refuser poliment une demande de permission : すみません、ちょっと…",
+    lessonId: "n5-permis-interdit",
+  },
+  "n5-naide-kudasai": {
+    formula: "Verbe (forme ない) + [でください]",
+    examples: [
+      { ja: "ここで走ら[ないでください]。", reading: "ここではしら[ないでください]。", romaji: "Koko de hashira[naide kudasai].", fr: "Ne courez pas ici, s'il vous plaît." },
+      { ja: "心配し[ないでください]。", reading: "しんぱいし[ないでください]。", romaji: "Shinpai shi[naide kudasai].", fr: "Ne vous inquiétez pas." },
+    ],
+    tip: "Les verbes en う donnent わない, pas あない : 買う → [買わないでください].",
+    lessonId: "n5-permis-interdit",
+  },
+  "n5-aru-iru": {
+    formula: "Lieu + に + Nom + が + あります (inanimé) / [います] (animé)",
+    examples: [
+      { ja: "机の上に本[があります]。", reading: "つくえのうえにほん[があります]。", romaji: "Tsukue no ue ni hon [ga arimasu].", fr: "Il y a un livre sur le bureau." },
+      { ja: "公園に子ども[がいます]。", reading: "こうえんにこども[がいます]。", romaji: "Kouen ni kodomo [ga imasu].", fr: "Il y a des enfants dans le parc." },
+    ],
+    tip: "Une personne ou un animal prend toujours [います], même immobile : 犬がいます.",
+    lessonId: "n5-il-y-a",
+  },
+  "n5-yori-hou-ga": {
+    formula: "A + [より] + B + [のほうが] + Adjectif",
+    examples: [
+      { ja: "電車[より]バス[のほうが]安いです。", reading: "でんしゃ[より]バス[のほうが]やすいです。", romaji: "Densha [yori] basu [no hou ga] yasui desu.", fr: "Le bus est moins cher que le train." },
+      { ja: "夏[より]冬[のほうが]好きです。", reading: "なつ[より]ふゆ[のほうが]すきです。", romaji: "Natsu [yori] fuyu [no hou ga] suki desu.", fr: "Je préfère l'hiver à l'été." },
+    ],
+    tip: "より suit ce qui est le **moins** : 電車よりバスのほうが安い = le bus est moins cher que le train.",
+    lessonId: "n5-comparer",
+  },
+  "n4-koto-ga-aru": {
+    formula: "Verbe (forme た) + [ことがある]",
+    examples: [
+      { ja: "富士山に登っ[たことがあります]。", reading: "ふじさんにのぼっ[たことがあります]。", romaji: "Fujisan ni nobot[ta koto ga arimasu].", fr: "J'ai déjà escaladé le mont Fuji." },
+      { ja: "寿司を食べ[たことがありません]。", reading: "すしをたべ[たことがありません]。", romaji: "Sushi o tabe[ta koto ga arimasen].", fr: "Je n'ai jamais mangé de sushi." },
+    ],
+    tip: "Toujours la forme en た : 行く[ことがあります] veut dire « il m'arrive d'aller », pas « je suis déjà allé·e ».",
+    lessonId: "n4-experiences",
+  },
+  "n4-nagara": {
+    formula: "Verbe (base en ます) + [ながら]",
+    examples: [
+      { ja: "音楽を聞き[ながら]勉強します。", reading: "おんがくをきき[ながら]べんきょうします。", romaji: "Ongaku o kiki [nagara] benkyou shimasu.", fr: "J'étudie en écoutant de la musique." },
+      { ja: "歩き[ながら]話しましょう。", reading: "あるき[ながら]はなしましょう。", romaji: "Aruki [nagara] hanashimashou.", fr: "Parlons en marchant." },
+    ],
+    tip: "Les deux actions sont faites par la même personne, et l'action principale vient en dernier.",
+    lessonId: "n4-experiences",
+  },
+  "n4-to-omou": {
+    formula: "Forme neutre + [と思う]",
+    examples: [
+      { ja: "明日は雨が降る[と思います]。", reading: "あしたはあめがふる[とおもいます]。", romaji: "Ashita wa ame ga furu [to omoimasu].", fr: "Je pense qu'il pleuvra demain." },
+      { ja: "彼は来ない[と思います]。", reading: "かれはこない[とおもいます]。", romaji: "Kare wa konai [to omoimasu].", fr: "Je pense qu'il ne viendra pas." },
+    ],
+    tip: "Avec un nom ou un adjectif en な, on ajoute だ : 静か[だと思います] ; jamais de だ après un adjectif en い.",
+    lessonId: "n4-avis",
+  },
+  "n4-you-ni-suru": {
+    formula: "Verbe (forme dictionnaire / ない) + [ようにする]",
+    examples: [
+      { ja: "毎日運動する[ようにしています]。", reading: "まいにちうんどうする[ようにしています]。", romaji: "Mainichi undou suru [you ni shite imasu].", fr: "Je m'efforce de faire de l'exercice tous les jours." },
+      { ja: "夜は甘いものを食べない[ようにしている]。", reading: "よるはあまいものをたべない[ようにしている]。", romaji: "Yoru wa amai mono o tabenai [you ni shite iru].", fr: "J'évite de manger sucré le soir." },
+    ],
+    tip: "ようにする (faire des efforts pour) n'est pas ようになる (finir par, devenir capable de).",
+    lessonId: "n4-habitudes",
+  },
+  "n4-nakereba-naranai": {
+    formula: "Verbe (forme ない sans ない) + [なければならない]",
+    examples: [
+      { ja: "明日までに宿題をし[なければなりません]。", reading: "あしたまでにしゅくだいをし[なければなりません]。", romaji: "Ashita made ni shukudai o shi[nakereba narimasen].", fr: "Je dois faire mes devoirs d'ici demain." },
+      { ja: "薬を飲ま[なければならない]。", reading: "くすりをのま[なければならない]。", romaji: "Kusuri o noma[nakereba naranai].", fr: "Il faut que je prenne mon médicament." },
+    ],
+    tip: "À l'oral, on entend plutôt [ないといけません], ou entre amis [なきゃ].",
+    lessonId: "n4-devoir-pouvoir",
+  },
+  "n4-temo": {
+    formula: "Verbe (forme て) + も / Adjectif い : ～く[ても]",
+    examples: [
+      { ja: "雨が降っ[ても]、行きます。", reading: "あめがふっ[ても]、いきます。", romaji: "Ame ga fut[te mo], ikimasu.", fr: "J'irai même s'il pleut." },
+      { ja: "高く[ても]、買いたいです。", reading: "たかく[ても]、かいたいです。", romaji: "Takaku[te mo], kaitai desu.", fr: "Même si c'est cher, je veux l'acheter." },
+    ],
+    tip: "Avec un nom ou un adjectif en な : [でも] (雨でも行きます, même s'il pleut).",
+    lessonId: "n4-conditions",
+  },
+  "n4-sou-da": {
+    formula: "Adjectif (sans い / な) ou verbe (base ます) + [そうだ]",
+    examples: [
+      { ja: "このケーキはおいし[そう]です。", reading: "このケーキはおいし[そう]です。", romaji: "Kono keeki wa oishi[sou] desu.", fr: "Ce gâteau a l'air délicieux." },
+      { ja: "今にも雨が降り[そう]です。", reading: "いまにもあめがふり[そう]です。", romaji: "Ima ni mo ame ga furi[sou] desu.", fr: "On dirait qu'il va pleuvoir d'un instant à l'autre." },
+    ],
+    tip: "おいし[そう]です (ça a l'air bon) n'est pas おいしい[そうです] (on dit que c'est bon). Et いい → [よさそう].",
+    lessonId: "n4-avis",
+  },
+  "n4-sugiru": {
+    formula: "Verbe (base ます) / Adjectif (sans い / な) + [すぎる]",
+    examples: [
+      { ja: "昨日は食べ[すぎました]。", reading: "きのうはたべ[すぎました]。", romaji: "Kinou wa tabe [sugimashita].", fr: "J'ai trop mangé hier." },
+      { ja: "この問題は難し[すぎる]。", reading: "このもんだいはむずかし[すぎる]。", romaji: "Kono mondai wa muzukashi [sugiru].", fr: "Ce problème est trop difficile." },
+    ],
+    tip: "On retire le い de l'adjectif : 難し[すぎる], jamais 難しいすぎる.",
+    lessonId: "n4-habitudes",
+  },
+  "n4-ba": {
+    formula: "Verbe : terminaison en え + [ば] / Adjectif い : ～ければ",
+    examples: [
+      { ja: "安けれ[ば]、買います。", reading: "やすけれ[ば]、かいます。", romaji: "Yasukere[ba], kaimasu.", fr: "Si c'est bon marché, j'achète." },
+      { ja: "急げ[ば]、間に合います。", reading: "いそげ[ば]、まにあいます。", romaji: "Isoge[ba], maniaimasu.", fr: "Si tu te dépêches, tu seras à l'heure." },
+    ],
+    tip: "Adjectif en い : い → [ければ] (安ければ), jamais 安いければ.",
+    lessonId: "n4-conditions",
+  },
+  "n4-tara": {
+    formula: "Verbe (forme た) + [ら]",
+    examples: [
+      { ja: "家に着い[たら]、電話します。", reading: "いえについ[たら]、でんわします。", romaji: "Ie ni tsui[tara], denwa shimasu.", fr: "Je téléphonerai quand je serai arrivé à la maison." },
+      { ja: "時間があっ[たら]、遊びに来てください。", reading: "じかんがあっ[たら]、あそびにきてください。", romaji: "Jikan ga at[tara], asobi ni kite kudasai.", fr: "Si vous avez le temps, venez nous voir." },
+    ],
+    tip: "En cas de doute entre たら, ば et と, たら marche presque partout, même devant une demande.",
+    lessonId: "n4-conditions",
+  },
+  "n4-koto-ga-dekiru": {
+    formula: "Verbe (forme dictionnaire) + [ことができる]",
+    examples: [
+      { ja: "日本語を話す[ことができます]。", reading: "にほんごをはなす[ことができます]。", romaji: "Nihongo o hanasu [koto ga dekimasu].", fr: "Je sais parler japonais." },
+      { ja: "ここでは泳ぐ[ことができません]。", reading: "ここではおよぐ[ことができません]。", romaji: "Koko de wa oyogu [koto ga dekimasen].", fr: "On ne peut pas nager ici." },
+    ],
+    tip: "Plus courant à l'oral : la forme potentielle (話す[ことができます] = 話せます).",
+    lessonId: "n4-potentiel",
+  },
+  "n4-te-oku": {
+    formula: "Verbe (forme て) + [おく]",
+    examples: [
+      { ja: "旅行の前にホテルを予約し[ておきます]。", reading: "りょこうのまえにホテルをよやくし[ておきます]。", romaji: "Ryokou no mae ni hoteru o yoyaku shi[te okimasu].", fr: "Je réserve l'hôtel avant le voyage." },
+      { ja: "窓を開け[ておいて]ください。", reading: "まどをあけ[ておいて]ください。", romaji: "Mado o ake[te oite] kudasai.", fr: "Laissez la fenêtre ouverte, s'il vous plaît." },
+    ],
+    tip: "À l'oral, ～ておく devient souvent ～とく : 予約しとく.",
+    lessonId: "n4-habitudes",
+  },
+  "n4-noni": {
+    formula: "Forme neutre (な-adj / nom : ～な[のに]) + のに",
+    examples: [
+      { ja: "勉強した[のに]、テストが難しかったです。", reading: "べんきょうした[のに]、テストがむずかしかったです。", romaji: "Benkyou shita [noni], tesuto ga muzukashikatta desu.", fr: "J'ai étudié, et pourtant l'examen était difficile." },
+      { ja: "春な[のに]、まだ寒いです。", reading: "はるな[のに]、まださむいです。", romaji: "Haru na [noni], mada samui desu.", fr: "C'est le printemps, mais il fait encore froid." },
+    ],
+    tip: "Pas de demande ni d'ordre après のに : on emploie alors ても ou けど.",
+    lessonId: "n4-raisons",
+  },
+  "n3-bakari": {
+    formula: "Verbe (forme て) + [ばかり]いる / Verbe (forme た) + ばかりだ",
+    examples: [
+      { ja: "彼は遊んで[ばかり]います。", reading: "かれはあそんで[ばかり]います。", romaji: "Kare wa asonde [bakari] imasu.", fr: "Il ne fait que jouer." },
+      { ja: "日本に来た[ばかり]です。", reading: "にほんにきた[ばかり]です。", romaji: "Nihon ni kita [bakari] desu.", fr: "Je viens d'arriver au Japon." },
+    ],
+    tip: "Après la forme en た, ばかり veut dire « venir de » ; après la forme en て + いる, « ne faire que ».",
+    lessonId: "n4-temps",
+  },
+  "n3-koto-ni-suru": {
+    formula: "Verbe (forme dictionnaire / ない) + [ことにする]",
+    examples: [
+      { ja: "来月から日本語学校に通う[ことにしました]。", reading: "らいげつからにほんごがっこうにかよう[ことにしました]。", romaji: "Raigetsu kara nihongo gakkou ni kayou [koto ni shimashita].", fr: "J'ai décidé de suivre des cours de japonais dès le mois prochain." },
+      { ja: "お酒は飲まない[ことにした]。", reading: "おさけはのまない[ことにした]。", romaji: "Osake wa nomanai [koto ni shita].", fr: "J'ai décidé de ne plus boire d'alcool." },
+    ],
+    tip: "ことにする = **je** décide ; ことになる = la décision vient d'ailleurs.",
+    lessonId: "n4-but",
+  },
+  "n3-koto-ni-naru": {
+    formula: "Verbe (forme dictionnaire / ない) + [ことになる]",
+    examples: [
+      { ja: "来年、大阪に転勤する[ことになりました]。", reading: "らいねん、おおさかにてんきんする[ことになりました]。", romaji: "Rainen, Oosaka ni tenkin suru [koto ni narimashita].", fr: "Il a été décidé que je serai muté à Osaka l'an prochain." },
+      { ja: "この部屋では食事しない[ことになって]いる。", reading: "このへやではしょくじしない[ことになって]いる。", romaji: "Kono heya de wa shokuji shinai [koto ni natte] iru.", fr: "Il est de règle de ne pas manger dans cette pièce." },
+    ],
+    tip: "ことになっている décrit une règle établie : ここでは靴を脱ぐことになっています.",
+    lessonId: "n4-but",
+  },
+  "n3-rashii": {
+    formula: "Forme neutre + [らしい] / Nom + らしい",
+    examples: [
+      { ja: "彼は病気[らしい]です。", reading: "かれはびょうき[らしい]です。", romaji: "Kare wa byouki [rashii] desu.", fr: "Il paraît qu'il est malade." },
+      { ja: "今日は春[らしい]天気ですね。", reading: "きょうははる[らしい]てんきですね。", romaji: "Kyou wa haru [rashii] tenki desu ne.", fr: "Il fait un temps bien printanier aujourd'hui." },
+    ],
+    tip: "Nom + らしい peut aussi vouloir dire « typique de » : 春らしい天気 (un temps vraiment printanier).",
+    lessonId: "n4-supposer",
+  },
+  "n3-you-da": {
+    formula: "Forme neutre (な-adj : ～な / nom : ～の) + [ようだ]",
+    examples: [
+      { ja: "誰かいる[よう]です。", reading: "だれかいる[よう]です。", romaji: "Dare ka iru [you] desu.", fr: "Il semble y avoir quelqu'un." },
+      { ja: "彼は疲れている[みたいだ]。", reading: "かれはつかれている[みたいだ]。", romaji: "Kare wa tsukarete iru [mitai da].", fr: "Il a l'air fatigué." },
+    ],
+    tip: "Avec un nom : 子ども[のよう]だ, mais 子ども[みたい]だ, sans の.",
+    lessonId: "n4-supposer",
+  },
+  "n3-hazu-da": {
+    formula: "Forme neutre (な-adj : ～な / nom : ～の) + [はずだ]",
+    examples: [
+      { ja: "彼はもう着いている[はず]です。", reading: "かれはもうついている[はず]です。", romaji: "Kare wa mou tsuite iru [hazu] desu.", fr: "Il devrait déjà être arrivé." },
+      { ja: "そんな[はず]はありません。", reading: "そんな[はず]はありません。", romaji: "Sonna [hazu] wa arimasen.", fr: "Ça ne peut pas être vrai." },
+    ],
+    tip: "はず exprime une certitude logique ; はずがない = « c'est impossible ».",
+  },
+  "n3-wake-dewa-nai": {
+    formula: "Forme neutre + [わけではない]",
+    examples: [
+      { ja: "嫌いな[わけではありません]。", reading: "きらいな[わけではありません]。", romaji: "Kirai na [wake de wa arimasen].", fr: "Ce n'est pas que je n'aime pas ça." },
+      { ja: "お金がない[わけじゃない]けど、買わない。", reading: "おかねがない[わけじゃない]けど、かわない。", romaji: "Okane ga nai [wake janai] kedo, kawanai.", fr: "Ce n'est pas que je manque d'argent, mais je n'achète pas." },
+    ],
+    tip: "C'est une négation **partielle** : « ce n'est pas que… », pas « ce n'est pas du tout ».",
+  },
+  "n3-tame-ni": {
+    formula: "Verbe (forme dictionnaire) / Nom + の + [ために]",
+    examples: [
+      { ja: "試験に合格する[ために]、毎日勉強します。", reading: "しけんにごうかくする[ために]、まいにちべんきょうします。", romaji: "Shiken ni goukaku suru [tame ni], mainichi benkyou shimasu.", fr: "J'étudie tous les jours pour réussir l'examen." },
+      { ja: "事故の[ために]、電車が遅れました。", reading: "じこの[ために]、でんしゃがおくれました。", romaji: "Jiko no [tame ni], densha ga okuremashita.", fr: "Le train a eu du retard à cause d'un accident." },
+    ],
+    tip: "Pour un but, le verbe doit être volontaire. Avec un potentiel ou une négation, on emploie [ように].",
+    lessonId: "n4-but",
+  },
+  "n3-ni-yoru-to": {
+    formula: "Nom + [によると] + ～そうだ／らしい",
+    examples: [
+      { ja: "天気予報[によると]、明日は雪だそうです。", reading: "てんきよほう[によると]、あしたはゆきだそうです。", romaji: "Tenki yohou [ni yoru to], ashita wa yuki da sou desu.", fr: "D'après la météo, il neigera demain." },
+      { ja: "新聞[によると]、物価が上がるらしい。", reading: "しんぶん[によると]、ぶっかがあがるらしい。", romaji: "Shinbun [ni yoru to], bukka ga agaru rashii.", fr: "Selon le journal, les prix vont augmenter." },
+    ],
+    tip: "La phrase se termine presque toujours par そうだ ou らしい : on rapporte une information.",
+    lessonId: "n4-supposer",
+  },
+  "n3-tokoro-da": {
+    formula: "Verbe (forme du dictionnaire) / ている / た + [ところだ]",
+    examples: [
+      { ja: "今、家を出る[ところ]です。", reading: "いま、いえをでる[ところ]です。", romaji: "Ima, ie o deru [tokoro] desu.", fr: "Je suis sur le point de quitter la maison." },
+      { ja: "ちょうど食べ終わった[ところ]です。", reading: "ちょうどたべおわった[ところ]です。", romaji: "Choudo tabe owatta [tokoro] desu.", fr: "Je viens juste de finir de manger." },
+    ],
+    tip: "Le temps du verbe change tout : 出る[ところ] (sur le point de), 出た[ところ] (à l'instant).",
+    lessonId: "n4-temps",
+  },
+  "n3-saseru": {
+    formula: "Verbe (forme ない sans ない) + せる／[させる]",
+    examples: [
+      { ja: "母は子どもに野菜を食べ[させます]。", reading: "はははこどもにやさいをたべ[させます]。", romaji: "Haha wa kodomo ni yasai o tabe[sasemasu].", fr: "La mère fait manger des légumes à son enfant." },
+      { ja: "先生は学生を[帰らせました]。", reading: "せんせいはがくせいを[かえらせました]。", romaji: "Sensei wa gakusei o [kaerasemashita].", fr: "Le professeur a laissé partir les étudiants." },
+    ],
+    tip: "Celui qu'on fait agir prend に s'il y a déjà un objet en を, sinon souvent を.",
+    lessonId: "n4-causatif",
+  },
+  "n3-ni-yotte": {
+    formula: "Nom + [によって]",
+    examples: [
+      { ja: "人[によって]考え方が違います。", reading: "ひと[によって]かんがえかたがちがいます。", romaji: "Hito [ni yotte] kangaekata ga chigaimasu.", fr: "La façon de penser varie selon les personnes." },
+      { ja: "この本は夏目漱石[によって]書かれた。", reading: "このほんはなつめそうせき[によって]かかれた。", romaji: "Kono hon wa Natsume Souseki [ni yotte] kakareta.", fr: "Ce livre a été écrit par Natsume Sōseki." },
+    ],
+    tip: "によって a plusieurs sens : « selon » (人によって), « par » (l'auteur, au passif), « à cause de ».",
+  },
+  "n2-ni-chigainai": {
+    formula: "Forme neutre (nom / な-adj sans だ) + [に違いない]",
+    examples: [
+      { ja: "この足跡は彼のもの[に違いない]。", reading: "このあしあとはかれのもの[にちがいない]。", romaji: "Kono ashiato wa kare no mono [ni chigainai].", fr: "Ces empreintes sont sûrement les siennes." },
+      { ja: "あの店は人気がある[に違いない]。", reading: "あのみせはにんきがある[にちがいない]。", romaji: "Ano mise wa ninki ga aru [ni chigainai].", fr: "Ce magasin doit être très populaire." },
+    ],
+    tip: "Plus fort que でしょう : une conviction personnelle. Pas de だ avant : 本当[に違いない].",
+  },
+  "n2-wake-ni-wa-ikanai": {
+    formula: "Verbe (forme dictionnaire) + [わけにはいかない]",
+    examples: [
+      { ja: "明日は試験だから、遊ぶ[わけにはいきません]。", reading: "あしたはしけんだから、あそぶ[わけにはいきません]。", romaji: "Ashita wa shiken da kara, asobu [wake ni wa ikimasen].", fr: "J'ai un examen demain, je ne peux pas me permettre de m'amuser." },
+      { ja: "約束したので、行かない[わけにはいかない]。", reading: "やくそくしたので、いかない[わけにはいかない]。", romaji: "Yakusoku shita node, ikanai [wake ni wa ikanai].", fr: "J'ai promis, je ne peux pas ne pas y aller." },
+    ],
+    tip: "Une impossibilité morale ou sociale, pas physique : je ne peux pas me le permettre.",
+  },
+  "n2-zaru-o-enai": {
+    formula: "Verbe (forme ない sans ない) + [ざるを得ない] (する → せざるを得ない)",
+    examples: [
+      { ja: "上司の命令なので、従わ[ざるを得ない]。", reading: "じょうしのめいれいなので、したがわ[ざるをえない]。", romaji: "Joushi no meirei na node, shitagawa[zaru o enai].", fr: "C'est un ordre de mon supérieur, je suis obligé d'obéir." },
+      { ja: "雨のため、中止せ[ざるを得なかった]。", reading: "あめのため、ちゅうしせ[ざるをえなかった]。", romaji: "Ame no tame, chuushi se[zaru o enakatta].", fr: "À cause de la pluie, nous avons été contraints d'annuler." },
+    ],
+    tip: "Exception à retenir : する → [せざるを得ない].",
+  },
+  "n2-ni-taishite": {
+    formula: "Nom + [に対して]",
+    examples: [
+      { ja: "客[に対して]、丁寧に話してください。", reading: "きゃく[にたいして]、ていねいにはなしてください。", romaji: "Kyaku [ni taishite], teinei ni hanashite kudasai.", fr: "Parlez poliment aux clients." },
+      { ja: "兄は明るいの[に対して]、弟は静かだ。", reading: "あにはあかるいの[にたいして]、おとうとはしずかだ。", romaji: "Ani wa akarui no [ni taishite], otouto wa shizuka da.", fr: "Mon grand frère est enjoué, alors que le petit est calme." },
+    ],
+    tip: "Deux sens : « envers » (客に対して) et « par contraste avec » (のに対して).",
+  },
+  "n2-ni-oite": {
+    formula: "Nom + [において]",
+    examples: [
+      { ja: "会議は東京[において]開かれた。", reading: "かいぎはとうきょう[において]ひらかれた。", romaji: "Kaigi wa Toukyou [ni oite] hirakareta.", fr: "La conférence s'est tenue à Tokyo." },
+      { ja: "教育[において]は、基礎が大切だ。", reading: "きょういく[において]は、きそがたいせつだ。", romaji: "Kyouiku [ni oite] wa, kiso ga taisetsu da.", fr: "En éducation, les bases sont essentielles." },
+    ],
+    tip: "Style écrit et formel ; à l'oral, on dit simplement で.",
+  },
+  "n2-o-hajime": {
+    formula: "Nom + [をはじめ](として)",
+    examples: [
+      { ja: "社長[をはじめ]、社員全員が参加した。", reading: "しゃちょう[をはじめ]、しゃいんぜんいんがさんかした。", romaji: "Shachou [o hajime], shain zen'in ga sanka shita.", fr: "Tous les employés, à commencer par le président, ont participé." },
+      { ja: "京都[をはじめ]、多くの都市を訪れた。", reading: "きょうと[をはじめ]、おおくのとしをおとずれた。", romaji: "Kyouto [o hajime], ooku no toshi o otozureta.", fr: "J'ai visité de nombreuses villes, Kyoto en tête." },
+    ],
+    tip: "Le premier élément cité est le plus important ou le plus représentatif du groupe.",
+  },
+  "n2-monono": {
+    formula: "Forme neutre + [ものの]",
+    examples: [
+      { ja: "買った[ものの]、一度も使っていない。", reading: "かった[ものの]、いちどもつかっていない。", romaji: "Katta [monono], ichido mo tsukatte inai.", fr: "Je l'ai acheté, mais je ne m'en suis jamais servi." },
+      { ja: "頭ではわかっている[ものの]、行動に移せない。", reading: "あたまではわかっている[ものの]、こうどうにうつせない。", romaji: "Atama de wa wakatte iru [monono], koudou ni utsusenai.", fr: "Je comprends bien, mais je n'arrive pas à passer à l'action." },
+    ],
+    tip: "Plus écrit que けれども : « certes…, mais » ; la suite est souvent décevante.",
+  },
+  "n2-kanenai": {
+    formula: "Verbe (base ます) + [かねない]",
+    examples: [
+      { ja: "無理をすると、病気になり[かねない]。", reading: "むりをすると、びょうきになり[かねない]。", romaji: "Muri o suru to, byouki ni nari [kanenai].", fr: "En se forçant, on risque de tomber malade." },
+      { ja: "彼ならそんなことも言い[かねない]。", reading: "かれならそんなこともいい[かねない]。", romaji: "Kare nara sonna koto mo ii [kanenai].", fr: "Lui, il serait capable de dire ça." },
+    ],
+    tip: "Malgré sa forme négative, かねない annonce un risque **réel** : « risquer de ».",
+  },
+  "n2-shidai": {
+    formula: "Verbe (base ます) + [次第] / Nom + 次第だ",
+    examples: [
+      { ja: "結果が分かり[次第]、連絡します。", reading: "けっかがわかり[しだい]、れんらくします。", romaji: "Kekka ga wakari [shidai], renraku shimasu.", fr: "Je vous contacterai dès que j'aurai les résultats." },
+      { ja: "成功するかどうかはあなた[次第]だ。", reading: "せいこうするかどうかはあなた[しだい]だ。", romaji: "Seikou suru ka dou ka wa anata [shidai] da.", fr: "Réussir ou non ne dépend que de toi." },
+    ],
+    tip: "Verbe sans ます + 次第 = « dès que » ; nom + 次第だ = « cela dépend de ».",
+  },
+  "n2-ni-kagiru": {
+    formula: "Nom / Verbe (forme du dictionnaire) + [に限る]",
+    examples: [
+      { ja: "夏はビール[に限る]。", reading: "なつはビール[にかぎる]。", romaji: "Natsu wa biiru [ni kagiru].", fr: "En été, rien ne vaut une bière." },
+      { ja: "風邪のときは寝る[に限る]。", reading: "かぜのときはねる[にかぎる]。", romaji: "Kaze no toki wa neru [ni kagiru].", fr: "Quand on est enrhumé, le mieux est de dormir." },
+    ],
+    tip: "Exprime l'avis personnel du locuteur : « rien de tel que ».",
+  },
+  "n1-o-yoso-ni": {
+    formula: "Nom + [をよそに]",
+    examples: [
+      { ja: "親の心配[をよそに]、彼は仕事を辞めた。", reading: "おやのしんぱい[をよそに]、かれはしごとをやめた。", romaji: "Oya no shinpai [o yoso ni], kare wa shigoto o yameta.", fr: "Sans se soucier de l'inquiétude de ses parents, il a quitté son travail." },
+      { ja: "周囲の反対[をよそに]、計画は進められた。", reading: "しゅういのはんたい[をよそに]、けいかくはすすめられた。", romaji: "Shuui no hantai [o yoso ni], keikaku wa susumerareta.", fr: "Le projet a avancé malgré l'opposition de l'entourage." },
+    ],
+    tip: "Souvent avec un nom d'inquiétude ou d'opposition : 心配, 反対, 期待.",
+  },
+  "n1-zu-ni-wa-irarenai": {
+    formula: "Verbe (forme ない sans ない) + [ずにはいられない] (する → せずにはいられない)",
+    examples: [
+      { ja: "その映画を見て、泣か[ずにはいられなかった]。", reading: "そのえいがをみて、なか[ずにはいられなかった]。", romaji: "Sono eiga o mite, naka[zu ni wa irarenakatta].", fr: "En voyant ce film, je n'ai pas pu m'empêcher de pleurer." },
+      { ja: "あのケーキを見ると、食べ[ずにはいられない]。", reading: "あのケーキをみると、たべ[ずにはいられない]。", romaji: "Ano keeki o miru to, tabe[zu ni wa irarenai].", fr: "Devant ce gâteau, je ne peux pas m'empêcher d'en manger." },
+    ],
+    tip: "Exception à retenir : する → [せずにはいられない].",
+  },
+  "n1-ni-itaru-made": {
+    formula: "Nom + [に至るまで]",
+    examples: [
+      { ja: "細部[に至るまで]、丁寧に作られている。", reading: "さいぶ[にいたるまで]、ていねいにつくられている。", romaji: "Saibu [ni itaru made], teinei ni tsukurarete iru.", fr: "Tout est fabriqué avec soin, jusque dans les moindres détails." },
+      { ja: "子どもから大人[に至るまで]、この歌を知っている。", reading: "こどもからおとな[にいたるまで]、このうたをしっている。", romaji: "Kodomo kara otona [ni itaru made], kono uta o shitte iru.", fr: "Des enfants aux adultes, tout le monde connaît cette chanson." },
+    ],
+    tip: "Souvent précédé de から : « de A jusqu'à B », pour insister sur l'étendue.",
+  },
+  "n1-o-yogi-naku-sareru": {
+    formula: "Nom (action) + [を余儀なくされる]",
+    examples: [
+      { ja: "台風のため、試合は中止[を余儀なくされた]。", reading: "たいふうのため、しあいはちゅうし[をよぎなくされた]。", romaji: "Taifuu no tame, shiai wa chuushi [o yoginaku sareta].", fr: "À cause du typhon, le match a dû être annulé." },
+      { ja: "不況で、会社は縮小[を余儀なくされた]。", reading: "ふきょうで、かいしゃはしゅくしょう[をよぎなくされた]。", romaji: "Fukyou de, kaisha wa shukushou [o yoginaku sareta].", fr: "En raison de la récession, l'entreprise a dû réduire son activité." },
+    ],
+    tip: "Le sujet subit la situation : c'est une forme passive, souvent pour de mauvaises nouvelles.",
+  },
+  "n1-katawara": {
+    formula: "Verbe (forme du dictionnaire) / Nom + の + [かたわら]",
+    examples: [
+      { ja: "彼は会社で働く[かたわら]、小説を書いている。", reading: "かれはかいしゃではたらく[かたわら]、しょうせつをかいている。", romaji: "Kare wa kaisha de hataraku [katawara], shousetsu o kaite iru.", fr: "Tout en travaillant en entreprise, il écrit des romans." },
+      { ja: "仕事の[かたわら]、大学院に通っている。", reading: "しごとの[かたわら]、だいがくいんにかよっている。", romaji: "Shigoto no [katawara], daigakuin ni kayotte iru.", fr: "En parallèle de son travail, elle suit des études supérieures." },
+    ],
+    tip: "Deux activités menées en parallèle sur une longue période, pas au même instant.",
+  },
+  "n1-te-yamanai": {
+    formula: "Verbe (forme て) + [やまない]",
+    examples: [
+      { ja: "彼の成功を願っ[てやまない]。", reading: "かれのせいこうをねがっ[てやまない]。", romaji: "Kare no seikou o negat[te yamanai].", fr: "Je lui souhaite sincèrement de réussir." },
+      { ja: "この作家を尊敬し[てやまない]。", reading: "このさっかをそんけいし[てやまない]。", romaji: "Kono sakka o sonkei shi[te yamanai].", fr: "J'ai une admiration sans bornes pour cet écrivain." },
+    ],
+    tip: "Réservé aux sentiments forts et durables : 願う, 愛する, 尊敬する.",
+  },
+  "n1-nara-dewa": {
+    formula: "Nom + [ならでは]",
+    examples: [
+      { ja: "京都[ならでは]の風景を楽しんだ。", reading: "きょうと[ならでは]のふうけいをたのしんだ。", romaji: "Kyouto [nara de wa] no fuukei o tanoshinda.", fr: "J'ai profité de paysages que seule Kyoto peut offrir." },
+      { ja: "これは職人[ならでは]の技だ。", reading: "これはしょくにん[ならでは]のわざだ。", romaji: "Kore wa shokunin [nara de wa] no waza da.", fr: "C'est un savoir-faire que seuls les artisans possèdent." },
+    ],
+    tip: "Toujours suivi de の + nom : 京都[ならでは]の風景.",
+  },
+  "n1-o-kinjienai": {
+    formula: "Nom (émotion) + [を禁じ得ない]",
+    examples: [
+      { ja: "その光景に、涙[を禁じ得なかった]。", reading: "そのこうけいに、なみだ[をきんじえなかった]。", romaji: "Sono koukei ni, namida [o kinji enakatta].", fr: "Devant cette scène, je n'ai pu retenir mes larmes." },
+      { ja: "彼の態度には怒り[を禁じ得ない]。", reading: "かれのたいどにはいかり[をきんじえない]。", romaji: "Kare no taido ni wa ikari [o kinji enai].", fr: "Son attitude me met dans une colère que je ne peux réprimer." },
+    ],
+    tip: "Réservé aux émotions qu'on ne peut retenir : 涙, 怒り, 同情, 驚き.",
+  },
+  "n1-ni-sokushite": {
+    formula: "Nom + [に即して]",
+    examples: [
+      { ja: "現状[に即して]、計画を見直す。", reading: "げんじょう[にそくして]、けいかくをみなおす。", romaji: "Genjou [ni sokushite], keikaku o minaosu.", fr: "Nous révisons le plan en fonction de la situation actuelle." },
+      { ja: "事実[に即して]報告してください。", reading: "じじつ[にそくして]ほうこくしてください。", romaji: "Jijitsu [ni sokushite] houkoku shite kudasai.", fr: "Faites votre rapport en vous en tenant aux faits." },
+    ],
+    tip: "Sens : en se conformant à une réalité ou à une règle ; style formel.",
+  },
+  "n1-tarimo": {
+    formula: "Quantité minimale (一) + [たりとも] + négation",
+    examples: [
+      { ja: "一円[たりとも]無駄にでき[ない]。", reading: "いちえん[たりとも]むだにでき[ない]。", romaji: "Ichien [tari to mo] muda ni deki[nai].", fr: "On ne peut gaspiller un seul yen." },
+      { ja: "一瞬[たりとも]気を抜け[ない]。", reading: "いっしゅん[たりとも]きをぬけ[ない]。", romaji: "Isshun [tari to mo] ki o nuke[nai].", fr: "On ne peut relâcher son attention même un instant." },
+    ],
+    tip: "Toujours avec la plus petite unité (一円, 一瞬, 一日) et une négation.",
+  },
+  "n1-to-iedomo": {
+    formula: "Nom / Forme neutre + [といえども]",
+    examples: [
+      { ja: "専門家[といえども]、間違えることはある。", reading: "せんもんか[といえども]、まちがえることはある。", romaji: "Senmonka [to ie domo], machigaeru koto wa aru.", fr: "Même un expert peut se tromper." },
+      { ja: "子ども[といえども]、責任は取らなければならない。", reading: "こども[といえども]、せきにんはとらなければならない。", romaji: "Kodomo [to ie domo], sekinin wa toranakereba naranai.", fr: "Tout enfant qu'il soit, il doit assumer ses responsabilités." },
+    ],
+    tip: "Style écrit et solennel ; à l'oral, on dit plutôt でも.",
+  },
+  "n1-to-mo-naru-to": {
+    formula: "Nom (statut, moment) + [ともなると]",
+    examples: [
+      { ja: "大学生[ともなると]、責任も重くなる。", reading: "だいがくせい[ともなると]、せきにんもおもくなる。", romaji: "Daigakusei [to mo naru to], sekinin mo omoku naru.", fr: "Une fois à l'université, on a des responsabilités plus lourdes." },
+      { ja: "年末[ともなると]、街は賑やかになる。", reading: "ねんまつ[ともなると]、まちはにぎやかになる。", romaji: "Nenmatsu [to mo naru to], machi wa nigiyaka ni naru.", fr: "À la fin de l'année, la ville s'anime." },
+    ],
+    tip: "Souligne qu'en atteignant ce statut ou ce moment, les choses changent naturellement.",
+  },
+};

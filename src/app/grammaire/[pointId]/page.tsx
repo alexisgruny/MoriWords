@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { SectionPanel } from "@/components/lesson-view";
+import { COURSES } from "@/lib/course/courses";
+import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
+import { grammarPoints } from "@/lib/grammar/points";
+import { jlptBadgeClass } from "@/lib/jlpt-badge";
+
+export function generateStaticParams() {
+  return grammarPoints.map((point) => ({ pointId: point.id }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/grammaire/[pointId]">): Promise<Metadata> {
+  const { pointId } = await params;
+  const point = grammarPoints.find((candidate) => candidate.id === pointId);
+  return point
+    ? { title: `${point.pattern} : ${point.meaning} · MoriWords`, description: `${point.level} · ${point.explanation}` }
+    : { title: "Grammaire · MoriWords" };
+}
+
+// Un point de grammaire au format des leçons : la règle en encadré, les
+// exemples avec la partie importante en couleur, lecture et romaji, le piège,
+// puis la leçon du cours qui l'enseigne et l'exercice.
+export default async function GrammarPointPage({ params }: PageProps<"/grammaire/[pointId]">) {
+  const { pointId } = await params;
+  const point = grammarPoints.find((candidate) => candidate.id === pointId);
+  if (!point) {
+    notFound();
+  }
+  const details = GRAMMAR_POINT_DETAILS[point.id];
+  const sameLevel = grammarPoints.filter((candidate) => candidate.level === point.level);
+  const index = sameLevel.indexOf(point);
+  const previous = sameLevel[index - 1];
+  const next = sameLevel[index + 1];
+  const course = details?.lessonId ? COURSES.find((candidate) => candidate.lessons.some((lesson) => lesson.id === details.lessonId)) : undefined;
+  const lesson = course?.lessons.find((candidate) => candidate.id === details?.lessonId);
+
+  return (
+    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-3xl flex-col gap-6">
+        <header className="fade-in-up">
+          <p className="text-sm">
+            <Link href="/grammaire" className="link-button text-sm!">
+              ← Grammaire
+            </Link>
+          </p>
+          <p className="mt-3 flex items-center gap-2">
+            <span className={jlptBadgeClass(point.level)}>{point.level}</span>
+            <span className="eyebrow">
+              Point {index + 1} / {sameLevel.length}
+            </span>
+          </p>
+          <h1 className="mt-2 text-3xl! text-[var(--ink)]" lang="ja">
+            {point.pattern}
+          </h1>
+          <p className="mt-2 text-lg text-[var(--muted)]">{point.meaning}</p>
+        </header>
+
+        <SectionPanel
+          section={{
+            title: "La règle",
+            formula: details?.formula ?? point.formation,
+            paragraphs: [point.explanation],
+            examples: details?.examples ?? point.examples,
+            tip: details?.tip,
+          }}
+          number={null}
+          showRomaji
+        />
+
+        <section className="panel flex flex-col gap-3" aria-label="Pour aller plus loin">
+          <p className="font-semibold text-[var(--ink)]">Pour aller plus loin</p>
+          {course && lesson ? (
+            <Link href={`${course.basePath}/${lesson.id}`} className="primary-button text-center">
+              📖 La leçon complète : {course.title}, leçon {lesson.number} →
+            </Link>
+          ) : null}
+          <Link href={`/exercices/grammaire?point=${encodeURIComponent(point.id)}`} className="secondary-button text-center">
+            ✍️ S&apos;entraîner sur ce point →
+          </Link>
+        </section>
+
+        <nav className="flex flex-wrap justify-between gap-3" aria-label={`Autres points ${point.level}`}>
+          {previous ? (
+            <Link href={`/grammaire/${previous.id}`} className="secondary-button">
+              ← <span lang="ja">{previous.pattern}</span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link href={`/grammaire/${next.id}`} className="secondary-button">
+              <span lang="ja">{next.pattern}</span> →
+            </Link>
+          ) : null}
+        </nav>
+      </div>
+    </main>
+  );
+}

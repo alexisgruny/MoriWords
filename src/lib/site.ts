@@ -1,5 +1,6 @@
 import { COURSES } from "@/lib/course/courses";
 import { GAMES } from "@/lib/games/catalog";
+import { grammarPoints } from "@/lib/grammar/points";
 
 // Adresse publique du site (liens absolus du sitemap et des aperçus de
 // partage). Surchargeable pour un futur nom de domaine.
@@ -15,6 +16,7 @@ export const INDEXABLE_PATHS: string[] = [
   "/exercices/kana",
   "/kanji",
   "/grammaire",
+  ...grammarPoints.map((point) => `/grammaire/${point.id}`),
   "/conjugaison",
   "/jeux",
   ...GAMES.map((game) => `/jeux/${game.id}`),

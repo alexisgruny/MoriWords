@@ -536,3 +536,11 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       l'objectif n'est plus atteignable dans la serie (trop d'erreurs), un
       encadre propose de recommencer depuis le debut et le compteur de
       bonnes reponses repart a zero.
+105   Grammaire au format des lecons : une page par point (/grammaire/<id>,
+      61 pages statiques, dans le sitemap) avec la regle en encadre, la
+      partie importante en couleur dans le japonais, la lecture et le
+      romaji (generes avec kuromoji puis relus), un piege par point, le
+      lien vers la lecon du cours qui l'enseigne (36 points) et vers
+      l'exercice, navigation point precedent / suivant. La liste ouvre ces
+      pages. Tests : couleurs equilibrees, phrases identiques au
+      referentiel, lecons existantes, orthographe des pieges.
