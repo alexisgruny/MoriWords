@@ -581,3 +581,11 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       kanji du niveau » desactive pour le N1 seulement. Les cinq niveaux
       ont maintenant leur cours ; carte « bientot » retiree, menu et
       bienvenue mis a jour.
+109   Exercice a la fin de chaque module de lecon, genere a partir du
+      contenu (aucune donnee a ecrire a la main) : apres une partie de
+      grammaire, ses exemples a trous (la partie en couleur cachee, la
+      phrase francaise comme indice, les autres parties en couleur de la
+      lecon comme pieges, sans variantes ni synonymes interchangeables) ;
+      apres le vocabulaire, le sens de chaque mot. Facultatif, score et
+      « Recommencer » (questions melangees). 574 questions pour les 246
+      parties des cours N5 a N1 ; tests du generateur.

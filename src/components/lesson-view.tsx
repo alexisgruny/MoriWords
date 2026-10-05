@@ -5,9 +5,11 @@ import { LessonKanaTable } from "@/components/lesson-kana-table";
 import { LessonKanji } from "@/components/lesson-kanji";
 import { type LessonModule, LessonPager } from "@/components/lesson-pager";
 import { MarkedText } from "@/components/marked-text";
+import { ModuleQuiz } from "@/components/module-quiz";
 import { SpeakButton } from "@/components/speak-button";
 import { type Course, nextCourse } from "@/lib/course/courses";
 import { type Lesson, type LessonSection, romajiOf, stripMarks } from "@/lib/course/lessons";
+import { sectionQuiz, vocabularyQuiz } from "@/lib/course/module-quiz";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 
 // Une leçon d'un cours (parcours débutant, cours N5, N4…), module par module :
@@ -36,7 +38,12 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
     ...lesson.sections.map((section, index) => ({
       id: `partie-${index + 1}`,
       title: stripMarks(section.title),
-      content: <SectionPanel section={section} number={numbered ? index + 1 : null} showRomaji={showRomaji} />,
+      content: (
+        <>
+          <SectionPanel section={section} number={numbered ? index + 1 : null} showRomaji={showRomaji} />
+          <ModuleQuiz title="Vérifie ce que tu as retenu" items={sectionQuiz(lesson, index)} />
+        </>
+      ),
     })),
     ...(lessonKanji.length > 0 ? [{ id: "kanji", title: "Les kanji de la leçon", content: <LessonKanji kanji={lessonKanji} /> }] : []),
     ...(lesson.exercise.kind === "kana"
@@ -54,31 +61,34 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
             id: "vocabulaire",
             title: "Le vocabulaire",
             content: (
-              <section className="panel" aria-labelledby="lesson-vocabulary-title">
-                <h2 id="lesson-vocabulary-title" className="text-lg font-bold text-[var(--ink)]">
-                  Le vocabulaire de la leçon
-                </h2>
-                <p className="mt-1 text-sm text-[var(--muted)]">
-                  {courseInfo.isBeginner
-                    ? "L'exercice n'utilise que ces mots : lis-les et écoute-les d'abord."
-                    : "Les nouveaux mots de la leçon : lis-les et écoute-les d'abord."}
-                </p>
-                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {lesson.vocabulary.map((word) => (
-                    <li key={word.ja} className="flex items-center gap-3 rounded-xl border border-[var(--line)] px-3 py-2">
-                      <div className="min-w-0 flex-1">
-                        <p className="text-lg font-semibold text-[var(--ink)]" lang="ja">
-                          {word.ja}
-                          {word.reading ? <span className="ml-2 text-sm font-normal text-[var(--muted)]">{word.reading}</span> : null}
-                        </p>
-                        <p className="text-sm text-[var(--accent-dark)] italic">{romajiOf(word)}</p>
-                        <p className="text-sm text-[var(--muted)]">{word.fr}</p>
-                      </div>
-                      <SpeakButton text={word.reading ?? word.ja} label="Écouter le mot" size="sm" />
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <>
+                <section className="panel" aria-labelledby="lesson-vocabulary-title">
+                  <h2 id="lesson-vocabulary-title" className="text-lg font-bold text-[var(--ink)]">
+                    Le vocabulaire de la leçon
+                  </h2>
+                  <p className="mt-1 text-sm text-[var(--muted)]">
+                    {courseInfo.isBeginner
+                      ? "L'exercice n'utilise que ces mots : lis-les et écoute-les d'abord."
+                      : "Les nouveaux mots de la leçon : lis-les et écoute-les d'abord."}
+                  </p>
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {lesson.vocabulary.map((word) => (
+                      <li key={word.ja} className="flex items-center gap-3 rounded-xl border border-[var(--line)] px-3 py-2">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-lg font-semibold text-[var(--ink)]" lang="ja">
+                            {word.ja}
+                            {word.reading ? <span className="ml-2 text-sm font-normal text-[var(--muted)]">{word.reading}</span> : null}
+                          </p>
+                          <p className="text-sm text-[var(--accent-dark)] italic">{romajiOf(word)}</p>
+                          <p className="text-sm text-[var(--muted)]">{word.fr}</p>
+                        </div>
+                        <SpeakButton text={word.reading ?? word.ja} label="Écouter le mot" size="sm" />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                <ModuleQuiz title="Vérifie le vocabulaire" items={vocabularyQuiz(lesson)} />
+              </>
             ),
           },
         ]

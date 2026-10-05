@@ -1,0 +1,127 @@
+"use client";
+
+import { useState } from "react";
+
+import { SpeakButton } from "@/components/speak-button";
+import type { ModuleQuizItem } from "@/lib/course/module-quiz";
+import { shuffle } from "@/lib/shuffle";
+
+// Exercice de fin de module : quelques questions pour vérifier qu'on a retenu
+// la partie (ou les mots) avant de passer à la suite. Facultatif, sans
+// compte : le score n'est pas enregistré. Questions mélangées à chaque reprise.
+export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizItem[] }) {
+  // Premier tour dans l'ordre de la leçon (même rendu serveur et navigateur).
+  const [series, setSeries] = useState(items);
+  const [position, setPosition] = useState(0);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [score, setScore] = useState(0);
+  const [isDone, setIsDone] = useState(false);
+
+  if (items.length === 0) {
+    return null;
+  }
+
+  const item = series[position];
+  const isAnswered = chosen !== null;
+
+  function choose(choice: string) {
+    if (isAnswered) return;
+    setChosen(choice);
+    if (choice === item.answer) setScore(score + 1);
+  }
+
+  function next() {
+    setChosen(null);
+    if (position + 1 >= series.length) {
+      setIsDone(true);
+    } else {
+      setPosition(position + 1);
+    }
+  }
+
+  function restart() {
+    setSeries(shuffle(items).map((entry) => ({ ...entry, choices: shuffle(entry.choices) })));
+    setPosition(0);
+    setScore(0);
+    setChosen(null);
+    setIsDone(false);
+  }
+
+  return (
+    <section className="panel border-dashed!" aria-label={title}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="font-bold text-[var(--ink)]">✅ {title}</p>
+        <p className="text-sm text-[var(--muted)]">{isDone ? `${score} / ${series.length}` : `Question ${position + 1} / ${series.length}`}</p>
+      </div>
+
+      {isDone ? (
+        <div className="fade-in-up mt-3" role="status">
+          <p className="text-[var(--ink)]">
+            {score === series.length
+              ? "Parfait, tu as tout retenu !"
+              : score >= series.length / 2
+                ? "Pas mal ! Relis les points manqués, puis recommence."
+                : "Relis le module, puis recommence : ça viendra."}
+          </p>
+          <button type="button" onClick={restart} className="secondary-button mt-3">
+            Recommencer ↺
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="mt-3 rounded-2xl bg-[var(--tint)] p-4">
+            <p className={`${item.promptLang === "ja" ? "text-xl" : "text-lg"} font-semibold text-[var(--ink)]`} lang={item.promptLang}>
+              {item.prompt}
+            </p>
+            <p className="mt-1 text-sm text-[var(--muted)]">{item.hint}</p>
+          </div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {item.choices.map((choice) => {
+              const isRight = isAnswered && choice === item.answer;
+              const isWrongPick = isAnswered && choice === chosen && !isRight;
+              return (
+                <button
+                  key={choice}
+                  type="button"
+                  onClick={() => choose(choice)}
+                  disabled={isAnswered}
+                  lang={item.choicesLang}
+                  className={`min-h-11 cursor-pointer rounded-xl border px-3 py-2 text-left text-[var(--ink)] transition disabled:cursor-default ${
+                    isRight
+                      ? "border-[var(--success)] bg-[var(--success-soft)]"
+                      : isWrongPick
+                        ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                        : "border-[var(--line-strong)] bg-[var(--paper)] hover:border-[var(--ink)]"
+                  }`}
+                >
+                  {choice}
+                </button>
+              );
+            })}
+          </div>
+          {isAnswered ? (
+            <div className="fade-in-up mt-3 flex flex-wrap items-center gap-3" role="status">
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-[var(--ink)]">
+                  {chosen === item.answer ? "Bonne réponse !" : "Pas tout à fait : la bonne réponse est en vert."}
+                </p>
+                {item.solution ? (
+                  <>
+                    <p className="mt-1 flex items-center gap-2 text-[var(--ink)]" lang="ja">
+                      {item.solution.ja}
+                      <SpeakButton text={item.solution.reading ?? item.solution.ja} label="Écouter la phrase" size="sm" />
+                    </p>
+                    {item.solution.romaji ? <p className="text-sm text-[var(--accent-dark)] italic">{item.solution.romaji}</p> : null}
+                  </>
+                ) : null}
+              </div>
+              <button type="button" onClick={next} className="primary-button">
+                {position + 1 >= series.length ? "Voir mon score" : "Suivante →"}
+              </button>
+            </div>
+          ) : null}
+        </>
+      )}
+    </section>
+  );
+}
