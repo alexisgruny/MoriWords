@@ -365,7 +365,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "あの店は人気がある[に違いない]。", reading: "あのみせはにんきがある[にちがいない]。", romaji: "Ano mise wa ninki ga aru [ni chigainai].", fr: "Ce magasin doit être très populaire." },
     ],
     tip: "Plus fort que でしょう : une conviction personnelle. Pas de だ avant : 本当[に違いない].",
-    lessonId: "n3-certitude",
+    lessonId: "n2-affirmer",
   },
   "n2-wake-ni-wa-ikanai": {
     formula: "Verbe (forme dictionnaire) + [わけにはいかない]",
@@ -383,6 +383,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "雨のため、中止せ[ざるを得なかった]。", reading: "あめのため、ちゅうしせ[ざるをえなかった]。", romaji: "Ame no tame, chuushi se[zaru o enakatta].", fr: "À cause de la pluie, nous avons été contraints d'annuler." },
     ],
     tip: "Exception à retenir : する → [せざるを得ない].",
+    lessonId: "n2-obligation",
   },
   "n2-ni-taishite": {
     formula: "Nom + [に対して]",
@@ -400,6 +401,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "教育[において]は、基礎が大切だ。", reading: "きょういく[において]は、きそがたいせつだ。", romaji: "Kyouiku [ni oite] wa, kiso ga taisetsu da.", fr: "En éducation, les bases sont essentielles." },
     ],
     tip: "Style écrit et formel ; à l'oral, on dit simplement で.",
+    lessonId: "n2-cadre",
   },
   "n2-o-hajime": {
     formula: "Nom + [をはじめ](として)",
@@ -408,6 +410,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "京都[をはじめ]、多くの都市を訪れた。", reading: "きょうと[をはじめ]、おおくのとしをおとずれた。", romaji: "Kyouto [o hajime], ooku no toshi o otozureta.", fr: "J'ai visité de nombreuses villes, Kyoto en tête." },
     ],
     tip: "Le premier élément cité est le plus important ou le plus représentatif du groupe.",
+    lessonId: "n2-ajouter",
   },
   "n2-monono": {
     formula: "Forme neutre + [ものの]",
@@ -416,6 +419,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "頭ではわかっている[ものの]、行動に移せない。", reading: "あたまではわかっている[ものの]、こうどうにうつせない。", romaji: "Atama de wa wakatte iru [monono], koudou ni utsusenai.", fr: "Je comprends bien, mais je n'arrive pas à passer à l'action." },
     ],
     tip: "Plus écrit que けれども : « certes…, mais » ; la suite est souvent décevante.",
+    lessonId: "n2-contraste",
   },
   "n2-kanenai": {
     formula: "Verbe (base ます) + [かねない]",
@@ -424,6 +428,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "彼ならそんなことも言い[かねない]。", reading: "かれならそんなこともいい[かねない]。", romaji: "Kare nara sonna koto mo ii [kanenai].", fr: "Lui, il serait capable de dire ça." },
     ],
     tip: "Malgré sa forme négative, かねない annonce un risque **réel** : « risquer de ».",
+    lessonId: "n2-risque",
   },
   "n2-shidai": {
     formula: "Verbe (base ます) + [次第] / Nom + 次第だ",
@@ -432,6 +437,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "成功するかどうかはあなた[次第]だ。", reading: "せいこうするかどうかはあなた[しだい]だ。", romaji: "Seikou suru ka dou ka wa anata [shidai] da.", fr: "Réussir ou non ne dépend que de toi." },
     ],
     tip: "Verbe sans ます + 次第 = « dès que » ; nom + 次第だ = « cela dépend de ».",
+    lessonId: "n2-des-que",
   },
   "n2-ni-kagiru": {
     formula: "Nom / Verbe (forme du dictionnaire) + [に限る]",
@@ -440,6 +446,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "風邪のときは寝る[に限る]。", reading: "かぜのときはねる[にかぎる]。", romaji: "Kaze no toki wa neru [ni kagiru].", fr: "Quand on est enrhumé, le mieux est de dormir." },
     ],
     tip: "Exprime l'avis personnel du locuteur : « rien de tel que ».",
+    lessonId: "n2-limite",
   },
   "n1-o-yoso-ni": {
     formula: "Nom + [をよそに]",
@@ -456,6 +463,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "あのケーキを見ると、食べ[ずにはいられない]。", reading: "あのケーキをみると、たべ[ずにはいられない]。", romaji: "Ano keeki o miru to, tabe[zu ni wa irarenai].", fr: "Devant ce gâteau, je ne peux pas m'empêcher d'en manger." },
     ],
     tip: "Exception à retenir : する → [せずにはいられない].",
+    lessonId: "n2-sentiments",
   },
   "n1-ni-itaru-made": {
     formula: "Nom + [に至るまで]",

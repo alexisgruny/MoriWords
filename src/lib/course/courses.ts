@@ -1,4 +1,5 @@
 import { LESSONS, type Lesson } from "@/lib/course/lessons";
+import { N2_LESSONS, N2_PARTS } from "@/lib/course/n2-lessons";
 import { N3_LESSONS, N3_PARTS } from "@/lib/course/n3-lessons";
 import { N4_LESSONS, N4_PARTS } from "@/lib/course/n4-lessons";
 import { N5_LESSONS, N5_PARTS } from "@/lib/course/n5-lessons";
@@ -64,6 +65,17 @@ export const COURSES: Course[] = [
     basePath: "/lecons/n3",
     lessons: N3_LESSONS,
     examLevel: "N3",
+  },
+  {
+    id: "n2",
+    title: "Cours N2",
+    level: "N2",
+    summary: "Le programme du JLPT N2 en 17 leçons : ざるを得ない, かねない, に決まっている, 次第, において, 一方だ, 末に, ものの, ばかりか, にしては, だけに, ないことには, ものだ, に基づいて, てたまらない… avec exercices écrits et les 367 kanji N2.",
+    parts: N2_PARTS,
+    goal: "Objectif : être capable de passer le JLPT N2 à la fin du cours.",
+    basePath: "/lecons/n2",
+    lessons: N2_LESSONS,
+    examLevel: "N2",
   },
 ];
 

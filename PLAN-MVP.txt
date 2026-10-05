@@ -555,3 +555,15 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       et un bilan. Les 367 kanji N3 repartis (n3-kanji.ts : d'abord ceux des
       phrases de la lecon). Pages de grammaire N3 (et 3 points N2) reliees
       aux lecons N3. Carte « bientot » du hub passee au N2.
+107   Cours N2 (/lecons/n2), objectif JLPT N2 : 17 lecons en 4 parties au
+      format enrichi (juger et affirmer, temps et deroulement, contrastes et
+      causes, style ecrit et sentiments) : ざるを得ない / しかない / べきだ,
+      かねない / おそれがある / がち, に決まっている / にすぎない, に限る /
+      だけあって, 次第 / かと思うと, において / にわたって / を通じて,
+      一方だ / つつある, 上で / 末に / あげく, ものの / とはいえ / 反面,
+      をはじめ / ばかりか, にしては / わりに, ことから / だけに / あまり,
+      ないことには / としても / 限り, ものだ / ことだ / ことはない,
+      に関して / に基づいて / に沿って, てたまらない / ずにはいられない,
+      et un bilan. Les 367 kanji N2 repartis (n2-kanji.ts). Pages de
+      grammaire N2 (et ずにはいられない) reliees aux lecons N2. Carte
+      « bientot » du hub passee au N1.
