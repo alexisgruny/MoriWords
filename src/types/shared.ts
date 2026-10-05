@@ -26,6 +26,8 @@ export type DeckSummary = {
   id: string;
   name: string;
   description?: string | null;
+  // Deck officiel JLPT suivi (contenu non modifiable), sinon null.
+  officialId?: string | null;
   cards: DeckCard[];
 };
 

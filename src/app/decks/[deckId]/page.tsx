@@ -467,7 +467,7 @@ export default function DeckTrainingPage() {
                   </p>
                   {reviewMode === "standard" || reviewMode === "quiz" ? (
                     <p className="mt-2 text-sm text-[var(--muted)]">
-                      {activeCard.reading ?? "lecture inconnue"}
+                      {activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}
                     </p>
                   ) : null}
                 </>
@@ -481,7 +481,7 @@ export default function DeckTrainingPage() {
                   </p>
                   {reviewMode !== "standard" ? (
                     <p className="mt-2 text-lg text-[var(--ink)]" lang="ja">
-                      {activeCard.lemma} · {activeCard.reading ?? "lecture inconnue"}
+                      {activeCard.lemma} · {activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}
                     </p>
                   ) : null}
                   <p className="mt-1 text-lg font-medium text-[var(--ink)]">

@@ -1,6 +1,7 @@
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 import { findOwnedDeck } from "@/lib/decks/ownership";
+import { rejectIfOfficialDeck } from "@/lib/decks/official-guard";
 import { MAX_DECK_DESCRIPTION_LENGTH, MAX_DECK_NAME_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
 import { limitUserWrites } from "@/lib/security/rate-limit";
 
@@ -91,6 +92,11 @@ export async function PATCH(
 
     if (!deck) {
       return Response.json({ error: "Deck introuvable." }, { status: 404 });
+    }
+
+    const locked = await rejectIfOfficialDeck(deckId);
+    if (locked) {
+      return locked;
     }
 
     const updated = await prisma.deck.update({ where: { id: deckId }, data });

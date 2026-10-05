@@ -36,13 +36,7 @@ export default function DecksPage() {
       const response = await fetch("/api/decks");
       const data: unknown = await response.json();
 
-      if (
-        response.ok &&
-        typeof data === "object" &&
-        data !== null &&
-        "decks" in data &&
-        Array.isArray(data.decks)
-      ) {
+      if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
         setDecks(data.decks as DeckSummary[]);
       }
     } catch {
@@ -99,11 +93,7 @@ export default function DecksPage() {
       setError(null);
       showToast(`Deck « ${nextDeck.name} » créé.`);
     } catch (requestError) {
-      setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Une erreur est survenue pendant la création du deck.",
-      );
+      setError(requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la création du deck.");
     } finally {
       setIsCreatingDeck(false);
     }
@@ -121,10 +111,7 @@ export default function DecksPage() {
       setDecks((current) => current.filter((deck) => deck.id !== deckId));
       showToast("Deck supprimé.");
     } catch (requestError) {
-      showToast(
-        requestError instanceof Error ? requestError.message : "La suppression du deck a échoué.",
-        "error",
-      );
+      showToast(requestError instanceof Error ? requestError.message : "La suppression du deck a échoué.", "error");
     }
   }
 
@@ -149,10 +136,21 @@ export default function DecksPage() {
 
         <header className="mb-8">
           <h1 className="text-[var(--ink)]">Decks</h1>
-          <p className="mt-2 max-w-2xl text-[var(--muted)]">
-            Tes listes de vocabulaire. Ouvre un deck pour t&apos;entraîner, ou crée-en un nouveau.
-          </p>
+          <p className="mt-2 max-w-2xl text-[var(--muted)]">Tes listes de vocabulaire. Ouvre un deck pour t&apos;entraîner, ou crée-en un nouveau.</p>
         </header>
+
+        <Link href="/decks/officiels" className="token-card mb-8! flex items-center gap-4 transition hover:border-[var(--accent)]">
+          <span className="text-3xl" aria-hidden="true">
+            📚
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold text-[var(--ink)]">Decks officiels JLPT N5 à N1</span>
+            <span className="block text-sm text-[var(--muted)]">Le vocabulaire et les kanji des leçons, prêts à réviser.</span>
+          </span>
+          <span className="text-[var(--muted)]" aria-hidden="true">
+            →
+          </span>
+        </Link>
 
         {decks.length > 0 ? (
           <section className="panel mb-10">
@@ -174,10 +172,7 @@ export default function DecksPage() {
               <ul className="flex flex-col">
                 {decksWithDueCount.map(({ deck, dueCount }) => (
                   <li key={deck.id} className="border-b border-[var(--line)]">
-                    <Link
-                      href={`/decks/${deck.id}`}
-                      className="flex items-baseline justify-between gap-4 px-1 py-3 text-[var(--ink)] hover:bg-[var(--tint)]"
-                    >
+                    <Link href={`/decks/${deck.id}`} className="flex items-baseline justify-between gap-4 px-1 py-3 text-[var(--ink)] hover:bg-[var(--tint)]">
                       <span className="font-medium">{deck.name}</span>
                       <span className="mono text-sm text-[var(--accent-dark)]">{dueCount} à revoir →</span>
                     </Link>
@@ -185,9 +180,7 @@ export default function DecksPage() {
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-[var(--muted)]">
-                Rien à réviser pour le moment dans tes {decks.length} deck(s).
-              </p>
+              <p className="text-sm text-[var(--muted)]">Rien à réviser pour le moment dans tes {decks.length} deck(s).</p>
             )}
           </section>
         ) : null}
@@ -211,11 +204,7 @@ export default function DecksPage() {
             </button>
           </form>
 
-          {error ? (
-            <p className="error-banner mb-4">
-              {error}
-            </p>
-          ) : null}
+          {error ? <p className="error-banner mb-4">{error}</p> : null}
 
           {isLoading ? (
             <div className="grid gap-3 sm:grid-cols-2">
@@ -231,12 +220,19 @@ export default function DecksPage() {
                 return (
                   <div
                     key={deck.id}
-                    className="token-card fade-in-up relative mb-0! flex flex-col gap-3"
+                    className="token-card fade-in-up relative mb-0! flex min-w-0 flex-col gap-3"
                     style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
                   >
                     <div className="flex items-start gap-3">
                       <Link href={`/decks/${deck.id}`} className="block min-w-0 flex-1">
-                        <span className="block truncate text-lg font-bold text-[var(--ink)]">{deck.name}</span>
+                        <span className="block truncate text-lg font-bold text-[var(--ink)]">
+                          {deck.officialId ? (
+                            <span className="mr-2 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 align-middle text-xs text-[var(--accent-dark)]">
+                              Officiel
+                            </span>
+                          ) : null}
+                          {deck.name}
+                        </span>
                         <span className="mt-0.5 line-clamp-2 block text-sm text-[var(--muted)]">
                           {deck.description ?? "Deck de vocabulaire pour la pratique quotidienne."}
                         </span>
@@ -285,9 +281,7 @@ export default function DecksPage() {
                 </svg>
               </span>
               <p className="font-medium text-[var(--ink)]">Pas encore de deck.</p>
-              <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">
-                Analyse une réplique et ajoute un mot : ton premier deck se crée tout seul.
-              </p>
+              <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">Analyse une réplique et ajoute un mot : ton premier deck se crée tout seul.</p>
               <Link href="/" className="primary-button mt-4">
                 Analyser une réplique
               </Link>
@@ -301,7 +295,9 @@ export default function DecksPage() {
         title="Supprimer ce deck ?"
         description={
           deckPendingDeletion
-            ? `« ${deckPendingDeletion.name} » et ses ${deckPendingDeletion.cards.length} carte(s) seront supprimés définitivement.`
+            ? deckPendingDeletion.officialId
+              ? `Tu ne suivras plus « ${deckPendingDeletion.name} » et ta progression sera perdue. Tu pourras le suivre à nouveau depuis les decks officiels.`
+              : `« ${deckPendingDeletion.name} » et ses ${deckPendingDeletion.cards.length} carte(s) seront supprimés définitivement.`
             : undefined
         }
         confirmLabel="Supprimer"

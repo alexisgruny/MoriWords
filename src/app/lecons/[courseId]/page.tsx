@@ -87,6 +87,9 @@ function CourseProgram({ course }: { course: Course }) {
         </Link>{" "}
         vérifie ton niveau.
       </p>
+      <Link href={`/decks/officiels/jlpt-${course.examLevel.toLowerCase()}`} className="secondary-button mt-4 flex! w-full text-center whitespace-normal! sm:inline-flex! sm:w-auto">
+        📚 Réviser les mots et les kanji du cours (deck JLPT {course.examLevel}) →
+      </Link>
     </section>
   );
 }

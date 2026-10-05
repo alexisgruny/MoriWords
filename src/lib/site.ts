@@ -1,4 +1,5 @@
 import { COURSES } from "@/lib/course/courses";
+import { OFFICIAL_DECKS } from "@/lib/decks/official-decks";
 import { GAMES } from "@/lib/games/catalog";
 import { grammarPoints } from "@/lib/grammar/points";
 
@@ -16,6 +17,8 @@ export const INDEXABLE_PATHS: string[] = [
   "/exercices/kana",
   "/kanji",
   "/grammaire",
+  "/decks/officiels",
+  ...OFFICIAL_DECKS.map((deck) => `/decks/officiels/${deck.id}`),
   ...grammarPoints.map((point) => `/grammaire/${point.id}`),
   "/conjugaison",
   "/jeux",

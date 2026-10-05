@@ -589,3 +589,21 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       apres le vocabulaire, le sens de chaque mot. Facultatif, score et
       « Recommencer » (questions melangees). 574 questions pour les 246
       parties des cours N5 a N1 ; tests du generateur.
+110   Decks officiels JLPT N5 a N1 (/decks/officiels, publics, dans le
+      sitemap) : le vocabulaire et les kanji des lecons de chaque niveau,
+      generes depuis le code (seul le code les modifie). « Reviser ce
+      deck » cree une copie liee au compte (Deck.officialId, migration) :
+      la progression SM-2 est personnelle, le contenu se resynchronise a
+      chaque ouverture (ajouts, sens, retraits) sans toucher a la
+      progression. Ajout, edition, suppression, deplacement de carte et
+      renommage refuses (403) ; « Ne plus suivre » possible ; les decks
+      officiels n'apparaissent plus dans les listes ou l'on ajoute des
+      mots (?editable=1). Lien depuis chaque page de cours. Tests unitaires
+      et d'integration (vraie base).
+111   Mobile : barre d'onglets en bas (Lecons, Reviser, Analyser,
+      Exercices, Jeux ; sans compte : Lecons, Kana, Kanji, Grammaire,
+      Jeux), toasts et panneau d'analyse remontes au-dessus ; debordement
+      horizontal de la page Decks corrige ; « lecture inconnue » masquee
+      pour les mots en kana ; bouton du deck de cours en pleine largeur.
+      Audit 375 px des 22 pages principales : plus aucun defilement
+      horizontal.

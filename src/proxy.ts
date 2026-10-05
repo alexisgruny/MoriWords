@@ -7,6 +7,7 @@ const PUBLIC_PATHS = [
   "/bienvenue",
   "/parcours",
   "/lecons",
+  "/decks/officiels",
   "/connexion",
   "/inscription",
   "/kana",

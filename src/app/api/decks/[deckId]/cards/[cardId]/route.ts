@@ -1,6 +1,7 @@
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 import { findOwnedCard, findOwnedDeck } from "@/lib/decks/ownership";
+import { rejectIfOfficialDeck } from "@/lib/decks/official-guard";
 import { MAX_MEANING_LENGTH, MAX_READING_LENGTH, optionalText } from "@/lib/security/input-limits";
 import { limitUserWrites } from "@/lib/security/rate-limit";
 
@@ -38,6 +39,11 @@ export async function PATCH(
       return Response.json({ error: "Carte introuvable pour ce deck." }, { status: 404 });
     }
 
+    const locked = await rejectIfOfficialDeck(deckId);
+    if (locked) {
+      return locked;
+    }
+
     const targetDeckId = typeof candidate.deckId === "string" ? candidate.deckId : null;
 
     if (targetDeckId && targetDeckId !== card.deckId) {
@@ -46,6 +52,11 @@ export async function PATCH(
       if (!targetDeck) {
         return Response.json({ error: "Deck de destination introuvable." }, { status: 404 });
       }
+
+    const locked = await rejectIfOfficialDeck(targetDeckId);
+    if (locked) {
+      return locked;
+    }
 
       const conflict = await prisma.card.findUnique({
         where: {
@@ -121,6 +132,11 @@ export async function DELETE(
         { error: "Carte introuvable pour ce deck." },
         { status: 404 },
       );
+    }
+
+    const locked = await rejectIfOfficialDeck(deckId);
+    if (locked) {
+      return locked;
     }
 
     await prisma.card.delete({ where: { id: cardId } });

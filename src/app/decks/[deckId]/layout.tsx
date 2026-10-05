@@ -9,7 +9,7 @@ import { useToast } from "@/components/toast-provider";
 import { readApiError } from "@/lib/api-error";
 
 // Ce que l'en-tête a besoin de savoir sur le deck (le reste est chargé par chaque page).
-type DeckHeaderInfo = { name: string; cardCount: number };
+type DeckHeaderInfo = { name: string; cardCount: number; officialId: string | null };
 
 // Mise en page commune aux pages d'un deck : titre, boutons pour passer d'une
 // fonctionnalité à l'autre (entraînement par défaut, liste des mots,
@@ -47,17 +47,9 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
 
         const data: unknown = await response.json();
 
-        if (
-          !cancelled &&
-          response.ok &&
-          typeof data === "object" &&
-          data !== null &&
-          "deck" in data &&
-          typeof data.deck === "object" &&
-          data.deck !== null
-        ) {
-          const loaded = data.deck as { name: string; cards: unknown[] };
-          setDeck({ name: loaded.name, cardCount: loaded.cards.length });
+        if (!cancelled && response.ok && typeof data === "object" && data !== null && "deck" in data && typeof data.deck === "object" && data.deck !== null) {
+          const loaded = data.deck as { name: string; cards: unknown[]; officialId?: string | null };
+          setDeck({ name: loaded.name, cardCount: loaded.cards.length, officialId: loaded.officialId ?? null });
         }
       } catch {
         // L'en-tête reste sur "Deck" ; les pages affichent leurs propres erreurs.
@@ -172,9 +164,10 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
   }
 
   const base = `/decks/${deckId}`;
+  // Deck officiel : la liste des cartes (non modifiable) remplace l'onglet Mots.
   const tabs = [
     { href: base, label: "Entraînement" },
-    { href: `${base}/mots`, label: "Mots" },
+    deck?.officialId ? { href: `/decks/officiels/${deck.officialId}`, label: "Cartes" } : { href: `${base}/mots`, label: "Mots" },
     { href: `${base}/stats`, label: "Statistiques" },
   ];
 
@@ -211,11 +204,7 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
                 >
                   {isSavingName ? "..." : "Enregistrer"}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setIsEditingName(false)}
-                  className="link-button"
-                >
+                <button type="button" onClick={() => setIsEditingName(false)} className="link-button">
                   Annuler
                 </button>
               </div>
@@ -229,7 +218,10 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
               </div>
             )}
             {deck ? (
-              <p className="mt-2 text-sm text-[var(--muted)]">{deck.cardCount} carte(s)</p>
+              <p className="mt-2 text-sm text-[var(--muted)]">
+                {deck.cardCount} carte(s)
+                {deck.officialId ? " · deck officiel : son contenu suit les leçons et ne se modifie pas" : ""}
+              </p>
             ) : null}
           </div>
         </header>
@@ -261,23 +253,20 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
           <details className="mt-10 border-t border-[var(--line)] pt-4 text-sm">
             <summary className="cursor-pointer font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Gérer le deck</summary>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setEditedName(deck.name);
-                  setIsEditingName(true);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="secondary-button px-4! py-2! text-xs!"
-              >
-                Renommer
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleExportAnki()}
-                disabled={isExporting}
-                className="secondary-button px-4! py-2! text-xs!"
-              >
+              {deck.officialId ? null : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditedName(deck.name);
+                    setIsEditingName(true);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="secondary-button px-4! py-2! text-xs!"
+                >
+                  Renommer
+                </button>
+              )}
+              <button type="button" onClick={() => void handleExportAnki()} disabled={isExporting} className="secondary-button px-4! py-2! text-xs!">
                 {isExporting ? "Export..." : "Exporter vers Anki"}
               </button>
               <button
@@ -285,7 +274,7 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
                 onClick={() => setIsDeletionPending(true)}
                 className="secondary-button px-4! py-2! text-xs! text-[var(--danger)]! hover:bg-[var(--accent-soft)]!"
               >
-                Supprimer le deck
+                {deck.officialId ? "Ne plus suivre ce deck" : "Supprimer le deck"}
               </button>
             </div>
           </details>
@@ -295,7 +284,11 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
       <ConfirmDialog
         open={isDeletionPending}
         title="Supprimer ce deck ?"
-        description={`« ${deck?.name ?? "Ce deck"} » et ses ${deck?.cardCount ?? 0} carte(s) seront supprimés définitivement.`}
+        description={
+          deck?.officialId
+            ? `Tu ne suivras plus « ${deck.name} » et ta progression sera perdue. Tu pourras le suivre à nouveau depuis les decks officiels.`
+            : `« ${deck?.name ?? "Ce deck"} » et ses ${deck?.cardCount ?? 0} carte(s) seront supprimés définitivement.`
+        }
         confirmLabel={isDeleting ? "Suppression..." : "Supprimer"}
         danger
         onConfirm={() => {

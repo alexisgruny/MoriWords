@@ -54,7 +54,7 @@ export default function KanjiPage() {
   useEffect(() => {
     async function loadDecks() {
       try {
-        const response = await fetch("/api/decks");
+        const response = await fetch("/api/decks?editable=1");
         const data: unknown = await response.json();
 
         if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {

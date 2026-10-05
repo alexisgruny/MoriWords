@@ -179,7 +179,7 @@ export default function Home() {
 
     async function loadDecks() {
       try {
-        const response = await fetch("/api/decks");
+        const response = await fetch("/api/decks?editable=1");
         const data: unknown = await response.json();
 
         if (
@@ -275,7 +275,7 @@ export default function Home() {
   // Rafraîchit la liste des decks (par exemple après l'ajout d'une carte).
   async function fetchDecks() {
     try {
-      const response = await fetch("/api/decks");
+      const response = await fetch("/api/decks?editable=1");
       const data: unknown = await response.json();
 
       if (
@@ -1420,7 +1420,7 @@ export default function Home() {
               // toute la grille de mots, souvent hors de vue sur un long texte,
               // et il fallait défiler pour trouver "Traduire"/"Ajouter au deck".
               <div
-                className="fade-in-up sticky bottom-3 z-20 mt-8 max-h-[70vh] overflow-y-auto rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)] p-5 shadow-[0_12px_40px_-12px_rgb(0_0_0_/_0.35)]"
+                className="fade-in-up sticky bottom-3 z-20 mt-8 max-md:bottom-[calc(4.75rem+env(safe-area-inset-bottom))] max-h-[70vh] overflow-y-auto rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)] p-5 shadow-[0_12px_40px_-12px_rgb(0_0_0_/_0.35)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <p className="eyebrow">

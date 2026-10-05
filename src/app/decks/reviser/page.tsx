@@ -205,7 +205,7 @@ export default function ReviewAllDuePage() {
                 <p className="mt-3 text-5xl font-bold text-[var(--ink)]" lang="ja">
                   {activeCard.lemma}
                 </p>
-                <p className="mt-2 text-sm text-[var(--muted)]">{activeCard.reading ?? "lecture inconnue"}</p>
+                <p className="mt-2 text-sm text-[var(--muted)]">{activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}</p>
 
                 {showAnswer ? (
                   <div className="fade-in-up mt-5 border-t border-dashed border-[var(--line-strong)] pt-5">

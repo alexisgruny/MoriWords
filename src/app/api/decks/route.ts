@@ -11,8 +11,10 @@ export async function GET(request: Request) {
   }
 
   try {
+    // ?editable=1 : sans les decks officiels (listes où l'on ajoute des mots).
+    const editableOnly = new URL(request.url).searchParams.get("editable") === "1";
     const decks = await prisma.deck.findMany({
-      where: { userId: user.id },
+      where: { userId: user.id, ...(editableOnly ? { officialId: null } : {}) },
       orderBy: {
         createdAt: "desc",
       },

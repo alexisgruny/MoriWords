@@ -4,6 +4,7 @@ import { limitByIp } from "@/lib/security/rate-limit";
 import { boundedStringList } from "@/lib/security/input-limits";
 import { prisma } from "@/lib/db/prisma";
 import { findOwnedDeck } from "@/lib/decks/ownership";
+import { rejectIfOfficialDeck } from "@/lib/decks/official-guard";
 import { autoTranslateLemma } from "@/lib/decks/auto-translate";
 
 // Petits lots : chaque appel reste court (limite de durée des fonctions
@@ -41,6 +42,11 @@ export async function POST(
 
     if (!deck) {
       return Response.json({ error: "Deck introuvable." }, { status: 404 });
+    }
+
+    const locked = await rejectIfOfficialDeck(deckId);
+    if (locked) {
+      return locked;
     }
 
     const withoutMeaning = { OR: [{ meaning: null }, { meaning: "" }] };

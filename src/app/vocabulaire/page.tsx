@@ -108,7 +108,7 @@ export default function VocabularyPage() {
 
     async function loadDecks() {
       try {
-        const response = await fetch("/api/decks");
+        const response = await fetch("/api/decks?editable=1");
         const data: unknown = await response.json();
 
         if (

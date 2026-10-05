@@ -74,7 +74,7 @@ export function AddKanjiToDeck({ kanji }: { kanji: string }) {
   async function open() {
     setState("loading");
     try {
-      const response = await fetch("/api/decks");
+      const response = await fetch("/api/decks?editable=1");
       const data = (await response.json()) as { decks?: DeckSummary[] };
       const loaded = response.ok ? (data.decks ?? []) : null;
       if (!loaded) {

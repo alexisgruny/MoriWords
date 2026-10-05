@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
+import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { OfflineBanner } from "@/components/offline-banner";
 import { ServiceWorker } from "@/components/service-worker";
 import { ToastProvider } from "@/components/toast-provider";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <OfflineBanner />
           {children}
           <Footer />
+          <MobileTabBar />
         </ToastProvider>
       </body>
     </html>

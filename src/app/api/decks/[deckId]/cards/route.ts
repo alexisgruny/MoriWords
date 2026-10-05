@@ -2,6 +2,7 @@ import { requireUser } from "@/lib/auth/session";
 import { setClaudeContext } from "@/lib/security/claude-usage";
 import { prisma } from "@/lib/db/prisma";
 import { findOwnedDeck, findOwnedSourceText } from "@/lib/decks/ownership";
+import { rejectIfOfficialDeck } from "@/lib/decks/official-guard";
 import { normalizeCardPayload } from "@/lib/decks/card-utils";
 import { autoTranslateLemma } from "@/lib/decks/auto-translate";
 import { saveExamples, tryGenerateExamples } from "@/lib/decks/card-examples";
@@ -83,6 +84,11 @@ export async function POST(
         { error: "Deck introuvable." },
         { status: 404 },
       );
+    }
+
+    const locked = await rejectIfOfficialDeck(deckId);
+    if (locked) {
+      return locked;
     }
 
     // Vérifie si la carte existe déjà, pour savoir si on vient d'en créer une

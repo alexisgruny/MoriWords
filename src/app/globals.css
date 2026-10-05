@@ -697,6 +697,13 @@ details[open] > summary ~ * {
   gap: 0.5rem;
 }
 
+/* Téléphone : au-dessus de la barre d'onglets du bas (MobileTabBar). */
+@media (max-width: 767px) {
+  .toast-stack {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+}
+
 .toast {
   border-left: 4px solid var(--accent);
   border-radius: 10px;

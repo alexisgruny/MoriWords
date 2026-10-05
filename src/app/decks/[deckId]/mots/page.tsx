@@ -99,7 +99,7 @@ export default function DeckWordsPage() {
   useEffect(() => {
     async function loadOtherDecks() {
       try {
-        const response = await fetch("/api/decks");
+        const response = await fetch("/api/decks?editable=1");
         const data: unknown = await response.json();
 
         if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
@@ -516,7 +516,7 @@ export default function DeckWordsPage() {
                           {card.lemma}
                         </span>
                         <span className="ml-2 text-sm text-[var(--accent-dark)]" lang="ja">
-                          {card.reading ?? "lecture inconnue"}
+                          {card.reading ?? (/[一-龯]/.test(card.lemma) ? "lecture inconnue" : "")}
                         </span>
                       </div>
                     </div>

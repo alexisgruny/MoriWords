@@ -81,9 +81,13 @@ model Deck {
   // que SourceText.userId.
   userId      String?
   user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Deck officiel suivi (jlpt-n5…) : contenu tiré des leçons, non modifiable
+  // par l'utilisateur ; seule la progression de révision lui appartient.
+  officialId  String?
 
   cards Card[]
 
+  @@unique([userId, officialId])
   @@index([userId])
 }
 
