@@ -39,18 +39,6 @@ export default function CoursesPage() {
               </Link>
             </li>
           ))}
-          <li className="panel flex items-start gap-4 opacity-70">
-            <span className="step-number shrink-0" aria-hidden="true">
-              {COURSES.length + 1}
-            </span>
-            <span className="flex flex-col">
-              <span className="text-xs font-semibold text-[var(--muted)]">N1 · bientôt</span>
-              <span className="text-lg font-bold text-[var(--ink)]">Cours N1</span>
-              <span className="mt-1 text-sm text-[var(--muted)]">
-                En préparation. En attendant, la grammaire N1 est déjà sur la page Grammaire.
-              </span>
-            </span>
-          </li>
         </ol>
       </div>
     </main>

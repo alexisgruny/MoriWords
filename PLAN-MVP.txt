@@ -567,3 +567,17 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       et un bilan. Les 367 kanji N2 repartis (n2-kanji.ts). Pages de
       grammaire N2 (et ずにはいられない) reliees aux lecons N2. Carte
       « bientot » du hub passee au N1.
+108   Cours N1 (/lecons/n1) : 17 lecons en 4 parties au format enrichi
+      (insister et limiter, concessions et oppositions, situations
+      imposees, langue formelle) : たりとも / すら / だに, をおいて /
+      ならでは, に至るまで / を皮切りに, ともなると / ともあろう / たる,
+      といえども / たところで / であれ, をよそに / をものともせず,
+      ものを / ないまでも / までもない, が最後 / ようものなら,
+      を余儀なくされる / ずにはおかない / を禁じ得ない, てやまない /
+      極まりない, かたわら / がてら, や否や / なり / そばから, に即して /
+      をもって, べく / んがため / ゆえに, に値する / に足る, とあって /
+      とあれば, et un bilan au style journalistique. 20 kanji N1 par lecon
+      (340 en tout ; les 892 autres via l'onglet Kanji), test « tous les
+      kanji du niveau » desactive pour le N1 seulement. Les cinq niveaux
+      ont maintenant leur cours ; carte « bientot » retiree, menu et
+      bienvenue mis a jour.

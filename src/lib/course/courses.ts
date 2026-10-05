@@ -1,4 +1,5 @@
 import { LESSONS, type Lesson } from "@/lib/course/lessons";
+import { N1_LESSONS, N1_PARTS } from "@/lib/course/n1-lessons";
 import { N2_LESSONS, N2_PARTS } from "@/lib/course/n2-lessons";
 import { N3_LESSONS, N3_PARTS } from "@/lib/course/n3-lessons";
 import { N4_LESSONS, N4_PARTS } from "@/lib/course/n4-lessons";
@@ -76,6 +77,17 @@ export const COURSES: Course[] = [
     basePath: "/lecons/n2",
     lessons: N2_LESSONS,
     examLevel: "N2",
+  },
+  {
+    id: "n1",
+    title: "Cours N1",
+    level: "N1",
+    summary: "La grammaire et la lecture du JLPT N1 en 17 leçons : たりとも, ならでは, に至るまで, ともなると, といえども, をよそに, ものを, が最後, を余儀なくされる, てやまない, かたわら, や否や, に即して, べく, に値する, とあって… avec un article de presse en bilan et les kanji clés de chaque leçon.",
+    parts: N1_PARTS,
+    goal: "Objectif : maîtriser la grammaire et la lecture du JLPT N1.",
+    basePath: "/lecons/n1",
+    lessons: N1_LESSONS,
+    examLevel: "N1",
   },
 ];
 

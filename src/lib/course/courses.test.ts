@@ -8,6 +8,7 @@ import { ALL_LESSON_IDS, COURSES } from "./courses";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 import { romajiOf, stripMarks } from "./lessons";
 import type { Lesson } from "./lessons";
+import { N1_LESSONS, N1_PARTS } from "./n1-lessons";
 import { N2_LESSONS, N2_PARTS } from "./n2-lessons";
 import { N3_LESSONS, N3_PARTS } from "./n3-lessons";
 import { N4_LESSONS, N4_PARTS } from "./n4-lessons";
@@ -31,12 +32,14 @@ describe("cours par niveau", () => {
   });
 });
 
-// Cours au format enrichi (N5, N4) : mêmes vérifications pour chacun.
+// Cours au format enrichi (N5 à N1) : mêmes vérifications pour chacun.
 const ENRICHED_COURSES = [
-  { name: "N5", lessons: N5_LESSONS, parts: N5_PARTS, wordLevels: ["N5"] },
-  { name: "N4", lessons: N4_LESSONS, parts: N4_PARTS, wordLevels: ["N4", "N5"] },
-  { name: "N3", lessons: N3_LESSONS, parts: N3_PARTS, wordLevels: ["N3", "N4", "N5"] },
-  { name: "N2", lessons: N2_LESSONS, parts: N2_PARTS, wordLevels: ["N2", "N3", "N4", "N5"] },
+  { name: "N5", lessons: N5_LESSONS, parts: N5_PARTS, wordLevels: ["N5"], allKanji: true },
+  { name: "N4", lessons: N4_LESSONS, parts: N4_PARTS, wordLevels: ["N4", "N5"], allKanji: true },
+  { name: "N3", lessons: N3_LESSONS, parts: N3_PARTS, wordLevels: ["N3", "N4", "N5"], allKanji: true },
+  { name: "N2", lessons: N2_LESSONS, parts: N2_PARTS, wordLevels: ["N2", "N3", "N4", "N5"], allKanji: true },
+  // N1 : 1 200 kanji, seuls les kanji clés des textes sont dans les leçons.
+  { name: "N1", lessons: N1_LESSONS, parts: N1_PARTS, wordLevels: ["N1", "N2", "N3", "N4", "N5"], allKanji: false },
 ] as const;
 
 const frenchTexts = (lesson: Lesson) => [
@@ -54,16 +57,18 @@ const frenchTexts = (lesson: Lesson) => [
     : []),
 ];
 
-describe.each(ENRICHED_COURSES)("cours $name (format enrichi)", ({ name, lessons, parts, wordLevels }) => {
-  it("teaches vocabulary of its level and every kanji of its level, once", () => {
+describe.each(ENRICHED_COURSES)("cours $name (format enrichi)", ({ name, lessons, parts, wordLevels, allKanji }) => {
+  it("teaches vocabulary of its level and kanji of its level, each once", () => {
     const words = lessons.flatMap((lesson) => lesson.vocabulary ?? []);
     const offLevel = words.filter((word) => !(wordLevels as readonly string[]).includes(WORD_LEVELS[word.ja] ?? WORD_LEVELS[word.reading ?? ""] ?? ""));
     expect(offLevel.map((word) => word.ja)).toEqual([]);
     const kanji = lessons.flatMap((lesson) => lesson.kanji ?? []);
     expect(kanji.filter((char) => JLPT_KANJI.find((entry) => entry.kanji === char)?.level !== name)).toEqual([]);
     expect(new Set(kanji).size).toBe(kanji.length);
-    const missing = JLPT_KANJI.filter((entry) => entry.level === name && !kanji.includes(entry.kanji)).map((entry) => entry.kanji);
-    expect(missing).toEqual([]);
+    if (allKanji) {
+      const missing = JLPT_KANJI.filter((entry) => entry.level === name && !kanji.includes(entry.kanji)).map((entry) => entry.kanji);
+      expect(missing).toEqual([]);
+    }
   });
 
   it("puts every lesson in a part, in order", () => {

@@ -455,6 +455,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "周囲の反対[をよそに]、計画は進められた。", reading: "しゅういのはんたい[をよそに]、けいかくはすすめられた。", romaji: "Shuui no hantai [o yoso ni], keikaku wa susumerareta.", fr: "Le projet a avancé malgré l'opposition de l'entourage." },
     ],
     tip: "Souvent avec un nom d'inquiétude ou d'opposition : 心配, 反対, 期待.",
+    lessonId: "n1-indifference",
   },
   "n1-zu-ni-wa-irarenai": {
     formula: "Verbe (forme ない sans ない) + [ずにはいられない] (する → せずにはいられない)",
@@ -472,6 +473,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "子どもから大人[に至るまで]、この歌を知っている。", reading: "こどもからおとな[にいたるまで]、このうたをしっている。", romaji: "Kodomo kara otona [ni itaru made], kono uta o shitte iru.", fr: "Des enfants aux adultes, tout le monde connaît cette chanson." },
     ],
     tip: "Souvent précédé de から : « de A jusqu'à B », pour insister sur l'étendue.",
+    lessonId: "n1-etendue",
   },
   "n1-o-yogi-naku-sareru": {
     formula: "Nom (action) + [を余儀なくされる]",
@@ -480,6 +482,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "不況で、会社は縮小[を余儀なくされた]。", reading: "ふきょうで、かいしゃはしゅくしょう[をよぎなくされた]。", romaji: "Fukyou de, kaisha wa shukushou [o yoginaku sareta].", fr: "En raison de la récession, l'entreprise a dû réduire son activité." },
     ],
     tip: "Le sujet subit la situation : c'est une forme passive, souvent pour de mauvaises nouvelles.",
+    lessonId: "n1-contraint",
   },
   "n1-katawara": {
     formula: "Verbe (forme du dictionnaire) / Nom + の + [かたわら]",
@@ -488,6 +491,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "仕事の[かたわら]、大学院に通っている。", reading: "しごとの[かたわら]、だいがくいんにかよっている。", romaji: "Shigoto no [katawara], daigakuin ni kayotte iru.", fr: "En parallèle de son travail, elle suit des études supérieures." },
     ],
     tip: "Deux activités menées en parallèle sur une longue période, pas au même instant.",
+    lessonId: "n1-parallele",
   },
   "n1-te-yamanai": {
     formula: "Verbe (forme て) + [やまない]",
@@ -496,6 +500,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "この作家を尊敬し[てやまない]。", reading: "このさっかをそんけいし[てやまない]。", romaji: "Kono sakka o sonkei shi[te yamanai].", fr: "J'ai une admiration sans bornes pour cet écrivain." },
     ],
     tip: "Réservé aux sentiments forts et durables : 願う, 愛する, 尊敬する.",
+    lessonId: "n1-extremes",
   },
   "n1-nara-dewa": {
     formula: "Nom + [ならでは]",
@@ -504,6 +509,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "これは職人[ならでは]の技だ。", reading: "これはしょくにん[ならでは]のわざだ。", romaji: "Kore wa shokunin [nara de wa] no waza da.", fr: "C'est un savoir-faire que seuls les artisans possèdent." },
     ],
     tip: "Toujours suivi de の + nom : 京都[ならでは]の風景.",
+    lessonId: "n1-unique",
   },
   "n1-o-kinjienai": {
     formula: "Nom (émotion) + [を禁じ得ない]",
@@ -512,6 +518,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "彼の態度には怒り[を禁じ得ない]。", reading: "かれのたいどにはいかり[をきんじえない]。", romaji: "Kare no taido ni wa ikari [o kinji enai].", fr: "Son attitude me met dans une colère que je ne peux réprimer." },
     ],
     tip: "Réservé aux émotions qu'on ne peut retenir : 涙, 怒り, 同情, 驚き.",
+    lessonId: "n1-contraint",
   },
   "n1-ni-sokushite": {
     formula: "Nom + [に即して]",
@@ -520,6 +527,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "事実[に即して]報告してください。", reading: "じじつ[にそくして]ほうこくしてください。", romaji: "Jijitsu [ni sokushite] houkoku shite kudasai.", fr: "Faites votre rapport en vous en tenant aux faits." },
     ],
     tip: "Sens : en se conformant à une réalité ou à une règle ; style formel.",
+    lessonId: "n1-reference",
   },
   "n1-tarimo": {
     formula: "Quantité minimale (一) + [たりとも] + négation",
@@ -528,6 +536,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "一瞬[たりとも]気を抜け[ない]。", reading: "いっしゅん[たりとも]きをぬけ[ない]。", romaji: "Isshun [tari to mo] ki o nuke[nai].", fr: "On ne peut relâcher son attention même un instant." },
     ],
     tip: "Toujours avec la plus petite unité (一円, 一瞬, 一日) et une négation.",
+    lessonId: "n1-extreme",
   },
   "n1-to-iedomo": {
     formula: "Nom / Forme neutre + [といえども]",
@@ -536,6 +545,7 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "子ども[といえども]、責任は取らなければならない。", reading: "こども[といえども]、せきにんはとらなければならない。", romaji: "Kodomo [to ie domo], sekinin wa toranakereba naranai.", fr: "Tout enfant qu'il soit, il doit assumer ses responsabilités." },
     ],
     tip: "Style écrit et solennel ; à l'oral, on dit plutôt でも.",
+    lessonId: "n1-concession",
   },
   "n1-to-mo-naru-to": {
     formula: "Nom (statut, moment) + [ともなると]",
@@ -544,5 +554,6 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
       { ja: "年末[ともなると]、街は賑やかになる。", reading: "ねんまつ[ともなると]、まちはにぎやかになる。", romaji: "Nenmatsu [to mo naru to], machi wa nigiyaka ni naru.", fr: "À la fin de l'année, la ville s'anime." },
     ],
     tip: "Souligne qu'en atteignant ce statut ou ce moment, les choses changent naturellement.",
+    lessonId: "n1-statut",
   },
 };
