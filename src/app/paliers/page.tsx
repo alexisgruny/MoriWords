@@ -30,8 +30,7 @@ const PRACTICE_LINKS: Record<ExamCategory, { href: string; label: string }> = {
   conjugaison: { href: "/conjugaison", label: "Revoir la conjugaison" },
 };
 
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleString("fr-FR", { weekday: "long", hour: "2-digit", minute: "2-digit" });
+const formatDate = (iso: string) => new Date(iso).toLocaleString("fr-FR", { weekday: "long", hour: "2-digit", minute: "2-digit" });
 
 // Paliers MoriWords : un examen blanc par niveau (40 questions, 75 % pour
 // réussir). Ce n'est pas le JLPT officiel, juste un repère pour progresser.
@@ -135,7 +134,7 @@ export default function LevelsPage() {
     const answeredCount = given.filter((value) => value !== -1).length;
     const isLast = position + 1 === running.questions.length;
     return (
-      <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+      <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
         <div className="mx-auto flex max-w-2xl flex-col gap-4">
           <div className="flex items-center justify-between text-sm text-[var(--muted)]">
             <h1 className="text-base! font-semibold text-[var(--ink)]">Palier {running.level}</h1>
@@ -203,9 +202,7 @@ export default function LevelsPage() {
             ) : null}
           </div>
           {answeredCount < running.questions.length && isLast ? (
-            <p className="text-sm text-[var(--muted)]">
-              {running.questions.length - answeredCount} question(s) sans réponse : elles compteront comme fausses.
-            </p>
+            <p className="text-sm text-[var(--muted)]">{running.questions.length - answeredCount} question(s) sans réponse : elles compteront comme fausses.</p>
           ) : null}
           {errorBox}
         </div>
@@ -214,15 +211,14 @@ export default function LevelsPage() {
   }
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto flex max-w-3xl flex-col gap-6">
         <header className="fade-in-up">
           <p className="eyebrow mb-1">Suivi</p>
           <h1 className="text-[var(--ink)]">Paliers MoriWords</h1>
-          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-            Un examen blanc par niveau : 40 questions à choix (kanji, vocabulaire, grammaire, conjugaison), réussi à partir
-            de 75 %. Chaque examen est tiré au hasard. Si tu le rates, tu pourras le repasser 24 h plus tard. C&apos;est un
-            repère pour progresser, pas le JLPT officiel ni un certificat.
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
+            Un examen blanc par niveau : 40 questions à choix (kanji, vocabulaire, grammaire, conjugaison), réussi à partir de 75 %. Chaque examen est tiré au
+            hasard. Si tu le rates, tu pourras le repasser 24 h plus tard. C&apos;est un repère pour progresser, pas le JLPT officiel ni un certificat.
           </p>
         </header>
 
@@ -237,27 +233,24 @@ export default function LevelsPage() {
             {statuses.map((status) => (
               <li
                 key={status.level}
-                className={`panel flex flex-col gap-2 ${status.passed ? "border-[var(--success)]! bg-[var(--success-soft)]!" : ""}`}
+                className={`panel flex flex-col gap-2 max-md:flex-row max-md:items-center max-md:justify-between max-md:py-3! ${status.passed ? "border-[var(--success)]! bg-[var(--success-soft)]!" : ""}`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-xl font-bold text-[var(--ink)]">Palier {status.level}</h2>
-                  {status.passed ? (
-                    <span className="rounded-full bg-[var(--success)] px-3 py-1 text-xs font-bold text-white">🏅 Réussi</span>
-                  ) : null}
+                <div className="flex min-w-0 flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-xl font-bold text-[var(--ink)]">Palier {status.level}</h2>
+                    {status.passed ? <span className="rounded-full bg-[var(--success)] px-3 py-1 text-xs font-bold text-white">🏅 Réussi</span> : null}
+                  </div>
+                  <p className="text-sm text-[var(--muted)]">
+                    {status.bestScore === null ? "Pas encore tenté." : `Meilleur score : ${status.bestScore} / ${status.total}`}
+                  </p>
+                  {status.retryAt ? <p className="text-sm text-[var(--muted)]">Tu pourras le repasser {formatDate(status.retryAt)}.</p> : null}
                 </div>
-                <p className="text-sm text-[var(--muted)]">
-                  {status.bestScore === null
-                    ? "Pas encore tenté."
-                    : `Meilleur score : ${status.bestScore} / ${status.total}`}
-                </p>
-                {status.retryAt ? (
-                  <p className="text-sm text-[var(--muted)]">Tu pourras le repasser {formatDate(status.retryAt)}.</p>
-                ) : (
+                {status.retryAt ? null : (
                   <button
                     type="button"
                     onClick={() => void start(status.level)}
                     disabled={isBusy}
-                    className={`${status.passed ? "secondary-button" : "primary-button"} self-start`}
+                    className={`${status.passed ? "secondary-button" : "primary-button"} shrink-0 self-start max-md:self-center max-md:px-4!`}
                   >
                     {status.inProgress ? "Reprendre l'examen" : status.passed ? "Repasser" : "Passer l'examen"}
                   </button>
@@ -307,10 +300,7 @@ function ExamResult({ result, onClose }: { result: Result; onClose: () => void }
                 </span>
               </div>
               <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--line)]">
-                <div
-                  className={`h-full ${rate >= 0.75 ? "bg-[var(--success)]" : "bg-[var(--accent)]"}`}
-                  style={{ width: `${rate * 100}%` }}
-                />
+                <div className={`h-full ${rate >= 0.75 ? "bg-[var(--success)]" : "bg-[var(--accent)]"}`} style={{ width: `${rate * 100}%` }} />
               </div>
             </li>
           );

@@ -27,22 +27,26 @@ export default async function CoursePage({ params }: PageProps<"/lecons/[courseI
   }
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto flex max-w-3xl flex-col gap-5">
-        <header className="fade-in-up">
-          <p className="text-sm">
-            <Link href="/lecons" className="link-button text-sm!">
-              ← Leçons par niveau
-            </Link>
-          </p>
-          <p className="eyebrow mt-3">
-            {course.level} · {course.lessons.length} leçons
-          </p>
-          <h1 className="mt-1 text-2xl! text-[var(--ink)] sm:text-[2.1rem]!">{course.title}</h1>
-          <p className="mt-2 text-[var(--muted)]">{course.summary}</p>
-        </header>
-        {course.goal ? <CourseProgram course={course} /> : null}
         <CourseOverview
+          intro={
+            <>
+              <header className="fade-in-up">
+                <p className="text-sm">
+                  <Link href="/lecons" className="link-button text-sm!">
+                    ← Leçons par niveau
+                  </Link>
+                </p>
+                <p className="eyebrow mt-2 sm:mt-3">
+                  {course.level} · {course.lessons.length} leçons
+                </p>
+                <h1 className="mt-1 text-2xl! text-[var(--ink)] sm:text-[2.1rem]!">{course.title}</h1>
+                <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">{course.summary}</p>
+              </header>
+              {course.goal ? <CourseProgram course={course} /> : null}
+            </>
+          }
           basePath={course.basePath}
           parts={course.parts}
           lessons={course.lessons.map(({ id, number, title, minutes, summary, kanji }) => ({
@@ -79,7 +83,7 @@ function CourseProgram({ course }: { course: Course }) {
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-sm text-[var(--muted)]">
+      <p className="mt-3 hidden text-sm text-[var(--muted)] sm:block">
         Chaque leçon : la règle en encadré, des exemples où la partie importante est en couleur, les pièges à éviter, ses kanji à tracer, puis un QCM et des
         phrases à écrire en japonais. À la fin,{" "}
         <Link href="/paliers" className="link-button text-sm!">
@@ -87,7 +91,10 @@ function CourseProgram({ course }: { course: Course }) {
         </Link>{" "}
         vérifie ton niveau.
       </p>
-      <Link href={`/decks/officiels/jlpt-${course.examLevel.toLowerCase()}`} className="secondary-button mt-4 flex! w-full text-center whitespace-normal! sm:inline-flex! sm:w-auto">
+      <Link
+        href={`/decks/officiels/jlpt-${course.examLevel.toLowerCase()}`}
+        className="secondary-button mt-4 flex! w-full text-center whitespace-normal! sm:inline-flex! sm:w-auto"
+      >
         📚 Réviser les mots et les kanji du cours (deck JLPT {course.examLevel}) →
       </Link>
     </section>

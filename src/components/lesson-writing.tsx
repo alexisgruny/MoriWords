@@ -65,9 +65,9 @@ export function LessonWriting({
       <p className="mb-1 text-xs text-[var(--muted)]">
         Phrase {position + 1} / {questions.length}
       </p>
-      <div className="rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-4">
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-3 sm:p-4">
         <p className="eyebrow">Écris en japonais</p>
-        <p className="mt-1 text-xl font-semibold text-[var(--ink)]">{question.fr}</p>
+        <p className="mt-1 text-lg font-semibold text-[var(--ink)] sm:text-xl">{question.fr}</p>
       </div>
 
       <form onSubmit={check} className="mt-4 flex flex-col gap-2">

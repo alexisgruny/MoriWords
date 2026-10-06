@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
 import { NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
+import { PagedList } from "@/components/paged-list";
 import {
   GRAMMAR_LEVELS,
   type GrammarLevel,
@@ -28,18 +29,18 @@ export default function GrammarPage() {
   const mastery = useMastery("grammar");
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-8 flex flex-wrap items-end justify-between gap-4">
+        <header className="fade-in-up mb-3 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
           <div>
-            <p className="eyebrow mb-1">Référence</p>
+            <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Grammaire par niveau JLPT</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
               Les structures à connaître de N5 à N1. Ouvre un point pour sa règle, ses exemples
               (lecture, romaji, audio) et le piège à éviter. Choisis un niveau ou cherche un motif.
             </p>
           </div>
-          <Link href="/exercices/grammaire" className="primary-button shrink-0">
+          <Link href="/exercices/grammaire" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">
             S&apos;exercer →
           </Link>
         </header>
@@ -56,26 +57,31 @@ export default function GrammarPage() {
             searchLabel="Rechercher un point de grammaire"
           />
 
-          <p className="mb-4 text-sm text-[var(--muted)]">
+          <p className="mb-4 text-sm text-[var(--muted)] max-md:hidden">
             {results.length} point{results.length > 1 ? "s" : ""}
           </p>
 
           <MasteryLegend items={mastery} />
 
           {results.length > 0 ? (
-            <div className="grid gap-3">
-              {results.map((point) => (
+            <PagedList
+              items={results}
+              pageSize={3}
+              resetKey={`${level}|${query}`}
+              label="points de grammaire"
+              className="grid gap-2 sm:gap-3"
+              render={(point) => (
                 <Link
                   key={point.id}
                   href={`/grammaire/${point.id}`}
                   title={masteryLabel(mastery[point.pattern])}
-                  className={`token-card mb-0! flex items-center justify-between gap-3 transition hover:border-[var(--accent)] ${masteryClass(mastery[point.pattern])}`}
+                  className={`token-card mb-0! flex items-center justify-between gap-3 transition hover:border-[var(--accent)] max-md:py-2.5! ${masteryClass(mastery[point.pattern])}`}
                 >
                   <span className="min-w-0">
-                    <span className="text-xl font-semibold text-[var(--ink)]" lang="ja">
+                    <span className="text-lg font-semibold text-[var(--ink)] sm:text-xl" lang="ja">
                       {point.pattern}
                     </span>
-                    <span className="mt-1 block text-sm text-[var(--muted)]">
+                    <span className="mt-1 block text-sm text-[var(--muted)] max-md:mt-0 max-md:truncate">
                       {point.meaning}
                       <MasteryNote stat={mastery[point.pattern]} />
                     </span>
@@ -87,8 +93,8 @@ export default function GrammarPage() {
                     </span>
                   </span>
                 </Link>
-              ))}
-            </div>
+              )}
+            />
           ) : (
             <NoResults
               title="Aucun point ne correspond."

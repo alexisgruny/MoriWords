@@ -127,7 +127,7 @@ export function LessonExercise({
   const needsAccount = exercise.kind !== "kana" && exercise.kind !== "reading" && exercise.kind !== "lesson-qcm";
 
   return (
-    <section className="flex flex-col gap-4" aria-labelledby="lesson-exercise-title">
+    <section className="flex flex-col gap-3 sm:gap-4" aria-labelledby="lesson-exercise-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="lesson-exercise-title" className="text-[var(--ink)]">
           À toi de jouer
@@ -140,7 +140,7 @@ export function LessonExercise({
               </span>
             ) : null}
             <strong className="text-[var(--ink)]">{Math.min(stepCount, stepGoal)}</strong> / {stepGoal} bonnes réponses
-            {lesson.writing && !isWritingStep ? " pour passer à l'écrit" : " pour valider"}
+            <span className="hidden sm:inline">{lesson.writing && !isWritingStep ? " pour passer à l'écrit" : " pour valider"}</span>
           </p>
         ) : null}
       </div>

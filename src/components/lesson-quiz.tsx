@@ -89,12 +89,12 @@ export function LessonQuiz({
       <p className="mb-1 text-xs text-[var(--muted)]">
         Question {position + 1} / {series.length}
       </p>
-      <div className="rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-4">
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-3 sm:p-4">
         <p className="eyebrow">{prompt}</p>
-        <p className="mt-1 text-xl font-semibold text-[var(--ink)]">{round.question.fr}</p>
+        <p className="mt-1 text-lg font-semibold text-[var(--ink)] sm:text-xl">{round.question.fr}</p>
       </div>
 
-      <div className="mt-4 grid gap-2">
+      <div className="mt-3 grid gap-2 sm:mt-4">
         {round.choices.map((choice) => {
           const isRight = isAnswered && choice === round.question.answer;
           const isWrongPick = isAnswered && choice === chosen && !isRight;
@@ -105,7 +105,7 @@ export function LessonQuiz({
               onClick={() => choose(choice)}
               disabled={isAnswered}
               lang={choicesLang}
-              className={`min-h-12 cursor-pointer rounded-xl border px-4 py-2.5 text-left ${choicesLang === "ja" ? "text-lg" : ""} text-[var(--ink)] transition disabled:cursor-default ${
+              className={`min-h-11 cursor-pointer rounded-xl border px-4 py-2 text-left sm:min-h-12 sm:py-2.5 ${choicesLang === "ja" ? "text-lg" : ""} text-[var(--ink)] transition disabled:cursor-default ${
                 isRight
                   ? "border-[var(--success)] bg-[var(--success-soft)]"
                   : isWrongPick
@@ -120,7 +120,7 @@ export function LessonQuiz({
       </div>
 
       {isAnswered ? (
-        <div className="fade-in-up mt-4 flex flex-wrap items-center gap-3" role="status">
+        <div className="fade-in-up mt-3 flex flex-wrap items-center gap-3 sm:mt-4" role="status">
           <p className="font-bold text-[var(--ink)]">
             {chosen === round.question.answer ? "Bonne réponse !" : "Pas tout à fait : la bonne réponse est en vert."}
           </p>

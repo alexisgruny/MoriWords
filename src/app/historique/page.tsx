@@ -135,12 +135,12 @@ export default function HistoriquePage() {
   }
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <header className="fade-in-up mb-8">
           <p className="eyebrow mb-1">Historique</p>
           <h1 className="text-[var(--ink)]">Tous tes textes analysés</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
             Rouvre un texte pour retrouver ses mots et continuer à en ajouter à tes decks.
           </p>
         </header>

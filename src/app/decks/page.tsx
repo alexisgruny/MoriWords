@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 
+import { PagedList, ScreenPager } from "@/components/paged-list";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ProgressBar } from "@/components/progress-bar";
 import { DailySentenceCard } from "@/components/daily-sentence-card";
@@ -128,166 +129,218 @@ export default function DecksPage() {
   const totalDueCount = decksWithDueCount.reduce((sum, entry) => sum + entry.dueCount, 0);
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <TodayPanel />
-        <DailySentenceCard />
-        <JlptProgressPanel />
+        <ScreenPager
+          label="Écrans des decks"
+          desktopClassName=""
+          screens={[
+            {
+              key: "today",
+              title: "Phrase du jour",
+              content: (
+                <>
+                  <TodayPanel />
+                </>
+              ),
+            },
+            {
+              key: "jlpt",
+              title: "À réviser",
+              content: (
+                <>
+                  <DailySentenceCard />
+                  <JlptProgressPanel />
+                </>
+              ),
+            },
+            {
+              key: "due",
+              title: "Tous les decks",
+              content: (
+                <>
+                  <header className="mb-3 sm:mb-8">
+                    <h1 className="text-[var(--ink)]">Decks</h1>
+                    <p className="mt-2 max-w-2xl text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">
+                      Tes listes de vocabulaire. Ouvre un deck pour t&apos;entraîner, ou crée-en un nouveau.
+                    </p>
+                  </header>
 
-        <header className="mb-8">
-          <h1 className="text-[var(--ink)]">Decks</h1>
-          <p className="mt-2 max-w-2xl text-[var(--muted)]">Tes listes de vocabulaire. Ouvre un deck pour t&apos;entraîner, ou crée-en un nouveau.</p>
-        </header>
-
-        <Link href="/decks/officiels" className="token-card mb-8! flex items-center gap-4 transition hover:border-[var(--accent)]">
-          <span className="text-3xl" aria-hidden="true">
-            📚
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-bold text-[var(--ink)]">Decks officiels JLPT N5 à N1</span>
-            <span className="block text-sm text-[var(--muted)]">Le vocabulaire et les kanji des leçons, prêts à réviser.</span>
-          </span>
-          <span className="text-[var(--muted)]" aria-hidden="true">
-            →
-          </span>
-        </Link>
-
-        {decks.length > 0 ? (
-          <section className="panel mb-10">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-4">
-              <h2 className="text-[var(--ink)]">À réviser aujourd&apos;hui</h2>
-              <div className="flex items-center gap-3">
-                <span className="count-badge" aria-label={`${totalDueCount} carte(s) à réviser`}>
-                  {totalDueCount}
-                </span>
-                {totalDueCount > 0 ? (
-                  <Link href="/decks/reviser" className="primary-button">
-                    Réviser tout →
+                  <Link href="/decks/officiels" className="token-card mb-3! flex items-center gap-4 sm:mb-8! transition hover:border-[var(--accent)]">
+                    <span className="text-3xl" aria-hidden="true">
+                      📚
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-bold text-[var(--ink)]">Decks officiels JLPT N5 à N1</span>
+                      <span className="block text-sm text-[var(--muted)] max-md:hidden">Le vocabulaire et les kanji des leçons, prêts à réviser.</span>
+                    </span>
+                    <span className="text-[var(--muted)]" aria-hidden="true">
+                      →
+                    </span>
                   </Link>
-                ) : null}
-              </div>
-            </div>
 
-            {decksWithDueCount.length > 0 ? (
-              <ul className="flex flex-col">
-                {decksWithDueCount.map(({ deck, dueCount }) => (
-                  <li key={deck.id} className="border-b border-[var(--line)]">
-                    <Link href={`/decks/${deck.id}`} className="flex items-baseline justify-between gap-4 px-1 py-3 text-[var(--ink)] hover:bg-[var(--tint)]">
-                      <span className="font-medium">{deck.name}</span>
-                      <span className="mono text-sm text-[var(--accent-dark)]">{dueCount} à revoir →</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-[var(--muted)]">Rien à réviser pour le moment dans tes {decks.length} deck(s).</p>
-            )}
-          </section>
-        ) : null}
-
-        <section className="panel">
-          <div className="mb-4 flex items-baseline justify-between gap-4">
-            <h2 className="text-[var(--ink)]">Tous les decks</h2>
-            <span className="mono text-xs text-[var(--muted)]">{decks.length} deck(s)</span>
-          </div>
-
-          <form onSubmit={(event) => void handleCreateDeck(event)} className="mb-6 flex flex-col gap-3 sm:flex-row">
-            <input
-              value={deckName}
-              onChange={(event) => setDeckName(event.target.value)}
-              placeholder="Nom du nouveau deck"
-              aria-label="Nom du deck"
-              className="min-h-11 flex-1 border border-[var(--ink)] bg-[var(--paper)] px-3 py-2 text-[var(--ink)] outline-none focus:border-[var(--accent)] focus:shadow-[0_0_0_1px_var(--accent)]"
-            />
-            <button type="submit" disabled={isCreatingDeck} className="primary-button">
-              {isCreatingDeck ? "Création..." : "Créer le deck"}
-            </button>
-          </form>
-
-          {error ? <p className="error-banner mb-4">{error}</p> : null}
-
-          {isLoading ? (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="skeleton h-32" />
-              <div className="skeleton h-32" />
-            </div>
-          ) : decks.length > 0 ? (
-            <div className="grid gap-3 sm:grid-cols-2">
-              {decks.map((deck, index) => {
-                const dueCount = deck.cards.filter((card) => isCardDue(card.dueAt)).length;
-                const upToDate = deck.cards.length - dueCount;
-
-                return (
-                  <div
-                    key={deck.id}
-                    className="token-card fade-in-up relative mb-0! flex min-w-0 flex-col gap-3"
-                    style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
-                  >
-                    <div className="flex items-start gap-3">
-                      <Link href={`/decks/${deck.id}`} className="block min-w-0 flex-1">
-                        <span className="block truncate text-lg font-bold text-[var(--ink)]">
-                          {deck.officialId ? (
-                            <span className="mr-2 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 align-middle text-xs text-[var(--accent-dark)]">
-                              Officiel
-                            </span>
-                          ) : null}
-                          {deck.name}
-                        </span>
-                        <span className="mt-0.5 line-clamp-2 block text-sm text-[var(--muted)]">
-                          {deck.description ?? "Deck de vocabulaire pour la pratique quotidienne."}
-                        </span>
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.preventDefault();
-                          event.stopPropagation();
-                          setDeckPendingDeletion(deck);
-                        }}
-                        aria-label={`Supprimer le deck « ${deck.name} »`}
-                        className="shrink-0 cursor-pointer rounded-full px-1.5 text-[var(--muted)] hover:text-[var(--accent-dark)]"
-                      >
-                        ✕
-                      </button>
-                    </div>
-
-                    {deck.cards.length > 0 ? (
-                      <div>
-                        <div className="mb-1.5 flex items-baseline justify-between text-xs text-[var(--muted)]">
-                          <span>
-                            {upToDate} / {deck.cards.length} à jour
+                  {decks.length > 0 ? (
+                    <section className="panel sm:mb-10">
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-4">
+                        <h2 className="text-[var(--ink)]">À réviser aujourd&apos;hui</h2>
+                        <div className="flex items-center gap-3">
+                          <span className="count-badge" aria-label={`${totalDueCount} carte(s) à réviser`}>
+                            {totalDueCount}
                           </span>
-                          {dueCount > 0 ? (
-                            <span className="font-semibold text-[var(--accent-dark)]">{dueCount} à revoir</span>
-                          ) : (
-                            <span className="font-semibold text-[var(--success-dark)]">Tout est à jour</span>
-                          )}
+                          {totalDueCount > 0 ? (
+                            <Link href="/decks/reviser" className="primary-button">
+                              Réviser tout →
+                            </Link>
+                          ) : null}
                         </div>
-                        <ProgressBar rate={upToDate / deck.cards.length} />
                       </div>
-                    ) : (
-                      <p className="text-xs text-[var(--muted)]">Encore vide : ajoute des mots depuis Analyser.</p>
-                    )}
+
+                      {decksWithDueCount.length > 0 ? (
+                        <ul className="flex flex-col">
+                          {decksWithDueCount.map(({ deck, dueCount }) => (
+                            <li key={deck.id} className="border-b border-[var(--line)]">
+                              <Link
+                                href={`/decks/${deck.id}`}
+                                className="flex items-baseline justify-between gap-4 px-1 py-3 text-[var(--ink)] hover:bg-[var(--tint)]"
+                              >
+                                <span className="font-medium">{deck.name}</span>
+                                <span className="mono text-sm text-[var(--accent-dark)]">{dueCount} à revoir →</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-sm text-[var(--muted)]">Rien à réviser pour le moment dans tes {decks.length} deck(s).</p>
+                      )}
+                    </section>
+                  ) : null}
+                </>
+              ),
+            },
+            {
+              key: "all",
+              title: "",
+              content: (
+                <section className="panel">
+                  <div className="mb-4 flex items-baseline justify-between gap-4">
+                    <h2 className="text-[var(--ink)]">Tous les decks</h2>
+                    <span className="mono text-xs text-[var(--muted)]">{decks.length} deck(s)</span>
                   </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="empty-state">
-              <span className="empty-state-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="4" y="6" width="13" height="14" rx="2" />
-                  <path d="M8 3h10a2 2 0 0 1 2 2v12" />
-                </svg>
-              </span>
-              <p className="font-medium text-[var(--ink)]">Pas encore de deck.</p>
-              <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">Analyse une réplique et ajoute un mot : ton premier deck se crée tout seul.</p>
-              <Link href="/" className="primary-button mt-4">
-                Analyser une réplique
-              </Link>
-            </div>
-          )}
-        </section>
+
+                  <form onSubmit={(event) => void handleCreateDeck(event)} className="mb-3 flex sm:mb-6 flex-col gap-3 sm:flex-row">
+                    <input
+                      value={deckName}
+                      onChange={(event) => setDeckName(event.target.value)}
+                      placeholder="Nom du nouveau deck"
+                      aria-label="Nom du deck"
+                      className="min-h-11 flex-1 border border-[var(--ink)] bg-[var(--paper)] px-3 py-2 text-[var(--ink)] outline-none focus:border-[var(--accent)] focus:shadow-[0_0_0_1px_var(--accent)]"
+                    />
+                    <button type="submit" disabled={isCreatingDeck} className="primary-button">
+                      {isCreatingDeck ? "Création..." : "Créer le deck"}
+                    </button>
+                  </form>
+
+                  {error ? <p className="error-banner mb-4">{error}</p> : null}
+
+                  {isLoading ? (
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div className="skeleton h-32" />
+                      <div className="skeleton h-32" />
+                    </div>
+                  ) : decks.length > 0 ? (
+                    <PagedList
+                      items={decks}
+                      pageSize={3}
+                      label="decks"
+                      className="grid gap-3 sm:grid-cols-2"
+                      render={(deck, index) => {
+                        const dueCount = deck.cards.filter((card) => isCardDue(card.dueAt)).length;
+                        const upToDate = deck.cards.length - dueCount;
+
+                        return (
+                          <div
+                            key={deck.id}
+                            className="token-card fade-in-up relative mb-0! flex min-w-0 flex-col gap-3"
+                            style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
+                          >
+                            <div className="flex items-start gap-3">
+                              <Link href={`/decks/${deck.id}`} className="block min-w-0 flex-1">
+                                <span className="block truncate text-lg font-bold text-[var(--ink)]">
+                                  {deck.officialId ? (
+                                    <span className="mr-2 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 align-middle text-xs text-[var(--accent-dark)]">
+                                      Officiel
+                                    </span>
+                                  ) : null}
+                                  {deck.name}
+                                </span>
+                                <span className="mt-0.5 line-clamp-2 block text-sm max-md:hidden text-[var(--muted)]">
+                                  {deck.description ?? "Deck de vocabulaire pour la pratique quotidienne."}
+                                </span>
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  event.stopPropagation();
+                                  setDeckPendingDeletion(deck);
+                                }}
+                                aria-label={`Supprimer le deck « ${deck.name} »`}
+                                className="shrink-0 cursor-pointer rounded-full px-1.5 text-[var(--muted)] hover:text-[var(--accent-dark)]"
+                              >
+                                ✕
+                              </button>
+                            </div>
+
+                            {deck.cards.length > 0 ? (
+                              <div>
+                                <div className="mb-1.5 flex items-baseline justify-between text-xs text-[var(--muted)]">
+                                  <span>
+                                    {upToDate} / {deck.cards.length} à jour
+                                  </span>
+                                  {dueCount > 0 ? (
+                                    <span className="font-semibold text-[var(--accent-dark)]">{dueCount} à revoir</span>
+                                  ) : (
+                                    <span className="font-semibold text-[var(--success-dark)]">Tout est à jour</span>
+                                  )}
+                                </div>
+                                <ProgressBar rate={upToDate / deck.cards.length} />
+                              </div>
+                            ) : (
+                              <p className="text-xs text-[var(--muted)]">Encore vide : ajoute des mots depuis Analyser.</p>
+                            )}
+                          </div>
+                        );
+                      }}
+                    />
+                  ) : (
+                    <div className="empty-state">
+                      <span className="empty-state-icon" aria-hidden="true">
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <rect x="4" y="6" width="13" height="14" rx="2" />
+                          <path d="M8 3h10a2 2 0 0 1 2 2v12" />
+                        </svg>
+                      </span>
+                      <p className="font-medium text-[var(--ink)]">Pas encore de deck.</p>
+                      <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">Analyse une réplique et ajoute un mot : ton premier deck se crée tout seul.</p>
+                      <Link href="/" className="primary-button mt-4">
+                        Analyser une réplique
+                      </Link>
+                    </div>
+                  )}
+                </section>
+              ),
+            },
+          ]}
+        />
       </div>
 
       <ConfirmDialog

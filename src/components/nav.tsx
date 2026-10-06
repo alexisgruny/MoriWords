@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { AccountButton } from "@/components/account-button";
+import Footer from "@/components/footer";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { authClient } from "@/lib/auth/auth-client";
 import { useCourseFinished } from "@/lib/course/course-status";
@@ -139,7 +140,7 @@ export default function Nav() {
 
   return (
     <header ref={navRef} className="relative z-30 border-b border-[var(--line)] bg-[var(--paper)] px-5 sm:px-8 lg:px-12">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-2 md:py-3">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-[var(--ink)]">
           <span className="seal" aria-hidden="true">
             森
@@ -216,16 +217,16 @@ export default function Nav() {
 
       {openMenu === "mobile" ? (
         <>
-          {/* Voile sous la barre (61px = sa hauteur) : toucher ailleurs referme. */}
+          {/* Voile sous la barre (53px = sa hauteur sur téléphone) : toucher ailleurs referme. */}
           <div
-            className="fixed inset-x-0 top-[61px] bottom-0 z-20 bg-[rgb(0_0_0/0.25)] md:hidden"
+            className="fixed inset-x-0 top-[53px] bottom-0 z-20 bg-[rgb(0_0_0/0.25)] md:hidden"
             onClick={() => setOpenMenu(null)}
             aria-hidden="true"
           />
           <nav
             id="mobile-menu"
             aria-label="Navigation principale"
-            className="fade-in-up absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-61px)] overflow-y-auto border-b border-[var(--line)] bg-[var(--paper)] px-5 pt-3 pb-5 shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)] sm:px-8 md:hidden"
+            className="fade-in-up absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-53px)] overflow-y-auto border-b border-[var(--line)] bg-[var(--paper)] px-5 pt-3 pb-5 shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)] sm:px-8 md:hidden"
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-4">
               {groups.map((group) => (
@@ -240,6 +241,7 @@ export default function Nav() {
                   </ul>
                 </div>
               ))}
+              <Footer inMenu />
             </div>
           </nav>
         </>

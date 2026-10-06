@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
+import { ScreenPager } from "@/components/paged-list";
 import { authClient } from "@/lib/auth/auth-client";
 
 type LessonSummary = {
@@ -19,7 +20,18 @@ type CoursePart = { title: string; lessonIds: string[] };
 // compte connecté ; sans compte, la liste simple.
 // basePath : adresse du cours (/parcours pour le débutant, /lecons/n4…).
 // parts : leçons regroupées sous des titres de partie (cours N5).
-export function CourseOverview({ lessons, basePath = "/parcours", parts }: { lessons: LessonSummary[]; basePath?: string; parts?: CoursePart[] }) {
+// intro : en-tête de la page (titre, programme), premier écran sur téléphone.
+export function CourseOverview({
+  lessons,
+  basePath = "/parcours",
+  parts,
+  intro,
+}: {
+  lessons: LessonSummary[];
+  basePath?: string;
+  parts?: CoursePart[];
+  intro?: ReactNode;
+}) {
   const { data: session } = authClient.useSession();
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const isLoggedIn = Boolean(session);
@@ -46,43 +58,59 @@ export function CourseOverview({ lessons, basePath = "/parcours", parts }: { les
   const doneCount = lessons.filter((lesson) => completed.has(lesson.id)).length;
   const kanjiTotal = new Set(lessons.flatMap((lesson) => lesson.kanji ?? [])).size;
   const kanjiSeen = new Set(lessons.filter((lesson) => completed.has(lesson.id)).flatMap((lesson) => lesson.kanji ?? [])).size;
+  // Sans parties (parcours débutant) : par groupes de cinq leçons.
   const groups = parts
-    ? parts.map((part) => ({
-        title: part.title,
+    ? parts.map((part, index) => ({
+        title: `Partie ${index + 1} · ${part.title}`,
         lessons: lessons.filter((lesson) => part.lessonIds.includes(lesson.id)),
       }))
-    : [{ title: "", lessons }];
+    : Array.from({ length: Math.ceil(lessons.length / 5) }, (_, index) => ({
+        title: `Leçons ${index * 5 + 1} à ${Math.min(lessons.length, index * 5 + 5)}`,
+        lessons: lessons.slice(index * 5, index * 5 + 5),
+      }));
 
-  return (
-    <>
-      {isLoggedIn ? (
-        <div className="panel">
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="font-semibold text-[var(--ink)]">Ta progression</p>
-            <p className="text-sm text-[var(--muted)]">
-              <strong className="text-[var(--ink)]">{doneCount}</strong> / {lessons.length} leçons
-            </p>
-          </div>
-          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[var(--tint)]" aria-hidden="true">
-            <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${(doneCount / lessons.length) * 100}%` }} />
-          </div>
-          {kanjiTotal > 0 ? (
-            <p className="mt-2 text-sm text-[var(--muted)]">
-              Kanji appris : <strong className="text-[var(--ink)]">{kanjiSeen}</strong> / {kanjiTotal}
-            </p>
-          ) : null}
-        </div>
+  const progress = isLoggedIn ? (
+    <div className="panel">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="font-semibold text-[var(--ink)]">Ta progression</p>
+        <p className="text-sm text-[var(--muted)]">
+          <strong className="text-[var(--ink)]">{doneCount}</strong> / {lessons.length} leçons
+        </p>
+      </div>
+      <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[var(--tint)]" aria-hidden="true">
+        <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${(doneCount / lessons.length) * 100}%` }} />
+      </div>
+      {kanjiTotal > 0 ? (
+        <p className="mt-2 text-sm text-[var(--muted)]">
+          Kanji appris : <strong className="text-[var(--ink)]">{kanjiSeen}</strong> / {kanjiTotal}
+        </p>
       ) : null}
+    </div>
+  ) : null;
 
-      {groups.map((group, index) => (
-        <section key={group.title || "lecons"} className="flex flex-col gap-3" aria-label={group.title || undefined}>
-          {group.title ? (
-            <h2 className="mt-2 text-lg! text-[var(--ink)]">
-              <span className="text-[var(--muted)]">Partie {index + 1} · </span>
-              {group.title}
-            </h2>
-          ) : null}
-          <ol className="flex flex-col gap-3">
+  // Sur téléphone : l'en-tête et la progression, puis une partie par écran.
+  const screens = [
+    ...(intro || progress
+      ? [
+          {
+            key: "intro",
+            title: "Présentation",
+            content: (
+              <>
+                {intro}
+                {progress}
+              </>
+            ),
+          },
+        ]
+      : []),
+    ...groups.map((group) => ({
+      key: group.title,
+      title: group.title,
+      content: (
+        <section className="flex flex-col gap-3" aria-label={group.title}>
+          <h2 className="mt-2 text-lg! text-[var(--ink)]">{group.title}</h2>
+          <ol className="flex flex-col gap-2 sm:gap-3">
             {group.lessons.map((lesson) => {
               const isDone = completed.has(lesson.id);
               const isNext = isLoggedIn && lesson.id === nextId;
@@ -90,12 +118,12 @@ export function CourseOverview({ lessons, basePath = "/parcours", parts }: { les
                 <li key={lesson.id}>
                   <Link
                     href={`${basePath}/${lesson.id}`}
-                    className={`token-card mb-0! flex items-center gap-4 transition hover:border-[var(--accent)] ${
+                    className={`token-card mb-0! flex items-center gap-3 py-2.5! transition hover:border-[var(--accent)] sm:gap-4 sm:py-4! ${
                       isNext ? "border-[var(--accent)]! shadow-[0_0_0_1px_var(--accent)]" : ""
                     }`}
                   >
                     <span
-                      className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold ${
+                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold sm:h-10 sm:w-10 ${
                         isDone ? "bg-[var(--success)] text-white" : "bg-[var(--tint)] text-[var(--ink)]"
                       }`}
                       aria-hidden="true"
@@ -103,8 +131,8 @@ export function CourseOverview({ lessons, basePath = "/parcours", parts }: { les
                       {isDone ? "✓" : lesson.number}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-semibold text-[var(--ink)]">{lesson.title}</span>
-                      <span className="block text-sm text-[var(--muted)]">{lesson.summary}</span>
+                      <span className="block font-semibold leading-snug text-[var(--ink)]">{lesson.title}</span>
+                      <span className="hidden text-sm text-[var(--muted)] sm:block">{lesson.summary}</span>
                     </span>
                     <span className="shrink-0 text-xs text-[var(--muted)]">{isDone ? "validée" : isNext ? "à faire" : `${lesson.minutes} min`}</span>
                   </Link>
@@ -113,7 +141,9 @@ export function CourseOverview({ lessons, basePath = "/parcours", parts }: { les
             })}
           </ol>
         </section>
-      ))}
-    </>
-  );
+      ),
+    })),
+  ];
+
+  return <ScreenPager screens={screens} label="Parties du cours" />;
 }

@@ -63,7 +63,7 @@ export function TodayPanel() {
         : "Première révision aujourd'hui ? C'est le début de ta série.";
 
   return (
-    <section className="panel fade-in-up mb-8" aria-labelledby="today-title">
+    <section className="panel fade-in-up mb-3 sm:mb-8" aria-labelledby="today-title">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 id="today-title" className="text-lg font-bold text-[var(--ink)]">

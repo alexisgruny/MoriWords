@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
+import { PagedList } from "@/components/paged-list";
 import { FilterChips, SearchField } from "@/components/reference-toolbar";
 import { CharacterDialog } from "@/components/character-dialog";
 import { KANA, KANA_GROUP_LABELS, type KanaEntry, type KanaGroup, type KanaScript, filterKana } from "@/lib/kana/kana";
@@ -29,18 +30,18 @@ export default function KanaPage() {
   const mastery = useMastery("kana");
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-8 flex flex-wrap items-end justify-between gap-4">
+        <header className="fade-in-up mb-3 flex sm:mb-8 flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow mb-1">Référence</p>
+            <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Hiragana et katakana</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
               Les deux alphabets syllabiques du japonais, avec leur prononciation en romaji.
               Commence par les hiragana de base : ce sont eux qu&apos;on lit le plus.
             </p>
           </div>
-          <Link href="/exercices/kana" className="primary-button shrink-0">
+          <Link href="/exercices/kana" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">
             S&apos;exercer →
           </Link>
         </header>
@@ -70,7 +71,7 @@ export default function KanaPage() {
               label="Groupe"
             />
           </div>
-          <div className="mb-4">
+          <div className="mb-3 sm:mb-4">
             <SearchField
               value={query}
               onChange={setQuery}
@@ -79,34 +80,39 @@ export default function KanaPage() {
             />
           </div>
 
-          <p className="mb-4 text-sm text-[var(--muted)]">{results.length} kana</p>
+          <p className="mb-4 text-sm text-[var(--muted)] max-md:hidden">{results.length} kana</p>
 
           <MasteryLegend items={mastery} />
 
           {results.length > 0 ? (
-            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 lg:grid-cols-8">
-              {results.map((entry) => (
+            <PagedList
+              items={results}
+              pageSize={15}
+              resetKey={`${script}|${group}|${query}`}
+              label="kana"
+              className="grid grid-cols-5 gap-1.5 sm:gap-2.5 lg:grid-cols-8"
+              render={(entry) => (
                 <button
                   type="button"
                   key={entry.kana}
                   onClick={() => setOpened(entry)}
                   title={masteryLabel(mastery[entry.kana]) ?? "Voir l'ordre des traits"}
                   aria-label={`${entry.kana} (${entry.romaji}) : voir l'ordre des traits`}
-                  className={`token-card mb-0! flex cursor-pointer flex-col items-center gap-1 py-3! text-center transition hover:border-[var(--accent)] ${masteryClass(mastery[entry.kana])}`}
+                  className={`token-card mb-0! flex cursor-pointer flex-col items-center gap-1 px-1! py-1.5! text-center sm:py-3! transition hover:border-[var(--accent)] ${masteryClass(mastery[entry.kana])}`}
                 >
-                  <span className="text-4xl font-bold leading-tight text-[var(--ink)]" lang="ja">
+                  <span className="text-2xl font-bold leading-tight sm:text-4xl text-[var(--ink)]" lang="ja">
                     {entry.kana}
                   </span>
                   <span className="text-sm font-semibold text-[var(--accent-dark)]">
                     {entry.romaji}
                     <MasteryNote stat={mastery[entry.kana]} />
                   </span>
-                  <span className="text-xs text-[var(--muted)]" lang="ja" title={SCRIPT_LABELS[script === "hiragana" ? "katakana" : "hiragana"]}>
+                  <span className="text-xs text-[var(--muted)] max-md:hidden" lang="ja" title={SCRIPT_LABELS[script === "hiragana" ? "katakana" : "hiragana"]}>
                     {entry.counterpart}
                   </span>
                 </button>
-              ))}
-            </div>
+              )}
+            />
           ) : (
             <div className="empty-state min-h-48">
               <p className="font-medium text-[var(--ink)]">Aucun kana ne correspond.</p>

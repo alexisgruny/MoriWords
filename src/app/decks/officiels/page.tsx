@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { FollowOfficialDeck } from "@/components/follow-official-deck";
+import { PagedBlocks } from "@/components/paged-list";
 import { OFFICIAL_DECKS, officialDeckCards } from "@/lib/decks/official-decks";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 
@@ -19,29 +20,32 @@ export default function OfficialDecksPage() {
   });
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
-      <div className="mx-auto flex max-w-3xl flex-col gap-5">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:gap-5">
         <header className="fade-in-up">
           <p className="text-sm">
             <Link href="/decks" className="link-button text-sm!">
               ← Decks
             </Link>
           </p>
-          <h1 className="mt-3 text-[var(--ink)]">Decks officiels JLPT</h1>
-          <p className="mt-2 text-[var(--muted)]">
+          <h1 className="mt-1 text-[var(--ink)] sm:mt-3">Decks officiels JLPT</h1>
+          <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">
             Le vocabulaire et les kanji des leçons de chaque niveau, prêts à réviser en répétition espacée. Leur contenu suit les cours et ne se
             modifie pas ; ta progression, elle, t&apos;appartient.
           </p>
         </header>
 
-        <ol className="flex flex-col gap-3">
-          {decks.map(({ deck, words, kanji }) => (
-            <li key={deck.id} className="panel flex flex-col gap-3">
+        <PagedBlocks
+          pageSize={2}
+          label="decks officiels"
+          className="flex flex-col gap-3"
+          blocks={decks.map(({ deck, words, kanji }) => (
+            <div key={deck.id} className="panel flex flex-col gap-3 max-md:gap-2 max-md:py-3!">
               <div className="flex items-start gap-3">
                 <span className={jlptBadgeClass(deck.level)}>{deck.level}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold text-[var(--ink)]">{deck.name}</span>
-                  <span className="block text-sm text-[var(--muted)]">{deck.description}</span>
+                  <span className="hidden text-sm text-[var(--muted)] sm:block">{deck.description}</span>
                   <span className="mt-1 block text-sm text-[var(--ink)]">
                     {words} mots · {kanji} kanji
                   </span>
@@ -53,9 +57,9 @@ export default function OfficialDecksPage() {
                   Voir les cartes
                 </Link>
               </div>
-            </li>
+            </div>
           ))}
-        </ol>
+        />
       </div>
     </main>
   );

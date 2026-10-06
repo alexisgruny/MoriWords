@@ -13,13 +13,14 @@ const readingsOf = (entry: LessonKanjiEntry) => [...new Set([...entry.kunReading
 
 // Kanji à apprendre dans une leçon : une carte par kanji, et au toucher la
 // fenêtre habituelle (ordre des traits animé, puis tracé à la main).
-export function LessonKanji({ kanji }: { kanji: LessonKanjiEntry[] }) {
+// part : « 1/3 » quand les kanji sont répartis sur plusieurs écrans.
+export function LessonKanji({ kanji, part }: { kanji: LessonKanjiEntry[]; part?: string }) {
   const [opened, setOpened] = useState<LessonKanjiEntry | null>(null);
 
   return (
-    <section className="panel" aria-labelledby="lesson-kanji-title">
-      <h2 id="lesson-kanji-title" className="text-lg font-bold text-[var(--ink)]">
-        Les kanji de la leçon
+    <section className="panel" aria-label="Les kanji de la leçon">
+      <h2 className="text-lg font-bold text-[var(--ink)]">
+        Les kanji de la leçon{part ? <span className="ml-1 text-sm font-normal text-[var(--muted)]">({part})</span> : null}
       </h2>
       <p className="mt-1 text-sm text-[var(--muted)]">
         Touche un kanji pour voir l&apos;ordre des traits, puis entraîne-toi à le tracer.

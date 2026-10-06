@@ -89,7 +89,7 @@ export default function ExerciseStatsPage() {
   const totalAttempts = stats?.bySource.reduce((sum, entry) => sum + entry.total, 0) ?? 0;
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-3xl">
         <header className="mb-8">
           <p className="text-sm">
@@ -98,7 +98,7 @@ export default function ExerciseStatsPage() {
             </Link>
           </p>
           <h1 className="mt-3 text-[var(--ink)]">Mes statistiques</h1>
-          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
             Le taux de réussite par type d&apos;exercice, et ce qui mérite le plus d&apos;être revu.
           </p>
         </header>

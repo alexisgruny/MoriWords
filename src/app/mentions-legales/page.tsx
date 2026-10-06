@@ -7,12 +7,12 @@ export const metadata: Metadata = { title: "Mentions légales · MoriWords" };
 // (micro-entreprise), le SIRET et une adresse de contact professionnelle.
 export default function LegalNoticePage() {
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-3xl">
-        <header className="fade-in-up mb-6">
+        <header className="fade-in-up mb-3 sm:mb-6">
           <h1 className="text-[var(--ink)]">Mentions légales</h1>
         </header>
-        <article className="panel flex flex-col gap-6 text-[var(--ink)]">
+        <article className="panel flex flex-col gap-3 text-[var(--ink)] max-md:text-sm sm:gap-6">
           <section>
             <h2>Éditeur</h2>
             <p className="mt-2">MoriWords est un projet personnel édité par Alexis Gruny.</p>

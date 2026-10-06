@@ -79,7 +79,7 @@ export default async function AdminPage() {
   const maxDailyCost = Math.max(...stats.daily.map((day) => day.costUsd), 0);
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-6">
         <header className="fade-in-up">
           <h1 className="text-[var(--ink)]">Admin</h1>

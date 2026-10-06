@@ -57,7 +57,7 @@ export function DailySentenceCard() {
   }
 
   return (
-    <section className="panel fade-in-up mb-8" aria-labelledby="daily-sentence-title">
+    <section className="panel fade-in-up mb-3 sm:mb-8" aria-labelledby="daily-sentence-title">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="daily-sentence-title" className="text-lg font-bold text-[var(--ink)]">
           Phrase du jour

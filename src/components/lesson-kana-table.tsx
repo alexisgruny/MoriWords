@@ -8,14 +8,25 @@ import { KANA, KANA_GROUP_LABELS, type KanaEntry, type KanaGroup } from "@/lib/k
 
 // Les kana d'une leçon, directement dans la leçon (plus besoin d'aller sur
 // la page Kana pour les apprendre) : toucher un kana ouvre son ordre des
-// traits animé et le tracé.
-export function LessonKanaTable({ script, groups }: { script: "hiragana" | "katakana"; groups: KanaGroup[] }) {
+// traits animé et le tracé. range : la tranche de kana affichée (un écran de
+// téléphone n'en montre qu'une partie).
+export function LessonKanaTable({
+  script,
+  groups,
+  range,
+}: {
+  script: "hiragana" | "katakana";
+  groups: KanaGroup[];
+  range?: [number, number];
+}) {
   const [opened, setOpened] = useState<KanaEntry | null>(null);
+  const all = groups.flatMap((group) => KANA.filter((entry) => entry.script === script && entry.group === group));
+  const shown = new Set(range ? all.slice(range[0], range[1]) : all);
 
   return (
-    <section className="panel" aria-labelledby="lesson-kana-title">
+    <section className="panel" aria-label="Les kana de la leçon">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="lesson-kana-title" className="text-lg font-bold text-[var(--ink)]">
+        <h2 className="text-lg font-bold text-[var(--ink)]">
           Les kana de la leçon
         </h2>
         <Link href="/kana" className="link-button text-sm!">
@@ -25,7 +36,8 @@ export function LessonKanaTable({ script, groups }: { script: "hiragana" | "kata
       <p className="mt-1 text-sm text-[var(--muted)]">Touche un kana pour voir comment il s&apos;écrit, trait par trait.</p>
 
       {groups.map((group) => {
-        const entries = KANA.filter((entry) => entry.script === script && entry.group === group);
+        const entries = KANA.filter((entry) => entry.script === script && entry.group === group && shown.has(entry));
+        if (entries.length === 0) return null;
         return (
           <div key={group} className="mt-4">
             {groups.length > 1 ? <p className="eyebrow mb-2">{KANA_GROUP_LABELS[group]}</p> : null}

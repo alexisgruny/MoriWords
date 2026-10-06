@@ -41,7 +41,7 @@ export function ReferenceToolbar({
   return (
     // Pas collée sur téléphone : avec deux lignes de niveaux et la recherche,
     // elle prendrait un quart de l'écran en permanence.
-    <div className="-mx-1 mb-5 bg-[var(--paper)] px-1 pt-1 pb-4 sm:sticky sm:top-0 sm:z-10">
+    <div className="-mx-1 mb-2 bg-[var(--paper)] px-1 pt-1 pb-2 sm:mb-5 sm:pb-4 sm:sticky sm:top-0 sm:z-10">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <FilterChips options={options} value={level} onChange={onLevelChange} label="Niveau JLPT" />
         {extra}
@@ -72,7 +72,7 @@ export function FilterChips<T extends string>({
   label: string;
 }) {
   return (
-    <div className="flex flex-wrap gap-1.5" role="group" aria-label={label}>
+    <div className="flex flex-wrap gap-1.5 max-md:-mx-1 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-1 max-md:pb-1" role="group" aria-label={label}>
       {options.map((option) => {
         const isActive = value === option.value;
 
@@ -82,7 +82,7 @@ export function FilterChips<T extends string>({
             type="button"
             onClick={() => onChange(option.value)}
             aria-pressed={isActive}
-            className={`chip ${isActive ? "border-[var(--accent)]! bg-[var(--accent)]! text-white!" : ""}`}
+            className={`chip shrink-0 ${isActive ? "border-[var(--accent)]! bg-[var(--accent)]! text-white!" : ""}`}
           >
             {option.label}
             {option.count !== undefined ? (

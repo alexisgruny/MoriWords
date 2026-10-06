@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { SectionPanel } from "@/components/lesson-view";
+import { SectionExamples, SectionRule, SectionTip } from "@/components/lesson-view";
+import { ScreenPager } from "@/components/paged-list";
 import { COURSES } from "@/lib/course/courses";
 import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
 import { grammarPoints } from "@/lib/grammar/points";
@@ -36,17 +37,26 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
   const next = sameLevel[index + 1];
   const course = details?.lessonId ? COURSES.find((candidate) => candidate.lessons.some((lesson) => lesson.id === details.lessonId)) : undefined;
   const lesson = course?.lessons.find((candidate) => candidate.id === details?.lessonId);
+  const section = {
+    title: "La règle",
+    formula: details?.formula ?? point.formation,
+    paragraphs: [point.explanation],
+    examples: details?.examples ?? point.examples,
+    tip: details?.tip,
+  };
+  // Sur téléphone, trois exemples par écran pour que tout tienne sans défiler.
+  const exampleChunks = Array.from({ length: Math.ceil(section.examples.length / 3) }, (_, chunk) => section.examples.slice(chunk * 3, chunk * 3 + 3));
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
-      <div className="mx-auto flex max-w-3xl flex-col gap-6">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:gap-6">
         <header className="fade-in-up">
           <p className="text-sm">
             <Link href="/grammaire" className="link-button text-sm!">
               ← Grammaire
             </Link>
           </p>
-          <p className="mt-3 flex items-center gap-2">
+          <p className="mt-1 flex items-center gap-2 sm:mt-3">
             <span className={jlptBadgeClass(point.level)}>{point.level}</span>
             <span className="eyebrow">
               Point {index + 1} / {sameLevel.length}
@@ -55,32 +65,41 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
           <h1 className="mt-2 text-3xl! text-[var(--ink)]" lang="ja">
             {point.pattern}
           </h1>
-          <p className="mt-2 text-lg text-[var(--muted)]">{point.meaning}</p>
+          <p className="mt-1 text-lg text-[var(--muted)] max-md:text-base sm:mt-2">{point.meaning}</p>
         </header>
 
-        <SectionPanel
-          section={{
-            title: "La règle",
-            formula: details?.formula ?? point.formation,
-            paragraphs: [point.explanation],
-            examples: details?.examples ?? point.examples,
-            tip: details?.tip,
-          }}
-          number={null}
-          showRomaji
+        <ScreenPager
+          label="Écrans du point de grammaire"
+          desktopClassName="flex flex-col gap-6"
+          screens={[
+            { key: "rule", title: "Exemples", content: <SectionRule section={section} number={null} /> },
+            ...exampleChunks.map((chunk, chunkIndex) => ({
+              key: `examples-${chunkIndex}`,
+              title: chunkIndex + 1 < exampleChunks.length ? "Exemples" : "Pour aller plus loin",
+              content: <SectionExamples examples={chunk} showRomaji />,
+            })),
+            {
+              key: "further",
+              title: "",
+              content: (
+                <>
+                  {section.tip ? <SectionTip tip={section.tip} /> : null}
+                  <section className="panel flex flex-col gap-3" aria-label="Pour aller plus loin">
+                    <p className="font-semibold text-[var(--ink)]">Pour aller plus loin</p>
+                    {course && lesson ? (
+                      <Link href={`${course.basePath}/${lesson.id}`} className="primary-button text-center">
+                        📖 La leçon complète : {course.title}, leçon {lesson.number} →
+                      </Link>
+                    ) : null}
+                    <Link href={`/exercices/grammaire?point=${encodeURIComponent(point.id)}`} className="secondary-button text-center">
+                      ✍️ S&apos;entraîner sur ce point →
+                    </Link>
+                  </section>
+                </>
+              ),
+            },
+          ]}
         />
-
-        <section className="panel flex flex-col gap-3" aria-label="Pour aller plus loin">
-          <p className="font-semibold text-[var(--ink)]">Pour aller plus loin</p>
-          {course && lesson ? (
-            <Link href={`${course.basePath}/${lesson.id}`} className="primary-button text-center">
-              📖 La leçon complète : {course.title}, leçon {lesson.number} →
-            </Link>
-          ) : null}
-          <Link href={`/exercices/grammaire?point=${encodeURIComponent(point.id)}`} className="secondary-button text-center">
-            ✍️ S&apos;entraîner sur ce point →
-          </Link>
-        </section>
 
         <nav className="flex flex-wrap justify-between gap-3" aria-label={`Autres points ${point.level}`}>
           {previous ? (

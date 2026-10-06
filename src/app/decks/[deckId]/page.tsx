@@ -390,7 +390,7 @@ export default function DeckTrainingPage() {
       ) : null}
 
       <section className="panel">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-3 sm:mb-4">
           <p className="text-sm text-[var(--muted)]">
             <strong className="text-[var(--ink)]">{dueCards.length}</strong> à revoir aujourd&apos;hui
           </p>
@@ -408,7 +408,7 @@ export default function DeckTrainingPage() {
           </div>
         </div>
 
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="mb-2 flex flex-wrap gap-2 sm:mb-4">
           {reviewModes.map((mode) => (
             <button
               key={mode.id}
@@ -427,7 +427,7 @@ export default function DeckTrainingPage() {
             </button>
           ))}
         </div>
-        <p className="-mt-2 mb-4 text-sm text-[var(--muted)]">
+        <p className="-mt-2 mb-4 text-sm text-[var(--muted)] max-md:hidden">
           {reviewModes.find((mode) => mode.id === reviewMode)?.description}
         </p>
 
@@ -439,7 +439,7 @@ export default function DeckTrainingPage() {
                 l'animation d'entrée rejoue à chaque passage à la suivante. */}
             <div
               key={activeCard.id}
-              className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-6 text-center sm:p-8"
+              className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4 text-center sm:p-8"
             >
               {reviewMode === "context" ? (
                 activeCardContextSentence ? (
@@ -454,7 +454,7 @@ export default function DeckTrainingPage() {
                     <p className="text-sm text-[var(--muted)]">
                       Aucun contexte disponible pour ce mot — mode kanji utilisé à la place
                     </p>
-                    <p className="mt-2 text-5xl font-bold text-[var(--ink)]" lang="ja">
+                    <p className="mt-2 text-4xl font-bold text-[var(--ink)] sm:text-5xl" lang="ja">
                       {activeCard.lemma}
                     </p>
                   </>
@@ -462,7 +462,7 @@ export default function DeckTrainingPage() {
               ) : (
                 <>
                   <p className="text-sm text-[var(--muted)]">Mot à revoir</p>
-                  <p className="mt-2 text-5xl font-bold text-[var(--ink)]" lang="ja">
+                  <p className="mt-2 text-4xl font-bold text-[var(--ink)] sm:text-5xl" lang="ja">
                     {activeCard.lemma}
                   </p>
                   {reviewMode === "standard" || reviewMode === "quiz" ? (

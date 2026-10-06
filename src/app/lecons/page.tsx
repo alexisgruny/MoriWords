@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 // Onglet « Leçons » : les cours du plus facile au plus avancé.
 export default function CoursesPage() {
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
-      <div className="mx-auto flex max-w-3xl flex-col gap-6">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:gap-6">
         <header className="fade-in-up">
-          <p className="eyebrow mb-1">Apprendre</p>
+          <p className="eyebrow mb-1 max-md:hidden">Apprendre</p>
           <h1 className="text-[var(--ink)]">Leçons par niveau</h1>
-          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
             Des cours courts en français, de plus en plus avancés : à chaque leçon, une règle de grammaire expliquée,
             du vocabulaire, des exemples à écouter et un exercice pour la valider. Lisibles sans compte.
           </p>
@@ -25,7 +25,7 @@ export default function CoursesPage() {
         <ol className="flex flex-col gap-3">
           {COURSES.map((course, index) => (
             <li key={course.id}>
-              <Link href={course.basePath} className="panel flex items-start gap-4 transition hover:border-[var(--ink)]">
+              <Link href={course.basePath} className="panel flex items-center gap-4 transition hover:border-[var(--ink)] max-md:py-3! sm:items-start">
                 <span className="step-number shrink-0" aria-hidden="true">
                   {index + 1}
                 </span>
@@ -34,7 +34,7 @@ export default function CoursesPage() {
                     {course.level} · {course.lessons.length} leçons
                   </span>
                   <span className="text-lg font-bold text-[var(--ink)]">{course.title}</span>
-                  <span className="mt-1 text-sm text-[var(--muted)]">{course.summary}</span>
+                  <span className="mt-1 hidden text-sm text-[var(--muted)] sm:block">{course.summary}</span>
                 </span>
               </Link>
             </li>

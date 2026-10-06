@@ -37,13 +37,13 @@ const EXERCISE_TYPES = [
 // propre sous-page (composant TranslationExercise avec un source fixe).
 export default function ExercisesPage() {
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-8 flex flex-wrap items-end justify-between gap-4">
+        <header className="fade-in-up mb-3 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
           <div>
-            <p className="eyebrow mb-1">S&apos;entraîner</p>
+            <p className="eyebrow mb-1 max-md:hidden">S&apos;entraîner</p>
             <h1 className="text-[var(--ink)]">Exercices</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
               Choisis un exercice. Pour commencer en douceur, prends le mode QCM ; ensuite, écris
               tes réponses toi-même.
             </p>
@@ -58,7 +58,7 @@ export default function ExercisesPage() {
             <Link
               key={type.href}
               href={type.href}
-              className="token-card group fade-in-up mb-0! flex items-center gap-4"
+              className="token-card group fade-in-up mb-0! flex items-center gap-4 max-md:py-2.5!"
               style={{ animationDelay: `${index * 60}ms` }}
             >
               <span
@@ -70,7 +70,7 @@ export default function ExercisesPage() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-lg font-semibold text-[var(--ink)]">{type.title}</span>
-                <span className="mt-1 block text-sm leading-6 text-[var(--muted)]">{type.description}</span>
+                <span className="mt-1 block text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1">{type.description}</span>
               </span>
               <span
                 className="shrink-0 text-xl text-[var(--muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent-dark)]"

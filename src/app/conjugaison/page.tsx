@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
+import { PagedList } from "@/components/paged-list";
 import { Chevron, NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
 import { SpeakButton } from "@/components/speak-button";
 import { conjugationForms, filterConjugationForms } from "@/lib/conjugation/forms";
@@ -27,19 +28,19 @@ export default function ConjugationPage() {
   const mastery = useMastery("conjugation");
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-8 flex flex-wrap items-end justify-between gap-4">
+        <header className="fade-in-up mb-3 flex sm:mb-8 flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow mb-1">Référence</p>
+            <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Conjugaison par niveau JLPT</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
               Les formes verbales et adjectivales à connaître de N5 à N1, avec leur
               règle de formation et des exemples traduits. Choisis un niveau ou
               cherche un mot-clé (en japonais ou en français).
             </p>
           </div>
-          <Link href="/exercices/conjugaison" className="primary-button shrink-0">
+          <Link href="/exercices/conjugaison" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">
             S&apos;exercer →
           </Link>
         </header>
@@ -56,27 +57,32 @@ export default function ConjugationPage() {
             searchLabel="Rechercher une forme de conjugaison"
           />
 
-          <p className="mb-4 text-sm text-[var(--muted)]">
+          <p className="mb-4 text-sm text-[var(--muted)] max-md:hidden">
             {results.length} forme{results.length > 1 ? "s" : ""}
           </p>
 
           <MasteryLegend items={mastery} />
 
           {results.length > 0 ? (
-            <div className="grid gap-3">
-              {results.map((form) => (
+            <PagedList
+              items={results}
+              pageSize={4}
+              resetKey={`${level}|${query}`}
+              label="formes"
+              className="grid gap-2 sm:gap-3"
+              render={(form) => (
                 <details
                   key={form.id}
                   title={masteryLabel(mastery[form.name])}
-                  className={`token-card group mb-0! ${masteryClass(mastery[form.name])}`}
+                  className={`token-card group mb-0! max-md:py-3! ${masteryClass(mastery[form.name])}`}
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
                     <span className="min-w-0">
-                      <span className="eyebrow">
+                      <span className="eyebrow max-md:hidden">
                         {form.category}
                         <MasteryNote stat={mastery[form.name]} />
                       </span>
-                      <span className="mt-1 block text-lg font-semibold text-[var(--ink)]">{form.name}</span>
+                      <span className="mt-1 block text-base font-semibold text-[var(--ink)] max-md:mt-0 max-md:truncate sm:text-lg">{form.name}</span>
                     </span>
                     <span className="flex shrink-0 items-center gap-2">
                       <span className={jlptBadgeClass(form.level)}>{form.level}</span>
@@ -89,7 +95,7 @@ export default function ConjugationPage() {
                     <p className="mt-1 inline-block rounded-lg bg-[var(--tint)] px-3 py-1.5 text-sm text-[var(--ink)]">
                       {form.formation}
                     </p>
-                    <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{form.explanation}</p>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">{form.explanation}</p>
 
                     <Link
                       href={`/exercices/conjugaison?forme=${encodeURIComponent(form.id)}`}
@@ -120,8 +126,8 @@ export default function ConjugationPage() {
                     </ul>
                   </div>
                 </details>
-              ))}
-            </div>
+              )}
+            />
           ) : (
             <NoResults
               title="Aucune forme ne correspond."

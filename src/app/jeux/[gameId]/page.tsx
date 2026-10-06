@@ -35,7 +35,7 @@ export default async function GamePage({ params }: PageProps<"/jeux/[gameId]">) 
   const Game = COMPONENTS[game.id];
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto flex max-w-2xl flex-col gap-5">
         <header className="fade-in-up">
           <p className="text-sm">

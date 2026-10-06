@@ -47,7 +47,7 @@ export function JlptProgressPanel() {
   const visible = showAll ? levels : levels.slice(0, Math.max(2, lastStarted + 2));
 
   return (
-    <section className="panel fade-in-up mb-8" aria-labelledby="jlpt-progress-title">
+    <section className="panel fade-in-up mb-3 sm:mb-8" aria-labelledby="jlpt-progress-title">
       <h2 id="jlpt-progress-title" className="text-lg font-bold text-[var(--ink)]">
         Ma progression JLPT
       </h2>

@@ -47,7 +47,7 @@ export function MobileTabBar() {
   return (
     <>
       {/* Réserve la place de la barre, pour que le bas de page reste visible. */}
-      <div className="h-16 md:hidden" aria-hidden="true" />
+      <div className="h-[calc(3.5rem+1px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />
       <nav
         aria-label="Raccourcis"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-[var(--paper)] pb-[env(safe-area-inset-bottom)] md:hidden"

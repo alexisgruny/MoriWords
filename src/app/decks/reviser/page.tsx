@@ -153,14 +153,14 @@ export default function ReviewAllDuePage() {
   }
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <header className="mb-8">
           <Link href="/decks" className="eyebrow">
             ← Decks
           </Link>
           <h1 className="mt-1 text-[var(--ink)]">Réviser tout</h1>
-          <p className="mt-2 text-[var(--muted)]">
+          <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">
             Toutes les cartes dues, tous decks confondus, dans l&apos;ordre des plus en retard.
           </p>
         </header>

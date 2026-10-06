@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ScreenPager } from "@/components/paged-list";
+
 export const metadata: Metadata = { title: "Confidentialité · MoriWords" };
 
 // Politique de confidentialité (RGPD). À tenir à jour si une nouvelle donnée
@@ -53,35 +55,49 @@ const SECTIONS: Array<{ title: string; paragraphs: string[] }> = [
 
 export default function PrivacyPage() {
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-3xl">
-        <header className="fade-in-up mb-6">
+        <header className="fade-in-up mb-3 sm:mb-6">
           <h1 className="text-[var(--ink)]">Politique de confidentialité</h1>
           <p className="mt-2 text-sm text-[var(--muted)]">Dernière mise à jour : 28 septembre 2026.</p>
         </header>
-        <article className="panel flex flex-col gap-6">
-          {SECTIONS.map((section) => (
-            <section key={section.title}>
-              <h2 className="text-[var(--ink)]">{section.title}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="mt-2 text-[var(--ink)]">
-                  {paragraph}
-                </p>
-              ))}
-            </section>
-          ))}
-          <p className="text-sm text-[var(--muted)]">
-            Voir aussi les{" "}
-            <Link href="/mentions-legales" className="underline hover:text-[var(--ink)]">
-              mentions légales
-            </Link>{" "}
-            et la page{" "}
-            <Link href="/compte" className="underline hover:text-[var(--ink)]">
-              Mon compte
-            </Link>
-            .
-          </p>
+        <article className="panel">
+          <ScreenPager
+            label="Sections de la politique"
+            desktopClassName="flex flex-col gap-6"
+            screens={SECTIONS.flatMap((section) =>
+              // Trois paragraphes par écran au plus, pour tenir sur un téléphone.
+              Array.from({ length: Math.ceil(section.paragraphs.length / 3) }, (_, chunk) => ({
+                key: `${section.title}-${chunk}`,
+                title: section.title,
+                content: (
+                  <section>
+                    <h2 className={`text-[var(--ink)] ${chunk > 0 ? "md:hidden" : ""}`}>
+                      {section.title}
+                      {chunk > 0 ? " (suite)" : ""}
+                    </h2>
+                    {section.paragraphs.slice(chunk * 3, chunk * 3 + 3).map((paragraph) => (
+                      <p key={paragraph} className="mt-2 text-[var(--ink)] max-md:text-sm">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </section>
+                ),
+              })),
+            )}
+          />
         </article>
+        <p className="mt-4 text-sm text-[var(--muted)]">
+          Voir aussi les{" "}
+          <Link href="/mentions-legales" className="underline hover:text-[var(--ink)]">
+            mentions légales
+          </Link>{" "}
+          et la page{" "}
+          <Link href="/compte" className="underline hover:text-[var(--ink)]">
+            Mon compte
+          </Link>
+          .
+        </p>
       </div>
     </main>
   );

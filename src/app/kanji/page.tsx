@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
 import { NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
+import { PagedList, useIsPhone } from "@/components/paged-list";
 import { useToast } from "@/components/toast-provider";
 import { CharacterDialog } from "@/components/character-dialog";
 import { readingsToSpeak } from "@/lib/speech";
@@ -129,6 +130,7 @@ export default function KanjiPage() {
   const results = filterKanji(JLPT_KANJI, level, query);
   const mastery = useMastery("kanji");
   const visibleResults = results.slice(0, visibleCount);
+  const isPhone = useIsPhone();
 
   const deckControl =
     decks.length > 0 ? (
@@ -157,19 +159,19 @@ export default function KanjiPage() {
     );
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-8 flex flex-wrap items-end justify-between gap-4">
+        <header className="fade-in-up mb-3 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
           <div>
-            <p className="eyebrow mb-1">Référence</p>
+            <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Kanji par niveau JLPT</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--muted)]">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
               Les kanji à connaître de N5 à N1, avec leurs lectures on&apos;yomi et
               kun&apos;yomi et leur sens. Choisis un niveau ou cherche un kanji, une
               lecture ou un sens.
             </p>
           </div>
-          <Link href="/exercices/kanji" className="primary-button shrink-0">
+          <Link href="/exercices/kanji" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">
             S&apos;exercer →
           </Link>
         </header>
@@ -188,10 +190,34 @@ export default function KanjiPage() {
             extra={deckControl}
           />
 
-          <p className="mb-4 text-sm text-[var(--muted)]">{results.length} kanji</p>
+          <p className="mb-4 text-sm text-[var(--muted)] max-md:hidden">{results.length} kanji</p>
           <MasteryLegend items={mastery} />
 
-          {visibleResults.length > 0 ? (
+          {visibleResults.length > 0 && isPhone ? (
+            // Téléphone : des tuiles, 9 par page ; le détail s'ouvre au toucher.
+            <PagedList
+              items={results}
+              pageSize={9}
+              resetKey={`${level}|${query}`}
+              label="kanji"
+              className="grid grid-cols-3 gap-2"
+              render={(entry) => (
+                <button
+                  key={entry.kanji}
+                  type="button"
+                  onClick={() => setOpened(entry)}
+                  title={masteryLabel(mastery[entry.kanji])}
+                  className={`token-card mb-0! flex min-w-0 cursor-pointer flex-col items-center gap-0.5 px-1! py-2! ${masteryClass(mastery[entry.kanji])}`}
+                >
+                  <span className="text-3xl font-bold text-[var(--ink)]" lang="ja">
+                    {entry.kanji}
+                  </span>
+                  <span className="w-full truncate text-center text-xs text-[var(--muted)]">{entry.meaning}</span>
+                  {existingLemmas.has(entry.kanji) ? <span className="text-[0.65rem] font-semibold text-[var(--success-dark)]">✓ deck</span> : null}
+                </button>
+              )}
+            />
+          ) : visibleResults.length > 0 ? (
             <>
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {visibleResults.map((entry) => {
@@ -294,6 +320,20 @@ export default function KanjiPage() {
               <span className="block">
                 {opened.level} · {opened.strokeCount} trait{opened.strokeCount > 1 ? "s" : ""}
               </span>
+              {decks.length > 0 ? (
+                existingLemmas.has(opened.kanji) ? (
+                  <span className="mt-2 block text-xs font-semibold text-[var(--success-dark)]">✓ Dans ce deck</span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void handleAddToDeck(opened.kanji, opened.kunReadings[0] ?? opened.onReadings[0] ?? "", opened.meaning)}
+                    disabled={!selectedDeckId || addingKanji === opened.kanji}
+                    className="chip mt-2 px-3! py-1! text-xs!"
+                  >
+                    {addingKanji === opened.kanji ? "Ajout..." : "+ Ajouter au deck"}
+                  </button>
+                )
+              ) : null}
             </>
           ) : null
         }

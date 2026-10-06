@@ -150,7 +150,7 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
 
   if (notFound) {
     return (
-      <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+      <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <div className="empty-state">
             <p className="font-medium text-[var(--ink)]">Deck introuvable.</p>
@@ -172,9 +172,9 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
   ];
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <header className="mb-3 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
           <div>
             <Link href="/decks" className="eyebrow">
               ← Decks
@@ -211,22 +211,22 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
             ) : (
               <div className="mt-1 flex flex-wrap items-baseline gap-2">
                 {deck ? (
-                  <h1 className="fade-in-up text-[var(--ink)]">{deck.name}</h1>
+                  <h1 className="fade-in-up text-[var(--ink)] max-md:text-xl!">{deck.name}</h1>
                 ) : (
                   <div className="skeleton mt-1 h-10 w-56" aria-label="Chargement du deck" />
                 )}
               </div>
             )}
             {deck ? (
-              <p className="mt-2 text-sm text-[var(--muted)]">
+              <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden sm:mt-2">
                 {deck.cardCount} carte(s)
-                {deck.officialId ? " · deck officiel : son contenu suit les leçons et ne se modifie pas" : ""}
+                {deck.officialId ? <span className="max-md:hidden"> · deck officiel : son contenu suit les leçons et ne se modifie pas</span> : null}
               </p>
             ) : null}
           </div>
         </header>
 
-        <nav aria-label="Sections du deck" className="mb-8 flex flex-wrap gap-6 border-b border-[var(--line)]">
+        <nav aria-label="Sections du deck" className="mb-3 flex flex-wrap gap-6 border-b sm:mb-8 border-[var(--line)]">
           {tabs.map((tab) => {
             const isActive = pathname === tab.href;
 
@@ -250,7 +250,7 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
         {/* Gestion repliée en bas : sur téléphone, ces boutons (dont une
             suppression) passaient avant la carte à réviser. */}
         {deck ? (
-          <details className="mt-10 border-t border-[var(--line)] pt-4 text-sm">
+          <details className="mt-4 border-t sm:mt-10 border-[var(--line)] pt-4 text-sm">
             <summary className="cursor-pointer font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Gérer le deck</summary>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               {deck.officialId ? null : (

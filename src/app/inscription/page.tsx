@@ -17,7 +17,7 @@ export default async function SignUpPage({ searchParams }: PageProps<"/inscripti
   }
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-md">
         <header className="fade-in-up mb-6 text-center">
           <h1 className="text-[var(--ink)]">Créer un compte</h1>

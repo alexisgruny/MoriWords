@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 
 export default function GamesPage() {
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
-      <div className="mx-auto flex max-w-3xl flex-col gap-6">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:gap-6">
         <header className="fade-in-up">
-          <p className="eyebrow mb-1">Pour s&apos;amuser</p>
+          <p className="eyebrow mb-1 max-md:hidden">Pour s&apos;amuser</p>
           <h1 className="text-[var(--ink)]">Mini-jeux</h1>
-          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
             Des parties courtes pour réviser le vocabulaire et les particules du N5. Pas besoin de compte : tes records restent
             sur cet appareil. Memory et Contre la montre proposent aussi les mots N4 et, avec un compte, ceux de tes decks.
           </p>
@@ -25,7 +25,7 @@ export default function GamesPage() {
             <li key={game.id}>
               <Link
                 href={`/jeux/${game.id}`}
-                className="panel flex h-full items-start gap-3 transition hover:border-[var(--ink)]"
+                className="panel flex h-full items-start gap-3 transition hover:border-[var(--ink)] max-md:py-3!"
               >
                 <span className="text-3xl" aria-hidden="true">
                   {game.icon}
@@ -33,7 +33,7 @@ export default function GamesPage() {
                 <span className="flex flex-col">
                   <span className="text-lg font-bold text-[var(--ink)]">{game.title}</span>
                   <span className="text-xs font-semibold text-[var(--accent)]">{game.skill}</span>
-                  <span className="mt-1 text-sm text-[var(--muted)]">{game.summary}</span>
+                  <span className="mt-1 text-sm text-[var(--muted)] max-md:line-clamp-1">{game.summary}</span>
                 </span>
               </Link>
             </li>

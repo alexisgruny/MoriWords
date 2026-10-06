@@ -8,7 +8,7 @@ export default async function GrammarExercisePage({ searchParams }: PageProps<"/
   const point = grammarPoints.find((candidate) => candidate.id === pointId);
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-3xl">
         <header className="mb-8">
           <p className="text-sm">
@@ -25,7 +25,7 @@ export default async function GrammarExercisePage({ searchParams }: PageProps<"/
               <span className="text-[var(--muted)]">· {point.meaning}</span>
             </p>
           ) : null}
-          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
             Retrouve les points de grammaire par niveau sur la{" "}
             <Link href="/grammaire" className="link-button text-sm!">
               page Grammaire

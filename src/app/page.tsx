@@ -1099,7 +1099,7 @@ export default function Home() {
   );
 
   return (
-    <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">
+    <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
 
         <header className="mb-4 fade-in-up sm:mb-8">

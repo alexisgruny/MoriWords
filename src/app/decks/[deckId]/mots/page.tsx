@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { PagedList } from "@/components/paged-list";
 import { FilterChips, SearchField } from "@/components/reference-toolbar";
 import { useToast } from "@/components/toast-provider";
 import { readApiError } from "@/lib/api-error";
@@ -387,10 +388,10 @@ export default function DeckWordsPage() {
   return (
     <>
       <section className="panel">
-        <div className="mb-4 flex items-baseline justify-between gap-4">
-          <h2 className="text-[var(--ink)]">Mots du deck</h2>
+        <div className="mb-3 flex items-baseline justify-between gap-4 sm:mb-4">
+          <h2 className="text-[var(--ink)] max-md:hidden">Mots du deck</h2>
           <div className="flex items-center gap-3">
-            <span className="text-sm text-[var(--muted)]">{visibleCards.length} mot(s)</span>
+            <span className="text-sm text-[var(--muted)] max-md:hidden">{visibleCards.length} mot(s)</span>
             <button
               type="button"
               onClick={() => {
@@ -469,7 +470,7 @@ export default function DeckWordsPage() {
           />
         </div>
 
-        <div className="mb-5">
+        <div className="mb-3 sm:mb-5">
           <SearchField
             value={query}
             onChange={setQuery}
@@ -490,15 +491,20 @@ export default function DeckWordsPage() {
             <div className="skeleton h-36" />
           </div>
         ) : visibleCards.length > 0 ? (
-          <div className="grid gap-3 md:grid-cols-2">
-            {visibleCards.map((card) => {
+          <PagedList
+            items={visibleCards}
+            pageSize={3}
+            resetKey={`${filter}|${query}`}
+            label="mots"
+            className="grid gap-3 md:grid-cols-2"
+            render={(card) => {
               const status = getCardStatus(card);
               const isExpanded = expandedCardId === card.id;
               const contexts = card.occurrences.filter((occurrence) => occurrence.sourceText !== null);
 
               return (
-                <div key={card.id} className="token-card mb-0!">
-                  <div className="flex items-start justify-between gap-3">
+                <div key={card.id} className="token-card mb-0! max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:p-3!">
+                  <div className="flex items-start justify-between gap-3 max-md:shrink-0">
                     <div className="flex items-start gap-2">
                       {isSelectionMode ? (
                         <label className="-m-1.5 flex shrink-0 cursor-pointer items-center p-1.5">
@@ -512,7 +518,7 @@ export default function DeckWordsPage() {
                         </label>
                       ) : null}
                       <div>
-                        <span className="text-xl font-semibold text-[var(--ink)]" lang="ja">
+                        <span className="text-lg font-semibold text-[var(--ink)] sm:text-xl" lang="ja">
                           {card.lemma}
                         </span>
                         <span className="ml-2 text-sm text-[var(--accent-dark)]" lang="ja">
@@ -520,7 +526,7 @@ export default function DeckWordsPage() {
                         </span>
                       </div>
                     </div>
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="flex shrink-0 items-center gap-1.5 max-md:hidden">
                       {isLeechCard(card) ? (
                         <span className="whitespace-nowrap rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-dark)]">
                           En difficulté
@@ -542,7 +548,7 @@ export default function DeckWordsPage() {
                   </div>
 
                   {editingCardId === card.id ? (
-                    <div className="mt-3 flex flex-col gap-2">
+                    <div className="mt-3 flex flex-col gap-2 max-md:basis-full">
                       <div className="flex flex-wrap items-center gap-2">
                         <input
                           value={editingReading}
@@ -590,18 +596,28 @@ export default function DeckWordsPage() {
                       </div>
                     </div>
                   ) : (
-                    <p className="mt-3 text-base font-medium text-[var(--ink)]">
+                    <p className="mt-1 text-base font-medium text-[var(--ink)] max-md:mt-0 max-md:min-w-0 max-md:flex-1 max-md:truncate sm:mt-3">
                       {card.meaning ?? <span className="text-[var(--muted)]">Sens à compléter</span>}
                     </p>
                   )}
+                  {/* Téléphone : une ligne par mot, les actions s'ouvrent à la demande. */}
+                  <button
+                    type="button"
+                    onClick={() => setExpandedCardId(isExpanded ? null : card.id)}
+                    aria-expanded={isExpanded}
+                    aria-label={`Actions pour « ${card.lemma} »`}
+                    className="chip shrink-0 px-2.5! py-1! text-xs! md:hidden"
+                  >
+                    {isExpanded ? "▲" : "⋯"}
+                  </button>
 
-                  <p className="mt-3 text-xs text-[var(--muted)]">
+                  <p className="mt-3 text-xs text-[var(--muted)] max-md:hidden">
                     {describeNextReview(card)} · {card._count?.reviewLogs ?? 0} révision(s) ·{" "}
                     {card.occurrences.length} texte(s)
                   </p>
 
                   {isExpanded ? (
-                    <div className="fade-in-up mt-3 border-t border-[var(--line)] pt-3">
+                    <div className="fade-in-up mt-3 border-t border-[var(--line)] pt-3 max-md:basis-full">
                       <p className="eyebrow">Exemples</p>
                       {card.examples && card.examples.length > 0 ? (
                         <ul className="mt-2 flex flex-col gap-3">
@@ -652,7 +668,7 @@ export default function DeckWordsPage() {
                     </div>
                   ) : null}
 
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  <div className={`mt-2 flex-wrap items-center gap-1.5 max-md:basis-full sm:mt-3 ${isExpanded ? "flex" : "hidden md:flex"}`}>
                     {editingCardId !== card.id ? (
                       <button
                         type="button"
@@ -672,7 +688,8 @@ export default function DeckWordsPage() {
                       aria-expanded={isExpanded}
                       className={`chip px-3! py-1! text-xs! ${isExpanded ? "border-[var(--accent)]! bg-[var(--accent-soft)]!" : ""}`}
                     >
-                      {isExpanded ? "Masquer exemples et contextes" : "Exemples et contextes"}
+                      {isExpanded ? "Masquer" : "Exemples"}
+                      <span className="max-md:hidden"> et contextes</span>
                     </button>
                     <button
                       type="button"
@@ -684,8 +701,8 @@ export default function DeckWordsPage() {
                   </div>
                 </div>
               );
-            })}
-          </div>
+            }}
+          />
         ) : (
           <div className="empty-state min-h-48">
             <span className="empty-state-icon" aria-hidden="true">

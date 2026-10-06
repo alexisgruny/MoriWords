@@ -2,9 +2,11 @@ import Link from "next/link";
 
 // Pied de page affiché en bas de toutes les pages, en miroir de la barre
 // de navigation (voir src/components/nav.tsx).
-export default function Footer() {
+// inMenu : version affichée au bas du menu sur téléphone, où le pied de page
+// est masqué (chaque page doit tenir sur un écran).
+export default function Footer({ inMenu = false }: { inMenu?: boolean }) {
   return (
-    <footer className="mt-16 border-t border-[var(--line)] px-5 sm:px-8 lg:px-12">
+    <footer className={inMenu ? "border-t border-[var(--line)]" : "mt-16 hidden border-t border-[var(--line)] px-5 sm:px-8 md:block lg:px-12"}>
       <div className="mx-auto flex max-w-6xl flex-col gap-2 py-6 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p>MoriWords · Analyse et mémorisation du japonais, mot par mot.</p>

@@ -2,40 +2,72 @@
 
 import { type ReactNode, useRef, useState } from "react";
 
-export type LessonModule = { id: string; title: string; content: ReactNode };
+import { useIsPhone } from "@/components/paged-list";
 
-// Une leçon module par module (une partie = un écran de téléphone), avec un
-// bouton vers le module suivant jusqu'aux exercices. Tous les modules restent
-// dans la page (masqués) : l'exercice garde son état si l'on revient en arrière.
-export function LessonPager({ modules }: { modules: LessonModule[] }) {
-  const [current, setCurrent] = useState(0);
+// Un module = une partie de la leçon, découpée en écrans (règle, exemples,
+// piège, exercice…). Sur téléphone, un écran à la fois pour que tout tienne
+// sans défiler ; sur ordinateur, tous les écrans du module ensemble.
+export type LessonModule = { id: string; title: string; screens: ReactNode[] };
+
+export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro?: ReactNode }) {
+  const isPhone = useIsPhone();
+  const [position, setPosition] = useState({ module: 0, screen: 0 });
   const topRef = useRef<HTMLDivElement>(null);
-  const isLast = current === modules.length - 1;
 
-  function go(index: number) {
-    setCurrent(index);
-    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const current = modules[position.module];
+  const screenCount = isPhone ? current.screens.length : 1;
+  const screen = Math.min(position.screen, screenCount - 1);
+  const isLastModule = position.module === modules.length - 1;
+  const isLastScreen = screen === screenCount - 1;
+  const isFirst = position.module === 0 && screen === 0;
+
+  function go(next: { module: number; screen: number }) {
+    setPosition(next);
+    topRef.current?.scrollIntoView({ block: "start" });
   }
 
+  function forward() {
+    if (!isLastScreen) go({ module: position.module, screen: screen + 1 });
+    else if (!isLastModule) go({ module: position.module + 1, screen: 0 });
+  }
+
+  function back() {
+    if (screen > 0) go({ module: position.module, screen: screen - 1 });
+    else if (position.module > 0) {
+      const previous = modules[position.module - 1];
+      go({ module: position.module - 1, screen: isPhone ? previous.screens.length - 1 : 0 });
+    }
+  }
+
+  const forwardLabel = !isLastScreen ? "Suite →" : position.module + 1 === modules.length - 1 ? "Passer aux exercices →" : "Module suivant →";
+
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-3 sm:gap-5">
+      {/* Sur téléphone, l'en-tête de la leçon n'occupe que le premier écran. */}
+      {intro && (!isPhone || isFirst) ? intro : null}
+
       <nav ref={topRef} className="scroll-mt-4" aria-label="Modules de la leçon">
         <p className="text-sm text-[var(--muted)]">
-          Module {current + 1} / {modules.length} · <strong className="text-[var(--ink)]">{modules[current].title}</strong>
+          Module {position.module + 1} / {modules.length} · <strong className="text-[var(--ink)]">{current.title}</strong>
+          {screenCount > 1 ? (
+            <span className="ml-1 text-xs">
+              ({screen + 1}/{screenCount})
+            </span>
+          ) : null}
         </p>
-        <ol className="mt-2 flex gap-1.5">
+        <ol className="mt-1 flex gap-1.5">
           {modules.map((module, index) => (
             <li key={module.id} className="flex-1">
               <button
                 type="button"
-                onClick={() => go(index)}
+                onClick={() => go({ module: index, screen: 0 })}
                 aria-label={`Module ${index + 1} : ${module.title}`}
-                aria-current={index === current ? "step" : undefined}
+                aria-current={index === position.module ? "step" : undefined}
                 className="block w-full cursor-pointer py-2"
               >
                 <span
                   className={`block h-2 rounded-full transition ${
-                    index === current ? "bg-[var(--accent)]" : index < current ? "bg-[var(--success)]" : "bg-[var(--tint)]"
+                    index === position.module ? "bg-[var(--accent)]" : index < position.module ? "bg-[var(--success)]" : "bg-[var(--tint)]"
                   }`}
                 />
               </button>
@@ -44,21 +76,30 @@ export function LessonPager({ modules }: { modules: LessonModule[] }) {
         </ol>
       </nav>
 
-      {modules.map((module, index) => (
-        <div key={module.id} hidden={index !== current} className={index === current ? "flex flex-col gap-5" : "hidden"}>
-          {module.content}
+      {/* Tous les modules restent dans la page (masqués) : l'exercice garde son
+          état si l'on revient en arrière. */}
+      {modules.map((module, moduleIndex) => (
+        <div key={module.id} hidden={moduleIndex !== position.module} className={moduleIndex === position.module ? "flex flex-col gap-3 sm:gap-5" : "hidden"}>
+          {module.screens.map((content, screenIndex) => {
+            const visible = moduleIndex === position.module && (!isPhone || screenIndex === screen);
+            return (
+              <div key={screenIndex} hidden={!visible} className={visible ? "flex flex-col gap-3 sm:gap-5" : "hidden"}>
+                {content}
+              </div>
+            );
+          })}
         </div>
       ))}
 
       <div className="flex flex-wrap items-center gap-3">
-        {current > 0 ? (
-          <button type="button" onClick={() => go(current - 1)} className="secondary-button">
+        {!isFirst ? (
+          <button type="button" onClick={back} className="secondary-button">
             ← Précédent
           </button>
         ) : null}
-        {isLast ? null : (
-          <button type="button" onClick={() => go(current + 1)} className="primary-button ml-auto">
-            {current + 1 === modules.length - 1 ? "Passer aux exercices →" : "Module suivant →"}
+        {isLastModule && isLastScreen ? null : (
+          <button type="button" onClick={forward} className="primary-button ml-auto">
+            {forwardLabel}
           </button>
         )}
       </div>

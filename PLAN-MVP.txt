@@ -607,3 +607,12 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       pour les mots en kana ; bouton du deck de cours en pleine largeur.
       Audit 375 px des 22 pages principales : plus aucun defilement
       horizontal.
+112   Mobile sans defilement [TERMINE] : chaque page tient sur un ecran de
+      telephone (375 x 740). Longues listes paginees (Precedent / Suivant :
+      kanji, kana, grammaire, conjugaison, mots d'un deck, decks officiels),
+      pages longues decoupees en ecrans (accueil visiteur, Decks, Mon
+      compte, statistiques, confidentialite, point de grammaire), lecons
+      decoupees en ecrans courts par module, pastilles de filtre sur une
+      ligne defilante, mots d'un deck sur une ligne avec actions a la
+      demande. Ordinateur inchange. Audit : 90 ecrans de pages et 58
+      ecrans de lecons sans depassement.
