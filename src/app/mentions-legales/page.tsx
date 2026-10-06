@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { FeedbackButton } from "@/components/feedback-button";
+
 export const metadata: Metadata = { title: "Mentions légales · MoriWords" };
 
 // Mentions légales (LCEN). Quand le site deviendra payant, ajouter le statut
@@ -17,17 +19,9 @@ export default function LegalNoticePage() {
             <h2>Éditeur</h2>
             <p className="mt-2">MoriWords est un projet personnel édité par Alexis Gruny.</p>
             <p className="mt-2">
-              Contact : via le{" "}
-              <a
-                href="https://github.com/alexisgruny/MoriWords/issues"
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-[var(--accent)]"
-              >
-                dépôt GitHub du projet
-              </a>
-              .
+              Contact : par le formulaire ci-dessous, en laissant ton adresse email pour recevoir une réponse.
             </p>
+            <FeedbackButton className="secondary-button mt-3 text-sm!" />
           </section>
           <section>
             <h2>Hébergement</h2>

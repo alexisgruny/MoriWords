@@ -71,14 +71,6 @@ export default function Footer({ inMenu = false }: { inMenu?: boolean }) {
         </div>
         <div className="flex flex-col gap-1 sm:items-end">
           <FeedbackButton className="link-button self-start text-sm! sm:self-end" />
-          <a
-            href="https://github.com/alexisgruny/MoriWords"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[var(--muted)] transition hover:text-[var(--ink)]"
-          >
-            Code source sur GitHub
-          </a>
           <div className="flex gap-3 text-xs">
             <Link href="/confidentialite" className="transition hover:text-[var(--ink)]">
               Confidentialité

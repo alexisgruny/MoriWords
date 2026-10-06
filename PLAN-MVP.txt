@@ -685,3 +685,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         /api/tokenize limite par compte. Toutes les routes API verifiees
         (session + anti-CSRF, admin, secret du cron, limites). Restent : 4
         failles de la CLI Prisma (mysql2, deepmerge-ts), hors site en ligne.
+120   Depot GitHub passe en prive : lien « Code source sur GitHub » retire du
+      pied de page ; contact des mentions legales = formulaire « Donner mon
+      avis » (au lieu des issues GitHub, devenues inaccessibles).
