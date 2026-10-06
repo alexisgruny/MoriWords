@@ -69,7 +69,7 @@ export default function ConjugationPage() {
               pageSize={4}
               resetKey={`${level}|${query}`}
               label="formes"
-              className="grid gap-2 sm:gap-3"
+              className="grid grid-cols-1 gap-2 sm:gap-3"
               render={(form) => (
                 <details
                   key={form.id}

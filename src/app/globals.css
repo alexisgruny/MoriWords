@@ -715,6 +715,51 @@ details[open] > summary ~ * {
   }
 }
 
+/* Barre Précédent / Suivant des écrans et des listes paginées (PagerBar) :
+   boutons de largeur fixe, pour qu'ils ne bougent pas d'un écran à l'autre. */
+.pager-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pager-button {
+  flex-shrink: 0;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Téléphone : barre fixée juste au-dessus de la barre d'onglets, la page
+   lui réserve sa place ; les toasts passent au-dessus d'elle. */
+@media (max-width: 767px) {
+  .pager-bar-fixed {
+    position: fixed;
+    right: 0;
+    bottom: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+    left: 0;
+    z-index: 25;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    padding: 0.375rem 1rem;
+  }
+
+  .pager-button {
+    width: 7.5rem;
+    padding: 0.55rem 0.5rem;
+  }
+
+  body:has(.pager-bar-fixed) main {
+    padding-bottom: 3.5rem;
+  }
+
+  body:has(.pager-bar-fixed) .toast-stack {
+    bottom: calc(8.25rem + env(safe-area-inset-bottom));
+  }
+}
+
 .toast {
   border-left: 4px solid var(--accent);
   border-radius: 10px;

@@ -496,7 +496,7 @@ export default function DeckWordsPage() {
             pageSize={3}
             resetKey={`${filter}|${query}`}
             label="mots"
-            className="grid gap-3 md:grid-cols-2"
+            className="grid grid-cols-1 gap-3 md:grid-cols-2"
             render={(card) => {
               const status = getCardStatus(card);
               const isExpanded = expandedCardId === card.id;

@@ -252,7 +252,7 @@ export default function DecksPage() {
                       items={decks}
                       pageSize={3}
                       label="decks"
-                      className="grid gap-3 sm:grid-cols-2"
+                      className="grid grid-cols-1 gap-3 sm:grid-cols-2"
                       render={(deck, index) => {
                         const dueCount = deck.cards.filter((card) => isCardDue(card.dueAt)).length;
                         const upToDate = deck.cards.length - dueCount;

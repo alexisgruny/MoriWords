@@ -69,7 +69,7 @@ export default function GrammarPage() {
               pageSize={3}
               resetKey={`${level}|${query}`}
               label="points de grammaire"
-              className="grid gap-2 sm:gap-3"
+              className="grid grid-cols-1 gap-2 sm:gap-3"
               render={(point) => (
                 <Link
                   key={point.id}

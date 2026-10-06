@@ -616,3 +616,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       ligne defilante, mots d'un deck sur une ligne avec actions a la
       demande. Ordinateur inchange. Audit : 90 ecrans de pages et 58
       ecrans de lecons sans depassement.
+113   Mobile, ecrans stables [TERMINE] : une seule barre Precedent / Suivant
+      (PagerBar), fixee juste au-dessus de la barre d'onglets, boutons de
+      largeur fixe et toujours presents (grises au debut et a la fin) : ils
+      ne bougent plus d'un ecran a l'autre (ecrans, listes paginees, lecons).
+      Le contenu de chaque ecran est centre dans l'espace restant (zone
+      etiree par useFillScreen). Une liste paginee dans un ecran confie ses
+      pages a la barre de l'ecran (« Suivant » tourne d'abord la liste).
+      Barre rendue dans <body> (un parent anime la decalait). Debordement
+      horizontal de /conjugaison corrige (grilles en grid-cols-1). Audit
+      375 x 740 : boutons a la meme position sur tous les ecrans testes.

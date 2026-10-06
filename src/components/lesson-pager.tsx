@@ -2,7 +2,7 @@
 
 import { type ReactNode, useRef, useState } from "react";
 
-import { useIsPhone } from "@/components/paged-list";
+import { PagerBar, useFillScreen, useIsPhone } from "@/components/paged-list";
 
 // Un module = une partie de la leçon, découpée en écrans (règle, exemples,
 // piège, exercice…). Sur téléphone, un écran à la fois pour que tout tienne
@@ -12,7 +12,8 @@ export type LessonModule = { id: string; title: string; screens: ReactNode[] };
 export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro?: ReactNode }) {
   const isPhone = useIsPhone();
   const [position, setPosition] = useState({ module: 0, screen: 0 });
-  const topRef = useRef<HTMLDivElement>(null);
+  const topRef = useRef<HTMLElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   const current = modules[position.module];
   const screenCount = isPhone ? current.screens.length : 1;
@@ -20,10 +21,12 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
   const isLastModule = position.module === modules.length - 1;
   const isLastScreen = screen === screenCount - 1;
   const isFirst = position.module === 0 && screen === 0;
+  useFillScreen(fillRef, isPhone, `${position.module}|${screen}`);
 
   function go(next: { module: number; screen: number }) {
     setPosition(next);
-    topRef.current?.scrollIntoView({ block: "start" });
+    if (isPhone) window.scrollTo({ top: 0 });
+    else topRef.current?.scrollIntoView({ block: "start" });
   }
 
   function forward() {
@@ -39,7 +42,9 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
     }
   }
 
-  const forwardLabel = !isLastScreen ? "Suite →" : position.module + 1 === modules.length - 1 ? "Passer aux exercices →" : "Module suivant →";
+  // Le libellé du bouton ne change pas (sa place non plus) : la suite est
+  // annoncée au milieu de la barre.
+  const upcoming = !isLastScreen ? "" : isLastModule ? "fin de la leçon" : position.module + 1 === modules.length - 1 ? "exercices" : modules[position.module + 1].title;
 
   return (
     <div className="flex flex-col gap-3 sm:gap-5">
@@ -77,32 +82,33 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
       </nav>
 
       {/* Tous les modules restent dans la page (masqués) : l'exercice garde son
-          état si l'on revient en arrière. */}
-      {modules.map((module, moduleIndex) => (
-        <div key={module.id} hidden={moduleIndex !== position.module} className={moduleIndex === position.module ? "flex flex-col gap-3 sm:gap-5" : "hidden"}>
-          {module.screens.map((content, screenIndex) => {
-            const visible = moduleIndex === position.module && (!isPhone || screenIndex === screen);
-            return (
-              <div key={screenIndex} hidden={!visible} className={visible ? "flex flex-col gap-3 sm:gap-5" : "hidden"}>
-                {content}
-              </div>
-            );
-          })}
-        </div>
-      ))}
-
-      <div className="flex flex-wrap items-center gap-3">
-        {!isFirst ? (
-          <button type="button" onClick={back} className="secondary-button">
-            ← Précédent
-          </button>
-        ) : null}
-        {isLastModule && isLastScreen ? null : (
-          <button type="button" onClick={forward} className="primary-button ml-auto">
-            {forwardLabel}
-          </button>
-        )}
+          état si l'on revient en arrière. Sur téléphone, cette zone va jusqu'à
+          la barre du bas et l'écran courant y est centré. */}
+      <div ref={fillRef} className="flex flex-col">
+        {modules.map((module, moduleIndex) => (
+          <div key={module.id} hidden={moduleIndex !== position.module} className={moduleIndex === position.module ? "my-auto flex min-w-0 flex-col gap-3 sm:gap-5" : "hidden"}>
+            {module.screens.map((content, screenIndex) => {
+              const visible = moduleIndex === position.module && (!isPhone || screenIndex === screen);
+              return (
+                <div key={screenIndex} hidden={!visible} className={visible ? "flex flex-col gap-3 sm:gap-5" : "hidden"}>
+                  {content}
+                </div>
+              );
+            })}
+          </div>
+        ))}
       </div>
+
+      <PagerBar
+        label="Écrans de la leçon"
+        status={upcoming ? `ensuite : ${upcoming}` : `${screen + 1}/${screenCount}`}
+        canPrevious={!isFirst}
+        canNext={!(isLastModule && isLastScreen)}
+        onPrevious={back}
+        onNext={forward}
+        nextLabel={isPhone ? "Suivant →" : isLastModule ? "Suivant →" : position.module + 1 === modules.length - 1 ? "Passer aux exercices →" : "Module suivant →"}
+        fixed={isPhone}
+      />
     </div>
   );
 }

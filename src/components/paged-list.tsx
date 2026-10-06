@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { createContext, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 // Sur téléphone, une page doit tenir sur un écran : les longues listes sont
 // découpées en pages (Précédent / Suivant). Sur ordinateur, tout s'affiche.
@@ -15,6 +16,104 @@ export function useIsPhone(): boolean {
     return () => query.removeEventListener("change", update);
   }, []);
   return isPhone;
+}
+
+// Une liste paginée dans un écran de ScreenPager n'a pas sa propre barre : elle
+// confie ses pages à la barre de l'écran (une seule barre, toujours au même
+// endroit ; « Suivant » tourne d'abord les pages de la liste).
+type InnerPages = { current: number; count: number; label: string; go: (page: number) => void };
+const NestedPagerContext = createContext<((pages: InnerPages | null) => void) | null>(null);
+
+// Hauteur occupée sous l'élément jusqu'en bas de la page : la suite de <main>
+// (frères, marges, padding qui réserve la barre fixe) puis ce qui suit <main>
+// dans le flux (espace réservé à la barre d'onglets). <main> est étiré
+// (flex-1), on mesure donc le bas réel de son contenu.
+function spaceBelow(element: HTMLElement): number {
+  const main = element.closest("main");
+  if (!main) return 0;
+  const bottom = element.getBoundingClientRect().bottom;
+  let contentEnd = bottom;
+  for (const child of Array.from(main.children)) {
+    if (!(child instanceof HTMLElement)) continue;
+    const style = getComputedStyle(child);
+    if (style.position === "fixed" || style.position === "absolute" || style.display === "none") continue;
+    contentEnd = Math.max(contentEnd, child.getBoundingClientRect().bottom + parseFloat(style.marginBottom));
+  }
+  let below = contentEnd - bottom + parseFloat(getComputedStyle(main).paddingBottom);
+  for (let sibling = main.nextElementSibling; sibling; sibling = sibling.nextElementSibling) {
+    if (!(sibling instanceof HTMLElement)) continue;
+    const style = getComputedStyle(sibling);
+    if (style.position === "fixed" || style.position === "absolute" || style.display === "none") continue;
+    below += sibling.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+  }
+  return below;
+}
+
+// Sur téléphone, étire la zone des écrans jusqu'à la barre Précédent / Suivant :
+// le contenu (marge auto) y est centré, quelle que soit sa hauteur.
+export function useFillScreen(ref: RefObject<HTMLElement | null>, enabled: boolean, key: unknown) {
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    if (!enabled) {
+      element.style.minHeight = "";
+      return;
+    }
+    const update = () => {
+      element.style.minHeight = "";
+      const top = element.getBoundingClientRect().top + window.scrollY;
+      const target = window.innerHeight - top - spaceBelow(element);
+      if (target > element.offsetHeight) element.style.minHeight = `${Math.floor(target)}px`;
+    };
+    update();
+    // La page bouge sans redimensionnement (barre d'onglets chargée, en-tête qui change).
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+      element.style.minHeight = "";
+    };
+  }, [ref, enabled, key]);
+}
+
+// La barre Précédent / Suivant, la même partout. Sur téléphone (fixed), elle
+// est fixée juste au-dessus de la barre d'onglets : les boutons ne bougent
+// jamais, et restent en place (grisés) au premier et au dernier écran.
+export function PagerBar({
+  label,
+  status,
+  canPrevious,
+  canNext,
+  onPrevious,
+  onNext,
+  nextLabel = "Suivant →",
+  fixed,
+}: {
+  label: string;
+  status: ReactNode;
+  canPrevious: boolean;
+  canNext: boolean;
+  onPrevious: () => void;
+  onNext: () => void;
+  nextLabel?: string;
+  fixed: boolean;
+}) {
+  const bar = (
+    <nav className={fixed ? "pager-bar pager-bar-fixed" : "pager-bar"} aria-label={label}>
+      <button type="button" onClick={onPrevious} disabled={!canPrevious} className="secondary-button pager-button">
+        ← Précédent
+      </button>
+      <span className="min-w-0 flex-1 truncate text-center text-xs text-[var(--muted)]">{status}</span>
+      <button type="button" onClick={onNext} disabled={!canNext} className="primary-button pager-button">
+        {nextLabel}
+      </button>
+    </nav>
+  );
+  // Rendue dans <body> : un parent animé (transform de fade-in-up) ferait
+  // sinon bouger la barre et la passerait sous le contenu.
+  return fixed ? createPortal(bar, document.body) : bar;
 }
 
 export function PagedList<T>({
@@ -33,6 +132,7 @@ export function PagedList<T>({
   label?: string;
 }) {
   const isPhone = useIsPhone();
+  const registerInner = useContext(NestedPagerContext);
   const [page, setPage] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
   const [lastKey, setLastKey] = useState(resetKey);
@@ -47,32 +147,36 @@ export function PagedList<T>({
   const pageCount = Math.max(1, Math.ceil(items.length / size));
   const current = Math.min(page, pageCount - 1);
   const visible = items.slice(current * size, current * size + size);
+  const paged = isPhone && pageCount > 1;
+  const fixed = paged && !registerInner;
+  useFillScreen(topRef, fixed, `${current}|${items.length}`);
 
   function go(next: number) {
     setPage(next);
     topRef.current?.scrollIntoView({ block: "nearest" });
   }
 
+  useEffect(() => {
+    if (!registerInner) return;
+    registerInner(paged ? { current, count: pageCount, label, go: setPage } : null);
+    return () => registerInner(null);
+  }, [registerInner, paged, current, pageCount, label]);
+
   return (
     <div ref={topRef} className="flex flex-col gap-3">
-      <div className={className}>{visible.map((item, index) => render(item, current * size + index))}</div>
-      {pageCount > 1 ? (
-        <nav className="flex items-center justify-between gap-2" aria-label={`Pages des ${label}`}>
-          <button type="button" onClick={() => go(current - 1)} disabled={current === 0} className="secondary-button shrink-0 whitespace-nowrap px-3! py-2!">
-            ← Précédent
-          </button>
-          <span className="text-sm text-[var(--muted)]">
-            {current + 1} / {pageCount}
-          </span>
-          <button
-            type="button"
-            onClick={() => go(current + 1)}
-            disabled={current >= pageCount - 1}
-            className="secondary-button shrink-0 whitespace-nowrap px-3! py-2!"
-          >
-            Suivant →
-          </button>
-        </nav>
+      <div className={fixed ? "my-auto min-w-0" : "min-w-0"}>
+        <div className={className}>{visible.map((item, index) => render(item, current * size + index))}</div>
+      </div>
+      {fixed ? (
+        <PagerBar
+          label={`Pages des ${label}`}
+          status={`${current + 1} / ${pageCount}`}
+          canPrevious={current > 0}
+          canNext={current < pageCount - 1}
+          onPrevious={() => go(current - 1)}
+          onNext={() => go(current + 1)}
+          fixed
+        />
       ) : null}
     </div>
   );
@@ -93,8 +197,11 @@ export function ScreenPager({
 }) {
   const isPhone = useIsPhone();
   const [index, setIndex] = useState(0);
-  const topRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
   const current = Math.min(index, screens.length - 1);
+  const paged = isPhone && screens.length > 1;
+  const [inner, setInner] = useState<InnerPages | null>(null);
+  useFillScreen(fillRef, paged, `${current}|${inner?.current ?? 0}`);
 
   if (!isPhone) {
     return (
@@ -112,30 +219,31 @@ export function ScreenPager({
 
   function go(next: number) {
     setIndex(next);
-    topRef.current?.scrollIntoView({ block: "start" });
+    window.scrollTo({ top: 0 });
   }
 
+  const nextTitle = current + 1 < screens.length ? screens[current + 1].title : "";
+  const innerNext = inner !== null && inner.current < inner.count - 1;
+  const innerPrevious = inner !== null && inner.current > 0;
+  const status = inner
+    ? `${current + 1}/${screens.length} · ${inner.label} ${inner.current + 1}/${inner.count}`
+    : `${current + 1}/${screens.length}${nextTitle ? ` · ensuite : ${nextTitle}` : ""}`;
+
   return (
-    <div ref={topRef} className="flex scroll-mt-4 flex-col gap-3">
-      {screens[current].content}
-      {screens.length > 1 ? (
-        <nav className="flex items-center justify-between gap-2" aria-label={label}>
-          <button type="button" onClick={() => go(current - 1)} disabled={current === 0} className="secondary-button shrink-0 whitespace-nowrap px-3! py-2!">
-            ← Précédent
-          </button>
-          <span className="min-w-0 truncate text-center text-xs text-[var(--muted)]">
-            {current + 1}/{screens.length}
-            {current + 1 < screens.length ? ` · ensuite : ${screens[current + 1].title}` : ""}
-          </span>
-          <button
-            type="button"
-            onClick={() => go(current + 1)}
-            disabled={current >= screens.length - 1}
-            className="primary-button shrink-0 whitespace-nowrap px-3! py-2!"
-          >
-            Suivant →
-          </button>
-        </nav>
+    <div ref={fillRef} className="flex flex-col">
+      <div className="my-auto flex min-w-0 flex-col gap-3">
+        <NestedPagerContext.Provider value={paged ? setInner : null}>{screens[current].content}</NestedPagerContext.Provider>
+      </div>
+      {paged ? (
+        <PagerBar
+          label={label}
+          status={status}
+          canPrevious={current > 0 || innerPrevious}
+          canNext={current < screens.length - 1 || innerNext}
+          onPrevious={() => (innerPrevious ? inner.go(inner.current - 1) : go(current - 1))}
+          onNext={() => (innerNext ? inner.go(inner.current + 1) : go(current + 1))}
+          fixed
+        />
       ) : null}
     </div>
   );
