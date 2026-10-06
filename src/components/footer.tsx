@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { FeedbackButton } from "@/components/feedback-button";
+
 // Pied de page affiché en bas de toutes les pages, en miroir de la barre
 // de navigation (voir src/components/nav.tsx).
 // inMenu : version affichée au bas du menu sur téléphone, où le pied de page
@@ -68,6 +70,7 @@ export default function Footer({ inMenu = false }: { inMenu?: boolean }) {
           </details>
         </div>
         <div className="flex flex-col gap-1 sm:items-end">
+          <FeedbackButton className="link-button self-start text-sm! sm:self-end" />
           <a
             href="https://github.com/alexisgruny/MoriWords"
             target="_blank"

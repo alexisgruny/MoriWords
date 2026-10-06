@@ -43,6 +43,9 @@ export function LessonExercise({
   // Leçons avec exercice écrit : QCM d'abord, puis l'écrit (étape 2).
   const [step, setStep] = useState<"main" | "writing">("main");
   const [writingCount, setWritingCount] = useState(0);
+  // Bilan sur téléphone : le texte et les questions ne tiennent pas ensemble,
+  // un onglet chacun (sur ordinateur, les deux restent affichés).
+  const [readingView, setReadingView] = useState<"text" | "questions">("text");
   const writingCountRef = useRef(0);
   const exercise = lesson.exercise;
   const isLoggedIn = Boolean(session);
@@ -125,10 +128,12 @@ export function LessonExercise({
 
   // Kana, QCM de leçon et lecture se corrigent dans le navigateur : sans compte.
   const needsAccount = exercise.kind !== "kana" && exercise.kind !== "reading" && exercise.kind !== "lesson-qcm";
+  // Bilan sur téléphone : le score est déjà dans l'onglet « Questions ».
+  const compactHeader = exercise.kind === "reading" && exercise.questions !== undefined && !isCompleted ? "max-md:hidden" : "";
 
   return (
     <section className="flex flex-col gap-3 sm:gap-4" aria-labelledby="lesson-exercise-title">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <div className={`flex flex-wrap items-baseline justify-between gap-2 ${compactHeader}`}>
         <h2 id="lesson-exercise-title" className="text-[var(--ink)]">
           À toi de jouer
         </h2>
@@ -145,7 +150,7 @@ export function LessonExercise({
         ) : null}
       </div>
       {stepGoal > 0 ? (
-        <div className="h-2 overflow-hidden rounded-full bg-[var(--tint)]" aria-hidden="true">
+        <div className={`h-2 overflow-hidden rounded-full bg-[var(--tint)] ${compactHeader}`} aria-hidden="true">
           <div className="h-full rounded-full bg-[var(--success)] transition-all" style={{ width: `${Math.min(100, (stepCount / stepGoal) * 100)}%` }} />
         </div>
       ) : null}
@@ -216,29 +221,56 @@ export function LessonExercise({
         <TranslationExercise source="kanji" focusIn={exercise.kanji} defaultFormat="choice" onAnswered={handleAnswered} />
       ) : (
         <div className="panel">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <p className="eyebrow">Touche un mot pour son sens</p>
-            <SpeakButton text={exercise.text} label="Écouter le texte" size="sm" />
-          </div>
-          <p className="text-xl text-[var(--ink)]">
-            {isLoggedIn ? <JapaneseText text={exercise.text} interactive /> : <span lang="ja">{exercise.text}</span>}
-          </p>
-          {/* Avec des questions de compréhension, la traduction attend la
-              fin : sinon elle donnerait les réponses. */}
-          {!exercise.questions || isCompleted ? (
-            <details className="mt-4 text-sm">
-              <summary className="cursor-pointer font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Voir la traduction</summary>
-              <p className="mt-2 text-[var(--ink)]">{exercise.translation}</p>
-            </details>
+          {exercise.questions ? (
+            <div className="mb-3 grid grid-cols-2 gap-1.5 md:hidden" role="group" aria-label="Partie du bilan">
+              {(["text", "questions"] as const).map((view) => (
+                <button
+                  key={view}
+                  type="button"
+                  onClick={() => setReadingView(view)}
+                  aria-pressed={readingView === view}
+                  className={`chip justify-center ${readingView === view ? "border-[var(--accent)]! bg-[var(--accent)]! text-white!" : ""}`}
+                >
+                  {view === "text" ? "📖 Texte" : `❓ Questions ${Math.min(correctCount, lesson.goal)}/${lesson.goal}`}
+                </button>
+              ))}
+            </div>
           ) : null}
-          {exercise.questions || isCompleted ? null : (
-            <button type="button" onClick={complete} className="primary-button mt-4">
-              J&apos;ai lu et compris le texte ✓
-            </button>
-          )}
+          <div className={exercise.questions && readingView === "questions" ? "max-md:hidden" : undefined}>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="eyebrow">Touche un mot pour son sens</p>
+              <SpeakButton text={exercise.text} label="Écouter le texte" size="sm" />
+            </div>
+            {/* Téléphone : un long texte défile dans son cadre. */}
+            <p
+              tabIndex={0}
+              aria-label="Texte à lire"
+              className="text-xl text-[var(--ink)] max-md:max-h-[42dvh] max-md:overflow-y-auto max-md:overscroll-contain max-md:rounded-xl max-md:border max-md:border-[var(--line)] max-md:px-3 max-md:py-2 max-md:text-lg"
+            >
+              {isLoggedIn ? <JapaneseText text={exercise.text} interactive /> : <span lang="ja">{exercise.text}</span>}
+            </p>
+            {/* Avec des questions de compréhension, la traduction attend la
+                fin : sinon elle donnerait les réponses. */}
+            {!exercise.questions || isCompleted ? (
+              <details className="mt-4 text-sm">
+                <summary className="cursor-pointer font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Voir la traduction</summary>
+                <p className="mt-2 text-[var(--ink)]">{exercise.translation}</p>
+              </details>
+            ) : null}
+            {exercise.questions || isCompleted ? null : (
+              <button type="button" onClick={complete} className="primary-button mt-4">
+                J&apos;ai lu et compris le texte ✓
+              </button>
+            )}
+            {exercise.questions && !isCompleted ? (
+              <button type="button" onClick={() => setReadingView("questions")} className="primary-button mt-3 w-full md:hidden">
+                Répondre aux questions →
+              </button>
+            ) : null}
+          </div>
           {/* Questions de compréhension : lire ne suffit plus, il faut avoir compris. */}
           {exercise.questions ? (
-            <div className="mt-5">
+            <div className={readingView === "text" ? "mt-5 max-md:hidden" : "mt-5 max-md:mt-0"}>
               <LessonQuiz
                 questions={exercise.questions}
                 onAnswered={handleAnswered}

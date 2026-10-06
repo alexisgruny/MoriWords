@@ -637,3 +637,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       l'espace restant (ScrollList) ; titres, textes, legende et pastilles
       de niveau centres (les pastilles passent a la ligne au lieu de
       defiler).
+115   Preparation de la demo publique (Reddit, LinkedIn, amis) :
+      - Bilans sur telephone : onglets « Texte » / « Questions » (le texte
+        defile dans son cadre, le score est dans l'onglet), plus de debordement.
+      - Bouton « Donner mon avis » (en haut du menu mobile et dans le pied de
+        page) : sans compte, page jointe, email facultatif ; table Feedback,
+        POST /api/feedback (10 avis / heure / IP), liste dans /admin, avis
+        inclus dans l'export RGPD et effaces avec le compte.
+      - Mesure d'audience Vercel Web Analytics (sans cookie) ; page
+        confidentialite mise a jour (avis et mesure d'audience).
+      [A FAIRE par l'utilisateur] Activer Web Analytics dans le projet Vercel.

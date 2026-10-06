@@ -262,6 +262,22 @@ model LessonProgress {
   @@id([userId, lessonId])
 }
 
+// Avis envoyés par les testeurs (bouton « Donner mon avis ») : lus dans
+// /admin. Possible sans compte ; supprimés avec le compte de leur auteur.
+model Feedback {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message   String
+  // Page d'où l'avis a été envoyé (chemin seulement).
+  page      String?
+  // Email facultatif laissé par un visiteur sans compte pour être recontacté.
+  contact   String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
 // Examens de palier (« examen blanc » par niveau, pas une certification).
 // Les questions sont regénérées à partir de seed : rien à stocker de plus,
 // et la correction se fait côté serveur.
@@ -328,6 +344,7 @@ model User {
   claudeUsages     ClaudeUsage[]
   lessonProgress   LessonProgress[]
   examAttempts     ExamAttempt[]
+  feedbacks        Feedback[]
 
   @@map("user")
 }

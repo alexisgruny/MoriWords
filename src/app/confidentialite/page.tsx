@@ -16,6 +16,8 @@ const SECTIONS: Array<{ title: string; paragraphs: string[] }> = [
       "Ce que tu crées : les textes analysés, tes decks, cartes et historique de révision, ton vocabulaire et tes réponses aux exercices.",
       "Le suivi des coûts : pour chaque génération par l'intelligence artificielle, le nombre de tokens consommés et le type d'action, rattachés à ton compte.",
       "La protection contre les abus : des compteurs de requêtes par adresse IP, effacés automatiquement après 2 jours.",
+      "Tes avis (bouton « Donner mon avis ») : ton message, la page d'où tu l'envoies et, si tu la donnes, ton adresse email pour que je puisse te répondre.",
+      "La mesure d'audience : le nombre de visites par page, le pays, le type d'appareil et le site d'où tu viens, sans cookie et sans pouvoir t'identifier (Vercel Web Analytics).",
     ],
   },
   {
@@ -36,13 +38,13 @@ const SECTIONS: Array<{ title: string; paragraphs: string[] }> = [
   {
     title: "Cookies",
     paragraphs: [
-      "Uniquement les cookies nécessaires à la connexion (ta session). Ton choix de thème clair ou sombre reste dans le stockage local de ton navigateur, sans être envoyé au serveur. Aucun cookie publicitaire ni de mesure d'audience, d'où l'absence de bandeau.",
+      "Uniquement les cookies nécessaires à la connexion (ta session). Ton choix de thème clair ou sombre reste dans le stockage local de ton navigateur, sans être envoyé au serveur. Aucun cookie publicitaire ni de mesure d'audience (la mesure d'audience fonctionne sans cookie), d'où l'absence de bandeau.",
     ],
   },
   {
     title: "Combien de temps",
     paragraphs: [
-      "Tant que ton compte existe. Quand tu le supprimes, tout ce qui lui est rattaché est effacé immédiatement ; seul le suivi des coûts garde des compteurs de tokens anonymes (détachés de tout compte).",
+      "Tant que ton compte existe. Quand tu le supprimes, tout ce qui lui est rattaché est effacé immédiatement ; seul le suivi des coûts garde des compteurs de tokens anonymes (détachés de tout compte). Un avis envoyé sans compte est gardé jusqu'à ce qu'il soit traité, puis effacé sur simple demande.",
     ],
   },
   {

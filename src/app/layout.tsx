@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import { MobileTabBar } from "@/components/mobile-tab-bar";
@@ -73,6 +74,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <MobileTabBar />
         </ToastProvider>
+        {/* Mesure d'audience sans cookie (pages vues), active seulement sur Vercel. */}
+        <Analytics />
       </body>
     </html>
   );

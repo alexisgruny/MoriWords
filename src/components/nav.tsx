@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { AccountButton } from "@/components/account-button";
+import { FeedbackButton } from "@/components/feedback-button";
 import Footer from "@/components/footer";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { authClient } from "@/lib/auth/auth-client";
@@ -229,6 +230,8 @@ export default function Nav() {
             className="fade-in-up absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-53px)] overflow-y-auto border-b border-[var(--line)] bg-[var(--paper)] px-5 pt-3 pb-5 shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)] sm:px-8 md:hidden"
           >
             <div className="mx-auto flex max-w-6xl flex-col gap-4">
+              {/* Démo : un avis doit se donner sans chercher (le pied de page est tout en bas). */}
+              <FeedbackButton className="secondary-button w-full text-sm!" />
               {groups.map((group) => (
                 <div key={group.title}>
                   <p className="eyebrow mb-1 px-3">{group.title}</p>

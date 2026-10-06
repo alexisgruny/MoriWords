@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { getUsageStats, isAdminEmail, type UsageTotals } from "@/lib/admin/usage-stats";
 import { auth } from "@/lib/auth/auth";
+import { type FeedbackEntry, listRecentFeedback } from "@/lib/feedback/feedback";
 
 export const metadata: Metadata = { title: "Admin · MoriWords" };
 
@@ -66,6 +67,30 @@ function UsageTable({ title, rows }: { title: string; rows: Array<UsageTotals & 
   );
 }
 
+// Avis des testeurs (bouton « Donner mon avis »), du plus récent au plus ancien.
+function FeedbackList({ entries }: { entries: FeedbackEntry[] }) {
+  return (
+    <section className="panel">
+      <h2 className="text-[var(--ink)]">Avis des testeurs ({entries.length})</h2>
+      {entries.length === 0 ? (
+        <p className="mt-3 text-sm text-[var(--muted)]">Aucun avis pour l&apos;instant.</p>
+      ) : (
+        <ul className="mt-4 flex flex-col gap-3">
+          {entries.map((entry) => (
+            <li key={entry.id} className="rounded-xl border border-[var(--line)] p-3">
+              <p className="text-xs text-[var(--muted)]">
+                {new Date(entry.createdAt).toLocaleString("fr-FR", { timeZone: "Europe/Paris" })} · {entry.page ?? "page inconnue"} ·{" "}
+                {entry.email ?? entry.contact ?? "anonyme"}
+              </p>
+              <p className="mt-1 whitespace-pre-wrap text-[var(--ink)]">{entry.message}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 // Tableau de bord du propriétaire : coût réel de Claude (appels hors cache)
 // par jour, par action et par compte. Invisible (404) pour les autres comptes.
 export default async function AdminPage() {
@@ -75,7 +100,7 @@ export default async function AdminPage() {
     notFound();
   }
 
-  const stats = await getUsageStats();
+  const [stats, feedback] = await Promise.all([getUsageStats(), listRecentFeedback()]);
   const maxDailyCost = Math.max(...stats.daily.map((day) => day.costUsd), 0);
 
   return (
@@ -88,6 +113,8 @@ export default async function AdminPage() {
             dont {stats.accounts.newLast7Days} nouveau(x) sur 7 jours.
           </p>
         </header>
+
+        <FeedbackList entries={feedback} />
 
         <div className="grid gap-4 sm:grid-cols-3">
           <TotalsCard label="Aujourd'hui (UTC)" totals={stats.today} />
