@@ -5,11 +5,13 @@ import { prisma } from "@/lib/db/prisma";
 // cascade à sa suppression. Isole aussi chaque fichier des autres, qui
 // tournent en parallèle sur la même base.
 
-export async function createTestUser(label: string) {
+// Testeur par défaut : les tests des fonctions qui appellent Claude (simulé)
+// ne doivent pas tomber sur le refus des comptes démo.
+export async function createTestUser(label: string, access: "demo" | "tester" = "tester") {
   const id = `test-${label}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const email = `safe-to-delete-${id}@example.com`;
 
-  await prisma.user.create({ data: { id, name: "Test", email } });
+  await prisma.user.create({ data: { id, name: "Test", email, access } });
 
   return { id, email };
 }

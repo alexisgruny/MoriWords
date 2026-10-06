@@ -8,7 +8,13 @@ describe("parseFeedback", () => {
       message: "Super appli !",
       page: "/lecons/n5",
       contact: "lea@example.com",
+      kind: "avis",
     });
+  });
+
+  it("reconnaît une demande d'accès testeur et refuse un type inconnu", () => {
+    expect(parseFeedback({ message: "Je veux tester", kind: "testeur" })?.kind).toBe("testeur");
+    expect(parseFeedback({ message: "Je veux tester", kind: "admin" })).toBeNull();
   });
 
   it("ignore un contact qui n'est pas un email", () => {

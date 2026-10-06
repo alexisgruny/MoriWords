@@ -647,3 +647,18 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Mesure d'audience Vercel Web Analytics (sans cookie) ; page
         confidentialite mise a jour (avis et mesure d'audience).
       [A FAIRE par l'utilisateur] Activer Web Analytics dans le projet Vercel.
+116   Comptes demo et testeurs (avant la demo publique, sans revenus) :
+      - Tout nouveau compte est « demo » (User.access) : tout le contenu
+        etabli (cours, references, jeux, paliers, revision, decks officiels),
+        mais AUCUN appel payant a Claude ; seuls les caches servent (mots deja
+        traduits, exemples deja generes). Message « reserve aux testeurs ».
+      - « Testeur » : 20 appels reels / jour (CLAUDE_MAX_CALLS_PER_TESTER_PER_DAY),
+        active depuis /admin (liste des comptes, bouton Passer testeur) ou par
+        code d'invitation dans Mon compte (TESTER_INVITE_CODES, separes par des
+        virgules, essais limites par IP). Demande d'acces via la fenetre d'avis
+        (Feedback.kind = "testeur", signalee dans /admin avec le bouton).
+      - Proprietaire (OWNER_EMAIL) : acces complet (150 / jour).
+      - Exemples de cartes a la demande : l'ajout d'une carte ne prend que les
+        exemples en cache ; « Generer 5 exemples » sur la liste des mots.
+      - Titres des ecrans (« ensuite : … ») realignes sur 5 pages.
+      [A FAIRE par l'utilisateur] Definir TESTER_INVITE_CODES sur Vercel.

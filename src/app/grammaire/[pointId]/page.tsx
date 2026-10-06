@@ -72,15 +72,15 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
           label="Écrans du point de grammaire"
           desktopClassName="flex flex-col gap-6"
           screens={[
-            { key: "rule", title: "Exemples", content: <SectionRule section={section} number={null} /> },
+            { key: "rule", title: "La règle", content: <SectionRule section={section} number={null} /> },
             ...exampleChunks.map((chunk, chunkIndex) => ({
               key: `examples-${chunkIndex}`,
-              title: chunkIndex + 1 < exampleChunks.length ? "Exemples" : "Pour aller plus loin",
+              title: "Exemples",
               content: <SectionExamples examples={chunk} showRomaji />,
             })),
             {
               key: "further",
-              title: "",
+              title: "Pour aller plus loin",
               content: (
                 <>
                   {section.tip ? <SectionTip tip={section.tip} /> : null}

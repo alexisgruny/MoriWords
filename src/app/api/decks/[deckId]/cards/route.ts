@@ -5,7 +5,7 @@ import { findOwnedDeck, findOwnedSourceText } from "@/lib/decks/ownership";
 import { rejectIfOfficialDeck } from "@/lib/decks/official-guard";
 import { normalizeCardPayload } from "@/lib/decks/card-utils";
 import { autoTranslateLemma } from "@/lib/decks/auto-translate";
-import { saveExamples, tryGenerateExamples } from "@/lib/decks/card-examples";
+import { getCachedLemmaExamples, saveExamples } from "@/lib/decks/card-examples";
 import { MAX_LEMMA_LENGTH, MAX_MEANING_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
 import { limitByIp } from "@/lib/security/rate-limit";
 
@@ -106,14 +106,15 @@ export async function POST(
 
     // Sens à enregistrer : celui fourni, sinon celui déjà présent sur la carte,
     // sinon une traduction automatique (jamais d'écrasement d'un sens existant).
-    // Les 5 phrases d'exemple sont générées en parallèle, seulement si la carte
-    // n'en a pas encore.
+    // Les phrases d'exemple ne viennent que du cache par mot (déjà générées
+    // pour quelqu'un d'autre) : la génération par Claude se fait à la demande,
+    // depuis la liste des mots du deck.
     const hasExamples = existingCard
       ? (await prisma.cardExample.count({ where: { cardId: existingCard.id } })) > 0
       : false;
     const [meaning, generatedExamples] = await Promise.all([
       normalized.meaning ?? existingCard?.meaning ?? autoTranslateLemma(normalized.lemma),
-      hasExamples ? null : tryGenerateExamples(normalized.lemma),
+      hasExamples ? null : getCachedLemmaExamples(normalized.lemma),
     ]);
 
     // Crée la carte si elle n'existe pas encore, sinon met à jour ses champs.

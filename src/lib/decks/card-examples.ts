@@ -47,7 +47,7 @@ const cachedExamplesSchema = z
 // réutilise le premier plutôt que de rappeler Claude pour un résultat
 // presque équivalent. Validé avec le schéma au cas où le format stocké
 // deviendrait incompatible (régénère plutôt que de renvoyer n'importe quoi).
-async function getCachedLemmaExamples(lemma: string): Promise<GeneratedExample[] | null> {
+export async function getCachedLemmaExamples(lemma: string): Promise<GeneratedExample[] | null> {
   const cached = await prisma.lemmaExampleCache.findUnique({
     where: { lemma_sourceLanguage_targetLanguage: { lemma, sourceLanguage: "ja", targetLanguage: "fr" } },
   });
@@ -107,17 +107,6 @@ export async function generateExamples(lemma: string): Promise<GeneratedExample[
   await cacheLemmaExamples(lemma, examples);
 
   return examples;
-}
-
-// Comme generateExamples mais ne lève jamais d'erreur : en cas d'échec ou de
-// clé API absente, renvoie null et la carte est simplement créée sans exemples.
-export async function tryGenerateExamples(lemma: string): Promise<GeneratedExample[] | null> {
-  try {
-    return await generateExamples(lemma);
-  } catch (error) {
-    console.error("Example generation failed:", error);
-    return null;
-  }
 }
 
 // Enregistre les exemples d'une carte, sauf si elle en a déjà (jamais de doublons

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 
+import { AccessPanel } from "@/components/access-panel";
 import { ScreenPager } from "@/components/paged-list";
 import { InstallAppSection } from "@/components/install-app";
 import { useToast } from "@/components/toast-provider";
@@ -62,7 +63,7 @@ export default function AccountPage() {
           screens={[
             {
               key: "infos",
-              title: "Installer l'app",
+              title: "Informations",
               content: (
                 <>
                   <section className="panel">
@@ -84,13 +85,18 @@ export default function AccountPage() {
               ),
             },
             {
+              key: "access",
+              title: "Accès à l'IA",
+              content: <AccessPanel />,
+            },
+            {
               key: "install",
-              title: "Mes données",
+              title: "Installer l'app",
               content: <InstallAppSection />,
             },
             {
               key: "data",
-              title: "Supprimer mon compte",
+              title: "Mes données",
               content: (
                 <section className="panel">
                   <h2 className="text-[var(--ink)]">Mes données</h2>
@@ -113,7 +119,7 @@ export default function AccountPage() {
             },
             {
               key: "delete",
-              title: "",
+              title: "Supprimer mon compte",
               content: (
                 <section className="panel border-[color-mix(in_srgb,var(--danger)_45%,var(--line))]">
                   <h2 className="text-[var(--ink)]">Supprimer mon compte</h2>

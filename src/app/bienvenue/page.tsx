@@ -46,7 +46,7 @@ export default function WelcomePage() {
           screens={[
             {
               key: "hero",
-              title: "Essaie",
+              title: "Accueil",
               content: (
                 <section className="fade-in-up grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
                   <div>
@@ -71,10 +71,10 @@ export default function WelcomePage() {
                 </section>
               ),
             },
-            { key: "demo", title: "Comment ça marche", phoneOnly: true, content: <LandingDemo /> },
+            { key: "demo", title: "Essaie", phoneOnly: true, content: <LandingDemo /> },
             {
               key: "steps",
-              title: "Le JLPT",
+              title: "Comment ça marche",
               content: (
                 <section>
                   <h2 className="text-[var(--ink)]">Comment ça marche</h2>
@@ -96,7 +96,7 @@ export default function WelcomePage() {
             },
             {
               key: "jlpt",
-              title: "Tu pars de zéro ?",
+              title: "Le JLPT",
               content: (
                 <section className="grid gap-3 sm:gap-6 lg:grid-cols-2">
                   <div className="panel">
@@ -118,10 +118,10 @@ export default function WelcomePage() {
                 </section>
               ),
             },
-            { key: "zero", title: "Les mini-jeux", phoneOnly: true, content: <ZeroPanel /> },
+            { key: "zero", title: "Tu pars de zéro ?", phoneOnly: true, content: <ZeroPanel /> },
             {
               key: "jeux",
-              title: "Essayer",
+              title: "Les mini-jeux",
               content: (
                 <section className="panel flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
@@ -136,7 +136,7 @@ export default function WelcomePage() {
             },
             {
               key: "cta",
-              title: "",
+              title: "Essayer",
               content: (
                 <section className="panel text-center">
                   <h2 className="text-[var(--ink)]">Prête ou prêt à essayer ?</h2>

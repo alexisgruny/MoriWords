@@ -7,7 +7,7 @@ vi.mock("@/lib/feeds/claude-json-generator", () => ({
 }));
 
 import { prisma } from "@/lib/db/prisma";
-import { ExampleServiceError, generateExamples, tryGenerateExamples } from "./card-examples";
+import { ExampleServiceError, generateExamples } from "./card-examples";
 
 // Chaque lemme utilisé par un test ci-dessous : le cache par mot (voir
 // card-examples.ts) est une vraie table, il faut donc la vider avant et
@@ -64,15 +64,6 @@ describe("generateExamples", () => {
     generateJsonFromClaudeMock.mockRejectedValue(new ExampleServiceError("panne"));
 
     await expect(generateExamples("猫")).rejects.toThrow(ExampleServiceError);
-  });
-});
-
-describe("tryGenerateExamples", () => {
-  it("never throws: returns null when generation fails", async () => {
-    generateJsonFromClaudeMock.mockRejectedValue(new Error("boom"));
-    vi.spyOn(console, "error").mockImplementation(() => {});
-
-    await expect(tryGenerateExamples("猫")).resolves.toBeNull();
   });
 });
 

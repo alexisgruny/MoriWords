@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
+import { claudeDailyLimit, DEMO_CLAUDE_MESSAGE, getAccessLevel } from "@/lib/access/access";
 import { prisma } from "@/lib/db/prisma";
 import { hitRateLimit } from "./rate-limit";
 
@@ -24,33 +25,31 @@ export function runWithClaudeContext<T>(context: ClaudeContext, fn: () => Promis
 export const USER_QUOTA_EXCEEDED_MESSAGE =
   "Tu as atteint ta limite de générations pour aujourd'hui. Réessaie demain.";
 
-function readLimit(name: string, fallback: number): number {
-  const value = Number(process.env[name]);
-  return Number.isFinite(value) && value > 0 ? value : fallback;
-}
-
-// Compte un appel réel à Claude dans le quota quotidien de l'utilisateur.
-// Renvoie false si le quota est dépassé. Sans contexte (tâche de fond,
-// tests), pas de quota par compte : le budget global s'applique seul.
-export async function consumeUserClaudeQuota(now: Date = new Date()): Promise<boolean> {
+// Compte un appel réel à Claude dans le quota quotidien du compte, selon son
+// niveau d'accès (voir src/lib/access/access.ts). Renvoie null si l'appel est
+// permis, sinon le message à afficher. Un compte démo n'a droit à aucun appel
+// et n'est pas compté. Sans contexte (tâche de fond, tests), pas de quota par
+// compte : le budget global s'applique seul.
+export async function consumeUserClaudeQuota(now: Date = new Date()): Promise<string | null> {
   const context = storage.getStore();
 
   if (!context) {
-    return true;
+    return null;
   }
 
-  const { allowed, count } = await hitRateLimit(
-    `claude:user:${context.userId}:day`,
-    readLimit("CLAUDE_MAX_CALLS_PER_USER_PER_DAY", 150),
-    24 * 60 * 60,
-    now,
-  );
+  const limit = claudeDailyLimit(await getAccessLevel(context.userId));
+  if (limit === 0) {
+    return DEMO_CLAUDE_MESSAGE;
+  }
+
+  const { allowed, count } = await hitRateLimit(`claude:user:${context.userId}:day`, limit, 24 * 60 * 60, now);
 
   if (!allowed) {
     console.error(`Quota Claude atteint pour un compte (${count} appels aujourd'hui) : appel refusé.`);
+    return USER_QUOTA_EXCEEDED_MESSAGE;
   }
 
-  return allowed;
+  return null;
 }
 
 // Enregistre les tokens consommés par un appel réussi. N'échoue jamais la

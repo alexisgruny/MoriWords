@@ -273,6 +273,8 @@ model Feedback {
   page      String?
   // Email facultatif laissé par un visiteur sans compte pour être recontacté.
   contact   String?
+  // "avis" (bouton « Donner mon avis ») ou "testeur" (demande d'accès testeur).
+  kind      String   @default("avis")
   createdAt DateTime @default(now())
 
   @@index([createdAt])
@@ -334,6 +336,10 @@ model User {
   // « J'ai déjà les bases » (à l'inscription ou sur /compte) : le parcours
   // débutant n'apparaît plus dans le menu.
   hideCourse    Boolean   @default(false)
+  // Accès aux fonctions qui appellent Claude : "demo" (aucun appel payant, seul
+  // le contenu déjà établi et les caches) ou "tester" (quota quotidien). Le
+  // compte OWNER_EMAIL a toujours l'accès complet, quel que soit ce champ.
+  access        String    @default("demo")
 
   sessions         Session[]
   accounts         Account[]

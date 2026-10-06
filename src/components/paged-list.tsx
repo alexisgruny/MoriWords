@@ -236,6 +236,7 @@ export function ScreenPager({
   label,
   desktopClassName = "flex flex-col gap-5",
 }: {
+  // title : nom de l'écran lui-même (annoncé « ensuite : … » depuis l'écran d'avant).
   // phoneOnly : écran ajouté seulement sur téléphone (un bloc que l'ordinateur
   // affiche déjà ailleurs, côte à côte avec un autre).
   screens: { key: string; title: string; content: ReactNode; phoneOnly?: boolean }[];

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
+import { AdminAccessToggle } from "@/components/admin-access-toggle";
+import { type AccountRow, listAccounts } from "@/lib/access/access";
 import { getUsageStats, isAdminEmail, type UsageTotals } from "@/lib/admin/usage-stats";
 import { auth } from "@/lib/auth/auth";
 import { type FeedbackEntry, listRecentFeedback } from "@/lib/feedback/feedback";
@@ -68,7 +70,8 @@ function UsageTable({ title, rows }: { title: string; rows: Array<UsageTotals & 
 }
 
 // Avis des testeurs (bouton « Donner mon avis »), du plus récent au plus ancien.
-function FeedbackList({ entries }: { entries: FeedbackEntry[] }) {
+function FeedbackList({ entries, accounts }: { entries: FeedbackEntry[]; accounts: AccountRow[] }) {
+  const levels = new Map(accounts.map((account) => [account.id, account.level]));
   return (
     <section className="panel">
       <h2 className="text-[var(--ink)]">Avis des testeurs ({entries.length})</h2>
@@ -79,14 +82,46 @@ function FeedbackList({ entries }: { entries: FeedbackEntry[] }) {
           {entries.map((entry) => (
             <li key={entry.id} className="rounded-xl border border-[var(--line)] p-3">
               <p className="text-xs text-[var(--muted)]">
+                {entry.kind === "testeur" ? (
+                  <span className="mr-2 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent-dark)]">Demande testeur</span>
+                ) : null}
                 {new Date(entry.createdAt).toLocaleString("fr-FR", { timeZone: "Europe/Paris" })} · {entry.page ?? "page inconnue"} ·{" "}
                 {entry.email ?? entry.contact ?? "anonyme"}
               </p>
               <p className="mt-1 whitespace-pre-wrap text-[var(--ink)]">{entry.message}</p>
+              {entry.kind === "testeur" && entry.userId && levels.has(entry.userId) ? (
+                <div className="mt-2">
+                  <AdminAccessToggle userId={entry.userId} initialLevel={levels.get(entry.userId) ?? "demo"} />
+                </div>
+              ) : null}
             </li>
           ))}
         </ul>
       )}
+    </section>
+  );
+}
+
+// Comptes récents et leur accès à l'IA (démo / testeur), modifiable d'un clic.
+function AccountList({ accounts }: { accounts: AccountRow[] }) {
+  return (
+    <section className="panel">
+      <h2 className="text-[var(--ink)]">
+        Comptes ({accounts.length}, dont {accounts.filter((account) => account.level === "tester").length} testeur(s))
+      </h2>
+      <ul className="mt-4 flex flex-col">
+        {accounts.map((account) => (
+          <li key={account.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] py-2 text-sm">
+            <span className="min-w-0">
+              <span className="font-semibold break-all text-[var(--ink)]">{account.email}</span>
+              <span className="ml-2 text-xs text-[var(--muted)]">
+                {account.name} · {new Date(account.createdAt).toLocaleDateString("fr-FR")}
+              </span>
+            </span>
+            <AdminAccessToggle userId={account.id} initialLevel={account.level} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -100,7 +135,7 @@ export default async function AdminPage() {
     notFound();
   }
 
-  const [stats, feedback] = await Promise.all([getUsageStats(), listRecentFeedback()]);
+  const [stats, feedback, accounts] = await Promise.all([getUsageStats(), listRecentFeedback(), listAccounts()]);
   const maxDailyCost = Math.max(...stats.daily.map((day) => day.costUsd), 0);
 
   return (
@@ -114,7 +149,8 @@ export default async function AdminPage() {
           </p>
         </header>
 
-        <FeedbackList entries={feedback} />
+        <FeedbackList entries={feedback} accounts={accounts} />
+        <AccountList accounts={accounts} />
 
         <div className="grid gap-4 sm:grid-cols-3">
           <TotalsCard label="Aujourd'hui (UTC)" totals={stats.today} />

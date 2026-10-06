@@ -67,7 +67,7 @@ afterAll(async () => {
 });
 
 describe("card examples on add", () => {
-  it("generates 5 examples when a new card is added", async () => {
+  it("adds a new card without calling Claude for examples", async () => {
     const deckId = await createThrowawayDeck();
 
     const response = await addCard(
@@ -77,33 +77,25 @@ describe("card examples on add", () => {
     const body = (await response.json()) as { card: { id: string; examples: unknown[] } };
 
     expect(response.status).toBe(201);
-    expect(body.card.examples).toHaveLength(5);
-
-    const stored = await prisma.cardExample.findMany({ where: { cardId: body.card.id } });
-    expect(stored).toHaveLength(5);
-    expect(stored[0].translation).toBe("Exemple 0");
+    expect(body.card.examples).toHaveLength(0);
+    expect(generateJsonFromClaudeMock).not.toHaveBeenCalled();
   });
 
-  it("does not regenerate examples when the same word is added again", async () => {
+  it("reuses examples already cached for the word, still without calling Claude", async () => {
+    await prisma.lemmaExampleCache.create({
+      data: { lemma: "飲む", sourceLanguage: "ja", targetLanguage: "fr", examples: sampleExamples },
+    });
     const deckId = await createThrowawayDeck();
-    const params = Promise.resolve({ deckId });
 
-    const first = await addCard(
+    const response = await addCard(
       jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "飲む", reading: "のむ" }),
-      { params },
+      { params: Promise.resolve({ deckId }) },
     );
-    const firstBody = (await first.json()) as { card: { id: string } };
+    const body = (await response.json()) as { card: { id: string; examples: unknown[] } };
 
-    generateJsonFromClaudeMock.mockClear();
-
-    const second = await addCard(
-      jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "飲む", reading: "のむ" }),
-      { params },
-    );
-    const secondBody = (await second.json()) as { card: { id: string; examples: unknown[] } };
-
-    expect(secondBody.card.id).toBe(firstBody.card.id);
-    expect(secondBody.card.examples).toHaveLength(5);
+    expect(body.card.examples).toHaveLength(5);
+    const stored = await prisma.cardExample.findMany({ where: { cardId: body.card.id } });
+    expect(stored[0].translation).toBe("Exemple 0");
     expect(generateJsonFromClaudeMock).not.toHaveBeenCalled();
   });
 

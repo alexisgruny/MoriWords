@@ -8,10 +8,30 @@ import { authClient } from "@/lib/auth/auth-client";
 
 const MAX_LENGTH = 2000;
 
+// Textes de la fenêtre selon le type d'envoi.
+const COPY = {
+  avis: {
+    label: "💬 Donner mon avis",
+    title: "Donner mon avis",
+    intro: "Un bug, une idée, quelque chose de pas clair ? Tout m'aide à améliorer MoriWords. La page où tu es est jointe automatiquement.",
+    placeholder: "Ex. : sur la leçon 3, le bouton Suivant ne répond pas…",
+    thanks: "Merci ! Ton avis est bien arrivé.",
+  },
+  testeur: {
+    label: "🧪 Demander l'accès testeur",
+    title: "Devenir testeur",
+    intro: "Les testeurs ont accès aux fonctions qui utilisent l'IA (traduction de nouveaux mots, exemples, corrections) et m'aident à améliorer MoriWords. Dis-moi en deux mots ton niveau et ce que tu aimerais tester.",
+    placeholder: "Ex. : niveau N4, je regarde des animes en VO et j'aimerais analyser des répliques…",
+    thanks: "Demande envoyée ! Je te réponds vite.",
+  },
+} as const;
+
 // « Donner mon avis » : un bug, une idée, un mot qui manque. Ouvert sans
 // compte (démo partagée) ; la page courante est jointe pour retrouver le
-// contexte. Les avis se lisent dans /admin.
-export function FeedbackButton({ className }: { className?: string }) {
+// contexte. Les avis se lisent dans /admin. kind="testeur" : demande d'accès
+// testeur, même fenêtre avec d'autres textes.
+export function FeedbackButton({ className, kind = "avis" }: { className?: string; kind?: keyof typeof COPY }) {
+  const copy = COPY[kind];
   const pathname = usePathname();
   const { data: session } = authClient.useSession();
   const { showToast } = useToast();
@@ -40,7 +60,7 @@ export function FeedbackButton({ className }: { className?: string }) {
       const response = await fetch("/api/feedback", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ message, page: pathname, contact: contact.trim() || undefined }),
+        body: JSON.stringify({ message, page: pathname, contact: contact.trim() || undefined, kind }),
       });
       if (!response.ok) {
         const data: unknown = await response.json().catch(() => null);
@@ -50,7 +70,7 @@ export function FeedbackButton({ className }: { className?: string }) {
       setMessage("");
       setContact("");
       setOpen(false);
-      showToast("Merci ! Ton avis est bien arrivé.", "success");
+      showToast(copy.thanks, "success");
     } catch {
       setError("Envoi impossible : vérifie ta connexion.");
     } finally {
@@ -61,7 +81,7 @@ export function FeedbackButton({ className }: { className?: string }) {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={className ?? "link-button text-sm!"}>
-        💬 Donner mon avis
+        {copy.label}
       </button>
       <dialog
         ref={dialogRef}
@@ -75,15 +95,13 @@ export function FeedbackButton({ className }: { className?: string }) {
         <form onSubmit={submit} className="flex flex-col gap-3 p-5">
           <div className="flex items-start justify-between gap-3">
             <h2 id={titleId} className="text-xl! text-[var(--ink)]">
-              Donner mon avis
+              {copy.title}
             </h2>
             <button type="button" onClick={() => setOpen(false)} aria-label="Fermer" className="secondary-button px-3! py-1.5!">
               ✕
             </button>
           </div>
-          <p className="text-sm text-[var(--muted)]">
-            Un bug, une idée, quelque chose de pas clair ? Tout m&apos;aide à améliorer MoriWords. La page où tu es est jointe automatiquement.
-          </p>
+          <p className="text-sm text-[var(--muted)]">{copy.intro}</p>
           <label className="flex flex-col gap-1 text-sm font-semibold">
             Ton message
             <textarea
@@ -94,7 +112,7 @@ export function FeedbackButton({ className }: { className?: string }) {
               minLength={3}
               rows={5}
               className="rounded-xl border border-[var(--line-strong)] bg-[var(--paper)] p-3 font-normal text-[var(--ink)]"
-              placeholder="Ex. : sur la leçon 3, le bouton Suivant ne répond pas…"
+              placeholder={copy.placeholder}
             />
           </label>
           {session ? null : (

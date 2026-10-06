@@ -2,11 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 
 import { CLAUDE_BUDGET_EXCEEDED_MESSAGE, consumeClaudeBudget } from "@/lib/security/claude-budget";
-import {
-  USER_QUOTA_EXCEEDED_MESSAGE,
-  consumeUserClaudeQuota,
-  recordClaudeUsage,
-} from "@/lib/security/claude-usage";
+import { consumeUserClaudeQuota, recordClaudeUsage } from "@/lib/security/claude-usage";
 
 // Délai maximum d'attente de la réponse de Claude avant d'abandonner.
 const DEFAULT_TIMEOUT_MS = 20_000;
@@ -74,8 +70,9 @@ export async function generateJsonFromClaude<T>({
   }
 
   // Quota du compte d'abord : un compte au plafond n'entame pas le budget global.
-  if (!(await consumeUserClaudeQuota())) {
-    throw createError(USER_QUOTA_EXCEEDED_MESSAGE);
+  const quotaDenied = await consumeUserClaudeQuota();
+  if (quotaDenied) {
+    throw createError(quotaDenied);
   }
 
   if (!(await consumeClaudeBudget())) {

@@ -103,7 +103,7 @@ export default function DeckStatsPage() {
         screens={[
           {
             key: "overview",
-            title: "Mots difficiles",
+            title: "Vue d'ensemble",
             content: (
               <section className="panel">
                 <h2 className="text-[var(--ink)]">Vue d&apos;ensemble</h2>
@@ -169,7 +169,7 @@ export default function DeckStatsPage() {
           },
           {
             key: "hardest",
-            title: "Dernières révisions",
+            title: "Mots difficiles",
             content: (
               <section className="panel">
                 <h2 className="text-[var(--ink)]">Mots les plus difficiles</h2>
@@ -203,7 +203,7 @@ export default function DeckStatsPage() {
           },
           {
             key: "recent",
-            title: "",
+            title: "Dernières révisions",
             content: (
               <section className="panel">
                 <h2 className="text-[var(--ink)]">Dernières révisions</h2>

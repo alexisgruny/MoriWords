@@ -137,7 +137,7 @@ export default function DecksPage() {
           screens={[
             {
               key: "today",
-              title: "Phrase du jour",
+              title: "Aujourd'hui",
               content: (
                 <>
                   <TodayPanel />
@@ -146,7 +146,7 @@ export default function DecksPage() {
             },
             {
               key: "jlpt",
-              title: "À réviser",
+              title: "Phrase du jour",
               content: (
                 <>
                   <DailySentenceCard />
@@ -156,7 +156,7 @@ export default function DecksPage() {
             },
             {
               key: "due",
-              title: "Tous les decks",
+              title: "À réviser",
               content: (
                 <>
                   <header className="mb-3 sm:mb-8">
@@ -219,7 +219,7 @@ export default function DecksPage() {
             },
             {
               key: "all",
-              title: "",
+              title: "Tous les decks",
               content: (
                 <section className="panel">
                   <div className="mb-4 flex items-baseline justify-between gap-4">
