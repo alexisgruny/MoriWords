@@ -77,7 +77,7 @@ export function MasteryLegend({ items }: { items: Record<string, MasteryStat> })
   }
 
   return (
-    <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted)]">
+    <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted)] max-md:justify-center">
       <span>Tes exercices :</span>
       {(["good", "mid", "weak"] as const).map((level) => (
         <span key={level} className="flex items-center gap-1.5">

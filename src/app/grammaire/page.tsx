@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
 import { NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
-import { PagedList } from "@/components/paged-list";
+import { ScrollList } from "@/components/paged-list";
 import {
   GRAMMAR_LEVELS,
   type GrammarLevel,
@@ -31,7 +31,7 @@ export default function GrammarPage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-3 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
+        <header className="fade-in-up mb-3 flex flex-wrap items-end justify-between gap-4 sm:mb-8 max-md:justify-center max-md:text-center">
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Grammaire par niveau JLPT</h1>
@@ -64,9 +64,8 @@ export default function GrammarPage() {
           <MasteryLegend items={mastery} />
 
           {results.length > 0 ? (
-            <PagedList
-              items={results}
-              pageSize={3}
+            <ScrollList
+              items={results}
               resetKey={`${level}|${query}`}
               label="points de grammaire"
               className="grid grid-cols-1 gap-2 sm:gap-3"

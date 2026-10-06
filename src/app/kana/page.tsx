@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
-import { PagedList } from "@/components/paged-list";
+import { ScrollList } from "@/components/paged-list";
 import { FilterChips, SearchField } from "@/components/reference-toolbar";
 import { CharacterDialog } from "@/components/character-dialog";
 import { KANA, KANA_GROUP_LABELS, type KanaEntry, type KanaGroup, type KanaScript, filterKana } from "@/lib/kana/kana";
@@ -32,7 +32,7 @@ export default function KanaPage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-3 flex sm:mb-8 flex-wrap items-end justify-between gap-4">
+        <header className="fade-in-up mb-3 flex sm:mb-8 flex-wrap items-end justify-between gap-4 max-md:justify-center max-md:text-center">
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Hiragana et katakana</h1>
@@ -85,9 +85,8 @@ export default function KanaPage() {
           <MasteryLegend items={mastery} />
 
           {results.length > 0 ? (
-            <PagedList
+            <ScrollList
               items={results}
-              pageSize={15}
               resetKey={`${script}|${group}|${query}`}
               label="kana"
               className="grid grid-cols-5 gap-1.5 sm:gap-2.5 lg:grid-cols-8"

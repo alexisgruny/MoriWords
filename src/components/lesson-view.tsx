@@ -53,7 +53,7 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
     ...lesson.sections.map((section, index) => ({
       id: `partie-${index + 1}`,
       title: stripMarks(section.title),
-      screens: sectionScreens(section, numbered ? index + 1 : null, showRomaji, <ModuleQuiz title="Vérifie ce que tu as retenu" items={sectionQuiz(lesson, index)} />),
+      ...sectionScreens(section, numbered ? index + 1 : null, showRomaji, <ModuleQuiz title="Vérifie ce que tu as retenu" items={sectionQuiz(lesson, index)} />),
     })),
     ...(lessonKanji.length > 0
       ? [
@@ -136,15 +136,30 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
 }
 
 // Les écrans d'une partie : la règle, les exemples (par trois), le piège,
-// puis l'exercice de fin de module.
-function sectionScreens(section: LessonSection, number: number | null, showRomaji: boolean, quiz: ReactNode): ReactNode[] {
+// puis l'exercice de fin de module. Le piège, souvent court, ne doit pas
+// rester seul : le dernier exemple est mis à part et les deux peuvent
+// rejoindre l'écran d'avant (joinable). LessonPager regroupe ce qui tient.
+function sectionScreens(
+  section: LessonSection,
+  number: number | null,
+  showRomaji: boolean,
+  quiz: ReactNode,
+): { screens: ReactNode[]; joinable: number[] } {
   const examples = chunk(section.examples ?? [], EXAMPLES_PER_SCREEN);
-  return [
+  const last = examples.at(-1);
+  if (section.tip && last && last.length > 1) examples.splice(-1, 1, last.slice(0, -1), last.slice(-1));
+  const screens: ReactNode[] = [
     <SectionRule key="rule" section={section} number={number} />,
     ...examples.map((part, index) => <SectionExamples key={`examples-${index}`} examples={part} showRomaji={showRomaji} />),
-    ...(section.tip ? [<SectionTip key="tip" tip={section.tip} />] : []),
-    <div key="quiz">{quiz}</div>,
   ];
+  const joinable: number[] = [];
+  if (section.tip) {
+    // L'exemple mis à part (s'il y en a un) peut rejoindre les précédents.
+    if (last && last.length > 1) joinable.push(screens.length - 1);
+    joinable.push(screens.length);
+    screens.push(<SectionTip key="tip" tip={section.tip} />);
+  }
+  return { screens: [...screens, <div key="quiz">{quiz}</div>], joinable };
 }
 
 function kanaRanges(script: "hiragana" | "katakana", groups: KanaGroup[]): [number, number][] {

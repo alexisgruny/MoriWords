@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
 import { NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
-import { PagedList, useIsPhone } from "@/components/paged-list";
+import { ScrollList, useIsPhone } from "@/components/paged-list";
 import { useToast } from "@/components/toast-provider";
 import { CharacterDialog } from "@/components/character-dialog";
 import { readingsToSpeak } from "@/lib/speech";
@@ -161,7 +161,7 @@ export default function KanjiPage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-3 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
+        <header className="fade-in-up mb-3 flex flex-wrap items-end justify-between gap-4 sm:mb-8 max-md:justify-center max-md:text-center">
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Kanji par niveau JLPT</h1>
@@ -194,10 +194,9 @@ export default function KanjiPage() {
           <MasteryLegend items={mastery} />
 
           {visibleResults.length > 0 && isPhone ? (
-            // Téléphone : des tuiles, 9 par page ; le détail s'ouvre au toucher.
-            <PagedList
+            // Téléphone : des tuiles dans une carte qui défile ; le détail s'ouvre au toucher.
+            <ScrollList
               items={results}
-              pageSize={9}
               resetKey={`${level}|${query}`}
               label="kanji"
               className="grid grid-cols-3 gap-2"

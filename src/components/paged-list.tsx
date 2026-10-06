@@ -28,7 +28,7 @@ const NestedPagerContext = createContext<((pages: InnerPages | null) => void) | 
 // (frères, marges, padding qui réserve la barre fixe) puis ce qui suit <main>
 // dans le flux (espace réservé à la barre d'onglets). <main> est étiré
 // (flex-1), on mesure donc le bas réel de son contenu.
-function spaceBelow(element: HTMLElement): number {
+export function spaceBelow(element: HTMLElement): number {
   const main = element.closest("main");
   if (!main) return 0;
   const bottom = element.getBoundingClientRect().bottom;
@@ -51,17 +51,24 @@ function spaceBelow(element: HTMLElement): number {
 
 // Sur téléphone, étire la zone des écrans jusqu'à la barre Précédent / Suivant :
 // le contenu (marge auto) y est centré, quelle que soit sa hauteur.
-export function useFillScreen(ref: RefObject<HTMLElement | null>, enabled: boolean, key: unknown) {
+// exact : hauteur imposée (liste qui défile à l'intérieur de sa carte).
+export function useFillScreen(ref: RefObject<HTMLElement | null>, enabled: boolean, key: unknown, exact = false) {
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
+    const property = exact ? "height" : "minHeight";
     if (!enabled) {
-      element.style.minHeight = "";
+      element.style[property] = "";
       return;
     }
     const update = () => {
-      element.style.minHeight = "";
       const top = element.getBoundingClientRect().top + window.scrollY;
+      if (exact) {
+        // Sa propre hauteur n'entre pas dans le calcul : pas besoin de la remettre à zéro.
+        element.style.height = `${Math.max(MIN_SCROLL_HEIGHT, Math.floor(window.innerHeight - top - spaceBelow(element)))}px`;
+        return;
+      }
+      element.style.minHeight = "";
       const target = window.innerHeight - top - spaceBelow(element);
       if (target > element.offsetHeight) element.style.minHeight = `${Math.floor(target)}px`;
     };
@@ -73,10 +80,13 @@ export function useFillScreen(ref: RefObject<HTMLElement | null>, enabled: boole
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", update);
-      element.style.minHeight = "";
+      element.style[property] = "";
     };
-  }, [ref, enabled, key]);
+  }, [ref, enabled, key, exact]);
 }
+
+// Une liste qui défile dans sa carte garde au moins quelques lignes visibles.
+const MIN_SCROLL_HEIGHT = 240;
 
 // La barre Précédent / Suivant, la même partout. Sur téléphone (fixed), elle
 // est fixée juste au-dessus de la barre d'onglets : les boutons ne bougent
@@ -178,6 +188,43 @@ export function PagedList<T>({
           fixed
         />
       ) : null}
+    </div>
+  );
+}
+
+// Pages de référence : sur téléphone, toute la liste dans la carte, qui défile
+// à l'intérieur et occupe exactement l'espace restant (pas de pages à tourner).
+// Sur ordinateur, la liste s'affiche en entier. resetKey : retour en haut.
+export function ScrollList<T>({
+  items,
+  resetKey,
+  render,
+  className,
+  label,
+}: {
+  items: T[];
+  resetKey?: string;
+  render: (item: T, index: number) => ReactNode;
+  className?: string;
+  label: string;
+}) {
+  const isPhone = useIsPhone();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useFillScreen(scrollRef, isPhone, items.length, true);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [resetKey]);
+
+  return (
+    <div
+      ref={scrollRef}
+      // Focusable : la liste défile aussi au clavier.
+      tabIndex={isPhone ? 0 : undefined}
+      aria-label={isPhone ? `Liste des ${label}` : undefined}
+      className={isPhone ? "-mx-1 overflow-y-auto overscroll-contain px-1 pb-1" : undefined}
+    >
+      <div className={className}>{items.map((item, index) => render(item, index))}</div>
     </div>
   );
 }

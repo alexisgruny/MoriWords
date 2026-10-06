@@ -626,3 +626,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       Barre rendue dans <body> (un parent anime la decalait). Debordement
       horizontal de /conjugaison corrige (grilles en grid-cols-1). Audit
       375 x 740 : boutons a la meme position sur tous les ecrans testes.
+114   Lecons : le piege ne reste plus seul sur un ecran presque vide. Le
+      dernier exemple est mis a part et piege + exemple rejoignent l'ecran
+      d'avant quand l'ensemble tient (hauteurs mesurees dans le navigateur,
+      filet de securite si un ecran deborde quand meme). Titre du module sur
+      une ligne. Audit des 96 lecons (375 x 740) : aucun piege seul, aucun
+      ecran avec piege qui deborde.
+      References (kana, kanji, grammaire, conjugaison) sur telephone : plus
+      de pages a tourner, la liste defile dans sa carte qui occupe tout
+      l'espace restant (ScrollList) ; titres, textes, legende et pastilles
+      de niveau centres (les pastilles passent a la ligne au lieu de
+      defiler).

@@ -42,7 +42,7 @@ export function ReferenceToolbar({
     // Pas collée sur téléphone : avec deux lignes de niveaux et la recherche,
     // elle prendrait un quart de l'écran en permanence.
     <div className="-mx-1 mb-2 bg-[var(--paper)] px-1 pt-1 pb-2 sm:mb-5 sm:pb-4 sm:sticky sm:top-0 sm:z-10">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 max-md:justify-center">
         <FilterChips options={options} value={level} onChange={onLevelChange} label="Niveau JLPT" />
         {extra}
       </div>
@@ -59,7 +59,7 @@ export function ReferenceToolbar({
 }
 
 // Groupe de pastilles à choix unique, chacune avec son nombre d'éléments
-// (facultatif).
+// (facultatif). Sur téléphone, les pastilles passent à la ligne, centrées.
 export function FilterChips<T extends string>({
   options,
   value,
@@ -72,7 +72,7 @@ export function FilterChips<T extends string>({
   label: string;
 }) {
   return (
-    <div className="flex flex-wrap gap-1.5 max-md:-mx-1 max-md:flex-nowrap max-md:overflow-x-auto max-md:px-1 max-md:pb-1" role="group" aria-label={label}>
+    <div className="flex flex-wrap gap-1.5 max-md:justify-center" role="group" aria-label={label}>
       {options.map((option) => {
         const isActive = value === option.value;
 

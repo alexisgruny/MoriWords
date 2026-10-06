@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
-import { PagedList } from "@/components/paged-list";
+import { ScrollList } from "@/components/paged-list";
 import { Chevron, NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
 import { SpeakButton } from "@/components/speak-button";
 import { conjugationForms, filterConjugationForms } from "@/lib/conjugation/forms";
@@ -30,7 +30,7 @@ export default function ConjugationPage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-3 flex sm:mb-8 flex-wrap items-end justify-between gap-4">
+        <header className="fade-in-up mb-3 flex sm:mb-8 flex-wrap items-end justify-between gap-4 max-md:justify-center max-md:text-center">
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Conjugaison par niveau JLPT</h1>
@@ -64,9 +64,8 @@ export default function ConjugationPage() {
           <MasteryLegend items={mastery} />
 
           {results.length > 0 ? (
-            <PagedList
-              items={results}
-              pageSize={4}
+            <ScrollList
+              items={results}
               resetKey={`${level}|${query}`}
               label="formes"
               className="grid grid-cols-1 gap-2 sm:gap-3"
