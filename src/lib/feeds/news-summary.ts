@@ -3,7 +3,7 @@ import { z } from "zod";
 import { generateJsonFromClaude } from "./claude-json-generator";
 
 // Un court paragraphe d'actualité simplifiée : le texte japonais et le sujet abordé.
-export type NewsSummary = {
+type NewsSummary = {
   content: string;
   topic: string;
 };

@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 
 import { type InstallMode, getInstallMode, promptInstall, subscribeInstall } from "@/lib/install-app";
 
-export function useInstallMode(): InstallMode {
+function useInstallMode(): InstallMode {
   return useSyncExternalStore(subscribeInstall, getInstallMode, () => "unavailable");
 }
 

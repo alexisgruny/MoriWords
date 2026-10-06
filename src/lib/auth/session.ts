@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth/auth";
 
-export type CurrentUser = { id: string; email: string };
+type CurrentUser = { id: string; email: string };
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 

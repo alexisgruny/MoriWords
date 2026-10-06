@@ -12,11 +12,11 @@ import { prisma } from "@/lib/db/prisma";
 // jamais la page complète d'un article : seuls le titre et le résumé déjà
 // tronqués publiés dans le flux lui-même sont utilisés, comme le ferait
 // n'importe quel lecteur de flux (vérifié le 2026-09-23).
-export const NEWS_RSS_FEED_URL = "https://www.nippon.com/ja/rss-others/news.xml";
+const NEWS_RSS_FEED_URL = "https://www.nippon.com/ja/rss-others/news.xml";
 
 // Origin utilisé pour marquer les SourceText créés depuis ce flux (sert
 // aussi de filtre pour la déduplication).
-export const NEWS_RSS_ORIGIN = "nippon-news-rss";
+const NEWS_RSS_ORIGIN = "nippon-news-rss";
 
 const FETCH_TIMEOUT_MS = 15_000;
 
@@ -31,7 +31,7 @@ export class NewsRssServiceError extends Error {
   }
 }
 
-export type NewsRssItem = {
+type NewsRssItem = {
   title: string;
   sourceUrl: string;
   publishedAt: Date | null;

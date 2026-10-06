@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
 import { NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
-import { ScrollList, useIsPhone } from "@/components/paged-list";
+import { ScrollList } from "@/components/paged-list";
 import { useToast } from "@/components/toast-provider";
 import { CharacterDialog } from "@/components/character-dialog";
 import { readingsToSpeak } from "@/lib/speech";
@@ -130,7 +130,6 @@ export default function KanjiPage() {
   const results = filterKanji(JLPT_KANJI, level, query);
   const mastery = useMastery("kanji");
   const visibleResults = results.slice(0, visibleCount);
-  const isPhone = useIsPhone();
 
   const deckControl =
     decks.length > 0 ? (
@@ -193,8 +192,12 @@ export default function KanjiPage() {
           <p className="mb-4 text-sm text-[var(--muted)] max-md:hidden">{results.length} kanji</p>
           <MasteryLegend items={mastery} />
 
-          {visibleResults.length > 0 && isPhone ? (
-            // Téléphone : des tuiles dans une carte qui défile ; le détail s'ouvre au toucher.
+          {visibleResults.length > 0 ? (
+            <>
+            {/* Téléphone : des tuiles dans une carte qui défile ; le détail s'ouvre
+                au toucher. Ordinateur : fiches détaillées. Choix en CSS, dès le
+                rendu serveur. */}
+            <div className="md:hidden">
             <ScrollList
               items={results}
               resetKey={`${level}|${query}`}
@@ -216,8 +219,8 @@ export default function KanjiPage() {
                 </button>
               )}
             />
-          ) : visibleResults.length > 0 ? (
-            <>
+            </div>
+            <div className="max-md:hidden">
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {visibleResults.map((entry) => {
                   const preferredReading = entry.kunReadings[0] ?? entry.onReadings[0] ?? "";
@@ -294,6 +297,7 @@ export default function KanjiPage() {
                   </button>
                 </div>
               ) : null}
+            </div>
             </>
           ) : (
             <NoResults

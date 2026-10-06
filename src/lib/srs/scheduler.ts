@@ -1,7 +1,7 @@
 // L'état de révision d'une carte : combien de fois elle a été révisée avec
 // succès d'affilée, l'intervalle en jours avant la prochaine révision, sa
 // "facilité" et la date à laquelle elle redeviendra due.
-export type ReviewState = {
+type ReviewState = {
   repetitions: number;
   interval: number;
   easeFactor: number;

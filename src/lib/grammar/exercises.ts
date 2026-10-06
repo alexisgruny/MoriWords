@@ -14,11 +14,11 @@ import { type GrammarLevel, type GrammarPoint, filterGrammarPoints, grammarPoint
 
 // Nombre de phrases générées par Claude la première fois qu'un point de
 // grammaire est travaillé ; elles sont ensuite réutilisées sans nouvel appel.
-export const GENERATED_EXERCISES_PER_POINT = 10;
+const GENERATED_EXERCISES_PER_POINT = 10;
 
 // Un exercice de traduction : une phrase française à écrire en japonais.
 // La traduction de référence n'est jamais envoyée au client avant la correction.
-export type Exercise = {
+type Exercise = {
   id: string;
   french: string;
   level: string | null;
@@ -158,7 +158,7 @@ async function checkGrammarLevel(japanese: string, level: GrammarLevel): Promise
 // japonaise de référence) qui obligent à utiliser le point de grammaire.
 // Quelques phrases de plus que nécessaire : celles trop dures pour le niveau
 // sont écartées (fitsGrammarLevel).
-export async function generateGrammarExercises(
+async function generateGrammarExercises(
   point: GrammarPoint,
   count = GENERATED_EXERCISES_PER_POINT,
 ): Promise<Array<{ french: string; japanese: string }>> {
@@ -202,7 +202,7 @@ export const KANJI_PREFIX = "kanji:";
 // Kanji -> lecture (l'élève écrit une lecture en kana).
 export const KANJI_READING_PREFIX = "kanji-yomi:";
 
-export type KanjiMode = "meaning" | "reading";
+type KanjiMode = "meaning" | "reading";
 
 const readingsOf = (entry: { onReadings: string[]; kunReadings: string[] }) =>
   [...entry.onReadings, ...entry.kunReadings].join("・");

@@ -1,6 +1,6 @@
 import { type GrammarLevel, grammarPoints } from "@/lib/grammar/points";
 
-export type DailySentence = { ja: string; fr: string; pattern: string; level: GrammarLevel };
+type DailySentence = { ja: string; fr: string; pattern: string; level: GrammarLevel };
 
 // Numéro du jour (calendrier local de l'utilisateur) : la phrase change à
 // minuit chez lui, pas à minuit UTC.

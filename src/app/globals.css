@@ -724,6 +724,14 @@ details[open] > summary ~ * {
   gap: 0.5rem;
 }
 
+/* La barre fixe n'existe que sur téléphone (le display: flex ci-dessus
+   l'emporterait sur md:hidden, couche utilitaire de Tailwind). */
+@media (min-width: 768px) {
+  .pager-bar-fixed {
+    display: none;
+  }
+}
+
 .pager-button {
   flex-shrink: 0;
   padding: 0.6rem 1rem;
@@ -751,11 +759,11 @@ details[open] > summary ~ * {
     padding: 0.55rem 0.5rem;
   }
 
-  body:has(.pager-bar-fixed) main {
+  body.with-pager-bar main {
     padding-bottom: 3.5rem;
   }
 
-  body:has(.pager-bar-fixed) .toast-stack {
+  body.with-pager-bar .toast-stack {
     bottom: calc(8.25rem + env(safe-area-inset-bottom));
   }
 }

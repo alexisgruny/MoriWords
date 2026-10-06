@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db/prisma";
 import { MATURE_INTERVAL_DAYS } from "@/lib/decks/card-utils";
 import { WORD_LEVELS, classifyDifficulty } from "@/lib/difficulty/classify";
 
-export const PROGRESS_LEVELS = ["N5", "N4", "N3", "N2", "N1"] as const;
+const PROGRESS_LEVELS = ["N5", "N4", "N3", "N2", "N1"] as const;
 export type ProgressLevel = (typeof PROGRESS_LEVELS)[number];
 
 // learned : mot réussi au moins une fois en révision ; mastered : revu avec

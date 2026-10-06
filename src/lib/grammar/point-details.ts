@@ -4,7 +4,7 @@ import type { LessonExample } from "@/lib/course/lessons";
 // importante en couleur ([…]), exemples avec lecture et romaji, piège à
 // éviter, et la leçon des cours qui l'enseigne. Lectures et romaji générés
 // avec kuromoji puis relus et corrigés à la main ; vérifié par points.test.ts.
-export type GrammarPointDetails = { formula: string; examples: LessonExample[]; tip: string; lessonId?: string };
+type GrammarPointDetails = { formula: string; examples: LessonExample[]; tip: string; lessonId?: string };
 
 export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
   "n5-wa-desu": {

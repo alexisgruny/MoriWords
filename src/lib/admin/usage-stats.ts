@@ -20,7 +20,7 @@ export function isAdminEmail(email: string, env: Record<string, string | undefin
 
 export type UsageTotals = { calls: number; inputTokens: number; outputTokens: number; costUsd: number };
 
-export type UsageStats = {
+type UsageStats = {
   today: UsageTotals;
   last7Days: UsageTotals;
   last30Days: UsageTotals;

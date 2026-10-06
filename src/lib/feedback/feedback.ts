@@ -19,7 +19,7 @@ const feedbackSchema = z.object({
 });
 
 export type FeedbackKind = "avis" | "testeur";
-export type FeedbackInput = { message: string; page: string | null; contact: string | null; kind?: FeedbackKind };
+type FeedbackInput = { message: string; page: string | null; contact: string | null; kind?: FeedbackKind };
 
 export function parseFeedback(body: unknown): FeedbackInput | null {
   const parsed = feedbackSchema.safeParse(body);

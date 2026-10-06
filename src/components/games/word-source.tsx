@@ -8,7 +8,7 @@ import { MIN_MY_WORDS, cardsToGameWords } from "@/lib/games/my-words";
 import { GAME_WORDS, GAME_WORDS_N4, type GameWord } from "@/lib/games/words";
 import type { DeckSummary } from "@/types/shared";
 
-export type WordSource = "n5" | "n4" | "mine";
+type WordSource = "n5" | "n4" | "mine";
 
 // Mots des decks du compte connecté (null tant qu'ils ne sont pas chargés,
 // ou sans compte).

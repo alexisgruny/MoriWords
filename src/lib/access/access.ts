@@ -66,7 +66,7 @@ const DAY_SECONDS = 24 * 60 * 60;
 
 // Appels réels déjà faits aujourd'hui par le compte (même fenêtre que le
 // compteur de consumeUserClaudeQuota).
-export async function claudeCallsToday(userId: string, now: Date = new Date()): Promise<number> {
+async function claudeCallsToday(userId: string, now: Date = new Date()): Promise<number> {
   const windowMs = DAY_SECONDS * 1000;
   const windowStart = new Date(Math.floor(now.getTime() / windowMs) * windowMs);
   const row = await prisma.rateLimitCounter.findUnique({
@@ -76,7 +76,7 @@ export async function claudeCallsToday(userId: string, now: Date = new Date()): 
   return row?.count ?? 0;
 }
 
-export type AccessStatus = { level: AccessLevel; used: number; limit: number };
+type AccessStatus = { level: AccessLevel; used: number; limit: number };
 
 export async function getAccessStatus(userId: string): Promise<AccessStatus> {
   const level = await getAccessLevel(userId);

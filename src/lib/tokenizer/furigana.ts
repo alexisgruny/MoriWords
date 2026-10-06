@@ -5,7 +5,7 @@ const HAS_KANJI = /\p{Script=Han}/u;
 const toHiragana = (value: string) =>
   value.replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60));
 
-export type TextSegment = { text: string; token?: TokenResult };
+type TextSegment = { text: string; token?: TokenResult };
 
 // Replace les mots analysés dans le texte d'origine, dans l'ordre : ce qui
 // se trouve entre deux mots (ponctuation, espaces, retours à la ligne, que
@@ -34,7 +34,7 @@ export function segmentText(text: string, tokens: TokenResult[]): TextSegment[] 
   return segments;
 }
 
-export type FuriganaPart = { text: string; ruby?: string };
+type FuriganaPart = { text: string; ruby?: string };
 
 // Furigana d'un mot : seulement au-dessus de la partie en kanji (食べる →
 // 食[た]べる, pas たべる au-dessus de tout le mot). Les kana en tête et en fin

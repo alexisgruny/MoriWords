@@ -667,3 +667,21 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       comptes avec, pour chacun, appels du jour / limite et cout sur 30 jours.
 118   Analyse : bloc « Derniers textes » retire (doublon de la page « Mes
       textes » /historique, qui rouvre toujours un texte dans l'analyse).
+119   Verification globale (code, vitesse, securite) :
+      - Code mort (knip) : aucun fichier ni fonction inutilise dans src ;
+        62 « export » superflus retires, 2 restes supprimes (type Session,
+        tableau SHARED_ORIGINS). Faux positifs gardes : prisma7.config.ts,
+        public/sw.js, scripts de regeneration.
+      - Vitesse : decoupage telephone / ordinateur des ecrans, listes et
+        lecons fait en CSS (max-md:hidden) des le rendu serveur au lieu d'une
+        bascule en JavaScript apres chargement ; :has() sur <body> remplace
+        par une classe (with-pager-bar). /grammaire : TBT 647 -> 208 ms,
+        calcul de style divise par ~2,7. LCP reel mesure (Chrome bride 4G
+        lente, CPU x4) : 1,2 a 1,8 s. Lighthouse : a11y, bonnes pratiques et
+        SEO a 100.
+      - Securite : Next 16.3.5 -> 16.4.0 (faille critique RCE dans next/og,
+        utilise par opengraph-image) ; sharp et source-map-js corriges ;
+        redirection ?suivant= durcie (tabulation / retour a la ligne) ;
+        /api/tokenize limite par compte. Toutes les routes API verifiees
+        (session + anti-CSRF, admin, secret du cron, limites). Restent : 4
+        failles de la CLI Prisma (mysql2, deepmerge-ts), hors site en ligne.

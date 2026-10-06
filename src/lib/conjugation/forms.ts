@@ -4,14 +4,14 @@
 // avec un id unique.
 import { type GrammarLevel } from "@/lib/grammar/points";
 
-export type ConjugationExample = {
+type ConjugationExample = {
   base: string;
   reading?: string;
   conjugated: string;
   meaning: string;
 };
 
-export type ConjugationForm = {
+type ConjugationForm = {
   id: string;
   level: GrammarLevel;
   category: string;

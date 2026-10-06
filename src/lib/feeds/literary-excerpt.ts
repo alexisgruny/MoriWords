@@ -3,7 +3,7 @@ import { z } from "zod";
 import { generateJsonFromClaude } from "./claude-json-generator";
 
 // Un extrait littéraire pastiche : le texte japonais et le style de référence.
-export type LiteraryExcerpt = {
+type LiteraryExcerpt = {
   content: string;
   styleReference: string;
 };

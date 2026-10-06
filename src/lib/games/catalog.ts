@@ -1,6 +1,6 @@
 import type { GameId } from "@/lib/games/records";
 
-export type GameInfo = { id: GameId; title: string; summary: string; icon: string; skill: string };
+type GameInfo = { id: GameId; title: string; summary: string; icon: string; skill: string };
 
 // Les mini-jeux : tout se joue dans le navigateur, sans compte ni appel à Claude.
 export const GAMES: GameInfo[] = [

@@ -3,7 +3,7 @@ import { z } from "zod";
 import { generateJsonFromClaude } from "./claude-json-generator";
 
 // Un mini-dialogue de la vie quotidienne : le texte japonais et la scène concernée.
-export type DailyDialogue = {
+type DailyDialogue = {
   content: string;
   scene: string;
 };

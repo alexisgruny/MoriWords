@@ -5,7 +5,7 @@ import { ProgressBar } from "@/components/progress-bar";
 // Quatre choix, comme Anki : six notes (0 à 5) étaient trop pour décider
 // vite sur un téléphone, et « Difficile » y valait un échec. Chaque bouton
 // donne une note SM-2 : sous 3, la carte est ratée et revient vite.
-export const GRADES = [
+const GRADES = [
   { key: "1", quality: 1, label: "À revoir", hint: "oublié", tone: "grade-again" },
   { key: "2", quality: 3, label: "Difficile", hint: "avec effort", tone: "grade-hard" },
   { key: "3", quality: 4, label: "Bien", hint: "je savais", tone: "grade-good" },

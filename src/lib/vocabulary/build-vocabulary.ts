@@ -4,7 +4,7 @@ import type { JLPTLevel } from "@/lib/difficulty/classify";
 import { classifyDifficulty } from "../difficulty/classify";
 
 // Un mot du vocabulaire, avec le nombre de fois qu'il apparaît dans le texte.
-export type VocabularyEntry = {
+type VocabularyEntry = {
   lemma: string;
   count: number;
   reading?: string;

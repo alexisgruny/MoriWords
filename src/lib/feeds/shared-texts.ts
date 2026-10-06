@@ -5,8 +5,7 @@ import { prisma } from "@/lib/db/prisma";
 // servir aux autres. Avant d'appeler Claude, on donne d'abord à l'utilisateur
 // un texte récent de la même source qu'il n'a pas encore vu : Claude n'est
 // appelé que quand il a déjà tout vu.
-export const SHARED_ORIGINS = ["anime-quote", "daily-dialogue", "literary-excerpt", "news-summary"] as const;
-export type SharedOrigin = (typeof SHARED_ORIGINS)[number];
+type SharedOrigin = "anime-quote" | "daily-dialogue" | "literary-excerpt" | "news-summary";
 
 const RECENT_DAYS = 30;
 const MAX_CANDIDATES = 50;

@@ -7,9 +7,9 @@ import type { GrammarLevel } from "@/lib/grammar/points";
 
 const HOUR = 60 * 60 * 1000;
 // Temps pour finir un examen commencé : au-delà, il compte comme raté.
-export const EXAM_DURATION_MS = 3 * HOUR;
+const EXAM_DURATION_MS = 3 * HOUR;
 // Délai avant de repasser un palier raté (évite le « par cœur »).
-export const RETRY_DELAY_MS = 24 * HOUR;
+const RETRY_DELAY_MS = 24 * HOUR;
 
 export function isExamLevel(value: unknown): value is GrammarLevel {
   return typeof value === "string" && (EXAM_LEVELS as string[]).includes(value);
@@ -55,7 +55,7 @@ export async function getExamStatuses(userId: string, now = new Date()): Promise
   });
 }
 
-export type StartResult =
+type StartResult =
   | { ok: true; attemptId: string; questions: ExamQuestion[] }
   | { ok: false; retryAt: string };
 
@@ -81,7 +81,7 @@ export async function startExam(userId: string, level: GrammarLevel, now = new D
   return { ok: true, attemptId: attempt.id, questions: exam.questions };
 }
 
-export type SubmitResult =
+type SubmitResult =
   | { ok: true; score: number; total: number; passed: boolean; byCategory: ReturnType<typeof gradeExam>["byCategory"]; answers: number[] }
   | { ok: false; status: 404 | 409 | 400; error: string };
 

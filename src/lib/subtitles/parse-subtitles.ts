@@ -6,7 +6,7 @@
 const JAPANESE = /[぀-ヿ㐀-鿿]/;
 const TIMECODE = /^\s*\d{1,2}:\d{2}(:\d{2})?[.,]\d{1,3}\s*-->/;
 
-export type ParsedSubtitles = { text: string; lineCount: number; truncated: boolean };
+type ParsedSubtitles = { text: string; lineCount: number; truncated: boolean };
 
 // Texte d'une ligne de dialogue .ass : après le 9e champ (Layer, Start, End,
 // Style, Name, MarginL, MarginR, MarginV, Effect).

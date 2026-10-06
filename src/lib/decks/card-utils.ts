@@ -1,7 +1,7 @@
 import { shuffle } from "@/lib/shuffle";
 
 // Forme brute d'une carte telle qu'elle arrive depuis le client, avant nettoyage.
-export type CardPayload = {
+type CardPayload = {
   lemma: string;
   surface?: string | null;
   reading?: string | null;
@@ -22,7 +22,7 @@ export function normalizeCardPayload(input: CardPayload) {
 }
 
 // Transforme une valeur optionnelle en chaîne nettoyée, ou en null si elle est vide.
-export function normalizeNullable(value: string | null | undefined) {
+function normalizeNullable(value: string | null | undefined) {
   if (typeof value !== "string") {
     return null;
   }
@@ -85,11 +85,11 @@ export function pickHardestCards<T extends { repetitions?: number | null; easeFa
 
 // Le plancher de facilité SM-2 (voir scheduleReview) : une carte n'y tombe
 // qu'après plusieurs échecs consécutifs, jamais après une seule mauvaise réponse.
-export const LEECH_EASE_THRESHOLD = 1.3;
+const LEECH_EASE_THRESHOLD = 1.3;
 
 // En dessous de ce nombre de révisions, le plancher peut être atteint par
 // hasard trop tôt pour être un vrai signal de mot à problème ("leech").
-export const LEECH_MIN_REVIEWS = 2;
+const LEECH_MIN_REVIEWS = 2;
 
 // Un mot qui résiste : sa facilité est tombée au plancher SM-2 après au moins
 // quelques révisions. Sert à le signaler pour un travail ciblé, plutôt que de

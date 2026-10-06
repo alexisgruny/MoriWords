@@ -3,7 +3,7 @@ import { z } from "zod";
 import { generateJsonFromClaude } from "./claude-json-generator";
 
 // Une citation générée : le texte japonais, son origine et le personnage (si connu).
-export type AnimeQuote = {
+type AnimeQuote = {
   content: string;
   source: string;
   character: string | null;

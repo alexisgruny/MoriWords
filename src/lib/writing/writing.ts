@@ -9,7 +9,7 @@ export function strokeDataUrl(character: string): string {
 // Un caractère est « réussi » avec au plus une erreur de trait, sans avoir
 // affiché le modèle ni l'animation (sinon c'est du recopiage : entraînement,
 // non compté dans les statistiques).
-export const MAX_MISTAKES_FOR_SUCCESS = 1;
+const MAX_MISTAKES_FOR_SUCCESS = 1;
 
 export type WritingResult = { mistakes: number; assisted: boolean };
 

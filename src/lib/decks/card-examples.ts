@@ -5,9 +5,9 @@ import { classifyDifficulty } from "@/lib/difficulty/classify";
 import { generateJsonFromClaude } from "@/lib/feeds/claude-json-generator";
 
 // Nombre de phrases d'exemple créées pour chaque carte.
-export const EXAMPLES_PER_CARD = 5;
+const EXAMPLES_PER_CARD = 5;
 
-export type GeneratedExample = {
+type GeneratedExample = {
   japanese: string;
   reading: string | null;
   translation: string;

@@ -6,7 +6,7 @@ import { JLPT_KANJI } from "@/lib/kanji/kanji";
 // chaque niveau. Le contenu vient du code (les leçons) : personne ne peut le
 // modifier depuis l'application. Chaque utilisateur qui révise reçoit une
 // copie liée (Deck.officialId) dont seule la progression lui appartient.
-export type OfficialDeck = { id: string; level: string; courseIds: string[]; name: string; description: string };
+type OfficialDeck = { id: string; level: string; courseIds: string[]; name: string; description: string };
 
 export const OFFICIAL_DECKS: OfficialDeck[] = [
   { id: "jlpt-n5", level: "N5", courseIds: ["debutant", "n5"], name: "JLPT N5 · vocabulaire et kanji", description: "Les mots et les kanji du parcours débutant et du cours N5." },
@@ -16,7 +16,7 @@ export const OFFICIAL_DECKS: OfficialDeck[] = [
   { id: "jlpt-n1", level: "N1", courseIds: ["n1"], name: "JLPT N1 · vocabulaire et kanji", description: "Les mots et les kanji clés du cours N1." },
 ];
 
-export type OfficialCard = { lemma: string; reading: string | null; meaning: string; kind: "mot" | "kanji" };
+type OfficialCard = { lemma: string; reading: string | null; meaning: string; kind: "mot" | "kanji" };
 
 export function findOfficialDeck(id: string): OfficialDeck | undefined {
   return OFFICIAL_DECKS.find((deck) => deck.id === id);

@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth/session";
 import { MAX_ANALYSIS_TEXT_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
+import { limitUserWrites } from "@/lib/security/rate-limit";
 import { getJapaneseTokenizer } from "@/lib/tokenizer/japanese-tokenizer";
 import type { TokenResult } from "@/lib/tokenizer/types";
 
@@ -22,6 +23,13 @@ export async function POST(request: Request) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
+  }
+
+  // Gratuit (pas d'IA) mais coûteux en calcul sur 10 000 caractères : même
+  // plafond que les écritures du compte, contre un script qui boucle.
+  const limited = await limitUserWrites(user.id);
+  if (limited) {
+    return limited;
   }
 
   try {

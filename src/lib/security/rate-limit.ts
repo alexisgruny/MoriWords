@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db/prisma";
 
-export type RateLimitResult = { allowed: boolean; count: number; retryAfterSeconds: number };
+type RateLimitResult = { allowed: boolean; count: number; retryAfterSeconds: number };
 
 // Compte un passage pour une clé dans une fenêtre de temps fixe (ex. 10 min)
 // et dit s'il reste sous la limite. Stocké en base (RateLimitCounter) : un
@@ -70,7 +70,7 @@ const IP_LIMITS = {
   feedback: { limit: 10, windowSeconds: 60 * 60 },
 } as const;
 
-export type IpLimitBucket = keyof typeof IP_LIMITS;
+type IpLimitBucket = keyof typeof IP_LIMITS;
 
 // À appeler au début d'une route : renvoie une réponse 429 si l'IP a dépassé
 // sa limite, sinon null (la route continue normalement).

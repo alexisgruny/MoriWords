@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createContext, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
 // Sur téléphone, une page doit tenir sur un écran : les longues listes sont
@@ -21,8 +21,21 @@ export function useIsPhone(): boolean {
 // Une liste paginée dans un écran de ScreenPager n'a pas sa propre barre : elle
 // confie ses pages à la barre de l'écran (une seule barre, toujours au même
 // endroit ; « Suivant » tourne d'abord les pages de la liste).
+// active : la liste est dans l'écran affiché (celles des autres écrans, cachés
+// sur téléphone, ne s'enregistrent pas).
 type InnerPages = { current: number; count: number; label: string; go: (page: number) => void };
-const NestedPagerContext = createContext<((pages: InnerPages | null) => void) | null>(null);
+type NestedPager = { active: boolean; register: (pages: InnerPages | null) => void };
+const NestedPagerContext = createContext<NestedPager | null>(null);
+
+// Vrai une fois dans le navigateur (faux au rendu serveur et à l'hydratation).
+const subscribeNothing = () => () => {};
+function useMounted(): boolean {
+  return useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  );
+}
 
 // Hauteur occupée sous l'élément jusqu'en bas de la page : la suite de <main>
 // (frères, marges, padding qui réserve la barre fixe) puis ce qui suit <main>
@@ -90,7 +103,8 @@ const MIN_SCROLL_HEIGHT = 240;
 
 // La barre Précédent / Suivant, la même partout. Sur téléphone (fixed), elle
 // est fixée juste au-dessus de la barre d'onglets : les boutons ne bougent
-// jamais, et restent en place (grisés) au premier et au dernier écran.
+// jamais, et restent en place (grisés) au premier et au dernier écran. La
+// barre fixe n'existe que sur téléphone (md:hidden) et une fois la page chargée.
 export function PagerBar({
   label,
   status,
@@ -110,8 +124,10 @@ export function PagerBar({
   nextLabel?: string;
   fixed: boolean;
 }) {
+  const mounted = useMounted();
+  useBodyPagerClass(fixed && mounted);
   const bar = (
-    <nav className={fixed ? "pager-bar pager-bar-fixed" : "pager-bar"} aria-label={label}>
+    <nav className={fixed ? "pager-bar pager-bar-fixed md:hidden" : "pager-bar"} aria-label={label}>
       <button type="button" onClick={onPrevious} disabled={!canPrevious} className="secondary-button pager-button">
         ← Précédent
       </button>
@@ -121,11 +137,26 @@ export function PagerBar({
       </button>
     </nav>
   );
+  if (!fixed) return bar;
   // Rendue dans <body> : un parent animé (transform de fade-in-up) ferait
   // sinon bouger la barre et la passerait sous le contenu.
-  return fixed ? createPortal(bar, document.body) : bar;
+  return mounted ? createPortal(bar, document.body) : null;
 }
 
+// Signale à la page (classe sur <body>) qu'une barre fixe est affichée, pour
+// lui réserver sa place en bas de l'écran.
+function useBodyPagerClass(active: boolean) {
+  useEffect(() => {
+    if (!active) return;
+    document.body.classList.add("with-pager-bar");
+    return () => document.body.classList.remove("with-pager-bar");
+  }, [active]);
+}
+
+// Le découpage en pages et en écrans se fait en CSS (max-md:hidden) : le
+// serveur envoie la même page à tous, déjà juste sur téléphone comme sur
+// ordinateur. Basculer la mise en page en JavaScript après le chargement
+// retardait l'affichage principal de ~3 s sur un téléphone (Lighthouse).
 export function PagedList<T>({
   items,
   pageSize,
@@ -142,7 +173,7 @@ export function PagedList<T>({
   label?: string;
 }) {
   const isPhone = useIsPhone();
-  const registerInner = useContext(NestedPagerContext);
+  const nested = useContext(NestedPagerContext);
   const [page, setPage] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
   const [lastKey, setLastKey] = useState(resetKey);
@@ -153,13 +184,12 @@ export function PagedList<T>({
     setPage(0);
   }
 
-  const size = isPhone ? pageSize : items.length || 1;
-  const pageCount = Math.max(1, Math.ceil(items.length / size));
+  const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
   const current = Math.min(page, pageCount - 1);
-  const visible = items.slice(current * size, current * size + size);
-  const paged = isPhone && pageCount > 1;
-  const fixed = paged && !registerInner;
-  useFillScreen(topRef, fixed, `${current}|${items.length}`);
+  const paged = pageCount > 1;
+  // Dans un écran de ScreenPager, c'est la barre de l'écran qui tourne les pages.
+  const ownBar = paged && !nested;
+  useFillScreen(topRef, ownBar && isPhone, `${current}|${items.length}`);
 
   function go(next: number) {
     setPage(next);
@@ -167,17 +197,24 @@ export function PagedList<T>({
   }
 
   useEffect(() => {
-    if (!registerInner) return;
-    registerInner(paged ? { current, count: pageCount, label, go: setPage } : null);
-    return () => registerInner(null);
-  }, [registerInner, paged, current, pageCount, label]);
+    if (!nested?.active) return;
+    nested.register(paged ? { current, count: pageCount, label, go: setPage } : null);
+    return () => nested.register(null);
+  }, [nested, paged, current, pageCount, label]);
 
   return (
     <div ref={topRef} className="flex flex-col gap-3">
-      <div className={fixed ? "my-auto min-w-0" : "min-w-0"}>
-        <div className={className}>{visible.map((item, index) => render(item, current * size + index))}</div>
+      <div className={ownBar ? "min-w-0 max-md:my-auto" : "min-w-0"}>
+        <div className={className}>
+          {items.map((item, index) => (
+            // display: contents : l'élément garde sa place dans la grille.
+            <div key={index} className={Math.floor(index / pageSize) === current ? "contents" : "contents max-md:hidden"}>
+              {render(item, index)}
+            </div>
+          ))}
+        </div>
       </div>
-      {fixed ? (
+      {ownBar ? (
         <PagerBar
           label={`Pages des ${label}`}
           status={`${current + 1} / ${pageCount}`}
@@ -195,6 +232,7 @@ export function PagedList<T>({
 // Pages de référence : sur téléphone, toute la liste dans la carte, qui défile
 // à l'intérieur et occupe exactement l'espace restant (pas de pages à tourner).
 // Sur ordinateur, la liste s'affiche en entier. resetKey : retour en haut.
+// Hauteur de départ en CSS (avant le chargement), ajustée ensuite au pixel près.
 export function ScrollList<T>({
   items,
   resetKey,
@@ -222,7 +260,7 @@ export function ScrollList<T>({
       // Focusable : la liste défile aussi au clavier.
       tabIndex={isPhone ? 0 : undefined}
       aria-label={isPhone ? `Liste des ${label}` : undefined}
-      className={isPhone ? "-mx-1 overflow-y-auto overscroll-contain px-1 pb-1" : undefined}
+      className="max-md:-mx-1 max-md:h-[45dvh] max-md:overflow-y-auto max-md:overscroll-contain max-md:px-1 max-md:pb-1"
     >
       <div className={className}>{items.map((item, index) => render(item, index))}</div>
     </div>
@@ -247,23 +285,11 @@ export function ScreenPager({
   const [index, setIndex] = useState(0);
   const fillRef = useRef<HTMLDivElement>(null);
   const current = Math.min(index, screens.length - 1);
-  const paged = isPhone && screens.length > 1;
+  const paged = screens.length > 1;
   const [inner, setInner] = useState<InnerPages | null>(null);
-  useFillScreen(fillRef, paged, `${current}|${inner?.current ?? 0}`);
-
-  if (!isPhone) {
-    return (
-      <div className={desktopClassName}>
-        {screens
-          .filter((screen) => !screen.phoneOnly)
-          .map((screen) => (
-            <div key={screen.key} className="flex flex-col gap-3">
-              {screen.content}
-            </div>
-          ))}
-      </div>
-    );
-  }
+  useFillScreen(fillRef, paged && isPhone, `${current}|${inner?.current ?? 0}`);
+  const activeScreen = useMemo(() => ({ active: true, register: setInner }), []);
+  const hiddenScreen = useMemo(() => ({ active: false, register: setInner }), []);
 
   function go(next: number) {
     setIndex(next);
@@ -278,10 +304,15 @@ export function ScreenPager({
     : `${current + 1}/${screens.length}${nextTitle ? ` · ensuite : ${nextTitle}` : ""}`;
 
   return (
-    <div ref={fillRef} className="flex flex-col">
-      <div className="my-auto flex min-w-0 flex-col gap-3">
-        <NestedPagerContext.Provider value={paged ? setInner : null}>{screens[current].content}</NestedPagerContext.Provider>
-      </div>
+    <div ref={fillRef} className={`max-md:flex max-md:flex-col ${desktopClassName}`}>
+      {screens.map((screen, screenIndex) => (
+        <div
+          key={screen.key}
+          className={`flex min-w-0 flex-col gap-3 ${screen.phoneOnly ? "md:hidden" : ""} ${screenIndex === current ? "max-md:my-auto" : "max-md:hidden"}`}
+        >
+          <NestedPagerContext.Provider value={screenIndex === current ? activeScreen : hiddenScreen}>{screen.content}</NestedPagerContext.Provider>
+        </div>
+      ))}
       {paged ? (
         <PagerBar
           label={label}

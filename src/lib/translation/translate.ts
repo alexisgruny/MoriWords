@@ -10,7 +10,7 @@ import type { JLPTLevel } from "../difficulty/classify";
 
 // Le résultat d'une traduction : le texte traduit, une courte explication et
 // le niveau JLPT du mot ou de la phrase.
-export type TranslationResult = {
+type TranslationResult = {
   translation: string;
   explanation: string;
   difficulty: JLPTLevel;

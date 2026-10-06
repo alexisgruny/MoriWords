@@ -20,7 +20,7 @@ type Exercise = {
   choices?: string[] | null;
 };
 
-export type Format = "write" | "choice";
+type Format = "write" | "choice";
 
 const FORMATS: Array<{ value: Format; label: string }> = [
   { value: "write", label: "Écrire" },

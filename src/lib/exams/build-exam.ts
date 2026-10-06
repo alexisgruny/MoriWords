@@ -8,9 +8,9 @@ import { JLPT_KANJI, type KanjiEntry } from "@/lib/kanji/kanji";
 import { BLANK, GRAMMAR_BLANKS } from "@/lib/exams/grammar-blanks";
 import type { CategoryResult, ExamCategory, ExamQuestion } from "@/lib/exams/types";
 
-export type Exam = { questions: ExamQuestion[]; answers: number[] };
+type Exam = { questions: ExamQuestion[]; answers: number[] };
 
-export const PASS_RATE = 0.75;
+const PASS_RATE = 0.75;
 export const EXAM_LEVELS = GRAMMAR_LEVELS;
 
 // Nombre de questions par catégorie. Le vocabulaire (mots avec leur sens en

@@ -2,7 +2,7 @@
 // Source : package npm "kanji-data" (MIT), qui reprend KANJIDIC (EDRDG,
 // licence conforme) pour les lectures et les listes JLPT de Jonathan Waller
 // (tanos.co.uk, CC BY) pour le niveau. Sens traduits en français via Claude.
-export type RawKanjiEntry = {
+type RawKanjiEntry = {
   level: "N5" | "N4" | "N3" | "N2" | "N1";
   on: string[];
   kun: string[];

@@ -1,5 +1,5 @@
 // Les champs d'une carte dont on a besoin pour construire une ligne Anki.
-export type AnkiExportableCard = {
+type AnkiExportableCard = {
   lemma: string;
   reading?: string | null;
   meaning?: string | null;

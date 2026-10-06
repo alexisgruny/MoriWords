@@ -20,7 +20,7 @@ export function lastKana(kana: string): string {
   return SMALL_TO_BIG[last] ?? last;
 }
 
-export function firstKana(kana: string): string {
+function firstKana(kana: string): string {
   return [...toHiragana(kana)][0] ?? "";
 }
 
@@ -28,7 +28,7 @@ export function endsWithN(kana: string): boolean {
   return lastKana(kana) === "ん";
 }
 
-export function findWord(kana: string): GameWord | undefined {
+function findWord(kana: string): GameWord | undefined {
   const wanted = toHiragana(kana.trim());
   return SHIRITORI_WORDS.find((word) => toHiragana(word.kana) === wanted);
 }
@@ -49,7 +49,7 @@ export function computerMove(previous: string, used: Set<string>, pick: (words: 
   return pick(safe.length > 0 ? safe : options);
 }
 
-export type PlayerMoveResult =
+type PlayerMoveResult =
   | { ok: true; word: GameWord }
   | { ok: false; reason: "inconnu" | "lettre" | "deja" };
 

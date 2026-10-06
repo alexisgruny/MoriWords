@@ -10,9 +10,9 @@ const MIN_ATTEMPTS_FOR_WEAK_POINT = 2;
 const MAX_RATE_FOR_WEAK_POINT = 0.8;
 const MAX_WEAK_POINTS = 10;
 
-export type SourceStats = { source: ExerciseSource; total: number; correct: number; rate: number };
+type SourceStats = { source: ExerciseSource; total: number; correct: number; rate: number };
 
-export type WeakPoint = {
+type WeakPoint = {
   source: ExerciseSource;
   focus: string;
   level: string | null;
@@ -21,7 +21,7 @@ export type WeakPoint = {
   rate: number;
 };
 
-export type ExerciseStats = { bySource: SourceStats[]; weakPoints: WeakPoint[] };
+type ExerciseStats = { bySource: SourceStats[]; weakPoints: WeakPoint[] };
 
 const ALL_SOURCES: ExerciseSource[] = [
   "kana",

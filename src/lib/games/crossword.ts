@@ -1,6 +1,6 @@
 import { GAME_WORDS, HIRAGANA_ONLY, type GameWord } from "@/lib/games/words";
 
-export type Direction = "across" | "down";
+type Direction = "across" | "down";
 export type PlacedWord = { word: GameWord; row: number; col: number; direction: Direction; number: number };
 export type Crossword = { rows: number; cols: number; words: PlacedWord[] };
 
