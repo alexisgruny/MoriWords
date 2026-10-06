@@ -8,7 +8,11 @@ export default defineConfig({
   migrations: {
     path: "prisma/migrations",
   },
+  // Commandes Prisma (migrate, generate) : connexion directe à Neon quand elle
+  // existe. Le verrou de migration (advisory lock) est peu fiable à travers le
+  // pooler et a déjà fait échouer un déploiement (P1002). L'appli, elle,
+  // garde DATABASE_URL (src/lib/db/prisma.ts).
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: process.env["DATABASE_URL_UNPOOLED"] || process.env["DATABASE_URL"],
   },
 });
