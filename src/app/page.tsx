@@ -89,7 +89,6 @@ export default function Home() {
     }, 150);
     return () => window.clearTimeout(timer);
   }, [shouldRevealWords, tokens]);
-  const [recentSourceTexts, setRecentSourceTexts] = useState<SourceTextSummary[]>([]);
   const [selectedSourceTextId, setSelectedSourceTextId] = useState<string | null>(null);
   const [translation, setTranslation] = useState<TranslationResult | null>(null);
   const [textTranslation, setTextTranslation] = useState<TranslationResult | null>(null);
@@ -156,27 +155,9 @@ export default function Home() {
   // encore de texte analysé, 2 : des mots à choisir, 3 : un mot choisi).
   const currentStep = selectedToken || selectedTokenPositions.size > 0 ? 3 : tokens.length > 0 ? 2 : 1;
 
-  // Charge l'historique des textes et la liste des decks dès l'affichage de la page.
+  // Charge la liste des decks dès l'affichage de la page (les textes déjà
+  // analysés sont sur la page /historique).
   useEffect(() => {
-    async function loadRecentSourceTexts() {
-      try {
-        const response = await fetch("/api/source-texts");
-        const data: unknown = await response.json();
-
-        if (
-          response.ok &&
-          typeof data === "object" &&
-          data !== null &&
-          "sourceTexts" in data &&
-          Array.isArray(data.sourceTexts)
-        ) {
-          setRecentSourceTexts(data.sourceTexts as SourceTextSummary[]);
-        }
-      } catch {
-        // The analysis remains usable if loading the history fails.
-      }
-    }
-
     async function loadDecks() {
       try {
         const response = await fetch("/api/decks?editable=1");
@@ -201,25 +182,7 @@ export default function Home() {
       }
     }
 
-    void loadRecentSourceTexts();
     void loadDecks();
-
-    // Rouvre un texte choisi depuis la page /historique (lien
-    // /?sourceTextId=...), puis nettoie l'URL pour éviter de le rerouvrir
-    // si l'utilisateur revient sur cette page plus tard.
-    const params = new URLSearchParams(window.location.search);
-    const requestedSourceTextId = params.get("sourceTextId");
-    // /?texte=... (ex. « Analyser cette phrase » de la phrase du jour) :
-    // pré-remplit la zone de texte, l'analyse reste à lancer.
-    const requestedText = params.get("texte");
-    if (requestedSourceTextId) {
-      void loadTokensForText(requestedSourceTextId);
-      window.history.replaceState(null, "", "/");
-    } else if (requestedText) {
-      // Après le rendu initial (même texte de départ côté serveur et navigateur).
-      void Promise.resolve().then(() => setText(requestedText.slice(0, MAX_ANALYSIS_TEXT_LENGTH)));
-      window.history.replaceState(null, "", "/");
-    }
   }, []);
 
   // Charge les tokens déjà enregistrés pour un texte existant dans la DB.
@@ -271,6 +234,25 @@ export default function Home() {
       );
     }
   }
+
+  // Rouvre un texte choisi depuis la page /historique (lien
+  // /?sourceTextId=...), puis nettoie l'URL pour éviter de le rerouvrir
+  // si l'utilisateur revient sur cette page plus tard.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedSourceTextId = params.get("sourceTextId");
+    // /?texte=... (ex. « Analyser cette phrase » de la phrase du jour) :
+    // pré-remplit la zone de texte, l'analyse reste à lancer.
+    const requestedText = params.get("texte");
+    // Après le rendu initial (même texte de départ côté serveur et navigateur).
+    if (requestedSourceTextId) {
+      void Promise.resolve().then(() => loadTokensForText(requestedSourceTextId));
+      window.history.replaceState(null, "", "/");
+    } else if (requestedText) {
+      void Promise.resolve().then(() => setText(requestedText.slice(0, MAX_ANALYSIS_TEXT_LENGTH)));
+      window.history.replaceState(null, "", "/");
+    }
+  }, []);
 
   // Rafraîchit la liste des decks (par exemple après l'ajout d'une carte).
   async function fetchDecks() {
@@ -477,10 +459,6 @@ export default function Home() {
 
       const createdSourceText = sourceData.sourceText as SourceTextSummary;
 
-      setRecentSourceTexts((current) => [
-        createdSourceText,
-        ...current.filter((sourceText) => sourceText.id !== createdSourceText.id),
-      ].slice(0, 6));
       setSelectedSourceTextId(createdSourceText.id);
 
       await analyzeSourceText(createdSourceText.id, text);
@@ -530,10 +508,6 @@ export default function Home() {
       const generatedSourceText = data.sourceText as SourceTextSummary;
 
       setText(generatedSourceText.content);
-      setRecentSourceTexts((current) => [
-        generatedSourceText,
-        ...current.filter((sourceText) => sourceText.id !== generatedSourceText.id),
-      ].slice(0, 6));
       setSelectedSourceTextId(generatedSourceText.id);
 
       await analyzeSourceText(generatedSourceText.id, generatedSourceText.content);
@@ -1551,36 +1525,6 @@ export default function Home() {
           ) : null}
         </section>
 
-        {recentSourceTexts.length > 0 ? (
-          <section className="panel mt-12">
-            <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h2 className="text-[var(--ink)]">Derniers textes</h2>
-              <Link href="/historique" className="link-button text-sm!">
-                Tout l&apos;historique →
-              </Link>
-            </div>
-            <div className="grid md:grid-cols-2 md:gap-x-10">
-              {recentSourceTexts.map((sourceText) => (
-                <button
-                  key={sourceText.id}
-                  type="button"
-                  onClick={() => void loadTokensForText(sourceText.id)}
-                  className={`token-card text-left ${selectedSourceTextId === sourceText.id ? "token-card-selected" : ""}`}
-                >
-                  <time className="mono text-xs text-[var(--muted)]" dateTime={sourceText.createdAt}>
-                    {new Date(sourceText.createdAt).toLocaleDateString("fr-FR")}
-                  </time>
-                  {sourceText.title ? (
-                    <p className="mt-0.5 text-xs font-medium text-[var(--accent-dark)]">{sourceText.title}</p>
-                  ) : null}
-                  <p className="mt-1 line-clamp-2 text-base leading-7 text-[var(--ink)]" lang="ja">
-                    {sourceText.content}
-                  </p>
-                </button>
-              ))}
-            </div>
-          </section>
-        ) : null}
       </div>
     </main>
   );

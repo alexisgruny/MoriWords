@@ -665,3 +665,5 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
 117   Admin plus accessible : lien « Admin : comptes, couts, avis » dans le menu
       du compte (proprietaire seulement, niveau lu via /api/access) ; liste des
       comptes avec, pour chacun, appels du jour / limite et cout sur 30 jours.
+118   Analyse : bloc « Derniers textes » retire (doublon de la page « Mes
+      textes » /historique, qui rouvre toujours un texte dans l'analyse).
