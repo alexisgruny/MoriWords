@@ -662,3 +662,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         exemples en cache ; « Generer 5 exemples » sur la liste des mots.
       - Titres des ecrans (« ensuite : … ») realignes sur 5 pages.
       [A FAIRE par l'utilisateur] Definir TESTER_INVITE_CODES sur Vercel.
+117   Admin plus accessible : lien « Admin : comptes, couts, avis » dans le menu
+      du compte (proprietaire seulement, niveau lu via /api/access) ; liste des
+      comptes avec, pour chacun, appels du jour / limite et cout sur 30 jours.

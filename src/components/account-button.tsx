@@ -13,7 +13,20 @@ export function AccountButton() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const [isOpen, setIsOpen] = useState(false);
+  // Lien « Admin » pour le compte propriétaire : niveau lu à la première
+  // ouverture du menu (la page /admin reste protégée côté serveur).
+  const [isOwner, setIsOwner] = useState<boolean | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen || isOwner !== null) {
+      return;
+    }
+    fetch("/api/access")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { level?: string } | null) => setIsOwner(data?.level === "owner"))
+      .catch(() => setIsOwner(false));
+  }, [isOpen, isOwner]);
 
   // Referme le menu au clic ailleurs ou avec Échap.
   useEffect(() => {
@@ -93,6 +106,16 @@ export function AccountButton() {
           >
             Mon compte
           </Link>
+          {isOwner ? (
+            <Link
+              href="/admin"
+              role="menuitem"
+              onClick={() => setIsOpen(false)}
+              className="mt-1 flex w-full items-center rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--tint)]"
+            >
+              Admin : comptes, coûts, avis
+            </Link>
+          ) : null}
           <InstallAppMenuItem onDone={() => setIsOpen(false)} />
           <button
             type="button"

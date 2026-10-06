@@ -28,6 +28,8 @@ export type UsageStats = {
   daily: Array<{ day: string; calls: number; costUsd: number }>;
   byAction: Array<UsageTotals & { action: string }>;
   byAccount: Array<UsageTotals & { email: string | null }>;
+  // Consommation sur 30 jours de chaque compte (liste des comptes de /admin).
+  byUserId: Record<string, UsageTotals>;
   accounts: { total: number; newLast7Days: number };
 };
 
@@ -111,6 +113,11 @@ export async function getUsageStats(now: Date = new Date()): Promise<UsageStats>
     daily,
     byAction,
     byAccount,
+    byUserId: Object.fromEntries(
+      accountRows
+        .filter((row) => row.userId !== null)
+        .map((row) => [row.userId, totals(row._count._all, row._sum.inputTokens, row._sum.outputTokens)]),
+    ),
     accounts: { total: totalAccounts, newLast7Days: newAccounts },
   };
 }

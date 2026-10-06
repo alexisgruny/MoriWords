@@ -85,7 +85,16 @@ export async function getAccessStatus(userId: string): Promise<AccessStatus> {
   return { level, used, limit };
 }
 
-export type AccountRow = { id: string; email: string; name: string; createdAt: string; level: AccessLevel };
+export type AccountRow = {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: string;
+  level: AccessLevel;
+  // Appels réels à Claude aujourd'hui, et la limite du compte.
+  callsToday: number;
+  dailyLimit: number;
+};
 
 // Derniers comptes créés, pour activer l'accès testeur depuis /admin.
 export async function listAccounts(limit = 100): Promise<AccountRow[]> {
@@ -94,5 +103,26 @@ export async function listAccounts(limit = 100): Promise<AccountRow[]> {
     take: limit,
     select: { id: true, email: true, name: true, createdAt: true, access: true },
   });
-  return users.map((user) => ({ id: user.id, email: user.email, name: user.name, createdAt: user.createdAt.toISOString(), level: accessLevelOf(user) }));
+
+  const windowMs = DAY_SECONDS * 1000;
+  const windowStart = new Date(Math.floor(Date.now() / windowMs) * windowMs);
+  const counters = await prisma.rateLimitCounter.findMany({
+    where: { windowStart, key: { in: users.map((user) => `claude:user:${user.id}:day`) } },
+    select: { key: true, count: true },
+  });
+  const callsByKey = new Map(counters.map((counter) => [counter.key, counter.count]));
+
+  return users.map((user) => {
+    const level = accessLevelOf(user);
+    const dailyLimit = claudeDailyLimit(level);
+    return {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      createdAt: user.createdAt.toISOString(),
+      level,
+      callsToday: Math.min(callsByKey.get(`claude:user:${user.id}:day`) ?? 0, dailyLimit),
+      dailyLimit,
+    };
+  });
 }

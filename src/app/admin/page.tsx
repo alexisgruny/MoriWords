@@ -103,7 +103,7 @@ function FeedbackList({ entries, accounts }: { entries: FeedbackEntry[]; account
 }
 
 // Comptes récents et leur accès à l'IA (démo / testeur), modifiable d'un clic.
-function AccountList({ accounts }: { accounts: AccountRow[] }) {
+function AccountList({ accounts, usage }: { accounts: AccountRow[]; usage: Record<string, UsageTotals> }) {
   return (
     <section className="panel">
       <h2 className="text-[var(--ink)]">
@@ -116,6 +116,10 @@ function AccountList({ accounts }: { accounts: AccountRow[] }) {
               <span className="font-semibold break-all text-[var(--ink)]">{account.email}</span>
               <span className="ml-2 text-xs text-[var(--muted)]">
                 {account.name} · {new Date(account.createdAt).toLocaleDateString("fr-FR")}
+              </span>
+              <span className="block text-xs text-[var(--muted)]">
+                Aujourd&apos;hui : {account.callsToday} / {account.dailyLimit} appel(s) · 30 jours : {formatUsd(usage[account.id]?.costUsd ?? 0)},{" "}
+                {usage[account.id]?.calls ?? 0} appel(s)
               </span>
             </span>
             <AdminAccessToggle userId={account.id} initialLevel={account.level} />
@@ -150,7 +154,7 @@ export default async function AdminPage() {
         </header>
 
         <FeedbackList entries={feedback} accounts={accounts} />
-        <AccountList accounts={accounts} />
+        <AccountList accounts={accounts} usage={stats.byUserId} />
 
         <div className="grid gap-4 sm:grid-cols-3">
           <TotalsCard label="Aujourd'hui (UTC)" totals={stats.today} />
