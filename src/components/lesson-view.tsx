@@ -17,7 +17,8 @@ import { JLPT_KANJI } from "@/lib/kanji/kanji";
 // Tailles des écrans de téléphone (tout doit tenir sans défiler).
 const EXAMPLES_PER_SCREEN = 3;
 const WORDS_PER_SCREEN = 4;
-const KANJI_PER_SCREEN = 8;
+// 6 : une rangée de moins, pour les sens longs des kanji N1 sur téléphone.
+const KANJI_PER_SCREEN = 6;
 const KANA_PER_SCREEN = 20;
 
 function chunk<T>(items: T[], size: number): T[][] {
@@ -144,22 +145,43 @@ function sectionScreens(
   number: number | null,
   showRomaji: boolean,
   quiz: ReactNode,
-): { screens: ReactNode[]; joinable: number[] } {
+): { screens: ReactNode[]; joinable: number[]; phoneOnly: number[] } {
   const examples = chunk(section.examples ?? [], EXAMPLES_PER_SCREEN);
   const last = examples.at(-1);
   if (section.tip && last && last.length > 1) examples.splice(-1, 1, last.slice(0, -1), last.slice(-1));
+  // Règle de plusieurs paragraphes : entière sur ordinateur ; sur téléphone,
+  // un paragraphe par écran, regroupés ensuite par LessonPager tant qu'ils
+  // tiennent (seule une règle trop longue reste coupée).
+  const ruleParts = section.paragraphs.length > 1 ? section.paragraphs.slice(1) : [];
   const screens: ReactNode[] = [
-    <SectionRule key="rule" section={section} number={number} />,
+    ruleParts.length > 0 ? (
+      <div key="rule" className="flex flex-col">
+        <div className="max-md:hidden">
+          <SectionRule section={section} number={number} />
+        </div>
+        <section className="panel md:hidden">
+          <SectionRuleContent section={section} number={number} paragraphs={section.paragraphs.slice(0, 1)} />
+        </section>
+      </div>
+    ) : (
+      <SectionRule key="rule" section={section} number={number} />
+    ),
+    ...ruleParts.map((paragraph) => (
+      <section key={`rule-${paragraph}`} className="panel">
+        <SectionRuleContent section={section} number={number} paragraphs={[paragraph]} continued />
+      </section>
+    )),
     ...examples.map((part, index) => <SectionExamples key={`examples-${index}`} examples={part} showRomaji={showRomaji} />),
   ];
-  const joinable: number[] = [];
+  const phoneOnly = ruleParts.map((_, index) => index + 1);
+  const joinable: number[] = [...phoneOnly];
   if (section.tip) {
     // L'exemple mis à part (s'il y en a un) peut rejoindre les précédents.
     if (last && last.length > 1) joinable.push(screens.length - 1);
     joinable.push(screens.length);
     screens.push(<SectionTip key="tip" tip={section.tip} />);
   }
-  return { screens: [...screens, <div key="quiz">{quiz}</div>], joinable };
+  return { screens: [...screens, <div key="quiz">{quiz}</div>], joinable, phoneOnly };
 }
 
 function kanaRanges(script: "hiragana" | "katakana", groups: KanaGroup[]): [number, number][] {
@@ -181,7 +203,33 @@ export function SectionRule({ section, number }: { section: LessonSection; numbe
   );
 }
 
-function SectionRuleContent({ section, number }: { section: LessonSection; number: number | null }) {
+// paragraphs : seulement ces paragraphes (règle découpée sur téléphone) ;
+// continued : morceau suivant, sans le titre ni la formule.
+function SectionRuleContent({
+  section,
+  number,
+  paragraphs = section.paragraphs,
+  continued = false,
+}: {
+  section: LessonSection;
+  number: number | null;
+  paragraphs?: string[];
+  continued?: boolean;
+}) {
+  if (continued) {
+    return (
+      <>
+        <p className="eyebrow">
+          <MarkedText text={section.title} /> (suite)
+        </p>
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph} className="mt-2 leading-[1.6] text-[var(--ink)]">
+            <MarkedText text={paragraph} />
+          </p>
+        ))}
+      </>
+    );
+  }
   return (
     <>
       <h2 className="text-lg font-bold text-[var(--ink)]">
@@ -194,7 +242,7 @@ function SectionRuleContent({ section, number }: { section: LessonSection; numbe
           <MarkedText text={section.formula} />
         </p>
       ) : null}
-      {section.paragraphs.map((paragraph) => (
+      {paragraphs.map((paragraph) => (
         <p key={paragraph} className="mt-2 leading-[1.6] text-[var(--ink)] sm:mt-3 sm:text-[1.05rem] sm:leading-8">
           <MarkedText text={paragraph} />
         </p>

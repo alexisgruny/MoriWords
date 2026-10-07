@@ -275,6 +275,8 @@ model Feedback {
   contact   String?
   // "avis" (bouton « Donner mon avis ») ou "testeur" (demande d'accès testeur).
   kind      String   @default("avis")
+  // Marqué comme traité dans /admin (null : à traiter).
+  handledAt DateTime?
   createdAt DateTime @default(now())
 
   @@index([createdAt])

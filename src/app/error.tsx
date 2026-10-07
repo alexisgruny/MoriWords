@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
+import { reportClientError } from "@/lib/errors/report-error";
+
 // Erreur inattendue dans une page : message en français, sans détail
 // technique, et un bouton pour réessayer.
 export default function ErrorPage({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
   useEffect(() => {
     console.error(error);
+    reportClientError(error, "page");
   }, [error]);
 
   return (

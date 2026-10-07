@@ -10,15 +10,17 @@ export async function POST(request: Request) {
     return Response.json({ error: "Requête refusée." }, { status: 403 });
   }
 
-  const limited = await limitByIp(request, "feedback");
-  if (limited) {
-    return limited;
-  }
-
   const body: unknown = await request.json().catch(() => null);
   const input = parseFeedback(body);
   if (!input) {
     return Response.json({ error: "Écris quelques mots (2 000 caractères au plus)." }, { status: 400 });
+  }
+
+  // Les erreurs relevées automatiquement ont leur propre plafond : une page
+  // qui plante en boucle ne doit pas bloquer les vrais avis.
+  const limited = await limitByIp(request, input.kind === "erreur" ? "erreur" : "feedback");
+  if (limited) {
+    return limited;
   }
 
   try {

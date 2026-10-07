@@ -10,6 +10,8 @@ const PUBLIC_PATHS = [
   "/decks/officiels",
   "/connexion",
   "/inscription",
+  "/mot-de-passe-oublie",
+  "/nouveau-mot-de-passe",
   "/kana",
   "/kanji",
   "/grammaire",

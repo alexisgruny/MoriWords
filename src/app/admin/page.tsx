@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { AdminAccessToggle } from "@/components/admin-access-toggle";
+import { AdminFeedbackHandled } from "@/components/admin-feedback-handled";
 import { type AccountRow, listAccounts } from "@/lib/access/access";
 import { getUsageStats, isAdminEmail, type UsageTotals } from "@/lib/admin/usage-stats";
 import { auth } from "@/lib/auth/auth";
@@ -69,35 +70,62 @@ function UsageTable({ title, rows }: { title: string; rows: Array<UsageTotals & 
   );
 }
 
-// Avis des testeurs (bouton « Donner mon avis »), du plus récent au plus ancien.
-function FeedbackList({ entries, accounts }: { entries: FeedbackEntry[]; accounts: AccountRow[] }) {
+// Un avis des testeurs (bouton « Donner mon avis »).
+function FeedbackItem({ entry, levels }: { entry: FeedbackEntry; levels: Map<string, AccountRow["level"]> }) {
+  return (
+    <li className={`rounded-xl border border-[var(--line)] p-3 ${entry.handled ? "opacity-70" : ""}`}>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <p className="text-xs text-[var(--muted)]">
+          {entry.kind === "testeur" ? (
+            <span className="mr-2 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent-dark)]">Demande testeur</span>
+          ) : null}
+          {new Date(entry.createdAt).toLocaleString("fr-FR", { timeZone: "Europe/Paris" })} · {entry.page ?? "page inconnue"} ·{" "}
+          {entry.email ?? entry.contact ?? "anonyme"}
+        </p>
+        <AdminFeedbackHandled id={entry.id} handled={entry.handled} />
+      </div>
+      <p className={`mt-1 whitespace-pre-wrap text-[var(--ink)] ${entry.kind === "erreur" ? "font-mono text-xs break-all" : ""}`}>{entry.message}</p>
+      {entry.kind === "testeur" && entry.userId && levels.has(entry.userId) ? (
+        <div className="mt-2">
+          <AdminAccessToggle userId={entry.userId} initialLevel={levels.get(entry.userId) ?? "demo"} />
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+// Avis des testeurs : ceux à traiter en premier, les traités repliés dessous.
+// title : « Avis » ou « Erreurs relevées » (erreurs du navigateur des visiteurs).
+function FeedbackList({ entries, accounts, title }: { entries: FeedbackEntry[]; accounts: AccountRow[]; title: string }) {
   const levels = new Map(accounts.map((account) => [account.id, account.level]));
+  const pending = entries.filter((entry) => !entry.handled);
+  const handled = entries.filter((entry) => entry.handled);
   return (
     <section className="panel">
-      <h2 className="text-[var(--ink)]">Avis des testeurs ({entries.length})</h2>
-      {entries.length === 0 ? (
-        <p className="mt-3 text-sm text-[var(--muted)]">Aucun avis pour l&apos;instant.</p>
+      <h2 className="text-[var(--ink)]">
+        {title} à traiter ({pending.length})
+      </h2>
+      {pending.length === 0 ? (
+        <p className="mt-3 text-sm text-[var(--muted)]">Rien à traiter pour l&apos;instant.</p>
       ) : (
         <ul className="mt-4 flex flex-col gap-3">
-          {entries.map((entry) => (
-            <li key={entry.id} className="rounded-xl border border-[var(--line)] p-3">
-              <p className="text-xs text-[var(--muted)]">
-                {entry.kind === "testeur" ? (
-                  <span className="mr-2 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent-dark)]">Demande testeur</span>
-                ) : null}
-                {new Date(entry.createdAt).toLocaleString("fr-FR", { timeZone: "Europe/Paris" })} · {entry.page ?? "page inconnue"} ·{" "}
-                {entry.email ?? entry.contact ?? "anonyme"}
-              </p>
-              <p className="mt-1 whitespace-pre-wrap text-[var(--ink)]">{entry.message}</p>
-              {entry.kind === "testeur" && entry.userId && levels.has(entry.userId) ? (
-                <div className="mt-2">
-                  <AdminAccessToggle userId={entry.userId} initialLevel={levels.get(entry.userId) ?? "demo"} />
-                </div>
-              ) : null}
-            </li>
+          {pending.map((entry) => (
+            <FeedbackItem key={entry.id} entry={entry} levels={levels} />
           ))}
         </ul>
       )}
+      {handled.length > 0 ? (
+        <details className="mt-4">
+          <summary className="cursor-pointer text-sm font-semibold text-[var(--muted)]">
+            {title} traités ({handled.length})
+          </summary>
+          <ul className="mt-3 flex flex-col gap-3">
+            {handled.map((entry) => (
+              <FeedbackItem key={entry.id} entry={entry} levels={levels} />
+            ))}
+          </ul>
+        </details>
+      ) : null}
     </section>
   );
 }
@@ -153,7 +181,8 @@ export default async function AdminPage() {
           </p>
         </header>
 
-        <FeedbackList entries={feedback} accounts={accounts} />
+        <FeedbackList title="Avis" entries={feedback.filter((entry) => entry.kind !== "erreur")} accounts={accounts} />
+        <FeedbackList title="Erreurs relevées" entries={feedback.filter((entry) => entry.kind === "erreur")} accounts={accounts} />
         <AccountList accounts={accounts} usage={stats.byUserId} />
 
         <div className="grid gap-4 sm:grid-cols-3">

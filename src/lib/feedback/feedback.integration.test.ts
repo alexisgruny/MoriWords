@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
 import { prisma } from "@/lib/db/prisma";
-import { listRecentFeedback, saveFeedback } from "./feedback";
+import { listRecentFeedback, saveFeedback, setFeedbackHandled } from "./feedback";
 
 let userId = "";
 let email = "";
@@ -33,6 +33,17 @@ describe("avis des testeurs", () => {
 
     const entry = (await listRecentFeedback(200)).find((candidate) => candidate.id === id);
     expect(entry).toMatchObject({ email: null, contact: "lea@example.com" });
+  });
+
+  it("marque un avis comme traité, puis le remet à traiter", async () => {
+    const { id } = await saveFeedback({ message: "safe to delete : à traiter", page: null, contact: null }, userId);
+
+    expect(await setFeedbackHandled(id, true)).toBe(true);
+    expect((await listRecentFeedback(500)).find((entry) => entry.id === id)?.handled).toBe(true);
+
+    await setFeedbackHandled(id, false);
+    expect((await listRecentFeedback(500)).find((entry) => entry.id === id)?.handled).toBe(false);
+    expect(await setFeedbackHandled("avis-inexistant", true)).toBe(false);
   });
 
   it("efface les avis d'un compte supprimé", async () => {

@@ -14,11 +14,12 @@ const feedbackSchema = z.object({
     .regex(/^\/[^\s]*$/)
     .optional(),
   contact: z.string().trim().max(200).optional(),
-  // "testeur" : demande d'accès testeur envoyée depuis Mon compte.
-  kind: z.enum(["avis", "testeur"]).optional(),
+  // "testeur" : demande d'accès testeur envoyée depuis Mon compte ;
+  // "erreur" : erreur survenue dans le navigateur d'un visiteur (automatique).
+  kind: z.enum(["avis", "testeur", "erreur"]).optional(),
 });
 
-export type FeedbackKind = "avis" | "testeur";
+export type FeedbackKind = "avis" | "testeur" | "erreur";
 type FeedbackInput = { message: string; page: string | null; contact: string | null; kind?: FeedbackKind };
 
 export function parseFeedback(body: unknown): FeedbackInput | null {
@@ -48,24 +49,32 @@ export type FeedbackEntry = {
   // Compte à l'origine de l'avis (pour activer l'accès testeur d'un clic).
   userId: string | null;
   createdAt: string;
+  handled: boolean;
 };
 
-// Derniers avis pour la page /admin.
-export async function listRecentFeedback(limit = 50): Promise<FeedbackEntry[]> {
+// Derniers avis pour la page /admin : ceux à traiter d'abord.
+export async function listRecentFeedback(limit = 100): Promise<FeedbackEntry[]> {
   const rows = await prisma.feedback.findMany({
-    orderBy: { createdAt: "desc" },
+    orderBy: [{ handledAt: { sort: "desc", nulls: "first" } }, { createdAt: "desc" }],
     take: limit,
-    select: { id: true, kind: true, message: true, page: true, contact: true, createdAt: true, userId: true, user: { select: { email: true } } },
+    select: { id: true, kind: true, message: true, page: true, contact: true, createdAt: true, handledAt: true, userId: true, user: { select: { email: true } } },
   });
 
   return rows.map((row) => ({
     id: row.id,
-    kind: row.kind === "testeur" ? "testeur" : "avis",
+    kind: row.kind === "testeur" || row.kind === "erreur" ? row.kind : "avis",
     message: row.message,
     page: row.page,
     contact: row.contact,
     email: row.user?.email ?? null,
     userId: row.userId,
     createdAt: row.createdAt.toISOString(),
+    handled: row.handledAt !== null,
   }));
+}
+
+// Marque un avis comme traité (ou le remet à traiter). false : avis introuvable.
+export async function setFeedbackHandled(id: string, handled: boolean): Promise<boolean> {
+  const { count } = await prisma.feedback.updateMany({ where: { id }, data: { handledAt: handled ? new Date() : null } });
+  return count === 1;
 }

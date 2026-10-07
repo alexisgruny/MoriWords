@@ -718,3 +718,21 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         kuromoji + sens du cache et du dictionnaire local, jamais d'IA ni
         d'ecriture en base ; particules en texte simple ; invitation a creer un
         compte. La phrase defile dans son cadre sur telephone.
+124   Avant la demo, suite :
+      - Avis « traites » dans /admin (Feedback.handledAt) : a traiter d'abord,
+        traites replies ; POST /api/admin/feedback.
+      - Erreurs du navigateur relevees automatiquement (Feedback.kind =
+        "erreur", 20 / heure / IP, une fois par onglet, bruit ignore) : page
+        d'erreur + ecouteur global (ErrorReporter) ; section « Erreurs
+        relevees » dans /admin. Sans service externe (pas de Sentry).
+      - Mot de passe oublie (Better Auth + API Resend, sans dependance) :
+        /mot-de-passe-oublie et /nouveau-mot-de-passe, lien valable 1 h,
+        sessions fermees apres changement, rien de revele sur l'existence d'un
+        compte. Lien affiche seulement si RESEND_API_KEY et EMAIL_FROM sont
+        definis. Teste de bout en bout (email intercepte).
+        [A FAIRE par l'utilisateur] Compte Resend, domaine d'envoi verifie,
+        RESEND_API_KEY et EMAIL_FROM sur Vercel.
+      - Regles longues des lecons decoupees par paragraphe sur telephone
+        (regroupees quand elles tiennent, entieres sur ordinateur) ; 6 kanji
+        par ecran. Ecrans qui debordent : 36 -> 9 (de 7 a 59 px).
+      - Avertissement React (key) des lecons : disparu avec la refonte du pager.

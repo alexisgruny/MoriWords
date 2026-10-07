@@ -3,6 +3,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 
 import { prisma } from "@/lib/db/prisma";
+import { isEmailConfigured, sendPasswordResetEmail } from "@/lib/email/send-email";
 
 // Comptes utilisateurs : email + mot de passe (haché par la librairie) et
 // Google. Variables d'environnement :
@@ -11,6 +12,7 @@ import { prisma } from "@/lib/db/prisma";
 // - GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET : bouton Google, masqué sans elles.
 // - OWNER_EMAIL : le compte créé avec cet email récupère les données d'avant
 //   les comptes (decks, textes, tentatives, vocabulaire sans propriétaire).
+// - RESEND_API_KEY / EMAIL_FROM : « mot de passe oublié » (voir src/lib/email).
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
@@ -36,6 +38,14 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
     maxPasswordLength: 128,
+    // Mot de passe oublié : lien valable une heure, toutes les sessions du
+    // compte fermées une fois le mot de passe changé.
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: isEmailConfigured
+      ? async ({ user, url }) => {
+          await sendPasswordResetEmail(user.email, user.name, url);
+        }
+      : undefined,
   },
   socialProviders:
     googleClientId && googleClientSecret

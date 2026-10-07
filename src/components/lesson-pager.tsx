@@ -9,7 +9,9 @@ import { PagerBar, spaceBelow, useFillScreen, useIsPhone } from "@/components/pa
 // sans défiler ; sur ordinateur, tous les écrans du module ensemble.
 // joinable : écrans courts (le piège) qui rejoignent l'écran précédent quand
 // les deux tiennent ensemble sur le téléphone.
-export type LessonModule = { id: string; title: string; screens: ReactNode[]; joinable?: number[] };
+// phoneOnly : écrans affichés seulement sur téléphone (morceaux d'une règle
+// que l'ordinateur montre entière dans le premier écran).
+export type LessonModule = { id: string; title: string; screens: ReactNode[]; joinable?: number[]; phoneOnly?: number[] };
 
 // Écart entre deux blocs d'un écran (gap-3).
 const SCREEN_GAP = 12;
@@ -176,7 +178,7 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
             {groups[moduleIndex].map((group, groupIndex) => (
               <div key={group[0]} className={`flex flex-col gap-3 sm:gap-5 ${groupIndex === screen ? "" : "max-md:hidden"}`}>
                 {group.map((index) => (
-                  <div key={index} className="flex flex-col gap-3 sm:gap-5">
+                  <div key={index} className={`flex flex-col gap-3 sm:gap-5 ${module.phoneOnly?.includes(index) ? "md:hidden" : ""}`}>
                     {module.screens[index]}
                   </div>
                 ))}

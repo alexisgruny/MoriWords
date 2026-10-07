@@ -3,6 +3,7 @@ import { Nunito } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
+import { ErrorReporter } from "@/components/error-reporter";
 import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { OfflineBanner } from "@/components/offline-banner";
 import { ServiceWorker } from "@/components/service-worker";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <ServiceWorker />
+        <ErrorReporter />
         <ToastProvider>
           <Nav />
           <OfflineBanner />
