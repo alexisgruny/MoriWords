@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AccountCtas } from "@/components/account-ctas";
 import { LandingDemo } from "@/components/landing-demo";
 import { ScreenPager } from "@/components/paged-list";
 import { JsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
@@ -59,14 +60,7 @@ export default function WelcomePage() {
                       Colle une réplique, MoriWords t&apos;explique chaque mot en français et en fait des fiches de révision. Aucun réglage : ta première fiche
                       est prête en moins d&apos;une minute.
                     </p>
-                    <div className="mt-4 flex flex-col gap-3 sm:mt-6 sm:flex-row">
-                      <Link href="/inscription" className="primary-button text-center">
-                        Créer mon compte
-                      </Link>
-                      <Link href="/connexion" className="secondary-button text-center">
-                        J&apos;ai déjà un compte
-                      </Link>
-                    </div>
+                    <AccountCtas variant="hero" />
                   </div>
                   <div className="max-md:hidden md:grid">
                     <LandingDemo />
@@ -144,9 +138,7 @@ export default function WelcomePage() {
                 <section className="panel text-center">
                   <h2 className="text-[var(--ink)]">Prête ou prêt à essayer ?</h2>
                   <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">Colle ta première réplique dans une minute.</p>
-                  <Link href="/inscription" className="primary-button mt-5 inline-flex">
-                    Créer mon compte
-                  </Link>
+                  <AccountCtas variant="cta" />
                 </section>
               ),
             },

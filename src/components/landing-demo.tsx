@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
 
+import { authClient } from "@/lib/auth/auth-client";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { MAX_TRIAL_TEXT_LENGTH } from "@/lib/security/input-limits";
 
@@ -36,6 +37,9 @@ export function LandingDemo() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const token = tokens[selected];
+  // Déjà connecté : plutôt que « crée ton compte », ouvrir la phrase dans l'analyse complète.
+  const { data: session } = authClient.useSession();
+  const fullAnalysisHref = `/?texte=${encodeURIComponent(text)}`;
 
   async function analyze(event: FormEvent) {
     event.preventDefault();
@@ -112,20 +116,36 @@ export function LandingDemo() {
           ) : (
             <p className="mt-1 text-sm text-[var(--ink)]">
               Pas encore de sens pour ce mot dans l&apos;essai.{" "}
-              <Link href="/inscription" className="link-button text-sm!">
-                Crée ton compte
-              </Link>{" "}
-              pour aller plus loin.
+              {session ? (
+                <Link href={fullAnalysisHref} className="link-button text-sm!">
+                  Ouvre la phrase dans l&apos;analyse complète
+                </Link>
+              ) : (
+                <>
+                  <Link href="/inscription" className="link-button text-sm!">
+                    Crée ton compte
+                  </Link>{" "}
+                  pour aller plus loin.
+                </>
+              )}
             </p>
           )}
           <p className="mt-1 text-sm text-[var(--muted)]">{token.note}</p>
           {/* Après un essai : l'invitation tient dans l'encadré (place comptée sur téléphone). */}
           {isExample || !token.meaning ? null : (
             <p className="mt-2 text-sm text-[var(--muted)]">
-              <Link href="/inscription" className="link-button text-sm!">
-                Crée ton compte
-              </Link>{" "}
-              pour garder ces mots en fiches.
+              {session ? (
+                <Link href={fullAnalysisHref} className="link-button text-sm!">
+                  Ajoute ces mots à tes decks : analyse complète →
+                </Link>
+              ) : (
+                <>
+                  <Link href="/inscription" className="link-button text-sm!">
+                    Crée ton compte
+                  </Link>{" "}
+                  pour garder ces mots en fiches.
+                </>
+              )}
             </p>
           )}
         </div>
