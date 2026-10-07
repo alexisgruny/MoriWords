@@ -32,7 +32,8 @@ type State = "idle" | "loading" | "choosing" | "added" | "already" | "no-deck" |
 // kanji, chargé seulement au clic : pas de traduction par Claude, et pas de
 // ~2 200 kanji dans les pages qui n'en ont pas besoin.
 // À monter avec key={kanji} pour repartir de zéro à chaque kanji.
-export function AddKanjiToDeck({ kanji }: { kanji: string }) {
+// inline : posé à côté d'un autre bouton (sans marge au-dessus ni centrage).
+export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inline?: boolean }) {
   const { data: session } = authClient.useSession();
   const [state, setState] = useState<State>("idle");
   const [decks, setDecks] = useState<DeckSummary[]>([]);
@@ -99,7 +100,7 @@ export function AddKanjiToDeck({ kanji }: { kanji: string }) {
     }
   }
 
-  const box = "mt-3 flex flex-wrap items-center justify-center gap-2 text-sm text-[var(--ink)]";
+  const box = `flex flex-wrap items-center gap-2 text-sm text-[var(--ink)] ${inline ? "" : "mt-3 justify-center"}`;
 
   if (state === "choosing") {
     return (
@@ -155,7 +156,11 @@ export function AddKanjiToDeck({ kanji }: { kanji: string }) {
       <button type="button" onClick={() => void open()} disabled={state === "loading"} className="secondary-button text-sm!">
         {state === "loading" ? "Ajout…" : (
           <>
-            ＋ Ajouter <span lang="ja">{kanji}</span> à un deck
+            {/* Téléphone : libellé court, pour tenir à côté de « Suivant ». */}
+            <span className="md:hidden">＋ Dans un deck</span>
+            <span className="max-md:hidden">
+              ＋ Ajouter <span lang="ja">{kanji}</span> à un deck
+            </span>
           </>
         )}
       </button>

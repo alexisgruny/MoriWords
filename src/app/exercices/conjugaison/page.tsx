@@ -12,13 +12,13 @@ export default async function ConjugationExercisePage({ searchParams }: PageProp
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <ExerciseSessionProvider>
       <div className="mx-auto max-w-3xl">
-        <header className="mb-8">
+        <header className="mb-3 sm:mb-8">
           <p className="text-sm">
             <Link href="/exercices" className="link-button text-sm!">
               ← Tous les exercices
             </Link>
           </p>
-          <h1 className="mt-3 text-[var(--ink)]">{form ? "S'entraîner sur une forme" : "Exercice de conjugaison"}</h1>
+          <h1 className="mt-1 text-[var(--ink)] sm:mt-3">{form ? "S'entraîner sur une forme" : "Exercice de conjugaison"}</h1>
           {form ? <p className="mt-2 text-lg font-semibold text-[var(--ink)]">{form.name}</p> : null}
           <ExerciseOptions>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">

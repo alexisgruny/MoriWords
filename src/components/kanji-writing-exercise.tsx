@@ -12,6 +12,7 @@ import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { JLPT_KANJI, type KanjiEntry } from "@/lib/kanji/kanji";
 import { shuffle } from "@/lib/shuffle";
 import { isWritingSuccess, type WritingResult } from "@/lib/writing/writing";
+import { useIsPhone } from "@/components/paged-list";
 
 // Exercice d'écriture des kanji : le sens et les lectures s'affichent,
 // l'élève dessine le kanji trait par trait (tirage au hasard par niveau).
@@ -33,6 +34,7 @@ export function KanjiWritingExercise() {
   // Série lancée : le choix du niveau laisse la place au dessin.
   const running = current !== null;
   useReportRunning(running);
+  const isPhone = useIsPhone();
 
   function handleChangeOptions() {
     setCurrent(null);
@@ -56,7 +58,8 @@ export function KanjiWritingExercise() {
 
   return (
     <section className="panel">
-      <p className="mb-4 text-sm text-[var(--muted)]">
+      {/* Pendant une série, la consigne laisse la place au dessin sur téléphone. */}
+      <p className={`mb-4 text-sm text-[var(--muted)] ${running ? "max-md:hidden" : ""}`}>
         Lis le sens et les lectures, puis dessine le kanji trait par trait. Bloqué ? Affiche l&apos;ordre des traits
         ou le modèle (l&apos;essai ne compte alors pas).
       </p>
@@ -83,12 +86,12 @@ export function KanjiWritingExercise() {
         </button>
       ) : (
         <div>
-          <div className="mb-4 rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-4 text-center">
+          <div className="mb-2 rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-2.5 text-center sm:mb-4 sm:p-4">
             <div className="flex items-center justify-center gap-2">
               <span className="eyebrow">Écris le kanji qui veut dire</span>
               <span className={jlptBadgeClass(current.level)}>{current.level}</span>
             </div>
-            <p className="mt-1 text-2xl font-bold text-[var(--ink)]">{current.meaning}</p>
+            <p className="mt-0.5 text-xl font-bold text-[var(--ink)] sm:mt-1 sm:text-2xl">{current.meaning}</p>
             <p className="mt-1 text-sm text-[var(--muted)]" lang="ja">
               {[...current.onReadings, ...current.kunReadings].join("・")} · {current.strokeCount} trait
               {current.strokeCount > 1 ? "s" : ""}
@@ -98,12 +101,13 @@ export function KanjiWritingExercise() {
           <WritingCanvas
             key={current.kanji + round}
             character={current.kanji}
+            size={isPhone ? 186 : undefined}
             onComplete={(written) => handleComplete(current, written)}
           />
 
           {result ? (
             <div
-              className={`fade-in-up mt-4 rounded-2xl border p-4 text-center ${
+              className={`fade-in-up mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl border p-2.5 text-left sm:mt-4 sm:block sm:p-4 sm:text-center ${
                 result.assisted
                   ? "border-[var(--line)] bg-[var(--tint)]"
                   : isWritingSuccess(result)
@@ -113,7 +117,8 @@ export function KanjiWritingExercise() {
               role="status"
             >
               <p className="font-bold text-[var(--ink)]">
-                <span className="mr-2 text-3xl" lang="ja">
+                {/* Sur téléphone, le kanji vient d'être tracé juste au-dessus. */}
+                <span className="mr-2 text-3xl max-md:hidden" lang="ja">
                   {current.kanji}
                 </span>
                 {result.assisted
@@ -124,10 +129,12 @@ export function KanjiWritingExercise() {
                       ? "Réussi, avec une petite erreur"
                       : `${result.mistakes} erreurs : à retravailler`}
               </p>
-              <AddKanjiToDeck key={current.kanji} kanji={current.kanji} />
-              <button type="button" onClick={() => pickNext()} className="primary-button mt-3">
-                Kanji suivant →
-              </button>
+              <div className="flex flex-wrap items-center gap-2 sm:mt-3 sm:justify-center">
+                <AddKanjiToDeck key={current.kanji} kanji={current.kanji} inline />
+                <button type="button" onClick={() => pickNext()} className="primary-button shrink-0">
+                  Kanji suivant →
+                </button>
+              </div>
             </div>
           ) : (
             <p className="mt-3 text-center">

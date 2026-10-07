@@ -12,13 +12,13 @@ export default async function GrammarExercisePage({ searchParams }: PageProps<"/
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <ExerciseSessionProvider>
       <div className="mx-auto max-w-3xl">
-        <header className="mb-8">
+        <header className="mb-3 sm:mb-8">
           <p className="text-sm">
             <Link href="/exercices" className="link-button text-sm!">
               ← Tous les exercices
             </Link>
           </p>
-          <h1 className="mt-3 text-[var(--ink)]">{point ? "S'entraîner sur un point" : "Exercice de grammaire"}</h1>
+          <h1 className="mt-1 text-[var(--ink)] sm:mt-3">{point ? "S'entraîner sur un point" : "Exercice de grammaire"}</h1>
           {point ? (
             <p className="mt-2 text-lg text-[var(--ink)]">
               <span className="font-semibold" lang="ja">

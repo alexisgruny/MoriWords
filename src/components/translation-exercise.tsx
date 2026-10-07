@@ -236,7 +236,8 @@ export function TranslationExercise({
     <section className="panel">
       {/* Pas de titre ici : chaque page qui affiche ce composant nomme déjà
           l'exercice (titre de sous-page, ou libellé de section en révision). */}
-      <p className="mb-4 text-sm text-[var(--muted)]">
+      {/* Pendant une série, la consigne laisse la place à l'exercice sur téléphone. */}
+      <p className={`mb-4 text-sm text-[var(--muted)] ${running ? "max-md:hidden" : ""}`}>
         {isReading
           ? "Regarde le kanji, écris une de ses lectures en hiragana ou en katakana."
           : isKanji
@@ -282,7 +283,7 @@ export function TranslationExercise({
           {/* key = exercice : l'animation d'entrée rejoue à chaque nouvelle phrase. */}
           <div
             key={exercise.id}
-            className={`fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-5 ${isKanji ? "text-center" : ""}`}
+            className={`fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-3 sm:p-5 ${isKanji ? "text-center" : ""}`}
           >
             <div className={`flex flex-wrap items-center gap-2 ${isKanji ? "justify-center" : ""}`}>
               <span className="eyebrow">
@@ -292,7 +293,7 @@ export function TranslationExercise({
             </div>
             <p
               className={
-                isKanji ? "mt-3 text-6xl font-bold text-[var(--ink)]" : "mt-2 text-xl font-semibold leading-snug text-[var(--ink)]"
+                isKanji ? "mt-1 text-5xl font-bold text-[var(--ink)] sm:mt-3 sm:text-6xl" : "mt-2 text-xl font-semibold leading-snug text-[var(--ink)]"
               }
               lang={isKanji ? "ja" : undefined}
             >
@@ -347,6 +348,15 @@ export function TranslationExercise({
                 )}
               </div>
             </div>
+          ) : correction ? (
+            // Corrigé : la saisie laisse la place à la réponse donnée (et à la
+            // correction en dessous), pour tenir sur un écran de téléphone.
+            <p className="mt-3 text-sm text-[var(--muted)]">
+              Ta réponse :{" "}
+              <span className="font-semibold text-[var(--ink)]" lang={isKanji && !isReading ? "fr" : "ja"}>
+                {answer}
+              </span>
+            </p>
           ) : (
             <>
               <textarea
@@ -360,8 +370,9 @@ export function TranslationExercise({
                 }}
                 placeholder={isReading ? "ひらがな ou カタカナ" : isKanji ? "Écris le sens en français" : "日本語で書いてみよう"}
                 lang={isKanji && !isReading ? "fr" : "ja"}
-                rows={3}
-                className="mt-4 min-h-24 w-full border border-[var(--line-strong)] bg-[var(--paper)] px-4 py-3 text-lg text-[var(--ink)] outline-none"
+                // Kanji : un mot suffit, une ligne de saisie.
+                rows={isKanji ? 1 : 3}
+                className={`mt-3 w-full resize-none border border-[var(--line-strong)] bg-[var(--paper)] px-4 py-3 text-lg text-[var(--ink)] outline-none sm:mt-4 ${isKanji ? "" : "min-h-20 sm:min-h-24"}`}
               />
 
               <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -373,7 +384,7 @@ export function TranslationExercise({
                 >
                   {isCorrecting ? "Correction..." : isKanji ? "Vérifier ma réponse" : "Corriger ma traduction"}
                 </button>
-                <span className="text-xs text-[var(--muted)]">
+                <span className="text-xs text-[var(--muted)] max-md:hidden">
                   <span className="kbd">Ctrl</span> + <span className="kbd">Entrée</span> pour envoyer
                 </span>
                 <button
@@ -408,7 +419,7 @@ export function TranslationExercise({
               ) : null}
             </p>
           ) : correction ? (
-            <div className={`fade-in-up mt-4 rounded-2xl border p-4 ${VERDICT_STYLES[correction.correction.verdict]}`}>
+            <div className={`fade-in-up mt-3 rounded-2xl border p-3 sm:mt-4 sm:p-4 ${VERDICT_STYLES[correction.correction.verdict]}`}>
               <p className="flex items-center gap-2 text-base font-bold">
                 <span
                   className="grid h-6 w-6 place-items-center rounded-full border-2 border-current text-xs"
@@ -467,7 +478,17 @@ export function TranslationExercise({
             </div>
           ) : null}
 
-          {correction && isKanji ? <AddKanjiToDeck key={exercise.focus} kanji={exercise.focus} /> : null}
+          {/* Après la correction : continuer, et pour un kanji l'ajouter à un deck, sur la même ligne. */}
+          {correction && (format !== "choice" || isKanji) ? (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              {format !== "choice" ? (
+                <button type="button" onClick={() => void loadExercise(level, seenIds)} className="primary-button">
+                  Suivant →
+                </button>
+              ) : null}
+              {isKanji ? <AddKanjiToDeck key={exercise.focus} kanji={exercise.focus} inline /> : null}
+            </div>
+          ) : null}
         </div>
       ) : null}
     </section>

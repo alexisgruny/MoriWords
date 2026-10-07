@@ -74,13 +74,13 @@ export default function RevisionPage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-3xl">
-        <header className="mb-8">
+        <header className="mb-3 sm:mb-8">
           <p className="text-sm">
             <Link href="/exercices/stats" className="link-button text-sm!">
               ← Mes statistiques
             </Link>
           </p>
-          <h1 className="mt-3 text-[var(--ink)]">Révision des points faibles</h1>
+          <h1 className="mt-1 text-[var(--ink)] sm:mt-3">Révision des points faibles</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
             Les exercices ci-dessous ne piochent que dans les points où tu as le plus de mal.
           </p>

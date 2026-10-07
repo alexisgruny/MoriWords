@@ -9,11 +9,17 @@ import { FeedbackButton } from "@/components/feedback-button";
 export default function Footer({ inMenu = false }: { inMenu?: boolean }) {
   return (
     <footer className={inMenu ? "border-t border-[var(--line)]" : "mt-16 hidden border-t border-[var(--line)] px-5 sm:px-8 md:block lg:px-12"}>
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 py-6 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+      <div
+        className={
+          inMenu
+            ? "flex flex-row-reverse flex-wrap items-start justify-between gap-x-3 gap-y-1 pt-2 text-xs text-[var(--muted)]"
+            : "mx-auto flex max-w-6xl flex-col gap-2 py-6 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between"
+        }
+      >
         <div>
-          <p>MoriWords · Analyse et mémorisation du japonais, mot par mot.</p>
+          {inMenu ? null : <p>MoriWords · Analyse et mémorisation du japonais, mot par mot.</p>}
           {/* Crédits repliés : exigés par les licences, mais très longs sur téléphone. */}
-          <details className="mt-1 text-xs">
+          <details className={inMenu ? "text-xs" : "mt-1 text-xs"}>
             <summary className="cursor-pointer transition hover:text-[var(--ink)]">Sources et licences</summary>
           <p className="mt-1 text-xs">
             Niveaux JLPT : listes de{" "}
@@ -70,7 +76,7 @@ export default function Footer({ inMenu = false }: { inMenu?: boolean }) {
           </details>
         </div>
         <div className="flex flex-col gap-1 sm:items-end">
-          <FeedbackButton className="link-button self-start text-sm! sm:self-end" />
+          {inMenu ? null : <FeedbackButton className="link-button self-start text-sm! sm:self-end" />}
           <div className="flex gap-3 text-xs">
             <Link href="/confidentialite" className="transition hover:text-[var(--ink)]">
               Confidentialité

@@ -9,6 +9,7 @@ import { authClient } from "@/lib/auth/auth-client";
 import { KANA_GROUP_LABELS, type KanaEntry, type KanaGroup } from "@/lib/kana/kana";
 import { shuffle } from "@/lib/shuffle";
 import { WRITABLE_KANA, isWritingSuccess, type WritingResult } from "@/lib/writing/writing";
+import { useIsPhone } from "@/components/paged-list";
 
 type ScriptChoice = "hiragana" | "katakana" | "both";
 
@@ -41,6 +42,7 @@ export function KanaWritingQuiz() {
   // Série lancée : les réglages laissent la place au dessin.
   const running = queue.length > 0;
   useReportRunning(running);
+  const isPhone = useIsPhone();
   const summary = `${SCRIPT_CHOICES.find((choice) => choice.value === scriptChoice)?.label ?? ""} · ${KANA_GROUP_LABELS[group]}`;
 
   function start() {
@@ -88,7 +90,8 @@ export function KanaWritingQuiz() {
 
   return (
     <section className="panel">
-      <p className="mb-4 text-sm text-[var(--muted)]">
+      {/* Pendant une série, la consigne laisse la place au dessin sur téléphone. */}
+      <p className={`mb-4 text-sm text-[var(--muted)] ${running ? "max-md:hidden" : ""}`}>
         Lis le son, puis dessine le kana trait par trait, dans le bon ordre. Au doigt sur téléphone, à la souris sur
         ordinateur.
       </p>
@@ -159,24 +162,25 @@ export function KanaWritingQuiz() {
               {successCount} réussi{successCount > 1 ? "s" : ""}
             </span>
           </div>
-          <div className="mb-4">
+          <div className="mb-3 sm:mb-4">
             <ProgressBar rate={position / queue.length} />
           </div>
 
-          <p className="mb-4 text-center">
+          <p className="mb-2 text-center sm:mb-4">
             <span className="eyebrow block">Écris en {current.script}</span>
-            <span className="text-5xl font-bold text-[var(--accent-dark)]">{current.romaji}</span>
+            <span className="text-4xl font-bold text-[var(--accent-dark)] sm:text-5xl">{current.romaji}</span>
           </p>
 
           <WritingCanvas
             key={current.kana + position}
             character={current.kana}
+            size={isPhone ? 200 : undefined}
             onComplete={(written) => handleComplete(current, written)}
           />
 
           {result ? (
             <div
-              className={`fade-in-up mt-4 rounded-2xl border p-4 text-center ${
+              className={`fade-in-up mt-2 flex items-center justify-between gap-2 rounded-2xl border p-2.5 text-left sm:mt-4 sm:block sm:p-4 sm:text-center ${
                 result.assisted
                   ? "border-[var(--line)] bg-[var(--tint)]"
                   : isWritingSuccess(result)
@@ -194,7 +198,7 @@ export function KanaWritingQuiz() {
                       ? "Réussi, avec une petite erreur"
                       : `${result.mistakes} erreurs : à retravailler`}
               </p>
-              <button type="button" onClick={handleNext} className="primary-button mt-3">
+              <button type="button" onClick={handleNext} className="primary-button shrink-0 sm:mt-3">
                 Suivant →
               </button>
             </div>

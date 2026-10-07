@@ -162,7 +162,8 @@ export function KanaQuiz({
 
   return (
     <section className="panel">
-      <p className="mb-4 text-sm text-[var(--muted)]">
+      {/* Pendant une série, la consigne laisse la place au quiz sur téléphone. */}
+      <p className={`mb-4 text-sm text-[var(--muted)] ${running && !preset ? "max-md:hidden" : ""}`}>
         {format === "choice"
           ? "Regarde le kana et choisis sa prononciation parmi 4."
           : "Regarde le kana et tape sa prononciation en romaji."}
@@ -257,9 +258,9 @@ export function KanaQuiz({
 
           <div
             key={current.kana + position}
-            className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--tint)] py-8 text-center"
+            className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--tint)] py-4 text-center sm:py-8"
           >
-            <span className="text-7xl font-bold text-[var(--ink)]" lang="ja">
+            <span className="text-6xl font-bold text-[var(--ink)] sm:text-7xl" lang="ja">
               {current.kana}
             </span>
           </div>

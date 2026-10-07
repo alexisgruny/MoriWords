@@ -695,3 +695,15 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       ligne de resume avec « ⚙ Changer les options » (retour aux reglages).
       src/components/exercise-session.tsx (ExerciseSessionProvider,
       ExerciseOptions, useReportRunning, SessionSummary).
+122   Telephone, tout sur un ecran :
+      - Exercices en serie : consigne masquee (le resume la remplace), en-tete
+        resserre, cadres kana / kanji plus bas ; case de dessin 200 px (kana)
+        et 186 px (kanji) au lieu de 280 ; apres le trace, compteur et aides
+        caches, resultat sur une ligne. Ecrire : apres correction, « Ta
+        reponse » remplace la saisie, vrai bouton « Suivant » (avant :
+        « Passer cette phrase »), saisie d'une ligne pour les kanji, raccourci
+        Ctrl+Entree masque. Audit 375 x 740 (dessins traces par le navigateur) :
+        plus aucun debordement.
+      - Menu mobile : tuiles sur deux colonnes (icone + libelle, description
+        en infobulle), pied de page reduit a une ligne. 1 157 -> 568 px pour un
+        compte connecte, plus de defilement.

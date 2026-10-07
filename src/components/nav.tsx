@@ -65,13 +65,13 @@ function isActiveLink(href: string, pathname: string): boolean {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-function LinkItem({ link, pathname, compact = false }: { link: NavLink; pathname: string; compact?: boolean }) {
+function LinkItem({ link, pathname }: { link: NavLink; pathname: string }) {
   const isActive = isActiveLink(link.href, pathname);
   return (
     <Link
       href={link.href}
       aria-current={isActive ? "page" : undefined}
-      className={`flex items-center gap-3 rounded-xl px-3 transition-colors ${compact ? "min-h-11 py-1.5" : "py-2"} ${
+      className={`flex items-center gap-3 rounded-xl px-3 py-2 transition-colors ${
         isActive ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--tint)]"
       }`}
     >
@@ -85,6 +85,29 @@ function LinkItem({ link, pathname, compact = false }: { link: NavLink; pathname
         <span className={`font-semibold ${isActive ? "text-[var(--accent-dark)]" : "text-[var(--ink)]"}`}>{link.label}</span>
         <span className="text-xs text-[var(--muted)]">{link.description}</span>
       </span>
+    </Link>
+  );
+}
+
+// Lien du menu mobile : une tuile compacte (icône + libellé) dans une grille
+// à deux colonnes, pour que tout le menu tienne sur un écran de téléphone.
+function MenuTile({ link, pathname }: { link: NavLink; pathname: string }) {
+  const isActive = isActiveLink(link.href, pathname);
+  return (
+    <Link
+      href={link.href}
+      aria-current={isActive ? "page" : undefined}
+      title={link.description}
+      className={`flex min-h-11 items-center gap-2 rounded-xl border px-2 py-1.5 text-sm font-semibold leading-tight transition-colors ${
+        isActive
+          ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-dark)]"
+          : "border-[var(--line)] text-[var(--ink)] hover:bg-[var(--tint)]"
+      }`}
+    >
+      <span className="shrink-0 text-lg" aria-hidden="true">
+        {link.icon}
+      </span>
+      <span className="min-w-0">{link.label}</span>
     </Link>
   );
 }
@@ -227,18 +250,18 @@ export default function Nav() {
           <nav
             id="mobile-menu"
             aria-label="Navigation principale"
-            className="fade-in-up absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-53px)] overflow-y-auto border-b border-[var(--line)] bg-[var(--paper)] px-5 pt-3 pb-5 shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)] sm:px-8 md:hidden"
+            className="fade-in-up absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-53px)] overflow-y-auto border-b border-[var(--line)] bg-[var(--paper)] px-4 pt-3 pb-3 shadow-[0_16px_32px_-16px_rgb(0_0_0/0.3)] sm:px-8 md:hidden"
           >
-            <div className="mx-auto flex max-w-6xl flex-col gap-4">
+            <div className="mx-auto flex max-w-6xl flex-col gap-3">
               {/* Démo : un avis doit se donner sans chercher (le pied de page est tout en bas). */}
-              <FeedbackButton className="secondary-button w-full text-sm!" />
+              <FeedbackButton className="secondary-button w-full py-2! text-sm!" />
               {groups.map((group) => (
                 <div key={group.title}>
-                  <p className="eyebrow mb-1 px-3">{group.title}</p>
-                  <ul className="flex flex-col gap-0.5">
+                  <p className="eyebrow mb-1">{group.title}</p>
+                  <ul className="grid grid-cols-2 gap-1.5">
                     {group.links.map((link) => (
                       <li key={link.href}>
-                        <LinkItem link={link} pathname={pathname} compact />
+                        <MenuTile link={link} pathname={pathname} />
                       </li>
                     ))}
                   </ul>

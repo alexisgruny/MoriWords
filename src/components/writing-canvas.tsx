@@ -6,7 +6,7 @@ import type HanziWriter from "hanzi-writer";
 import { createWriter } from "@/lib/writing/hanzi";
 import type { WritingResult } from "@/lib/writing/writing";
 
-const SIZE = 280;
+const DEFAULT_SIZE = 280;
 
 // Tolérance du tracé (1 par défaut dans Hanzi Writer) : ses tracés de
 // référence viennent d'une police, un trait écrit à la main (au doigt surtout)
@@ -24,10 +24,13 @@ export function WritingCanvas({
   character,
   onComplete,
   trace = false,
+  size = DEFAULT_SIZE,
 }: {
   character: string;
   onComplete?: (result: WritingResult) => void;
   trace?: boolean;
+  // Côté de la case en pixels (les exercices la réduisent sur téléphone).
+  size?: number;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
@@ -70,8 +73,8 @@ export function WritingCanvas({
         return;
       }
       const created = await createWriter(container, character, {
-        width: SIZE,
-        height: SIZE,
+        width: size,
+        height: size,
         showOutline: trace,
         onLoadError: () => setLoadError(true),
       });
@@ -93,7 +96,7 @@ export function WritingCanvas({
       writerRef.current = null;
       remove?.();
     };
-  }, [character, trace]);
+  }, [character, trace, size]);
 
   function handleShowOrder() {
     const writer = writerRef.current;
@@ -137,12 +140,12 @@ export function WritingCanvas({
   }
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-2 sm:gap-3">
       {/* Quadrillage d'entraînement, comme un cahier d'écriture japonais. */}
-      <div className="relative rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)]" style={{ width: SIZE, height: SIZE }}>
-        <svg className="pointer-events-none absolute inset-0" width={SIZE} height={SIZE} aria-hidden="true">
-          <line x1={SIZE / 2} y1="0" x2={SIZE / 2} y2={SIZE} stroke="var(--line)" strokeDasharray="6 6" />
-          <line x1="0" y1={SIZE / 2} x2={SIZE} y2={SIZE / 2} stroke="var(--line)" strokeDasharray="6 6" />
+      <div className="relative rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)]" style={{ width: size, height: size }}>
+        <svg className="pointer-events-none absolute inset-0" width={size} height={size} aria-hidden="true">
+          <line x1={size / 2} y1="0" x2={size / 2} y2={size} stroke="var(--line)" strokeDasharray="6 6" />
+          <line x1="0" y1={size / 2} x2={size} y2={size / 2} stroke="var(--line)" strokeDasharray="6 6" />
         </svg>
         <div
           ref={containerRef}
@@ -152,7 +155,8 @@ export function WritingCanvas({
         />
       </div>
 
-      <p className="text-sm text-[var(--muted)]" aria-live="polite">
+      {/* Tracé terminé (exercice) : compteur et aides cèdent la place au résultat sur téléphone. */}
+      <p className={`text-sm text-[var(--muted)] ${isDone && !trace ? "max-md:hidden" : ""}`} aria-live="polite">
         {isDone && trace
           ? "Bien tracé ! Recommence pour le mémoriser."
           : status
@@ -160,16 +164,16 @@ export function WritingCanvas({
             : "Dessine le premier trait."}
       </p>
 
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className={`flex flex-wrap justify-center gap-2 ${isDone && !trace ? "max-md:hidden" : ""}`}>
         {trace ? null : (
-          <button type="button" onClick={handleShowOrder} className="chip">
+          <button type="button" onClick={handleShowOrder} className="chip max-md:px-2.5! max-md:py-1! max-md:text-xs!">
             Voir l&apos;ordre des traits
           </button>
         )}
-        <button type="button" onClick={handleToggleOutline} aria-pressed={isOutlineShown} className="chip">
+        <button type="button" onClick={handleToggleOutline} aria-pressed={isOutlineShown} className="chip max-md:px-2.5! max-md:py-1! max-md:text-xs!">
           {isOutlineShown ? "Masquer le modèle" : "Afficher le modèle"}
         </button>
-        <button type="button" onClick={handleRestart} className="chip">
+        <button type="button" onClick={handleRestart} className="chip max-md:px-2.5! max-md:py-1! max-md:text-xs!">
           Recommencer
         </button>
       </div>
