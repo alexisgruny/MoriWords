@@ -16,6 +16,7 @@ export const INDEXABLE_PATHS: string[] = [
   "/kana",
   "/exercices/kana",
   "/kanji",
+  ...["n5", "n4", "n3", "n2", "n1"].map((level) => `/kanji/niveau/${level}`),
   "/grammaire",
   "/decks/officiels",
   ...OFFICIAL_DECKS.map((deck) => `/decks/officiels/${deck.id}`),

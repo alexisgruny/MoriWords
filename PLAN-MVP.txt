@@ -765,3 +765,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       Telephone : un bloc par ecran (CSS, tout reste lu par Google), mots et
       phrases pagines. Liens vers les fiches depuis /kanji (fiches detaillees
       et fenetre) et la fenetre des kanji dans les lecons.
+129   Listes des kanji par niveau (/kanji/niveau/n5 a n1, statiques) : sens,
+      lectures, lien vers chaque fiche (N5-N3) ; 9 par ecran sur telephone,
+      tout dans la page pour Google. Liens depuis /kanji (« Listes par
+      niveau ») et depuis chaque fiche (fil d'Ariane Kanji > JLPT N5 > 食).
+      Sitemap : 711 adresses.

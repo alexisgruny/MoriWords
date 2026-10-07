@@ -170,6 +170,18 @@ export default function KanjiPage() {
               kun&apos;yomi et leur sens. Choisis un niveau ou cherche un kanji, une
               lecture ou un sens.
             </p>
+            {/* Listes complètes par niveau (pages statiques, lues par Google). */}
+            <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden">
+              Listes par niveau :{" "}
+              {["N5", "N4", "N3", "N2", "N1"].map((candidate, index) => (
+                <span key={candidate}>
+                  {index > 0 ? " · " : ""}
+                  <Link href={`/kanji/niveau/${candidate.toLowerCase()}`} className="link-button text-sm!">
+                    {candidate}
+                  </Link>
+                </span>
+              ))}
+            </p>
           </div>
           <Link href="/exercices/kanji" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">
             S&apos;exercer →

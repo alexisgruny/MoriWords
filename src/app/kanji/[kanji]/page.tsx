@@ -62,6 +62,7 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
           },
           breadcrumbJsonLd([
             { name: "Kanji", path: "/kanji" },
+            { name: `JLPT ${entry.level}`, path: `/kanji/niveau/${entry.level.toLowerCase()}` },
             { name: entry.kanji, path: kanjiPagePath(entry.kanji) },
           ]),
         ]}
@@ -69,8 +70,8 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
       <div className="mx-auto flex max-w-3xl flex-col gap-4 sm:gap-6">
         <header className="fade-in-up">
           <p className="text-sm">
-            <Link href="/kanji" className="link-button text-sm!">
-              ← Tous les kanji
+            <Link href={`/kanji/niveau/${entry.level.toLowerCase()}`} className="link-button text-sm!">
+              ← Kanji du JLPT {entry.level}
             </Link>
           </p>
           <h1 className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[var(--ink)]">
