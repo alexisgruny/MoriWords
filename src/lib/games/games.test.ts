@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { WORD_LEVELS } from "@/lib/difficulty/classify";
 import { findUnknownWords } from "@/lib/spellcheck/check-french";
 import { ANIME_TITLES, animePoints } from "./anime";
+import { ANIME_QUOTES } from "./anime-quotes";
 import { buildCrossword, solutionCells, wordCells } from "./crossword";
 import { PARTICLE_SENTENCES } from "./particles";
 import { checkPlayerMove, computerMove, endsWithN, lastKana } from "./shiritori";
@@ -84,8 +85,25 @@ describe("quel anime", () => {
   });
 
   it("has French explanations without spelling mistakes (names and quoted English words apart)", () => {
-    const names = new Set(["Naruto", "Chihiro", "Sen", "Totoro", "Conan", "Seiya", "Tsubasa", "Hauru", "Laputa", "Nausicaä", "Tokyo", "Peter", "Pan", "Frieren", "JoJo", "seinto", "gūru", "slime", "ramen", "one", "piece", "death"]);
+    const names = new Set(["Naruto", "Chihiro", "Sen", "Totoro", "Conan", "Seiya", "Tsubasa", "Hauru", "Laputa", "Nausicaä", "Tokyo", "Peter", "Pan", "Frieren", "JoJo", "seinto", "gūru", "slime", "ramen", "one", "piece", "death", "slam", "dunk", "smashé"]);
     const texts = ANIME_TITLES.flatMap((anime) => [anime.literal, ...anime.parts.map((part) => part.fr)]);
+    expect(texts.flatMap((text) => findUnknownWords(text)).filter((word) => !names.has(word))).toEqual([]);
+  });
+});
+
+describe("répliques cultes", () => {
+  it("point to an anime of the title list, with a reading without kanji", () => {
+    const titles = new Set(ANIME_TITLES.map((anime) => anime.fr));
+    expect(ANIME_QUOTES.filter((quote) => !titles.has(quote.anime)).map((quote) => quote.anime)).toEqual([]);
+    expect(new Set(ANIME_QUOTES.map((quote) => quote.anime)).size).toBeGreaterThanOrEqual(10);
+    for (const quote of ANIME_QUOTES) {
+      expect(quote.kana).toMatch(/^[\u3040-\u30ff、！？]+$/);
+    }
+  });
+
+  it("have French texts without spelling mistakes (names apart)", () => {
+    const names = new Set(["Kenshiro", "Eren", "Erwin", "Luffy", "Naruto", "Gojo", "Tanjiro", "Giyu", "Goku", "Kamehameha", "Hawaï", "Conan", "Bunny", "Light", "Shinji", "Elric", "Pazu", "Sheeta", "Muska", "Laputa", "Moro", "Sacha", "Pikachu", "Jotaro", "Seiya", "Olive", "Kagome", "Anzai", "Kirito", "kosumo", "dōri", "ha", "turn", "draw"]);
+    const texts = ANIME_QUOTES.flatMap((quote) => [quote.fr, quote.speaker, ...quote.parts.map((part) => part.fr)]);
     expect(texts.flatMap((text) => findUnknownWords(text)).filter((word) => !names.has(word))).toEqual([]);
   });
 });

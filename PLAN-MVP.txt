@@ -794,3 +794,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       retrouver parmi 4 titres francais. 3 points sans indice, un de moins
       par indice (lecture kana + romaji, puis sens mot a mot). Apres chaque
       reponse : decomposition du titre (vocabulaire) et ecoute. Record local.
+133   Mini-jeu « Repliques cultes » (/jeux/repliques, public) [TERMINE] : 30
+      repliques celebres courtes (« お前はもう死んでいる », « 戦え »…, dans
+      src/lib/games/anime-quotes.ts) a rattacher a leur anime. Meme moteur que
+      « Quel anime ? » (indices lecture puis traduction, decomposition, qui
+      parle). Une seule replique par anime dans une partie. Slam Dunk ajoute
+      aux titres.

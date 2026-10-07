@@ -4,37 +4,79 @@ import { useState } from "react";
 
 import { RecordLine } from "@/components/games/game-word";
 import { SpeakButton } from "@/components/speak-button";
-import { ANIME_MAX_POINTS, ANIME_TITLES, animePoints, type AnimeTitle } from "@/lib/games/anime";
+import { ANIME_QUOTES } from "@/lib/games/anime-quotes";
+import { ANIME_MAX_POINTS, ANIME_TITLES, animePoints } from "@/lib/games/anime";
 import { useRecord } from "@/lib/games/records";
 import { shuffle } from "@/lib/shuffle";
 
 const ROUNDS = 10;
 const MAX_SCORE = ROUNDS * ANIME_MAX_POINTS;
 
-type Round = { anime: AnimeTitle; choices: string[] };
+// Une devinette : un texte japonais (titre ou réplique) dont la réponse est
+// le titre français de l'anime.
+type Riddle = {
+  ja: string;
+  kana: string;
+  romaji: string;
+  answer: string;
+  meaning: string;
+  speaker?: string;
+  parts: Array<{ ja: string; fr: string }>;
+};
 
-function newGame(): Round[] {
-  return shuffle(ANIME_TITLES)
-    .slice(0, ROUNDS)
-    .map((anime) => {
-      const others = shuffle(ANIME_TITLES.filter((other) => other.fr !== anime.fr)).slice(0, 3);
-      return { anime, choices: shuffle([anime.fr, ...others.map((other) => other.fr)]) };
-    });
+type Round = { riddle: Riddle; choices: string[] };
+
+export type AnimeGameMode = "titres" | "repliques";
+
+const RIDDLES: Record<AnimeGameMode, Riddle[]> = {
+  titres: ANIME_TITLES.map((anime) => ({ ...anime, answer: anime.fr, meaning: anime.literal })),
+  repliques: ANIME_QUOTES.map((quote) => ({ ...quote, answer: quote.anime, meaning: quote.fr })),
+};
+
+const TEXTS: Record<AnimeGameMode, { intro: string; item: string; next: string; meaningHint: string }> = {
+  titres: {
+    intro: "titres d'animes tels qu'on les écrit au Japon : retrouve le titre français.",
+    item: "Titre",
+    next: "Titre suivant →",
+    meaningHint: "le sens mot à mot",
+  },
+  repliques: {
+    intro: "répliques cultes en japonais : retrouve de quel anime elles viennent.",
+    item: "Réplique",
+    next: "Réplique suivante →",
+    meaningHint: "la traduction",
+  },
+};
+
+function newGame(mode: AnimeGameMode): Round[] {
+  // Une seule devinette par anime dans une partie, pour varier.
+  const seen = new Set<string>();
+  const riddles = shuffle(RIDDLES[mode]).filter((riddle) => {
+    if (seen.has(riddle.answer)) return false;
+    seen.add(riddle.answer);
+    return true;
+  });
+  return riddles.slice(0, ROUNDS).map((riddle) => {
+    const others = shuffle(ANIME_TITLES.filter((other) => other.fr !== riddle.answer)).slice(0, 3);
+    return { riddle, choices: shuffle([riddle.answer, ...others.map((other) => other.fr)]) };
+  });
 }
 
-// Quel anime ? : le titre japonais, à retrouver parmi quatre titres français.
-// Chaque indice (lecture, puis sens mot à mot) coûte un point.
-export function AnimeGame() {
+// Quel anime ? / Répliques cultes : un titre ou une réplique en japonais, à
+// rattacher à son anime parmi quatre titres français. Chaque indice (lecture,
+// puis sens) coûte un point.
+export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
+  const texts = TEXTS[mode];
   const [rounds, setRounds] = useState<Round[] | null>(null);
   const [position, setPosition] = useState(0);
   const [hints, setHints] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [isRecord, setIsRecord] = useState(false);
-  const { record, submit } = useRecord("anime");
+  const { record, submit } = useRecord(mode === "titres" ? "anime" : "repliques");
 
   function start() {
-    setRounds(newGame());
+    setRounds(newGame(mode));
     setPosition(0);
     setHints(0);
     setChosen(null);
@@ -46,8 +88,7 @@ export function AnimeGame() {
     return (
       <div className="panel flex flex-col items-start gap-3">
         <p className="text-[var(--ink)]">
-          {ROUNDS} titres d&apos;animes tels qu&apos;on les écrit au Japon : retrouve le titre français. 3 points sans indice, un
-          de moins par indice (la lecture, puis le sens mot à mot).
+          {ROUNDS} {texts.intro} 3 points sans indice, un de moins par indice (la lecture, puis {texts.meaningHint}).
         </p>
         <RecordLine record={record} unit={`/ ${MAX_SCORE}`} />
         <button type="button" onClick={start} className="primary-button">
@@ -71,16 +112,16 @@ export function AnimeGame() {
     );
   }
 
-  const { anime, choices } = rounds[position];
+  const { riddle, choices } = rounds[position];
   const isAnswered = chosen !== null;
-  const isRight = chosen === anime.fr;
+  const isRight = chosen === riddle.answer;
 
   function choose(choice: string) {
     if (isAnswered) {
       return;
     }
     setChosen(choice);
-    setScore(score + animePoints(hints, choice === anime.fr));
+    setScore(score + animePoints(hints, choice === riddle.answer));
   }
 
   function next() {
@@ -96,37 +137,39 @@ export function AnimeGame() {
   return (
     <div className="flex flex-col gap-3 sm:gap-4">
       <p className="text-sm text-[var(--muted)]">
-        Titre {position + 1} / {ROUNDS} · Score : {score}
+        {texts.item} {position + 1} / {ROUNDS} · Score : {score}
       </p>
       <div className="panel text-center">
-        <p className="text-3xl leading-snug font-bold text-[var(--ink)] max-md:text-[1.7rem]" lang="ja">
-          {anime.ja}
+        {/* Texte long (plus de 12 signes) : plus petit sur téléphone, pour tenir sur un écran. */}
+        <p className={`text-3xl leading-snug font-bold text-[var(--ink)] ${riddle.ja.length > 12 ? "max-md:text-[1.35rem]" : "max-md:text-[1.7rem]"}`} lang="ja">
+          {riddle.ja}
         </p>
         {hints >= 1 || isAnswered ? (
           <p className="fade-in-up mt-2 text-[var(--ink)]">
-            <span lang="ja">{anime.kana}</span> <span className="text-sm text-[var(--muted)]">({anime.romaji})</span>
+            <span lang="ja">{riddle.kana}</span> <span className="text-sm text-[var(--muted)]">({riddle.romaji})</span>
           </p>
         ) : null}
-        {hints >= 2 || isAnswered ? <p className="fade-in-up mt-1 text-sm text-[var(--muted)]">« {anime.literal} »</p> : null}
+        {hints >= 2 || isAnswered ? <p className="fade-in-up mt-1 text-sm text-[var(--muted)]">« {riddle.meaning} »</p> : null}
         {!isAnswered && hints < 2 ? (
           <button type="button" onClick={() => setHints(hints + 1)} className="link-button mt-2 text-sm!">
-            {hints === 0 ? "Indice : la lecture (−1 point)" : "Indice : le sens (−1 point)"}
+            {hints === 0 ? "Indice : la lecture (−1 point)" : `Indice : ${texts.meaningHint} (−1 point)`}
           </button>
         ) : null}
       </div>
 
       {isAnswered ? (
-        <div className="fade-in-up flex flex-col gap-3" role="status">
+        <div className="fade-in-up flex flex-col gap-2.5 sm:gap-3" role="status">
           <div className="flex items-center gap-2">
             <p className="font-bold text-[var(--ink)]">
               {isRight
                 ? `Bravo ! +${animePoints(hints, true)}`
-                : `Non : c'était ${anime.fr}${/[!?.]$/.test(anime.fr) ? "" : "."}`}
+                : `Non : c'était ${riddle.answer}${/[!?.]$/.test(riddle.answer) ? "" : "."}`}
             </p>
-            <SpeakButton text={anime.kana} label="Écouter le titre" size="sm" />
+            <SpeakButton text={riddle.kana} label="Écouter" size="sm" />
           </div>
-          <ul className="flex flex-col gap-1 rounded-xl border border-[var(--line)] p-3 text-sm">
-            {anime.parts.map((part) => (
+          {riddle.speaker ? <p className="-mt-2 text-sm text-[var(--muted)]">Dit par {riddle.speaker}.</p> : null}
+          <ul className="flex flex-col gap-1 rounded-xl border border-[var(--line)] p-2.5 text-sm sm:p-3">
+            {riddle.parts.map((part) => (
               <li key={part.ja}>
                 <span className="font-semibold text-[var(--ink)]" lang="ja">
                   {part.ja}
@@ -136,7 +179,7 @@ export function AnimeGame() {
             ))}
           </ul>
           <button type="button" onClick={next} className="primary-button self-end">
-            {position + 1 >= ROUNDS ? "Voir le score" : "Titre suivant →"}
+            {position + 1 >= ROUNDS ? "Voir le score" : texts.next}
           </button>
         </div>
       ) : (

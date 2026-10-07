@@ -18,7 +18,12 @@ const COMPONENTS: Record<GameId, () => React.ReactNode> = {
   particules: ParticlesGame,
   shiritori: ShiritoriGame,
   "mots-croises": CrosswordGame,
-  anime: AnimeGame,
+  anime: function TitlesGame() {
+    return <AnimeGame />;
+  },
+  repliques: function QuotesGame() {
+    return <AnimeGame mode="repliques" />;
+  },
 };
 
 export function generateStaticParams() {

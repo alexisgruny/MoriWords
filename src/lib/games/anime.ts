@@ -470,6 +470,17 @@ export const ANIME_TITLES: AnimeTitle[] = [
     parts: [{ ja: "ハンター", fr: "chasseur" }],
   },
   {
+    ja: "スラムダンク",
+    kana: "すらむだんく",
+    romaji: "suramu danku",
+    fr: "Slam Dunk",
+    literal: "Le panier marqué en force, smashé",
+    parts: [
+      { ja: "スラム", fr: "frapper fort (de l'anglais « slam »)" },
+      { ja: "ダンク", fr: "smash au basket (« dunk »)" },
+    ],
+  },
+  {
     ja: "ソードアート・オンライン",
     kana: "そーどあーと・おんらいん",
     romaji: "sōdo āto onrain",

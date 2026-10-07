@@ -29,9 +29,9 @@ const normalizedAllowlist = new Set([...FRENCH_ALLOWLIST].map((word) => word.toL
 const ELISION_PATTERN = /^(?:l|d|j|n|s|c|m|t|qu|jusqu|lorsqu|puisqu)['’]/i;
 
 // Impératif ou inversion suivis d'un pronom (« compare-les », « fixe-toi »,
-// « faut-il », « va-t-on ») : le dictionnaire
+// « faut-il », « va-t-on ») ou de -là / -ci (« moment-là ») : le dictionnaire
 // ne connaît pas la forme liée, on vérifie le verbe seul.
-const IMPERATIVE_PRONOUN = /-(?:t-)?(?:les|le|la|lui|leur|moi|toi|nous|vous|en|y|il|elle|on|ils|elles|je|tu|ce)$/i;
+const IMPERATIVE_PRONOUN = /-(?:t-)?(?:les|le|la|lui|leur|moi|toi|nous|vous|en|y|il|elle|on|ils|elles|je|tu|ce|là|ci)$/i;
 
 // Renvoie les mots du texte absents à la fois du dictionnaire français et de
 // la liste d'exceptions (termes techniques, noms propres, japonais romanisé).
