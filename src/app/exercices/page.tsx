@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+import { ExerciseStatsPanel } from "@/components/exercise-stats";
+import { ScreenPager } from "@/components/paged-list";
+
 const EXERCISE_TYPES = [
   {
     href: "/exercices/kana",
@@ -33,6 +36,13 @@ const EXERCISE_TYPES = [
   },
 ];
 
+// Autres façons de s'entraîner, regroupées ici plutôt que dispersées.
+const MORE_PRACTICE = [
+  { href: "/exercices/revision", icon: "🎯", title: "Mes points faibles", description: "Ce que tu rates le plus, en priorité." },
+  { href: "/jeux", icon: "🎮", title: "Mini-jeux", description: "Memory, shiritori, répliques d'animes…" },
+  { href: "/paliers", icon: "🏅", title: "Examen blanc", description: "40 questions pour valider un niveau." },
+];
+
 // Page d'accueil des exercices : un choix de type d'exercice, chacun sur sa
 // propre sous-page (composant TranslationExercise avec un source fixe).
 export default function ExercisesPage() {
@@ -48,39 +58,73 @@ export default function ExercisesPage() {
               tes réponses toi-même.
             </p>
           </div>
-          <Link href="/exercices/stats" className="secondary-button shrink-0">
-            Mes statistiques
-          </Link>
         </header>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          {EXERCISE_TYPES.map((type, index) => (
-            <Link
-              key={type.href}
-              href={type.href}
-              className="token-card group fade-in-up mb-0! flex items-center gap-4 max-md:py-2.5!"
-              style={{ animationDelay: `${index * 60}ms` }}
-            >
-              <span
-                className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-2xl font-bold text-[var(--accent-dark)]"
-                lang="ja"
-                aria-hidden="true"
-              >
-                {type.glyph}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-lg font-semibold text-[var(--ink)]">{type.title}</span>
-                <span className="mt-1 block text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1">{type.description}</span>
-              </span>
-              <span
-                className="shrink-0 text-xl text-[var(--muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent-dark)]"
-                aria-hidden="true"
-              >
-                →
-              </span>
-            </Link>
-          ))}
-        </div>
+        <ScreenPager
+          label="Écrans des exercices"
+          desktopClassName="flex flex-col gap-8"
+          screens={[
+            {
+              key: "exercices",
+              title: "Exercices",
+              content: (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {EXERCISE_TYPES.map((type, index) => (
+                    <Link
+                      key={type.href}
+                      href={type.href}
+                      className="token-card group fade-in-up mb-0! flex items-center gap-4 max-md:py-2.5!"
+                      style={{ animationDelay: `${index * 60}ms` }}
+                    >
+                      <span
+                        className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-2xl font-bold text-[var(--accent-dark)]"
+                        lang="ja"
+                        aria-hidden="true"
+                      >
+                        {type.glyph}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-lg font-semibold text-[var(--ink)]">{type.title}</span>
+                        <span className="mt-1 block text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1">{type.description}</span>
+                      </span>
+                      <span
+                        className="shrink-0 text-xl text-[var(--muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent-dark)]"
+                        aria-hidden="true"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              ),
+            },
+            {
+              key: "varier",
+              title: "Pour varier",
+              content: (
+                <section aria-labelledby="varier-title">
+                  <h2 id="varier-title" className="mb-3 text-lg font-bold text-[var(--ink)]">
+                    Pour varier
+                  </h2>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {MORE_PRACTICE.map((item) => (
+                      <Link key={item.href} href={item.href} className="token-card mb-0! flex items-center gap-3 transition hover:border-[var(--accent)] max-md:py-2.5!">
+                        <span className="text-2xl" aria-hidden="true">
+                          {item.icon}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-semibold text-[var(--ink)]">{item.title}</span>
+                          <span className="block text-sm text-[var(--muted)]">{item.description}</span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              ),
+            },
+            { key: "stats", title: "Mes statistiques", content: <ExerciseStatsPanel /> },
+          ]}
+        />
       </div>
     </main>
   );

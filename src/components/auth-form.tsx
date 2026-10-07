@@ -114,7 +114,7 @@ export function AuthForm({
             </svg>
             Continuer avec Google
           </button>
-          <p className="my-5 flex items-center gap-3 text-xs text-[var(--muted)]">
+          <p className="my-3 flex items-center gap-3 text-xs text-[var(--muted)] sm:my-5">
             <span className="h-px flex-1 bg-[var(--line)]" />
             ou avec ton email
             <span className="h-px flex-1 bg-[var(--line)]" />
@@ -122,9 +122,9 @@ export function AuthForm({
         </>
       ) : null}
 
-      <form onSubmit={(event) => void handleSubmit(event)} className="flex flex-col gap-4">
+      <form onSubmit={(event) => void handleSubmit(event)} className="flex flex-col gap-3 sm:gap-4">
         {isSignup ? (
-          <label className="flex flex-col gap-1.5 text-sm font-semibold text-[var(--ink)]">
+          <label className="flex flex-col gap-1 text-sm font-semibold text-[var(--ink)] sm:gap-1.5">
             Prénom ou pseudo
             <input
               value={name}
@@ -136,7 +136,7 @@ export function AuthForm({
             />
           </label>
         ) : null}
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[var(--ink)]">
+        <label className="flex flex-col gap-1 text-sm font-semibold text-[var(--ink)] sm:gap-1.5">
           Email
           <input
             type="email"
@@ -148,8 +148,10 @@ export function AuthForm({
             className={inputClass}
           />
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-semibold text-[var(--ink)]">
-          Mot de passe
+        <label className="flex flex-col gap-1 text-sm font-semibold text-[var(--ink)] sm:gap-1.5">
+          <span>
+            Mot de passe{isSignup ? <span className="font-normal text-[var(--muted)]"> (8 caractères minimum)</span> : null}
+          </span>
           <input
             type="password"
             value={password}
@@ -160,19 +162,19 @@ export function AuthForm({
             autoComplete={isSignup ? "new-password" : "current-password"}
             className={inputClass}
           />
-          {isSignup ? <span className="text-xs font-normal text-[var(--muted)]">8 caractères minimum.</span> : null}
         </label>
 
         {isSignup ? (
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1.5 text-sm font-semibold text-[var(--ink)]">Ton niveau en japonais</legend>
+          <fieldset className="grid grid-cols-2 gap-2 sm:grid-cols-1">
+            {/* Téléphone : les deux choix côte à côte, sans leur explication. */}
+            <legend className="mb-1 text-sm font-semibold text-[var(--ink)] sm:mb-1.5">Ton niveau en japonais</legend>
             {[
               { value: false, label: "Je débute (ou presque)", hint: "Le parcours débutant te guide pas à pas." },
               { value: true, label: "J'ai déjà les bases", hint: "Je lis les kana et je connais des phrases simples." },
             ].map((option) => (
               <label
                 key={option.label}
-                className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 ${
+                className={`flex cursor-pointer items-start gap-2 rounded-xl border px-2.5 py-2 sm:gap-3 sm:px-3 sm:py-2.5 ${
                   hasBasics === option.value ? "border-[var(--ink)] bg-[var(--tint)]" : "border-[var(--line-strong)]"
                 }`}
               >
@@ -185,7 +187,7 @@ export function AuthForm({
                 />
                 <span className="flex flex-col">
                   <span className="text-sm font-semibold text-[var(--ink)]">{option.label}</span>
-                  <span className="text-xs text-[var(--muted)]">{option.hint}</span>
+                  <span className="text-xs text-[var(--muted)] max-md:hidden">{option.hint}</span>
                 </span>
               </label>
             ))}
@@ -204,7 +206,7 @@ export function AuthForm({
       </form>
 
       {isSignup ? (
-        <p className="mt-4 text-center text-xs text-[var(--muted)]">
+        <p className="mt-3 text-center text-xs text-[var(--muted)] sm:mt-4">
           En créant un compte, tu acceptes la{" "}
           <Link href="/confidentialite" className="underline hover:text-[var(--ink)]">
             politique de confidentialité
@@ -213,7 +215,7 @@ export function AuthForm({
         </p>
       ) : null}
 
-      <p className="mt-5 text-center text-sm text-[var(--muted)]">
+      <p className="mt-3 text-center text-sm text-[var(--muted)] sm:mt-5">
         {isSignup ? "Déjà un compte ? " : "Pas encore de compte ? "}
         <Link
           href={`${isSignup ? "/connexion" : "/inscription"}${redirectTo === "/" ? "" : `?suivant=${encodeURIComponent(redirectTo)}`}`}

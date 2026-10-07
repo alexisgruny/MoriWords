@@ -48,11 +48,14 @@ export function KanaHint() {
   }
 
   return (
-    <p className="fade-in-up mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--muted)]">
-      <span>
-        Tu débutes complètement ?{" "}
+    // Téléphone : une seule ligne (texte court, croix pour masquer).
+    <p className="fade-in-up mt-2 flex items-center gap-x-3 gap-y-1 text-sm text-[var(--muted)] sm:flex-wrap">
+      <span className="min-w-0">
+        <span className="max-md:hidden">Tu débutes complètement ? </span>
+        <span className="md:hidden">Débutant ? </span>
         <Link href="/parcours" className="link-button text-sm!">
-          Commence par le parcours débutant →
+          <span className="max-md:hidden">Commence par le parcours débutant →</span>
+          <span className="md:hidden">Le parcours débutant →</span>
         </Link>
       </span>
       <button
@@ -65,9 +68,13 @@ export function KanaHint() {
             // Stockage indisponible : le conseil reviendra, sans gravité.
           }
         }}
-        className="cursor-pointer text-xs underline hover:text-[var(--ink)]"
+        className="cursor-pointer text-xs underline hover:text-[var(--ink)] max-md:ml-auto max-md:no-underline"
+        aria-label="Je sais déjà les lire : masquer ce conseil"
       >
-        Je sais déjà les lire
+        <span className="max-md:hidden">Je sais déjà les lire</span>
+        <span className="md:hidden" aria-hidden="true">
+          ✕
+        </span>
       </button>
     </p>
   );

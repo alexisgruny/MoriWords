@@ -203,7 +203,8 @@ export function PagedList<T>({
   }, [nested, paged, current, pageCount, label]);
 
   return (
-    <div ref={topRef} className="flex flex-col gap-3">
+    // data-paged-list : repère pour ScreenPager (un écran avec une liste paginée reste seul).
+    <div ref={topRef} className="flex flex-col gap-3" data-paged-list={paged ? "" : undefined}>
       <div className={ownBar ? "min-w-0 max-md:my-auto" : "min-w-0"}>
         <div className={className}>
           {items.map((item, index) => (
@@ -257,6 +258,8 @@ export function ScrollList<T>({
   return (
     <div
       ref={scrollRef}
+      // Occupe tout l'espace restant : ScreenPager ne regroupe pas son écran.
+      data-scroll-list=""
       // Focusable : la liste défile aussi au clavier.
       tabIndex={isPhone ? 0 : undefined}
       aria-label={isPhone ? `Liste des ${label}` : undefined}
@@ -284,41 +287,104 @@ export function ScreenPager({
   const isPhone = useIsPhone();
   const [index, setIndex] = useState(0);
   const fillRef = useRef<HTMLDivElement>(null);
-  const current = Math.min(index, screens.length - 1);
-  const paged = screens.length > 1;
+  // Sur téléphone, les écrans courts voisins sont regroupés quand ils tiennent
+  // ensemble (une page ne fait plus « vide ») ; null : un écran par groupe.
+  const [measuredGroups, setGroups] = useState<number[][] | null>(null);
+  const groups = useMemo(() => measuredGroups ?? screens.map((_, screenIndex) => [screenIndex]), [measuredGroups, screens]);
+  const current = Math.min(index, groups.length - 1);
+  const shown = groups[current];
+  const paged = groups.length > 1;
   const [inner, setInner] = useState<InnerPages | null>(null);
-  useFillScreen(fillRef, paged && isPhone, `${current}|${inner?.current ?? 0}`);
+  useFillScreen(fillRef, paged && isPhone, `${current}|${inner?.current ?? 0}|${groups.length}`);
   const activeScreen = useMemo(() => ({ active: true, register: setInner }), []);
   const hiddenScreen = useMemo(() => ({ active: false, register: setInner }), []);
+
+  // Mesure de chaque écran (affiché un instant, avant que le navigateur ne
+  // peigne), puis regroupement des voisins tant que l'ensemble tient
+  // au-dessus de la barre. Un écran avec une liste paginée ou défilante reste
+  // seul : sa liste occupe déjà la place, et une seule liste par barre.
+  useLayoutEffect(() => {
+    const fill = fillRef.current;
+    if (!isPhone || !fill || screens.length < 2) return;
+    const elements = Array.from(fill.children).filter((child): child is HTMLElement => child instanceof HTMLElement && child.dataset.screen !== undefined);
+    const heights = elements.map((element) => {
+      const previous = element.style.display;
+      element.style.display = "flex";
+      const height = element.offsetHeight;
+      element.style.display = previous;
+      return height;
+    });
+    const alone = elements.map((element) => element.querySelector("[data-paged-list], [data-scroll-list]") !== null);
+    const top = fill.getBoundingClientRect().top + window.scrollY;
+    const available = window.innerHeight - top - spaceBelow(fill) - pagerBarReserve(fill);
+    const next: number[][] = [];
+    let height = 0;
+    heights.forEach((screenHeight, screenIndex) => {
+      const last = next[next.length - 1];
+      const canJoin = last && !alone[screenIndex] && !alone[last[last.length - 1]] && height + SCREENS_GAP + screenHeight <= available;
+      if (canJoin) {
+        last.push(screenIndex);
+        height += SCREENS_GAP + screenHeight;
+      } else {
+        next.push([screenIndex]);
+        height = screenHeight;
+      }
+    });
+    setGroups(next);
+    setIndex(0);
+  }, [isPhone, screens.length]);
+
+  // Filet de sécurité : un groupe qui déborde (contenu chargé après la mesure)
+  // rend son dernier écran au groupe suivant.
+  useLayoutEffect(() => {
+    const fill = fillRef.current;
+    if (!isPhone || !fill || !measuredGroups) return;
+    const check = () => {
+      const group = measuredGroups[current];
+      if (!group || group.length < 2 || document.documentElement.scrollHeight <= window.innerHeight + 1) return;
+      setGroups((previous) => {
+        if (!previous || previous[current] !== group) return previous;
+        const split = [...previous];
+        split.splice(current, 1, group.slice(0, -1), [group[group.length - 1]]);
+        return split;
+      });
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(fill);
+    return () => observer.disconnect();
+  }, [isPhone, measuredGroups, current]);
 
   function go(next: number) {
     setIndex(next);
     window.scrollTo({ top: 0 });
   }
 
-  const nextTitle = current + 1 < screens.length ? screens[current + 1].title : "";
+  const nextTitle = current + 1 < groups.length ? screens[groups[current + 1][0]].title : "";
   const innerNext = inner !== null && inner.current < inner.count - 1;
   const innerPrevious = inner !== null && inner.current > 0;
   const status = inner
-    ? `${current + 1}/${screens.length} · ${inner.label} ${inner.current + 1}/${inner.count}`
-    : `${current + 1}/${screens.length}${nextTitle ? ` · ensuite : ${nextTitle}` : ""}`;
+    ? `${current + 1}/${groups.length} · ${inner.label} ${inner.current + 1}/${inner.count}`
+    : `${current + 1}/${groups.length}${nextTitle ? ` · ensuite : ${nextTitle}` : ""}`;
 
   return (
-    <div ref={fillRef} className={`max-md:flex max-md:flex-col ${desktopClassName}`}>
-      {screens.map((screen, screenIndex) => (
-        <div
-          key={screen.key}
-          className={`flex min-w-0 flex-col gap-3 ${screen.phoneOnly ? "md:hidden" : ""} ${screenIndex === current ? "max-md:my-auto" : "max-md:hidden"}`}
-        >
-          <NestedPagerContext.Provider value={screenIndex === current ? activeScreen : hiddenScreen}>{screen.content}</NestedPagerContext.Provider>
-        </div>
-      ))}
+    <div ref={fillRef} className={`max-md:flex max-md:flex-col max-md:gap-3 ${desktopClassName}`}>
+      {screens.map((screen, screenIndex) => {
+        const isShown = shown.includes(screenIndex);
+        // Le groupe affiché est centré : marge auto avant le premier écran et après le dernier.
+        const margins = isShown ? `${screenIndex === shown[0] ? "max-md:mt-auto" : ""} ${screenIndex === shown[shown.length - 1] ? "max-md:mb-auto" : ""}` : "max-md:hidden";
+        return (
+          <div key={screen.key} data-screen="" className={`flex min-w-0 flex-col gap-3 ${screen.phoneOnly ? "md:hidden" : ""} ${margins}`}>
+            <NestedPagerContext.Provider value={isShown ? activeScreen : hiddenScreen}>{screen.content}</NestedPagerContext.Provider>
+          </div>
+        );
+      })}
       {paged ? (
         <PagerBar
           label={label}
           status={status}
           canPrevious={current > 0 || innerPrevious}
-          canNext={current < screens.length - 1 || innerNext}
+          canNext={current < groups.length - 1 || innerNext}
           onPrevious={() => (innerPrevious ? inner.go(inner.current - 1) : go(current - 1))}
           onNext={() => (innerNext ? inner.go(inner.current + 1) : go(current + 1))}
           fixed
@@ -326,6 +392,18 @@ export function ScreenPager({
       ) : null}
     </div>
   );
+}
+
+// Écart entre deux écrans regroupés (gap-3).
+const SCREENS_GAP = 12;
+
+// Place que la barre fixe réservera sous <main> (padding de 3,5rem, voir
+// globals.css) si elle ne l'a pas encore fait au moment de la mesure.
+function pagerBarReserve(element: HTMLElement): number {
+  const main = element.closest("main");
+  if (!main || document.body.classList.contains("with-pager-bar")) return 0;
+  const reserved = 3.5 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return Math.max(0, reserved - parseFloat(getComputedStyle(main).paddingBottom));
 }
 
 // Variante pour les pages serveur : les éléments arrivent déjà rendus.

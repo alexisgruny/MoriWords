@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { DailyReminder } from "@/components/daily-reminder";
+import { FollowOfficialDeck } from "@/components/follow-official-deck";
 import type { TodaySummary } from "@/lib/srs/today";
 
 // ~10 secondes par carte en moyenne : de quoi dire « 3 minutes » plutôt
@@ -48,9 +49,10 @@ export function TodayPanel() {
     return null;
   }
 
-  // Nouveau compte : rien à réviser, la page Decks guide déjà vers l'analyse.
+  // Nouveau compte : rien à réviser encore, on propose trois façons de démarrer
+  // (sinon le premier écran de la page Decks restait vide sur téléphone).
   if (summary.totalCards === 0) {
-    return null;
+    return <StartPanel />;
   }
 
   const { streak, dueCount } = summary;
@@ -99,6 +101,46 @@ export function TodayPanel() {
       </dl>
 
       <DailyReminder />
+    </section>
+  );
+}
+
+// Premiers pas d'un nouveau compte : un deck tout prêt, l'analyse d'une
+// réplique, ou le parcours pour qui ne lit pas encore les kana.
+function StartPanel() {
+  return (
+    <section className="panel fade-in-up mb-3 sm:mb-8" aria-labelledby="start-title">
+      <h2 id="start-title" className="text-lg font-bold text-[var(--ink)]">
+        Bienvenue ! Par où commencer ?
+      </h2>
+      <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden">Ta première révision se lance en un clic.</p>
+      <ul className="mt-3 flex flex-col gap-2 sm:mt-4 sm:gap-3">
+        <li className="flex flex-col gap-2 rounded-xl border border-[var(--line)] p-2.5 sm:flex-row sm:p-3 sm:items-center sm:justify-between">
+          <span>
+            <span className="block font-semibold text-[var(--ink)]">📚 Les mots essentiels du N5</span>
+            <span className="block text-sm text-[var(--muted)]">Un deck tout prêt, à réviser quelques minutes par jour.</span>
+          </span>
+          <FollowOfficialDeck officialId="jlpt-n5" label="Commencer ce deck →" className="primary-button shrink-0 text-center" />
+        </li>
+        <li className="flex flex-col gap-2 rounded-xl border border-[var(--line)] p-2.5 sm:flex-row sm:p-3 sm:items-center sm:justify-between">
+          <span>
+            <span className="block font-semibold text-[var(--ink)]">🔍 Une réplique d&apos;anime</span>
+            <span className="block text-sm text-[var(--muted)]">Colle-la, chaque mot est expliqué et devient une fiche.</span>
+          </span>
+          <Link href="/" className="secondary-button shrink-0 text-center">
+            Analyser une réplique
+          </Link>
+        </li>
+        <li className="flex flex-col gap-2 rounded-xl border border-[var(--line)] p-2.5 sm:flex-row sm:p-3 sm:items-center sm:justify-between">
+          <span>
+            <span className="block font-semibold text-[var(--ink)]">🌱 Tu ne lis pas encore les kana ?</span>
+            <span className="block text-sm text-[var(--muted)]">Le parcours débutant part de zéro, en 10 leçons.</span>
+          </span>
+          <Link href="/parcours" className="secondary-button shrink-0 text-center">
+            Parcours débutant
+          </Link>
+        </li>
+      </ul>
     </section>
   );
 }

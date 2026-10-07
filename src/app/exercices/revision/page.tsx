@@ -76,7 +76,7 @@ export default function RevisionPage() {
       <div className="mx-auto max-w-3xl">
         <header className="mb-3 sm:mb-8">
           <p className="text-sm">
-            <Link href="/exercices/stats" className="link-button text-sm!">
+            <Link href="/exercices#statistiques" className="link-button text-sm!">
               ← Mes statistiques
             </Link>
           </p>

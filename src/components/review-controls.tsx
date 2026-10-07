@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { ProgressBar } from "@/components/progress-bar";
 
@@ -72,7 +73,8 @@ export function SessionProgress({ reviewed, remaining }: { reviewed: number; rem
 
 // Écran de fin : distingue "tu viens de tout finir" (au moins une carte
 // révisée pendant la session) de "il n'y avait rien à faire en arrivant".
-export function ReviewDone({ reviewed, emptyHint }: { reviewed: number; emptyHint: string }) {
+// emptyActions : boutons proposés quand il n'y avait rien à réviser.
+export function ReviewDone({ reviewed, emptyHint, emptyActions }: { reviewed: number; emptyHint: string; emptyActions?: ReactNode }) {
   if (reviewed > 0) {
     return (
       <div className="empty-state fade-in-up min-h-48 items-center! text-center!">
@@ -107,6 +109,7 @@ export function ReviewDone({ reviewed, emptyHint }: { reviewed: number; emptyHin
       </span>
       <p className="font-medium text-[var(--ink)]">Aucune carte à revoir pour l&apos;instant.</p>
       <p className="mt-2 text-sm text-[var(--muted)]">{emptyHint}</p>
+      {emptyActions ? <div className="mt-4 flex flex-wrap justify-center gap-2">{emptyActions}</div> : null}
     </div>
   );
 }

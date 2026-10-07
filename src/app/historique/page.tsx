@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 
 import { SearchField } from "@/components/reference-toolbar";
+import { TryQuotes } from "@/components/try-quotes";
 import type { SourceTextSummary } from "@/types/shared";
 
 const PAGE_SIZE = 12;
@@ -146,17 +147,22 @@ export default function HistoriquePage() {
         </header>
 
         <section className="panel">
-          <form onSubmit={handleSubmit} className="mb-3">
-            <SearchField
-              value={query}
-              onChange={setQuery}
-              placeholder="Rechercher dans le titre ou le contenu"
-              label="Rechercher dans l'historique"
-            />
-          </form>
-          <p className="mb-4 text-sm text-[var(--muted)]">
-            {total} texte{total > 1 ? "s" : ""}
-          </p>
+          {/* Aucun texte encore : pas de recherche, place à l'invitation. */}
+          {isLoading || total > 0 || debouncedQuery ? (
+            <>
+              <form onSubmit={handleSubmit} className="mb-3">
+                <SearchField
+                  value={query}
+                  onChange={setQuery}
+                  placeholder="Rechercher dans le titre ou le contenu"
+                  label="Rechercher dans l'historique"
+                />
+              </form>
+              <p className="mb-4 text-sm text-[var(--muted)]">
+                {total} texte{total > 1 ? "s" : ""}
+              </p>
+            </>
+          ) : null}
 
           {error ? (
             <p className="error-banner mb-4">
@@ -239,6 +245,7 @@ export default function HistoriquePage() {
                   : il apparaîtra ici.
                 </p>
               ) : null}
+              {!debouncedQuery ? <TryQuotes /> : null}
             </div>
           )}
         </section>

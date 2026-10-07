@@ -809,3 +809,22 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         fil d'Ariane.
       - 2 guides de plus : apprendre le japonais avec les animes, apprendre
         les katakana (5 guides au total).
+135   UX, pages qui faisaient vide [TERMINE] (audit telephone + ordinateur,
+      visiteur et nouveau compte) :
+      - ScreenPager regroupe sur telephone les ecrans voisins qui tiennent
+        ensemble (mesure au chargement, filet de securite si un contenu
+        grandit) : regle + usage des conjugaisons, intro + lecons du parcours,
+        sections courtes des guides, compte… Un ecran avec une liste paginee
+        ou defilante reste seul.
+      - /decks : premier ecran vide pour un nouveau compte -> panneau
+        « Par ou commencer ? » (deck N5 en un clic, analyser une replique,
+        parcours debutant).
+      - /exercices/stats fusionne dans /exercices (+ bloc « Pour varier » :
+        points faibles, mini-jeux, examen blanc) ; l'ancienne adresse redirige.
+      - Etats vides : historique et vocabulaire proposent 3 repliques cultes
+        a analyser (filtres et recherche masques tant que la liste est vide) ;
+        « Reviser tout » propose le deck N5 et les mini-jeux.
+      - /jeux en tuiles sur deux colonnes (telephone) ; « Autres jeux » sous
+        chaque jeu (ordinateur).
+      - Debordements corriges : inscription (formulaire compact, niveaux cote
+        a cote), accueil (conseil kana sur une ligne), /jeux.

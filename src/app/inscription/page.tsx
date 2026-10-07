@@ -19,9 +19,9 @@ export default async function SignUpPage({ searchParams }: PageProps<"/inscripti
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-md">
-        <header className="fade-in-up mb-6 text-center">
+        <header className="fade-in-up mb-3 text-center sm:mb-6">
           <h1 className="text-[var(--ink)]">Créer un compte</h1>
-          <p className="mt-2 text-sm text-[var(--muted)]">
+          <p className="mt-2 text-sm text-[var(--muted)] max-md:hidden">
             Tes decks, ta série de jours et tes statistiques, sur tous tes appareils.
           </p>
         </header>

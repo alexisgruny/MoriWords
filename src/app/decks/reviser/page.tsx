@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { FollowOfficialDeck } from "@/components/follow-official-deck";
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
 import { SpeakButton } from "@/components/speak-button";
 import { useToast } from "@/components/toast-provider";
@@ -231,7 +232,18 @@ export default function ReviewAllDuePage() {
               </div>
             </>
           ) : (
-            <ReviewDone reviewed={sessionReviewed} emptyHint="Aucun deck n'a de carte due. Reviens plus tard, ou ajoute de nouveaux mots." />
+            <ReviewDone
+              reviewed={sessionReviewed}
+              emptyHint="Aucun deck n'a de carte due. Reviens plus tard, ou ajoute de nouveaux mots."
+              emptyActions={
+                <>
+                  <FollowOfficialDeck officialId="jlpt-n5" label="Réviser le deck N5 →" />
+                  <Link href="/jeux" className="secondary-button">
+                    Un mini-jeu en attendant
+                  </Link>
+                </>
+              }
+            />
           )}
         </section>
       </div>

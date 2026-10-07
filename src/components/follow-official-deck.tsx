@@ -9,7 +9,15 @@ import { authClient } from "@/lib/auth/auth-client";
 
 // Bouton « Réviser ce deck » d'un deck officiel : crée (ou met à jour) la
 // copie liée du compte puis ouvre l'entraînement. Sans compte : inscription.
-export function FollowOfficialDeck({ officialId, className = "primary-button" }: { officialId: string; className?: string }) {
+export function FollowOfficialDeck({
+  officialId,
+  className = "primary-button",
+  label = "Réviser ce deck →",
+}: {
+  officialId: string;
+  className?: string;
+  label?: string;
+}) {
   const { data: session, isPending } = authClient.useSession();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
@@ -44,7 +52,7 @@ export function FollowOfficialDeck({ officialId, className = "primary-button" }:
   return (
     <span className="inline-flex flex-col gap-1">
       <button type="button" onClick={() => void follow()} disabled={isLoading || isPending} className={className}>
-        {isLoading ? "Ouverture..." : "Réviser ce deck →"}
+        {isLoading ? "Ouverture..." : label}
       </button>
       {error ? (
         <span className="text-sm text-[var(--danger)]" role="alert">

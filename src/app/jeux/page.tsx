@@ -22,20 +22,21 @@ export default function GamesPage() {
             sur cet appareil. Memory et Contre la montre proposent aussi les mots N4 et, avec un compte, ceux de tes decks.
           </p>
         </header>
-        <ul className="grid gap-3 sm:grid-cols-2">
+        {/* Téléphone : tuiles sur deux colonnes, pour voir tous les jeux d'un coup. */}
+        <ul className="grid grid-cols-2 gap-3">
           {GAMES.map((game) => (
             <li key={game.id}>
               <Link
                 href={`/jeux/${game.id}`}
-                className="panel flex h-full items-start gap-3 transition hover:border-[var(--ink)] max-md:py-3!"
+                className="panel flex h-full items-start gap-3 transition hover:border-[var(--ink)] max-md:flex-col max-md:gap-1 max-md:px-3! max-md:py-3!"
               >
                 <span className="text-3xl" aria-hidden="true">
                   {game.icon}
                 </span>
                 <span className="flex flex-col">
-                  <span className="text-lg font-bold text-[var(--ink)]">{game.title}</span>
+                  <span className="text-lg font-bold text-[var(--ink)] max-md:text-base max-md:leading-tight">{game.title}</span>
                   <span className="text-xs font-semibold text-[var(--accent)]">{game.skill}</span>
-                  <span className="mt-1 text-sm text-[var(--muted)] max-md:line-clamp-1">{game.summary}</span>
+                  <span className="mt-1 text-sm text-[var(--muted)] max-md:hidden">{game.summary}</span>
                 </span>
               </Link>
             </li>

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import { FilterChips, SearchField } from "@/components/reference-toolbar";
 import { SpeakButton } from "@/components/speak-button";
+import { TryQuotes } from "@/components/try-quotes";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { translatePartOfSpeech } from "@/lib/tokenizer/part-of-speech-labels";
 import type { DeckSummary, VocabularyEntry } from "@/types/shared";
@@ -146,27 +147,32 @@ export default function VocabularyPage() {
         </header>
 
         <section className="panel">
-          <div className="mb-3">
-            <FilterChips options={levelOptions} value={selectedDifficulty} onChange={setSelectedDifficulty} label="Niveau JLPT" />
-          </div>
-          <div className="mb-4">
-            <SearchField value={query} onChange={setQuery} placeholder="Rechercher un mot ou une lecture" label="Rechercher un mot" lang="ja" />
-          </div>
+          {/* Aucun mot encore : filtres et recherche ne servent à rien, place à l'invitation. */}
+          {isLoading || vocabularyEntries.length > 0 ? (
+            <>
+              <div className="mb-3">
+                <FilterChips options={levelOptions} value={selectedDifficulty} onChange={setSelectedDifficulty} label="Niveau JLPT" />
+              </div>
+              <div className="mb-4">
+                <SearchField value={query} onChange={setQuery} placeholder="Rechercher un mot ou une lecture" label="Rechercher un mot" lang="ja" />
+              </div>
 
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm text-[var(--muted)]">
-              {filteredVocabularyEntries.length} mot{filteredVocabularyEntries.length > 1 ? "s" : ""}
-            </p>
-            <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[var(--muted)]">
-              <input
-                type="checkbox"
-                checked={showGrammarWords}
-                onChange={(event) => setShowGrammarWords(event.target.checked)}
-                className="accent-[var(--accent)]"
-              />
-              Voir は, を, ます…
-            </label>
-          </div>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm text-[var(--muted)]">
+                  {filteredVocabularyEntries.length} mot{filteredVocabularyEntries.length > 1 ? "s" : ""}
+                </p>
+                <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[var(--muted)]">
+                  <input
+                    type="checkbox"
+                    checked={showGrammarWords}
+                    onChange={(event) => setShowGrammarWords(event.target.checked)}
+                    className="accent-[var(--accent)]"
+                  />
+                  Voir は, を, ます…
+                </label>
+              </div>
+            </>
+          ) : null}
 
           {isLoading ? (
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -232,6 +238,7 @@ export default function VocabularyPage() {
                 </Link>{" "}
                 pour commencer à construire ton vocabulaire.
               </p>
+              <TryQuotes />
             </div>
           ) : (
             <div className="empty-state">

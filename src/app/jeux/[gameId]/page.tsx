@@ -58,6 +58,27 @@ export default async function GamePage({ params }: PageProps<"/jeux/[gameId]">) 
           </h1>
         </header>
         <Game />
+        {/* Ordinateur : les autres jeux sous la partie (la page restait vide). */}
+        <section className="mt-6 max-md:hidden" aria-labelledby="autres-jeux">
+          <h2 id="autres-jeux" className="mb-3 text-lg font-bold text-[var(--ink)]">
+            Autres jeux
+          </h2>
+          <ul className="grid grid-cols-3 gap-3">
+            {GAMES.filter((other) => other.id !== game.id).map((other) => (
+              <li key={other.id}>
+                <Link href={`/jeux/${other.id}`} className="token-card mb-0! flex h-full items-center gap-3 transition hover:border-[var(--accent)]">
+                  <span className="text-2xl" aria-hidden="true">
+                    {other.icon}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-[var(--ink)]">{other.title}</span>
+                    <span className="block text-xs text-[var(--accent)]">{other.skill}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         {game.id === "repliques" ? (
           <p className="text-sm max-md:hidden">
             <Link href="/repliques-anime" className="link-button text-sm!">
