@@ -741,3 +741,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       vocabulaire, QCM avec la bonne reponse, ecrit), imprimable en PDF pour
       un relecteur N3+. Lien depuis /admin.
       [A FAIRE] Faire relire N5 et N4 en priorite.
+126   Nom de domaine moriwords.com (OVH, DNS vers Vercel) : SITE_URL par defaut
+      = https://moriwords.com (sitemap, robots, apercus de partage) ;
+      redirections permanentes www.moriwords.com et moriwords.vercel.app ->
+      moriwords.com (sauf /api, pour le cron). BETTER_AUTH_URL mis a jour sur
+      Vercel par l'utilisateur.

@@ -8,7 +8,7 @@ import { isEmailConfigured, sendPasswordResetEmail } from "@/lib/email/send-emai
 // Comptes utilisateurs : email + mot de passe (haché par la librairie) et
 // Google. Variables d'environnement :
 // - BETTER_AUTH_SECRET (obligatoire en production) : signe les sessions.
-// - BETTER_AUTH_URL : adresse publique du site (ex. https://moriwords.vercel.app).
+// - BETTER_AUTH_URL : adresse publique du site (https://moriwords.com).
 // - GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET : bouton Google, masqué sans elles.
 // - OWNER_EMAIL : le compte créé avec cet email récupère les données d'avant
 //   les comptes (decks, textes, tentatives, vocabulaire sans propriétaire).

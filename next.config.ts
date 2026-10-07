@@ -21,6 +21,18 @@ const nextConfig: NextConfig = {
     // et ralentissaient tout le PC. Le build (Vercel) garde son cache.
     turbopackFileSystemCacheForDev: false,
   },
+  // Une seule adresse publique : www et l'ancienne adresse Vercel renvoient vers
+  // moriwords.com (référencement, cookies de connexion sur un seul domaine).
+  // Les routes /api restent servies telles quelles (le cron de Vercel appelle
+  // l'adresse du projet avec un en-tête d'autorisation).
+  async redirects() {
+    return ["www.moriwords.com", "moriwords.vercel.app"].map((host) => ({
+      source: "/:path((?!api/).*)",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://moriwords.com/:path",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

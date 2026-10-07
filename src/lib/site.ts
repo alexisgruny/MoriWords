@@ -4,8 +4,8 @@ import { GAMES } from "@/lib/games/catalog";
 import { grammarPoints } from "@/lib/grammar/points";
 
 // Adresse publique du site (liens absolus du sitemap et des aperçus de
-// partage). Surchargeable pour un futur nom de domaine.
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://moriwords.vercel.app";
+// partage). Surchargeable (NEXT_PUBLIC_SITE_URL) pour un environnement de test.
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://moriwords.com";
 
 // Pages lisibles sans compte, à faire connaître aux moteurs de recherche
 // (les pages privées redirigent vers la connexion, voir src/proxy.ts).
