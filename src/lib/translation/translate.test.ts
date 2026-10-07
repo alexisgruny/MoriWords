@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { messagesCreateMock } = vi.hoisted(() => ({ messagesCreateMock: vi.fn() }));
+const { messagesCreateMock, lookupLocalMeaningMock } = vi.hoisted(() => ({ messagesCreateMock: vi.fn(), lookupLocalMeaningMock: vi.fn() }));
+
+// Dictionnaire local (cours, jeux, kanji) : vide par défaut, pour que ces
+// tests passent par Claude ; un test vérifie qu'il est consulté avant.
+vi.mock("./local-dictionary", () => ({ lookupLocalMeaning: lookupLocalMeaningMock }));
 
 // Le budget global d'appels à Claude écrirait des compteurs en base : sans objet ici.
 vi.mock("@/lib/security/claude-budget", async (importOriginal) => ({
@@ -51,9 +55,31 @@ beforeEach(() => {
   vi.mocked(prisma.translationCache.count).mockReset();
   vi.mocked(prisma.translationCache.findMany).mockReset();
   messagesCreateMock.mockReset();
+  lookupLocalMeaningMock.mockReset();
+  lookupLocalMeaningMock.mockReturnValue(null);
 });
 
 describe("translateText", () => {
+  it("uses the local dictionary before Claude, without writing to the cache", async () => {
+    process.env.ANTHROPIC_API_KEY = "test-key";
+    lookupLocalMeaningMock.mockReturnValue({ translation: "je, moi", explanation: "Sens tiré du vocabulaire des cours MoriWords." });
+
+    const result = await translateText("私", "ja", "fr");
+
+    expect(result).toMatchObject({ translation: "je, moi" });
+    expect(messagesCreateMock).not.toHaveBeenCalled();
+    expect(prisma.translationCache.upsert).not.toHaveBeenCalled();
+  });
+
+  it("ignores the local dictionary when a sentence context is given", async () => {
+    lookupLocalMeaningMock.mockReturnValue({ translation: "je, moi", explanation: "" });
+
+    const result = await translateText("私", "ja", "fr", "私は毎朝コーヒーを飲みます。");
+
+    expect(lookupLocalMeaningMock).not.toHaveBeenCalled();
+    expect(result.translation).toBe("À compléter");
+  });
+
   it("returns a safe fallback when no Anthropic API key is configured", async () => {
     const result = await translateText("私", "ja", "fr");
 

@@ -707,3 +707,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Menu mobile : tuiles sur deux colonnes (icone + libelle, description
         en infobulle), pied de page reduit a une ligne. 1 157 -> 568 px pour un
         compte connecte, plus de defilement.
+123   Sens des mots sans Claude + essai sans compte (demo) :
+      - Dictionnaire local (src/lib/translation/local-dictionary.ts) :
+        vocabulaire des cours N5-N1, mots des mini-jeux, sens des 2 211 kanji,
+        consulte apres le cache et avant Claude (mot isole, sans contexte).
+        Compte demo : 10 mots sur 11 d'une replique courante ont un sens,
+        sans aucun appel payant.
+      - Essai sans compte sur /bienvenue : champ « colle une replique »,
+        POST /api/essai (200 caracteres, 30 essais / 10 min / IP) : decoupage
+        kuromoji + sens du cache et du dictionnaire local, jamais d'IA ni
+        d'ecriture en base ; particules en texte simple ; invitation a creer un
+        compte. La phrase defile dans son cadre sur telephone.

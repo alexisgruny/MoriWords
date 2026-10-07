@@ -6,6 +6,7 @@ import { CLAUDE_BUDGET_EXCEEDED_MESSAGE, consumeClaudeBudget } from "@/lib/secur
 import { consumeUserClaudeQuota, recordClaudeUsage } from "@/lib/security/claude-usage";
 
 import { classifyDifficulty } from "../difficulty/classify";
+import { lookupLocalMeaning } from "./local-dictionary";
 import type { JLPTLevel } from "../difficulty/classify";
 
 // Le résultat d'une traduction : le texte traduit, une courte explication et
@@ -215,6 +216,13 @@ export async function translateText(
     if (cached) {
       return cached;
     }
+
+    // Mot déjà défini dans le contenu du site (cours, jeux, kanji) : pas
+    // besoin de Claude. Le sens d'un mot isolé, pas celui d'une phrase.
+    const local = sourceLanguage === "ja" && targetLanguage === "fr" ? lookupLocalMeaning(cacheKey) : null;
+    if (local) {
+      return { ...local, difficulty: classifyDifficulty(cleanedText, null, null) };
+    }
   }
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -338,4 +346,31 @@ export async function getDistractorTranslations(
   }
 
   return uniqueTranslations.slice(0, count);
+}
+
+// Sens disponibles sans appel à Claude pour une liste de mots : cache partagé
+// d'abord, puis dictionnaire local (cours, jeux, kanji). Sert à l'essai sans
+// compte de la page d'accueil ; un mot absent des deux n'a pas de sens.
+export async function findFreeMeanings(lemmas: string[]): Promise<Map<string, string>> {
+  const unique = [...new Set(lemmas.map((lemma) => lemma.trim()).filter(Boolean))];
+  const meanings = new Map<string, string>();
+  if (unique.length === 0) {
+    return meanings;
+  }
+
+  const cached = await prisma.translationCache.findMany({
+    where: { lemma: { in: unique }, sourceLanguage: "ja", targetLanguage: "fr" },
+    select: { lemma: true, translation: true },
+  });
+  for (const row of cached) {
+    if (row.translation && row.translation !== MISSING_TRANSLATION_PLACEHOLDER) meanings.set(row.lemma, row.translation);
+  }
+
+  for (const lemma of unique) {
+    if (!meanings.has(lemma)) {
+      const local = lookupLocalMeaning(lemma);
+      if (local) meanings.set(lemma, local.translation);
+    }
+  }
+  return meanings;
 }

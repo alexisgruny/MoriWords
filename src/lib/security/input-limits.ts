@@ -48,3 +48,7 @@ export function optionalText(value: unknown, maxLength: number): string | null |
   }
   return value.trim() || null;
 }
+
+// Essai de l'analyse sans compte (page d'accueil) : une ou deux répliques,
+// l'essai donne envie, le compte fait le reste.
+export const MAX_TRIAL_TEXT_LENGTH = 200;

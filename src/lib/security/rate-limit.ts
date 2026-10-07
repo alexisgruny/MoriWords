@@ -63,11 +63,13 @@ export function getClientIp(request: Request): string | null {
 // Limites par IP des routes sensibles. "claude" : routes qui peuvent appeler
 // Claude (assez large pour un ajout en masse d'un long texte, une requête
 // par mot) ; "auth" : connexions et inscriptions (essais de mot de passe) ;
-// "feedback" : avis des testeurs, ouverts sans compte (anti-spam).
+// "feedback" : avis des testeurs, ouverts sans compte (anti-spam) ;
+// "essai" : analyse sans compte de la page d'accueil (calcul local, sans IA).
 const IP_LIMITS = {
   claude: { limit: 200, windowSeconds: 10 * 60 },
   auth: { limit: 20, windowSeconds: 15 * 60 },
   feedback: { limit: 10, windowSeconds: 60 * 60 },
+  essai: { limit: 30, windowSeconds: 10 * 60 },
 } as const;
 
 type IpLimitBucket = keyof typeof IP_LIMITS;
