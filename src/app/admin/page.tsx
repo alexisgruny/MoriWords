@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AdminAccessToggle } from "@/components/admin-access-toggle";
@@ -178,6 +179,11 @@ export default async function AdminPage() {
           <p className="mt-2 text-sm text-[var(--muted)]">
             Coût estimé des appels réels à Claude (hors cache), tarif Haiku 4.5. {stats.accounts.total} compte(s),
             dont {stats.accounts.newLast7Days} nouveau(x) sur 7 jours.
+          </p>
+          <p className="mt-2 text-sm">
+            <Link href="/admin/relecture" className="link-button text-sm!">
+              Contenu des cours à faire relire (imprimable) →
+            </Link>
           </p>
         </header>
 

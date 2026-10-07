@@ -736,3 +736,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         (regroupees quand elles tiennent, entieres sur ordinateur) ; 6 kanji
         par ecran. Ecrans qui debordent : 36 -> 9 (de 7 a 59 px).
       - Avertissement React (key) des lecons : disparu avec la refonte du pager.
+125   Relecture des cours : page /admin/relecture (proprietaire seulement),
+      tout le contenu d'un cours en texte simple (regles, exemples, pieges,
+      vocabulaire, QCM avec la bonne reponse, ecrit), imprimable en PDF pour
+      un relecteur N3+. Lien depuis /admin.
+      [A FAIRE] Faire relire N5 et N4 en priorite.
