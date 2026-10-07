@@ -828,3 +828,17 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         chaque jeu (ordinateur).
       - Debordements corriges : inscription (formulaire compact, niveaux cote
         a cote), accueil (conseil kana sur une ligne), /jeux.
+136   Comptes demo : l'analyse marchait mais sans aucun sens [TERMINE]
+      (toucher un mot hors cours/jeux/kanji ou « Traduire la phrase » : 502
+      sans message visible). Corrige :
+      - « Sens dans cette phrase » refuse (demo, quota, budget) : on renvoie le
+        sens general du mot (cache partage ou dictionnaire local).
+      - Dictionnaire local enrichi des mots des titres et repliques d'animes
+        (海賊 = pirate…).
+      - Phrases deja traduites dans le contenu (30 repliques, exemples de
+        grammaire et des lecons, phrase pre-remplie) : traduction sans Claude
+        (local-sentences.ts, ponctuation ignoree).
+      - Erreur de traduction affichee dans la fiche du mot / sous la phrase,
+        avec le vrai message du serveur et un lien vers Mon compte.
+      [A DECIDER] Pre-generer une fois le sens francais du vocabulaire JLPT
+      (TranslationCache) pour couvrir les textes libres des comptes demo.

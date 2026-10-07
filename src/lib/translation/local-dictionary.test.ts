@@ -12,6 +12,11 @@ describe("lookupLocalMeaning", () => {
     expect(lookupLocalMeaning("いけん")?.translation).toBe("avis");
   });
 
+  it("trouve un mot des titres et répliques d'animes, sans la précision entre parenthèses", () => {
+    expect(lookupLocalMeaning("海賊")?.translation).toBe("pirate");
+    expect(lookupLocalMeaning("巨人")?.translation).toBe("géant");
+  });
+
   it("donne le sens d'un kanji seul", () => {
     expect(lookupLocalMeaning("擁")?.explanation).toEqual(expect.stringContaining("kanji"));
   });

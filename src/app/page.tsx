@@ -13,14 +13,16 @@ import type { JLPTLevel } from "@/lib/difficulty/classify";
 import { MAX_ANALYSIS_TEXT_LENGTH } from "@/lib/security/input-limits";
 import { decodeSubtitleFile, parseSubtitles } from "@/lib/subtitles/parse-subtitles";
 import { translatePartOfSpeech } from "@/lib/tokenizer/part-of-speech-labels";
+import { STARTER_TEXT } from "@/lib/translation/starter-text";
 import { isNoiseToken } from "@/lib/tokenizer/token-filters";
 import type { TokenResult } from "@/lib/tokenizer/types";
 import type { DeckSummary, SourceTextSummary, TranslationResult } from "@/types/shared";
 
 // Texte affiché par défaut dans la zone de saisie, au premier chargement.
 // Exemple prérempli dans le ton d'une réplique d'anime (niveau N5-N4), pour
-// qu'un nouveau compte puisse cliquer sur "Analyser" sans rien chercher.
-const starterText = "明日も一緒に頑張ろう！絶対にあきらめないで。";
+// qu'un nouveau compte puisse cliquer sur "Analyser" sans rien chercher
+// (sa traduction est connue : voir src/lib/translation/local-sentences.ts).
+const starterText = STARTER_TEXT;
 
 // Sources de contenu généré disponibles en un clic, chacune backée par
 // POST /api/source-texts/<key> (voir src/lib/feeds/).
@@ -92,6 +94,9 @@ export default function Home() {
   const [selectedSourceTextId, setSelectedSourceTextId] = useState<string | null>(null);
   const [translation, setTranslation] = useState<TranslationResult | null>(null);
   const [textTranslation, setTextTranslation] = useState<TranslationResult | null>(null);
+  // Erreur de traduction (accès démo, quota…) montrée dans la fiche du mot ou
+  // sous la phrase, plutôt qu'en haut de la page, hors de vue.
+  const [translationError, setTranslationError] = useState<{ scope: "word" | "sentence"; message: string } | null>(null);
   const [isTranslating, setIsTranslating] = useState(false);
   const [decks, setDecks] = useState<DeckSummary[]>([]);
   const [selectedDeckId, setSelectedDeckId] = useState<string | null>(null);
@@ -428,6 +433,7 @@ export default function Home() {
     setError(null);
     setSelectedToken(null);
     setTranslation(null);
+    setTranslationError(null);
     setTextTranslation(null);
     setSelectedTokenPositions(new Set());
     setTokenTranslations({});
@@ -483,6 +489,7 @@ export default function Home() {
     setError(null);
     setSelectedToken(null);
     setTranslation(null);
+    setTranslationError(null);
     setTextTranslation(null);
     setSelectedTokenPositions(new Set());
     setTokenTranslations({});
@@ -531,6 +538,7 @@ export default function Home() {
     translatingPositionRef.current = token.position;
     setIsTranslating(true);
     setError(null);
+    setTranslationError(null);
 
     try {
       const response = await fetch("/api/translate", {
@@ -549,12 +557,12 @@ export default function Home() {
         return;
       }
 
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible de traduire le mot");
+      if (typeof data === "object" && data !== null && "error" in data && typeof data.error === "string") {
+        throw new Error(data.error);
       }
 
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
+      if (!response.ok || typeof data !== "object" || data === null) {
+        throw new Error("Impossible de traduire le mot");
       }
 
       if (!("result" in data) || typeof data.result !== "object" || data.result === null) {
@@ -564,11 +572,10 @@ export default function Home() {
       setTranslation(data.result as TranslationResult);
     } catch (requestError) {
       setTranslation(null);
-      setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Une erreur est survenue pendant la traduction.",
-      );
+      setTranslationError({
+        scope: "word",
+        message: requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la traduction.",
+      });
     } finally {
       setIsTranslating(false);
     }
@@ -582,6 +589,7 @@ export default function Home() {
 
     setIsTranslating(true);
     setError(null);
+    setTranslationError(null);
 
     try {
       const response = await fetch("/api/translate", {
@@ -595,12 +603,12 @@ export default function Home() {
       });
       const data: unknown = await response.json();
 
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible de traduire la phrase");
+      if (typeof data === "object" && data !== null && "error" in data && typeof data.error === "string") {
+        throw new Error(data.error);
       }
 
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
+      if (!response.ok || typeof data !== "object" || data === null) {
+        throw new Error("Impossible de traduire la phrase");
       }
 
       if (!("result" in data) || typeof data.result !== "object" || data.result === null) {
@@ -610,11 +618,10 @@ export default function Home() {
       setTextTranslation(data.result as TranslationResult);
     } catch (requestError) {
       setTextTranslation(null);
-      setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Une erreur est survenue pendant la traduction de la phrase.",
-      );
+      setTranslationError({
+        scope: "sentence",
+        message: requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la traduction de la phrase.",
+      });
     } finally {
       setIsTranslating(false);
     }
@@ -829,6 +836,7 @@ export default function Home() {
     // Un seul mot touché : son sens s'affiche tout de suite (« je touche un
     // mot, je comprends »), sans avoir à appuyer sur « Traduire ».
     setTranslation(null);
+    setTranslationError(null);
     if (!wasChecked && nextPositions.size === 1) {
       void handleTranslateToken(token, false);
     }
@@ -837,6 +845,7 @@ export default function Home() {
   function handleSentenceWordClick(token: TokenResult) {
     const isOnlySelection = selectedTokenPositions.size === 1 && selectedTokenPositions.has(token.position);
     setTranslation(null);
+    setTranslationError(null);
 
     if (isOnlySelection) {
       setSelectedTokenPositions(new Set());
@@ -1284,6 +1293,7 @@ export default function Home() {
                 >
                   {isTranslating ? "Traduction..." : "Traduire la phrase"}
                 </button>
+                {translationError?.scope === "sentence" ? <TranslationNotice message={translationError.message} /> : null}
                 {textTranslation ? (
                   <div className="mt-3">
                     <p className="text-sm text-[var(--muted)]">Traduction de la phrase</p>
@@ -1446,6 +1456,8 @@ export default function Home() {
                     </div>
                   ) : isTranslating ? (
                     <div className="skeleton mt-3 h-12 w-2/3" aria-label="Traduction en cours" />
+                  ) : translationError?.scope === "word" ? (
+                    <TranslationNotice message={translationError.message} />
                   ) : null
                 ) : null}
 
@@ -1527,5 +1539,23 @@ export default function Home() {
 
       </div>
     </main>
+  );
+}
+
+// Traduction impossible : le message du serveur, et le chemin vers l'accès
+// testeur quand c'est la raison (compte démo).
+function TranslationNotice({ message }: { message: string }) {
+  return (
+    <p className="fade-in-up mt-3 rounded-xl border border-[var(--line)] bg-[var(--tint)] px-3 py-2 text-sm text-[var(--muted)]" role="status">
+      {message}
+      {message.includes("testeur") ? (
+        <>
+          {" "}
+          <Link href="/compte" className="link-button text-sm!">
+            Mon compte →
+          </Link>
+        </>
+      ) : null}
+    </p>
   );
 }

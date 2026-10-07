@@ -1,17 +1,21 @@
 import { COURSES } from "@/lib/course/courses";
 import { stripMarks } from "@/lib/course/lessons";
+import { ANIME_TITLES } from "@/lib/games/anime";
+import { ANIME_QUOTES } from "@/lib/games/anime-quotes";
 import { GAME_WORDS, GAME_WORDS_N4 } from "@/lib/games/words";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 
 // Dictionnaire tiré du contenu déjà écrit du site : vocabulaire des cours
-// (N5 à N1), mots des mini-jeux et sens des 2 211 kanji. Consulté avant
+// (N5 à N1), mots des mini-jeux, mots des titres et répliques d'animes, et
+// sens des 2 211 kanji. Consulté avant
 // Claude : un mot courant reçoit son sens sans appel payant, y compris pour
 // les comptes démo (qui n'ont pas accès à Claude).
-type LocalMeaning = { meaning: string; source: "cours" | "jeux" | "kanji" };
+type LocalMeaning = { meaning: string; source: "cours" | "jeux" | "anime" | "kanji" };
 
 const SOURCE_LABELS: Record<LocalMeaning["source"], string> = {
   cours: "Sens tiré du vocabulaire des cours MoriWords.",
   jeux: "Sens tiré du vocabulaire des mini-jeux MoriWords.",
+  anime: "Sens tiré des titres et répliques d'animes expliqués sur MoriWords.",
   kanji: "Sens du kanji (référentiel des kanji JLPT).",
 };
 
@@ -35,6 +39,13 @@ function buildDictionary(): Map<string, LocalMeaning> {
   const kanaCounts = new Map<string, number>();
   for (const word of gameWords) kanaCounts.set(word.kana, (kanaCounts.get(word.kana) ?? 0) + 1);
   for (const word of gameWords) if (kanaCounts.get(word.kana) === 1) add(word.kana, word.fr, "jeux");
+
+  // Mots des titres et répliques d'animes (sans les particules seules, et sans
+  // la précision entre parenthèses, gardée pour la page de la réplique).
+  for (const part of [...ANIME_TITLES, ...ANIME_QUOTES].flatMap((item) => item.parts)) {
+    if (/^[぀-ゟ]$/.test(part.ja)) continue;
+    add(part.ja, part.fr.replace(/\s*\([^)]*\)/g, "").trim(), "anime");
+  }
 
   for (const entry of JLPT_KANJI) add(entry.kanji, entry.meaning, "kanji");
   return entries;

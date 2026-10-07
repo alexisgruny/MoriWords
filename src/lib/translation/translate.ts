@@ -7,6 +7,7 @@ import { consumeUserClaudeQuota, recordClaudeUsage } from "@/lib/security/claude
 
 import { classifyDifficulty } from "../difficulty/classify";
 import { lookupLocalMeaning } from "./local-dictionary";
+import { lookupLocalSentence } from "./local-sentences";
 import type { JLPTLevel } from "../difficulty/classify";
 
 // Le résultat d'une traduction : le texte traduit, une courte explication et
@@ -188,6 +189,14 @@ async function saveTranslation(
 // paire de langues). Vérifie d'abord le cache, puis appelle Claude si
 // nécessaire, et enregistre le résultat pour la prochaine fois. Sans clé API
 // configurée, renvoie un texte de remplacement plutôt que d'échouer.
+// Sens général d'un mot, sans Claude : cache partagé, puis contenu du site.
+async function genericMeaning(lemma: string, sourceLanguage: string, targetLanguage: string): Promise<TranslationResult | null> {
+  const cached = await getCachedTranslation(lemma, sourceLanguage, targetLanguage);
+  if (cached) return cached;
+  const local = sourceLanguage === "ja" && targetLanguage === "fr" ? lookupLocalMeaning(lemma) : null;
+  return local ? { ...local, difficulty: classifyDifficulty(lemma, null, null) } : null;
+}
+
 export async function translateText(
   text: string,
   sourceLanguage: string,
@@ -219,7 +228,8 @@ export async function translateText(
 
     // Mot déjà défini dans le contenu du site (cours, jeux, kanji) : pas
     // besoin de Claude. Le sens d'un mot isolé, pas celui d'une phrase.
-    const local = sourceLanguage === "ja" && targetLanguage === "fr" ? lookupLocalMeaning(cacheKey) : null;
+    // Phrase déjà traduite dans le contenu (réplique, exemple de leçon) : idem.
+    const local = sourceLanguage === "ja" && targetLanguage === "fr" ? (lookupLocalMeaning(cacheKey) ?? lookupLocalSentence(cacheKey)) : null;
     if (local) {
       return { ...local, difficulty: classifyDifficulty(cleanedText, null, null) };
     }
@@ -236,12 +246,15 @@ export async function translateText(
   }
 
   const quotaDenied = await consumeUserClaudeQuota();
-  if (quotaDenied) {
-    throw new TranslationServiceError(quotaDenied);
-  }
-
-  if (!(await consumeClaudeBudget())) {
-    throw new TranslationServiceError(CLAUDE_BUDGET_EXCEEDED_MESSAGE);
+  const refusal = quotaDenied ?? ((await consumeClaudeBudget()) ? null : CLAUDE_BUDGET_EXCEEDED_MESSAGE);
+  if (refusal) {
+    // Sens précis dans la phrase refusé (compte démo, quota ou budget
+    // épuisé) : le sens général du mot, s'il est connu, vaut mieux que rien.
+    const fallback = useCache ? null : await genericMeaning(cacheKey, sourceLanguage, targetLanguage);
+    if (fallback) {
+      return { ...fallback, explanation: `${fallback.explanation} (Sens général du mot : son sens précis dans la phrase demande l'IA.)` };
+    }
+    throw new TranslationServiceError(refusal);
   }
 
   const client = new Anthropic({ apiKey });

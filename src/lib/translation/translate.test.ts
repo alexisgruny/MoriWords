@@ -1,10 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { messagesCreateMock, lookupLocalMeaningMock } = vi.hoisted(() => ({ messagesCreateMock: vi.fn(), lookupLocalMeaningMock: vi.fn() }));
+const { messagesCreateMock, lookupLocalMeaningMock, quotaMock } = vi.hoisted(() => ({
+  messagesCreateMock: vi.fn(),
+  lookupLocalMeaningMock: vi.fn(),
+  quotaMock: vi.fn(),
+}));
+
+// Quota par compte : accordé par défaut ; un test simule un compte démo.
+vi.mock("@/lib/security/claude-usage", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/security/claude-usage")>()),
+  consumeUserClaudeQuota: quotaMock,
+}));
 
 // Dictionnaire local (cours, jeux, kanji) : vide par défaut, pour que ces
 // tests passent par Claude ; un test vérifie qu'il est consulté avant.
 vi.mock("./local-dictionary", () => ({ lookupLocalMeaning: lookupLocalMeaningMock }));
+vi.mock("./local-sentences", () => ({ lookupLocalSentence: () => null }));
 
 // Le budget global d'appels à Claude écrirait des compteurs en base : sans objet ici.
 vi.mock("@/lib/security/claude-budget", async (importOriginal) => ({
@@ -57,6 +68,8 @@ beforeEach(() => {
   messagesCreateMock.mockReset();
   lookupLocalMeaningMock.mockReset();
   lookupLocalMeaningMock.mockReturnValue(null);
+  quotaMock.mockReset();
+  quotaMock.mockResolvedValue(null);
 });
 
 describe("translateText", () => {
@@ -78,6 +91,26 @@ describe("translateText", () => {
 
     expect(lookupLocalMeaningMock).not.toHaveBeenCalled();
     expect(result.translation).toBe("À compléter");
+  });
+
+  it("falls back to the generic meaning when Claude is refused for a word in context", async () => {
+    process.env.ANTHROPIC_API_KEY = "test-key";
+    quotaMock.mockResolvedValue("Réservé aux testeurs.");
+    lookupLocalMeaningMock.mockReturnValue({ translation: "je, moi", explanation: "Sens tiré du vocabulaire des cours MoriWords." });
+
+    const result = await translateText("私", "ja", "fr", "私は毎朝コーヒーを飲みます。");
+
+    expect(result.translation).toBe("je, moi");
+    expect(result.explanation).toContain("Sens général");
+    expect(messagesCreateMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps the refusal when no generic meaning is known", async () => {
+    process.env.ANTHROPIC_API_KEY = "test-key";
+    quotaMock.mockResolvedValue("Réservé aux testeurs.");
+
+    await expect(translateText("私は毎朝コーヒーを飲みます。", "ja", "fr")).rejects.toThrow("Réservé aux testeurs.");
+    expect(messagesCreateMock).not.toHaveBeenCalled();
   });
 
   it("returns a safe fallback when no Anthropic API key is configured", async () => {
