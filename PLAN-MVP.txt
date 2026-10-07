@@ -688,3 +688,10 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
 120   Depot GitHub passe en prive : lien « Code source sur GitHub » retire du
       pied de page ; contact des mentions legales = formulaire « Donner mon
       avis » (au lieu des issues GitHub, devenues inaccessibles).
+121   Exercices en deux temps (kana, kanji, grammaire, conjugaison, mon
+      vocabulaire, revision, exercices des lecons) : d'abord les options
+      (mode, ecriture, groupes, niveau, format) et « Commencer » ; une fois la
+      serie lancee, options et texte d'intro disparaissent, remplaces par une
+      ligne de resume avec « ⚙ Changer les options » (retour aux reglages).
+      src/components/exercise-session.tsx (ExerciseSessionProvider,
+      ExerciseOptions, useReportRunning, SessionSummary).

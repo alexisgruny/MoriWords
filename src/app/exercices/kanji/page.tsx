@@ -6,6 +6,7 @@ import { useState } from "react";
 import { KanjiWritingExercise } from "@/components/kanji-writing-exercise";
 import { FilterChips } from "@/components/reference-toolbar";
 import { TranslationExercise } from "@/components/translation-exercise";
+import { ExerciseOptions, ExerciseSessionProvider } from "@/components/exercise-session";
 
 type Mode = "kanji" | "kanji-reading" | "kanji-writing";
 
@@ -20,6 +21,7 @@ export default function KanjiExercisePage() {
 
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
+      <ExerciseSessionProvider>
       <div className="mx-auto max-w-3xl">
         <header className="mb-8">
           <p className="text-sm">
@@ -28,6 +30,7 @@ export default function KanjiExercisePage() {
             </Link>
           </p>
           <h1 className="mt-3 text-[var(--ink)]">Exercice de kanji</h1>
+          <ExerciseOptions>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
             Retrouve les kanji par niveau, et ceux que tu maîtrises déjà, sur la{" "}
             <Link href="/kanji" className="link-button text-sm!">
@@ -38,11 +41,13 @@ export default function KanjiExercisePage() {
           <div className="mt-4">
             <FilterChips options={MODES} value={mode} onChange={setMode} label="Sens de l'exercice" />
           </div>
+          </ExerciseOptions>
         </header>
 
         {/* key : changer de sens repart d'une session neuve. */}
         {mode === "kanji-writing" ? <KanjiWritingExercise /> : <TranslationExercise key={mode} source={mode} />}
       </div>
+      </ExerciseSessionProvider>
     </main>
   );
 }

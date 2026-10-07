@@ -2,6 +2,8 @@
 
 import { FormEvent, useRef, useState } from "react";
 
+import { SessionSummary, useReportRunning } from "@/components/exercise-session";
+
 import { ProgressBar } from "@/components/progress-bar";
 import { SpeakButton } from "@/components/speak-button";
 import { authClient } from "@/lib/auth/auth-client";
@@ -62,6 +64,15 @@ export function KanaQuiz({
   );
   const current = queue[position];
   const isFinished = queue.length > 0 && position >= queue.length;
+  // Série lancée : les réglages laissent la place au quiz.
+  const running = queue.length > 0;
+  useReportRunning(running);
+  const summary = [
+    SCRIPT_CHOICES.find((choice) => choice.value === scriptChoice)?.label,
+    GROUPS.filter((group) => groups.has(group))
+      .map((group) => KANA_GROUP_LABELS[group])
+      .join(", "),
+  ].join(" · ");
 
   function start(entries: KanaEntry[]) {
     const shuffled = shuffle(entries);
@@ -157,7 +168,9 @@ export function KanaQuiz({
           : "Regarde le kana et tape sa prononciation en romaji."}
       </p>
 
-      {preset ? null : (
+      {preset ? null : running ? (
+        <SessionSummary summary={summary} onChangeOptions={resetSession} />
+      ) : (
       <>
       <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Écriture">
         {SCRIPT_CHOICES.map((choice) => (

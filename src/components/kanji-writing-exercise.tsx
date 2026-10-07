@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { SessionSummary, useReportRunning } from "@/components/exercise-session";
 import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
 import { FilterChips } from "@/components/reference-toolbar";
 import { WritingCanvas } from "@/components/writing-canvas";
@@ -29,11 +30,13 @@ export function KanjiWritingExercise() {
     setResult(null);
   }
 
-  function handleLevelChange(nextLevel: GrammarLevel | "all") {
-    setLevel(nextLevel);
-    if (current) {
-      pickNext(nextLevel);
-    }
+  // Série lancée : le choix du niveau laisse la place au dessin.
+  const running = current !== null;
+  useReportRunning(running);
+
+  function handleChangeOptions() {
+    setCurrent(null);
+    setResult(null);
   }
 
   function handleComplete(entry: KanjiEntry, written: WritingResult) {
@@ -58,17 +61,21 @@ export function KanjiWritingExercise() {
         ou le modèle (l&apos;essai ne compte alors pas).
       </p>
 
-      <div className="mb-4">
-        <FilterChips
-          options={[
-            { value: "all" as const, label: "Tous niveaux" },
-            ...GRAMMAR_LEVELS.map((candidate) => ({ value: candidate, label: candidate })),
-          ]}
-          value={level}
-          onChange={handleLevelChange}
-          label="Niveau JLPT"
-        />
-      </div>
+      {running ? (
+        <SessionSummary summary={level === "all" ? "Tous niveaux" : `Niveau ${level}`} onChangeOptions={handleChangeOptions} />
+      ) : (
+        <div className="mb-4">
+          <FilterChips
+            options={[
+              { value: "all" as const, label: "Tous niveaux" },
+              ...GRAMMAR_LEVELS.map((candidate) => ({ value: candidate, label: candidate })),
+            ]}
+            value={level}
+            onChange={setLevel}
+            label="Niveau JLPT"
+          />
+        </div>
+      )}
 
       {!current ? (
         <button type="button" onClick={() => pickNext()} className="primary-button">

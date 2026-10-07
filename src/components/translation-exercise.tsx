@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
+import { SessionSummary, useReportRunning } from "@/components/exercise-session";
 import { JapaneseText } from "@/components/japanese-text";
 import { FilterChips } from "@/components/reference-toolbar";
 import { SpeakButton } from "@/components/speak-button";
@@ -140,29 +141,32 @@ export function TranslationExercise({
     }
   }
 
+  // Une série est en cours dès le premier exercice demandé : les options
+  // laissent alors la place à l'exercice (ligne de résumé à la place).
+  const running = exercise !== null || info !== null || isLoadingExercise;
+  useReportRunning(running);
+
   function handleStart() {
     setSeenIds([]);
     void loadExercise(level, []);
   }
 
-  function handleLevelChange(nextLevel: GrammarLevel | "all") {
-    setLevel(nextLevel);
+  // Retour à l'écran des options : la série s'arrête.
+  function handleChangeOptions() {
+    setExercise(null);
+    setInfo(null);
+    setCorrection(null);
+    setAnswer("");
+    setChosen(null);
     setSeenIds([]);
-
-    // Ne relance un exercice que si une session est déjà en cours : sinon, le
-    // niveau choisi ne s'applique qu'au prochain "Commencer".
-    if (exercise || info) {
-      void loadExercise(nextLevel, []);
-    }
   }
 
-  function handleFormatChange(nextFormat: Format) {
-    setFormat(nextFormat);
-    setSeenIds([]);
-    if (exercise || info) {
-      void loadExercise(level, [], nextFormat);
-    }
-  }
+  const summary = [
+    focusIn ? null : level === "all" ? "Tous niveaux" : level,
+    FORMATS.find((candidate) => candidate.value === format)?.label,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   async function handleSubmit(choice?: string) {
     const submitted = (choice ?? answer).trim();
@@ -242,32 +246,32 @@ export function TranslationExercise({
               : "Écris ta traduction en japonais, Claude la corrige."}
       </p>
 
-      <div className="mb-4">
-        {focusIn ? null : (
-          <FilterChips
-            options={[
-              { value: "all" as const, label: "Tous niveaux" },
-              ...GRAMMAR_LEVELS.map((candidate) => ({ value: candidate, label: candidate })),
-            ]}
-            value={level}
-            onChange={handleLevelChange}
-            label="Niveau JLPT de l'exercice"
-          />
-        )}
-        <div className={focusIn ? "" : "mt-2.5"}>
-          <FilterChips options={FORMATS} value={format} onChange={handleFormatChange} label="Format de l'exercice" />
-        </div>
-      </div>
+      {running ? (
+        <SessionSummary summary={summary} onChangeOptions={handleChangeOptions} />
+      ) : (
+        <>
+          <div className="mb-4">
+            {focusIn ? null : (
+              <FilterChips
+                options={[
+                  { value: "all" as const, label: "Tous niveaux" },
+                  ...GRAMMAR_LEVELS.map((candidate) => ({ value: candidate, label: candidate })),
+                ]}
+                value={level}
+                onChange={setLevel}
+                label="Niveau JLPT de l'exercice"
+              />
+            )}
+            <div className={focusIn ? "" : "mt-2.5"}>
+              <FilterChips options={FORMATS} value={format} onChange={setFormat} label="Format de l'exercice" />
+            </div>
+          </div>
 
-      <div className="mb-5">
-        <button
-          type="button"
-          onClick={handleStart}
-          className={exercise || info ? "secondary-button" : "primary-button"}
-        >
-          {exercise || info ? "Nouvelle phrase" : "Commencer →"}
-        </button>
-      </div>
+          <button type="button" onClick={handleStart} className="primary-button">
+            Commencer →
+          </button>
+        </>
+      )}
 
       {isLoadingExercise ? <div className="skeleton h-36 rounded-2xl" aria-label="Préparation de la phrase" /> : null}
 

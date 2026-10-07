@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { TranslationExercise } from "@/components/translation-exercise";
 import { grammarPoints } from "@/lib/grammar/points";
+import { ExerciseOptions, ExerciseSessionProvider } from "@/components/exercise-session";
 
 export default async function GrammarExercisePage({ searchParams }: PageProps<"/exercices/grammaire">) {
   const { point: pointId } = await searchParams;
@@ -9,6 +10,7 @@ export default async function GrammarExercisePage({ searchParams }: PageProps<"/
 
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
+      <ExerciseSessionProvider>
       <div className="mx-auto max-w-3xl">
         <header className="mb-8">
           <p className="text-sm">
@@ -25,6 +27,7 @@ export default async function GrammarExercisePage({ searchParams }: PageProps<"/
               <span className="text-[var(--muted)]">· {point.meaning}</span>
             </p>
           ) : null}
+          <ExerciseOptions>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
             Retrouve les points de grammaire par niveau sur la{" "}
             <Link href="/grammaire" className="link-button text-sm!">
@@ -32,6 +35,7 @@ export default async function GrammarExercisePage({ searchParams }: PageProps<"/
             </Link>
             .
           </p>
+          </ExerciseOptions>
         </header>
 
         {point ? (
@@ -40,6 +44,7 @@ export default async function GrammarExercisePage({ searchParams }: PageProps<"/
           <TranslationExercise source="grammar" />
         )}
       </div>
+      </ExerciseSessionProvider>
     </main>
   );
 }

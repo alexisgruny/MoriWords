@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { SessionSummary, useReportRunning } from "@/components/exercise-session";
 import { ProgressBar } from "@/components/progress-bar";
 import { WritingCanvas } from "@/components/writing-canvas";
 import { authClient } from "@/lib/auth/auth-client";
@@ -37,6 +38,10 @@ export function KanaWritingQuiz() {
   );
   const current = queue[position];
   const isFinished = queue.length > 0 && position >= queue.length;
+  // Série lancée : les réglages laissent la place au dessin.
+  const running = queue.length > 0;
+  useReportRunning(running);
+  const summary = `${SCRIPT_CHOICES.find((choice) => choice.value === scriptChoice)?.label ?? ""} · ${KANA_GROUP_LABELS[group]}`;
 
   function start() {
     setQueue(shuffle(pool).slice(0, SERIES_LENGTH));
@@ -88,6 +93,10 @@ export function KanaWritingQuiz() {
         ordinateur.
       </p>
 
+      {running ? (
+        <SessionSummary summary={summary} onChangeOptions={reset} />
+      ) : (
+      <>
       <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Écriture">
         {SCRIPT_CHOICES.map((choice) => (
           <button
@@ -120,6 +129,8 @@ export function KanaWritingQuiz() {
           </button>
         ))}
       </div>
+      </>
+      )}
 
       {queue.length === 0 ? (
         <button type="button" onClick={start} className="primary-button">
