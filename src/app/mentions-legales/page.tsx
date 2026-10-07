@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { FeedbackButton } from "@/components/feedback-button";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Mentions légales · MoriWords" };
+export const metadata: Metadata = pageMetadata({ title: "Mentions légales · MoriWords", description: "Éditeur, hébergeur et contact du site MoriWords.", path: "/mentions-legales" });
 
 // Mentions légales (LCEN). Quand le site deviendra payant, ajouter le statut
 // (micro-entreprise), le SIRET et une adresse de contact professionnelle.

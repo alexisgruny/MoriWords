@@ -3,11 +3,13 @@ import Link from "next/link";
 
 import { LandingDemo } from "@/components/landing-demo";
 import { ScreenPager } from "@/components/paged-list";
+import { JsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "MoriWords · Tes animes deviennent tes cours de japonais",
-  description: "Colle une réplique d'anime ou un passage de manga : MoriWords t'explique chaque mot en français et en fait des fiches de révision.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "MoriWords · Apprendre le japonais en français avec tes animes",
+  description: "Colle une réplique d'anime ou un passage de manga : MoriWords t'explique chaque mot en français et en fait des fiches de révision. Cours gratuits du débutant au N1.",
+  path: "/bienvenue",
+});
 
 // Les trois temps du parcours, dans les mots de Léa (voir PERSONAS.txt).
 const STEPS = [
@@ -39,6 +41,7 @@ const SERIOUS_FEATURES = [
 export default function WelcomePage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-12 lg:px-12">
+      <JsonLd data={websiteJsonLd()} />
       <div className="mx-auto max-w-5xl">
         <ScreenPager
           label="Découvrir MoriWords"

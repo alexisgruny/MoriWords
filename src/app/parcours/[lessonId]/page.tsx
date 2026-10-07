@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { LessonView } from "@/components/lesson-view";
 import { findCourse } from "@/lib/course/courses";
 import { LESSONS, findLesson } from "@/lib/course/lessons";
+import { JsonLd, breadcrumbJsonLd, lessonJsonLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return LESSONS.map((lesson) => ({ lessonId: lesson.id }));
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/parcours/[lessonId]">): Promise<Metadata> {
   const lesson = findLesson((await params).lessonId);
   return lesson
-    ? { title: `${lesson.title} · Parcours débutant MoriWords`, description: lesson.summary }
+    ? pageMetadata({ title: `${lesson.title} · Japonais pour débutant · MoriWords`, description: lesson.summary, path: `/parcours/${lesson.id}` })
     : { title: "Parcours débutant · MoriWords" };
 }
 
@@ -23,5 +24,18 @@ export default async function LessonPage({ params }: PageProps<"/parcours/[lesso
   if (!lesson || !course) {
     notFound();
   }
-  return <LessonView lesson={lesson} course={course} />;
+  return (
+    <>
+      <JsonLd
+        data={[
+          lessonJsonLd(course, lesson),
+          breadcrumbJsonLd([
+            { name: "Parcours débutant", path: "/parcours" },
+            { name: lesson.title, path: `/parcours/${lesson.id}` },
+          ]),
+        ]}
+      />
+      <LessonView lesson={lesson} course={course} />
+    </>
+  );
 }

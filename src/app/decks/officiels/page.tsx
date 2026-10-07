@@ -5,11 +5,13 @@ import { FollowOfficialDeck } from "@/components/follow-official-deck";
 import { PagedBlocks } from "@/components/paged-list";
 import { OFFICIAL_DECKS, officialDeckCards } from "@/lib/decks/official-decks";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Decks officiels JLPT · MoriWords",
+export const metadata: Metadata = pageMetadata({
+  title: "Vocabulaire et kanji du JLPT N5 à N1 : decks de révision · MoriWords",
+  path: "/decks/officiels",
   description: "Le vocabulaire et les kanji des leçons, du JLPT N5 au N1, prêts à réviser en répétition espacée.",
-};
+});
 
 // Les decks officiels : lisibles par tous, non modifiables. Pour réviser,
 // chaque compte suit le deck (copie liée, progression personnelle).

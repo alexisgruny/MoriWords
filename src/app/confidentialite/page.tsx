@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ScreenPager } from "@/components/paged-list";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Confidentialité · MoriWords" };
+export const metadata: Metadata = pageMetadata({
+  title: "Confidentialité · MoriWords",
+  description: "Ce que MoriWords enregistre, pourquoi, qui y a accès et comment exercer tes droits (RGPD).",
+  path: "/confidentialite",
+});
 
 // Politique de confidentialité (RGPD). À tenir à jour si une nouvelle donnée
 // est collectée ou un nouveau prestataire ajouté.

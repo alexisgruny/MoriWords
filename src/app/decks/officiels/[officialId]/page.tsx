@@ -7,6 +7,7 @@ import { PagedBlocks } from "@/components/paged-list";
 import { SpeakButton } from "@/components/speak-button";
 import { OFFICIAL_DECKS, findOfficialDeck, officialDeckCards } from "@/lib/decks/official-decks";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return OFFICIAL_DECKS.map((deck) => ({ officialId: deck.id }));
@@ -14,7 +15,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/decks/officiels/[officialId]">): Promise<Metadata> {
   const deck = findOfficialDeck((await params).officialId);
-  return deck ? { title: `${deck.name} · MoriWords`, description: deck.description } : { title: "Decks officiels · MoriWords" };
+  return deck
+    ? pageMetadata({ title: `${deck.name} · MoriWords`, description: deck.description, path: `/decks/officiels/${deck.id}` })
+    : { title: "Decks officiels · MoriWords" };
 }
 
 // Les cartes d'un deck officiel, lisibles par tous (mots puis kanji).

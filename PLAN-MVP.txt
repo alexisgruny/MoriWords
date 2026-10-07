@@ -746,3 +746,12 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       redirections permanentes www.moriwords.com et moriwords.vercel.app ->
       moriwords.com (sauf /api, pour le cron). BETTER_AUTH_URL mis a jour sur
       Vercel par l'utilisateur.
+127   Referencement Google : src/lib/seo.tsx (pageMetadata, JsonLd et donnees
+      structurees schema.org). Titres et descriptions travailles pour /kana,
+      /kanji, /grammaire, /conjugaison, /exercices/kana (layouts, pages
+      clientes) et les autres pages publiques ; adresse canonique partout ;
+      JSON-LD : Course (cours et parcours), LearningResource (lecons, points
+      de grammaire), BreadcrumbList, WebSite (accueil). Description de
+      /lecons corrigee (jusqu'au N1).
+      [A FAIRE par l'utilisateur] Google Search Console : declarer
+      moriwords.com et soumettre le sitemap.

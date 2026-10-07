@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { GAMES } from "@/lib/games/catalog";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Mini-jeux · MoriWords",
-  description: "Des mini-jeux pour réviser le japonais N5 : memory, contre la montre, particules, shiritori et mots croisés.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Mini-jeux pour apprendre le japonais · MoriWords",
+  path: "/jeux",
+  description: "Des mini-jeux gratuits pour réviser le vocabulaire japonais N5 et N4 : memory, contre la montre, particules, shiritori et mots croisés.",
+});
 
 export default function GamesPage() {
   return (

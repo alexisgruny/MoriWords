@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 
 import { CourseOverview } from "@/components/course-overview";
 import { type Course, COURSES, findCourse } from "@/lib/course/courses";
+import { JsonLd, breadcrumbJsonLd, courseJsonLd, pageMetadata } from "@/lib/seo";
 
 // Le parcours débutant garde son adresse /parcours.
 export function generateStaticParams() {
@@ -14,7 +15,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/lecons/[courseId]">): Promise<Metadata> {
   const course = findCourse((await params).courseId);
-  return course ? { title: `${course.title} · MoriWords`, description: course.summary } : { title: "Leçons · MoriWords" };
+  return course
+    ? pageMetadata({ title: `${course.title} de japonais : ${course.lessons.length} leçons gratuites · MoriWords`, description: course.summary, path: course.basePath })
+    : { title: "Leçons · MoriWords" };
 }
 
 export default async function CoursePage({ params }: PageProps<"/lecons/[courseId]">) {
@@ -28,6 +31,7 @@ export default async function CoursePage({ params }: PageProps<"/lecons/[courseI
 
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
+      <JsonLd data={[courseJsonLd(course), breadcrumbJsonLd([{ name: "Leçons", path: "/lecons" }, { name: course.title, path: course.basePath }])]} />
       <div className="mx-auto flex max-w-3xl flex-col gap-5">
         <CourseOverview
           intro={

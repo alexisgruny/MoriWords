@@ -8,6 +8,7 @@ import { COURSES } from "@/lib/course/courses";
 import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
 import { grammarPoints } from "@/lib/grammar/points";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
+import { JsonLd, breadcrumbJsonLd, grammarPointJsonLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return grammarPoints.map((point) => ({ pointId: point.id }));
@@ -17,7 +18,11 @@ export async function generateMetadata({ params }: PageProps<"/grammaire/[pointI
   const { pointId } = await params;
   const point = grammarPoints.find((candidate) => candidate.id === pointId);
   return point
-    ? { title: `${point.pattern} : ${point.meaning} · MoriWords`, description: `${point.level} · ${point.explanation}` }
+    ? pageMetadata({
+        title: `${point.pattern} : ${point.meaning} (grammaire japonaise ${point.level}) · MoriWords`,
+        description: `${point.level} · ${point.explanation}`,
+        path: `/grammaire/${point.id}`,
+      })
     : { title: "Grammaire · MoriWords" };
 }
 
@@ -49,6 +54,15 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
 
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
+      <JsonLd
+        data={[
+          grammarPointJsonLd(point),
+          breadcrumbJsonLd([
+            { name: "Grammaire", path: "/grammaire" },
+            { name: point.pattern, path: `/grammaire/${point.id}` },
+          ]),
+        ]}
+      />
       <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:gap-6">
         <header className="fade-in-up">
           <p className="text-sm">

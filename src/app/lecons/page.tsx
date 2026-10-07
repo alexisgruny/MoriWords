@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { COURSES } from "@/lib/course/courses";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Leçons par niveau · MoriWords",
-  description: "Des cours de japonais en français, du débutant au N4 : grammaire, vocabulaire et exercices corrigés.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Cours de japonais en français, du débutant au JLPT N1 · MoriWords",
+  description: "Des cours de japonais gratuits en français, du débutant au JLPT N1 : grammaire, vocabulaire, kanji et exercices corrigés, leçon par leçon.",
+  path: "/lecons",
+});
 
 // Onglet « Leçons » : les cours du plus facile au plus avancé.
 export default function CoursesPage() {

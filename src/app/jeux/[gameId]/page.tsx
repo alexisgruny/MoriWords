@@ -9,6 +9,7 @@ import { ParticlesGame } from "@/components/games/particles-game";
 import { ShiritoriGame } from "@/components/games/shiritori-game";
 import { GAMES, findGame } from "@/lib/games/catalog";
 import type { GameId } from "@/lib/games/records";
+import { pageMetadata } from "@/lib/seo";
 
 const COMPONENTS: Record<GameId, () => React.ReactNode> = {
   memory: MemoryGame,
@@ -24,7 +25,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/jeux/[gameId]">): Promise<Metadata> {
   const game = findGame((await params).gameId);
-  return { title: game ? `${game.title} · Mini-jeux MoriWords` : "Mini-jeux · MoriWords", description: game?.summary };
+  return game
+    ? pageMetadata({ title: `${game.title} : jeu pour apprendre le japonais · MoriWords`, description: game.summary, path: `/jeux/${game.id}` })
+    : { title: "Mini-jeux · MoriWords" };
 }
 
 export default async function GamePage({ params }: PageProps<"/jeux/[gameId]">) {
