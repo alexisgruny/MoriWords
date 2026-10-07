@@ -28,6 +28,11 @@ const normalizedAllowlist = new Set([...FRENCH_ALLOWLIST].map((word) => word.toL
 // avant de comparer à la liste, jamais avant de vérifier l'orthographe.
 const ELISION_PATTERN = /^(?:l|d|j|n|s|c|m|t|qu|jusqu|lorsqu|puisqu)['’]/i;
 
+// Impératif ou inversion suivis d'un pronom (« compare-les », « fixe-toi »,
+// « faut-il », « va-t-on ») : le dictionnaire
+// ne connaît pas la forme liée, on vérifie le verbe seul.
+const IMPERATIVE_PRONOUN = /-(?:t-)?(?:les|le|la|lui|leur|moi|toi|nous|vous|en|y|il|elle|on|ils|elles|je|tu|ce)$/i;
+
 // Renvoie les mots du texte absents à la fois du dictionnaire français et de
 // la liste d'exceptions (termes techniques, noms propres, japonais romanisé).
 // Ne détecte pas les erreurs de sens ou de grammaire, seulement les mots qui
@@ -47,7 +52,7 @@ export function findUnknownWords(text: string): string[] {
       continue;
     }
 
-    if (!spell.correct(word)) {
+    if (!spell.correct(word) && !(IMPERATIVE_PRONOUN.test(word) && spell.correct(word.replace(IMPERATIVE_PRONOUN, "")))) {
       unknown.push(word);
     }
   }

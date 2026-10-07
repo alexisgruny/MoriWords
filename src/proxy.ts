@@ -18,6 +18,7 @@ const PUBLIC_PATHS = [
   "/conjugaison",
   "/exercices/kana",
   "/jeux",
+  "/guides",
   "/confidentialite",
   "/mentions-legales",
   // Image d'aperçu de partage (src/app/opengraph-image.tsx) : lue par les

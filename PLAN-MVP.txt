@@ -782,3 +782,10 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         moriwords.vercel.app doivent etre reinstallees depuis moriwords.com
         (sinon barre d'adresse blanche : autre domaine).
       Sitemap : 738 adresses.
+131   Pages guides (/guides, publiques, dans le menu Reference) [TERMINE] :
+      3 guides ecrits a la main (src/lib/guides/guides.ts) : apprendre les
+      hiragana, par ou commencer le japonais, programme du JLPT N5. Donnees
+      structurees Article + fil d'Ariane, liens vers les pages de l'appli,
+      dans le sitemap. Texte verifie par le correcteur francais (test), qui
+      accepte maintenant les imperatifs et inversions (« Compare-les »,
+      « Faut-il »). Telephone : une section par ecran, un paragraphe par page.

@@ -3,6 +3,7 @@ import { COURSES } from "@/lib/course/courses";
 import { OFFICIAL_DECKS } from "@/lib/decks/official-decks";
 import { GAMES } from "@/lib/games/catalog";
 import { grammarPoints } from "@/lib/grammar/points";
+import { GUIDES } from "@/lib/guides/guides";
 
 // Adresse publique du site (liens absolus du sitemap et des aperçus de
 // partage). Surchargeable (NEXT_PUBLIC_SITE_URL) pour un environnement de test.
@@ -12,6 +13,8 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://moriwords.c
 // (les pages privées redirigent vers la connexion, voir src/proxy.ts).
 export const INDEXABLE_PATHS: string[] = [
   "/bienvenue",
+  "/guides",
+  ...GUIDES.map((guide) => `/guides/${guide.slug}`),
   "/lecons",
   ...COURSES.flatMap((course) => [course.basePath, ...course.lessons.map((lesson) => `${course.basePath}/${lesson.id}`)]),
   "/kana",

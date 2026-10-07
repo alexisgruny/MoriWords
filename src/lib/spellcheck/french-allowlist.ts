@@ -3,8 +3,16 @@
 // propres et romanisations. Complété au fur et à mesure des faux positifs
 // trouvés par check-french.test.ts (jamais pour cacher une vraie faute).
 export const FRENCH_ALLOWLIST: string[] = [
+  // Emprunts courants (dessin animé japonais, paquet de fiches de révision)
+  "deck",
+  "decks",
+  "anime",
+  "animes",
   // Niveaux JLPT
   "JLPT",
+  // Nom officiel (anglais) de l'examen
+  "Japanese-Language",
+  "Proficiency",
   "N5",
   "N4",
   "N3",
@@ -26,7 +34,7 @@ export const FRENCH_ALLOWLIST: string[] = [
   // rōmaji donnés comme prononciation, noms des signes diacritiques.
   "ten",
   "maru",
-  "ka", "ki", "ku", "ko", "ga", "sa", "shi", "su", "so", "sho", "sha", "shin",
+  "ka", "ki", "ku", "ke", "ko", "ga", "sa", "shi", "su", "so", "sho", "sha", "shin",
   "za", "da", "de", "t", "te", "tsu", "na", "ne", "n", "wa", "fu", "pa", "k",
   "kō", "kya", "kyō", "kitte", "kōhī", "suki", "desu", "koo",
   // Prénoms japonais des questions de compréhension du bilan.

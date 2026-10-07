@@ -26,4 +26,9 @@ describe("findUnknownWords", () => {
   it("keeps a hyphenated or accented romanization together as one word", () => {
     expect(findUnknownWords("Écrit par Natsume Sōseki.")).toEqual([]);
   });
+
+  it("accepte un impératif suivi d'un pronom, mais pas un verbe mal écrit", () => {
+    expect(findUnknownWords("Compare-les, fixe-toi un objectif, apprends-les.")).toEqual([]);
+    expect(findUnknownWords("Comparre-les")).toEqual(["Comparre-les"]);
+  });
 });
