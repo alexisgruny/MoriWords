@@ -755,3 +755,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       /lecons corrigee (jusqu'au N1).
       [A FAIRE par l'utilisateur] Google Search Console : declarer
       moriwords.com et soumettre le sitemap.
+128   Fiches kanji (/kanji/[kanji]) pour le referencement : 612 kanji N5 a N3,
+      pages statiques sans IA (src/lib/kanji/kanji-pages.ts) : sens, lectures
+      on/kun avec ecoute, ordre des traits anime, mots des cours et des jeux
+      qui contiennent le kanji, phrases d'exemple des lecons (avec lien), lecons
+      qui l'enseignent, kanji precedent / suivant. Donnees structurees
+      DefinedTerm + fil d'Ariane. 521 fiches avec mots ou phrases dans le
+      sitemap ; les 91 trop minces restent visibles mais « noindex ».
+      Telephone : un bloc par ecran (CSS, tout reste lu par Google), mots et
+      phrases pagines. Liens vers les fiches depuis /kanji (fiches detaillees
+      et fenetre) et la fenetre des kanji dans les lecons.

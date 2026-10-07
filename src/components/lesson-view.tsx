@@ -46,7 +46,7 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
   const lessonKanji = (lesson.kanji ?? [])
     .map((char) => JLPT_KANJI.find((entry) => entry.kanji === char))
     .filter((entry) => entry !== undefined)
-    .map((entry) => ({ kanji: entry.kanji, meaning: entry.meaning, onReadings: entry.onReadings, kunReadings: entry.kunReadings }));
+    .map((entry) => ({ kanji: entry.kanji, meaning: entry.meaning, onReadings: entry.onReadings, kunReadings: entry.kunReadings, level: entry.level }));
   // Numéros de partie seulement pour les leçons à plusieurs parties.
   const numbered = lesson.sections.length > 1;
 

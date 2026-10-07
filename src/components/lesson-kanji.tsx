@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { CharacterDialog } from "@/components/character-dialog";
+import { kanjiPageHref } from "@/lib/kanji/kanji-page-path";
 import { readingsToSpeak } from "@/lib/speech";
 
-type LessonKanjiEntry = { kanji: string; meaning: string; onReadings: string[]; kunReadings: string[] };
+type LessonKanjiEntry = { kanji: string; meaning: string; onReadings: string[]; kunReadings: string[]; level?: string };
 
 // Lectures lisibles : sans le tiret (préfixe/suffixe) ni le point (okurigana)
 // du dictionnaire (-あ.がり → あがり), sans doublon.
@@ -57,6 +59,11 @@ export function LessonKanji({ kanji, part }: { kanji: LessonKanjiEntry[]; part?:
               <span className="block text-sm text-[var(--muted)]" lang="ja">
                 {readingsOf(opened).join("・")}
               </span>
+              {kanjiPageHref(opened) ? (
+                <Link href={kanjiPageHref(opened) ?? ""} className="link-button mt-2 block text-sm!">
+                  Fiche complète : mots et exemples →
+                </Link>
+              ) : null}
             </>
           ) : null
         }

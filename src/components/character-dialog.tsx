@@ -20,7 +20,7 @@ const TABS: Array<{ value: Tab; label: string }> = [
 ];
 
 // Animation en boucle de l'ordre des traits, trait par trait.
-function StrokeAnimation({ character, size }: { character: string; size: number }) {
+export function StrokeAnimation({ character, size }: { character: string; size: number }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const writerRef = useRef<HanziWriter | null>(null);
   const [loadError, setLoadError] = useState(false);

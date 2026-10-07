@@ -13,6 +13,7 @@ import { filterKanji, JLPT_KANJI, type KanjiEntry } from "@/lib/kanji/kanji";
 import { GRAMMAR_LEVELS, type GrammarLevel } from "@/lib/grammar/points";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import type { DeckSummary } from "@/types/shared";
+import { kanjiPageHref } from "@/lib/kanji/kanji-page-path";
 
 const counts = Object.fromEntries(
   GRAMMAR_LEVELS.map((level) => [level, JLPT_KANJI.filter((entry) => entry.level === level).length]),
@@ -263,7 +264,17 @@ export default function KanjiPage() {
                         ) : null}
 
                         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-                          <span className="mono text-xs text-[var(--muted)]">{entry.strokeCount} trait{entry.strokeCount > 1 ? "s" : ""}</span>
+                          <span className="mono text-xs text-[var(--muted)]">
+                            {entry.strokeCount} trait{entry.strokeCount > 1 ? "s" : ""}
+                            {kanjiPageHref(entry) ? (
+                              <>
+                                {" · "}
+                                <Link href={kanjiPageHref(entry) ?? ""} className="link-button text-xs!">
+                                  Fiche
+                                </Link>
+                              </>
+                            ) : null}
+                          </span>
                           {decks.length > 0 ? (
                             isAdded ? (
                               <span className="text-xs font-semibold text-[var(--success-dark)]">✓ Dans ce deck</span>
@@ -323,6 +334,11 @@ export default function KanjiPage() {
               <span className="block">
                 {opened.level} · {opened.strokeCount} trait{opened.strokeCount > 1 ? "s" : ""}
               </span>
+              {kanjiPageHref(opened) ? (
+                <Link href={kanjiPageHref(opened) ?? ""} className="link-button mt-2 block text-sm!">
+                  Fiche complète : mots et exemples →
+                </Link>
+              ) : null}
               {decks.length > 0 ? (
                 existingLemmas.has(opened.kanji) ? (
                   <span className="mt-2 block text-xs font-semibold text-[var(--success-dark)]">✓ Dans ce deck</span>
