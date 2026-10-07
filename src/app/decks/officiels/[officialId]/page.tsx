@@ -15,9 +15,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/decks/officiels/[officialId]">): Promise<Metadata> {
   const deck = findOfficialDeck((await params).officialId);
-  return deck
-    ? pageMetadata({ title: `${deck.name} · MoriWords`, description: deck.description, path: `/decks/officiels/${deck.id}` })
-    : { title: "Decks officiels · MoriWords" };
+  if (!deck) return { title: "Decks officiels · MoriWords" };
+  // Titre calé sur les recherches « vocabulaire JLPT N5 » : nombre de mots et de kanji.
+  const cards = officialDeckCards(deck);
+  const words = cards.filter((card) => card.kind === "mot").length;
+  const kanji = cards.length - words;
+  return pageMetadata({
+    title: `Vocabulaire JLPT ${deck.level} en français : ${words} mots et ${kanji} kanji · MoriWords`,
+    description: `Les ${words} mots et ${kanji} kanji du JLPT ${deck.level} avec leur lecture et leur traduction en français, à réviser gratuitement en répétition espacée.`,
+    path: `/decks/officiels/${deck.id}`,
+  });
 }
 
 // Les cartes d'un deck officiel, lisibles par tous (mots puis kanji).

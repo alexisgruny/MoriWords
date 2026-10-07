@@ -87,3 +87,90 @@ export function conjugationsOf(base: string, reading?: string): string[] {
   const isIchidan = base.endsWith("る") && I_OR_E_ROW.includes(beforeRu) && !GODAN_EXCEPTIONS.has(base);
   return isIchidan ? ichidanForms(base) : godanForms(base);
 }
+
+// Une forme précise d'un verbe, pour les tableaux des pages de conjugaison
+// (/conjugaison/[formId]). reading : lecture en kana (ichidan ou godan).
+export type VerbFormKey =
+  | "masu"
+  | "masen"
+  | "mashita"
+  | "te"
+  | "teiru"
+  | "ta"
+  | "nai"
+  | "nakatta"
+  | "tai"
+  | "mashou"
+  | "volitional"
+  | "ba"
+  | "tara"
+  | "potential"
+  | "passive"
+  | "nakereba"
+  | "causative"
+  | "causativePassive";
+
+export function verbForm(base: string, reading: string | undefined, key: VerbFormKey): string {
+  const kana = reading ?? base;
+  const isSuru = base.endsWith("する");
+  const isKuru = base === "来る" || base === "くる";
+  const isIchidan = !isSuru && !isKuru && base.endsWith("る") && I_OR_E_ROW.includes(kana.slice(-2, -1)) && !GODAN_EXCEPTIONS.has(base);
+
+  // Base -i (ます), base -a (ない), te / ta, puis les formes dérivées.
+  let masuStem: string;
+  let naiStem: string;
+  let te: string;
+  let ta: string;
+  let volitional: string;
+  let ba: string;
+  let potential: string;
+  let passive: string;
+  let causative: string;
+  let causativePassive: string;
+
+  if (isSuru) {
+    const prefix = base.slice(0, -2);
+    [masuStem, naiStem, te, ta] = [`${prefix}し`, `${prefix}し`, `${prefix}して`, `${prefix}した`];
+    [volitional, ba, potential, passive] = [`${prefix}しよう`, `${prefix}すれば`, `${prefix}できる`, `${prefix}される`];
+    [causative, causativePassive] = [`${prefix}させる`, `${prefix}させられる`];
+  } else if (isKuru) {
+    const k = base === "来る" ? "来" : null;
+    [masuStem, naiStem, te, ta] = k ? ["来", "来", "来て", "来た"] : ["き", "こ", "きて", "きた"];
+    [volitional, ba, potential, passive] = k ? ["来よう", "来れば", "来られる", "来られる"] : ["こよう", "くれば", "こられる", "こられる"];
+    [causative, causativePassive] = k ? ["来させる", "来させられる"] : ["こさせる", "こさせられる"];
+  } else if (isIchidan) {
+    const stem = base.slice(0, -1);
+    [masuStem, naiStem, te, ta] = [stem, stem, `${stem}て`, `${stem}た`];
+    [volitional, ba, potential, passive] = [`${stem}よう`, `${stem}れば`, `${stem}られる`, `${stem}られる`];
+    [causative, causativePassive] = [`${stem}させる`, `${stem}させられる`];
+  } else {
+    const stem = base.slice(0, -1);
+    const [a, i, e, o] = ROWS[base.slice(-1)];
+    [masuStem, naiStem] = [`${stem}${i}`, `${stem}${a}`];
+    [te, ta] = teForm(stem, base.slice(-1), base);
+    [volitional, ba, potential, passive] = [`${stem}${o}う`, `${stem}${e}ば`, `${stem}${e}る`, `${stem}${a}れる`];
+    [causative, causativePassive] = [`${stem}${a}せる`, `${stem}${a}せられる`];
+  }
+
+  const forms: Record<VerbFormKey, string> = {
+    masu: `${masuStem}ます`,
+    masen: `${masuStem}ません`,
+    mashita: `${masuStem}ました`,
+    te,
+    teiru: `${te}いる`,
+    ta,
+    nai: `${naiStem}ない`,
+    nakatta: `${naiStem}なかった`,
+    tai: `${masuStem}たい`,
+    mashou: `${masuStem}ましょう`,
+    volitional,
+    ba,
+    tara: `${ta}ら`,
+    potential,
+    passive,
+    nakereba: `${naiStem}なければならない`,
+    causative,
+    causativePassive,
+  };
+  return forms[key];
+}

@@ -2,11 +2,14 @@ import type { MetadataRoute } from "next";
 
 // Manifeste de l'application : permet d'installer MoriWords sur l'écran
 // d'accueil du téléphone (icône, ouverture en plein écran sans barre du
-// navigateur). Pas de service worker : il n'est pas nécessaire pour
-// l'installation, et un cache hors ligne mal réglé servirait des pages
-// périmées de compte.
+// navigateur). Le mode hors ligne vient du service worker (public/sw.js).
+// Une appli installée reste liée au domaine d'installation : celles
+// installées depuis moriwords.vercel.app (redirigé vers moriwords.com)
+// affichent une barre d'adresse et doivent être réinstallées.
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    // Identifiant stable de l'appli installée (indépendant de start_url).
+    id: "/",
     name: "MoriWords",
     short_name: "MoriWords",
     description: "Tes animes deviennent tes cours de japonais, expliqués en français.",

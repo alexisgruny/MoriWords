@@ -96,12 +96,17 @@ export default function ConjugationPage() {
                     </p>
                     <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">{form.explanation}</p>
 
-                    <Link
-                      href={`/exercices/conjugaison?forme=${encodeURIComponent(form.id)}`}
-                      className="secondary-button mt-4 inline-flex text-sm!"
-                    >
-                      S&apos;entraîner sur cette forme →
-                    </Link>
+                    <span className="mt-4 flex flex-wrap items-center gap-3">
+                      <Link
+                        href={`/exercices/conjugaison?forme=${encodeURIComponent(form.id)}`}
+                        className="secondary-button inline-flex text-sm!"
+                      >
+                        S&apos;entraîner sur cette forme →
+                      </Link>
+                      <Link href={`/conjugaison/${form.id}`} className="link-button text-sm!">
+                        Fiche complète et tableau
+                      </Link>
+                    </span>
 
                     <p className="eyebrow mt-4">Exemples</p>
                     <ul className="mt-2 flex flex-col gap-2">

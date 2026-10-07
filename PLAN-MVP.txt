@@ -770,3 +770,15 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       tout dans la page pour Google. Liens depuis /kanji (« Listes par
       niveau ») et depuis chaque fiche (fil d'Ariane Kanji > JLPT N5 > 食).
       Sitemap : 711 adresses.
+130   Referencement, suite :
+      - Pages des formes de conjugaison (/conjugaison/[formId], 27 pages
+        statiques) : regle, usage, exemples avec ecoute et, pour 18 formes
+        verbales et les 2 d'adjectifs, un tableau sur 12 verbes courants
+        (godan, ichidan, irreguliers) calcule par le conjugueur local
+        (verbForm, teste). Lien « Fiche complete » depuis /conjugaison.
+      - Decks officiels : titres « Vocabulaire JLPT N5 en francais : X mots
+        et Y kanji ».
+      - Manifeste de l'appli : id stable ; les applis installees depuis
+        moriwords.vercel.app doivent etre reinstallees depuis moriwords.com
+        (sinon barre d'adresse blanche : autre domaine).
+      Sitemap : 738 adresses.

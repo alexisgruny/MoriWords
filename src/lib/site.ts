@@ -1,3 +1,4 @@
+import { conjugationForms } from "@/lib/conjugation/forms";
 import { COURSES } from "@/lib/course/courses";
 import { OFFICIAL_DECKS } from "@/lib/decks/official-decks";
 import { GAMES } from "@/lib/games/catalog";
@@ -22,6 +23,7 @@ export const INDEXABLE_PATHS: string[] = [
   ...OFFICIAL_DECKS.map((deck) => `/decks/officiels/${deck.id}`),
   ...grammarPoints.map((point) => `/grammaire/${point.id}`),
   "/conjugaison",
+  ...conjugationForms.map((form) => `/conjugaison/${form.id}`),
   "/jeux",
   ...GAMES.map((game) => `/jeux/${game.id}`),
   "/inscription",
