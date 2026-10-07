@@ -789,3 +789,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       dans le sitemap. Texte verifie par le correcteur francais (test), qui
       accepte maintenant les imperatifs et inversions (« Compare-les »,
       « Faut-il »). Telephone : une section par ecran, un paragraphe par page.
+132   Mini-jeu « Quel anime ? » (/jeux/anime, public) [TERMINE] : 42 titres
+      d'animes connus ecrits comme au Japon (src/lib/games/anime.ts), a
+      retrouver parmi 4 titres francais. 3 points sans indice, un de moins
+      par indice (lecture kana + romaji, puis sens mot a mot). Apres chaque
+      reponse : decomposition du titre (vocabulaire) et ecoute. Record local.

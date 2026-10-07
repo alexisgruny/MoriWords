@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Mini-jeux pour apprendre le japonais · MoriWords",
   path: "/jeux",
-  description: "Des mini-jeux gratuits pour réviser le vocabulaire japonais N5 et N4 : memory, contre la montre, particules, shiritori et mots croisés.",
+  description: "Des mini-jeux gratuits pour réviser le vocabulaire japonais N5 et N4 : memory, contre la montre, particules, shiritori, mots croisés et titres d'animes.",
 });
 
 export default function GamesPage() {

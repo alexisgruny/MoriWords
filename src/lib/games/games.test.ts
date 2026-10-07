@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { WORD_LEVELS } from "@/lib/difficulty/classify";
 import { findUnknownWords } from "@/lib/spellcheck/check-french";
+import { ANIME_TITLES, animePoints } from "./anime";
 import { buildCrossword, solutionCells, wordCells } from "./crossword";
 import { PARTICLE_SENTENCES } from "./particles";
 import { checkPlayerMove, computerMove, endsWithN, lastKana } from "./shiritori";
@@ -63,6 +64,29 @@ describe("mots croisés", () => {
     expect(solutionCells(crossword).size).toBe(cells.size);
     const total = crossword.words.reduce((sum, placed) => sum + placed.word.kana.length, 0);
     expect(cells.size).toBeLessThan(total);
+  });
+});
+
+describe("quel anime", () => {
+  it("has enough unique titles for a game with three wrong choices", () => {
+    expect(ANIME_TITLES.length).toBeGreaterThanOrEqual(13);
+    expect(new Set(ANIME_TITLES.map((anime) => anime.fr)).size).toBe(ANIME_TITLES.length);
+    expect(new Set(ANIME_TITLES.map((anime) => anime.ja)).size).toBe(ANIME_TITLES.length);
+    for (const anime of ANIME_TITLES) {
+      expect(anime.kana).toMatch(/^[ぁ-ゟー・]+$/);
+      expect(anime.parts.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("gives 3, 2 then 1 point depending on the hints, 0 when wrong", () => {
+    expect([0, 1, 2].map((hints) => animePoints(hints, true))).toEqual([3, 2, 1]);
+    expect(animePoints(0, false)).toBe(0);
+  });
+
+  it("has French explanations without spelling mistakes (names and quoted English words apart)", () => {
+    const names = new Set(["Naruto", "Chihiro", "Sen", "Totoro", "Conan", "Seiya", "Tsubasa", "Hauru", "Laputa", "Nausicaä", "Tokyo", "Peter", "Pan", "Frieren", "JoJo", "seinto", "gūru", "slime", "ramen", "one", "piece", "death"]);
+    const texts = ANIME_TITLES.flatMap((anime) => [anime.literal, ...anime.parts.map((part) => part.fr)]);
+    expect(texts.flatMap((text) => findUnknownWords(text)).filter((word) => !names.has(word))).toEqual([]);
   });
 });
 

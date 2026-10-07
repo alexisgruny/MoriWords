@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { AnimeGame } from "@/components/games/anime-game";
 import { ChronoGame } from "@/components/games/chrono-game";
 import { CrosswordGame } from "@/components/games/crossword-game";
 import { MemoryGame } from "@/components/games/memory-game";
@@ -17,6 +18,7 @@ const COMPONENTS: Record<GameId, () => React.ReactNode> = {
   particules: ParticlesGame,
   shiritori: ShiritoriGame,
   "mots-croises": CrosswordGame,
+  anime: AnimeGame,
 };
 
 export function generateStaticParams() {
