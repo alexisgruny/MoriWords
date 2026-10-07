@@ -8,6 +8,21 @@ export const FRENCH_ALLOWLIST: string[] = [
   "decks",
   "anime",
   "animes",
+  "mini-jeux",
+  // Méthode d'écoute (répéter en imitant)
+  "shadowing",
+  // Romanisations citées dans les guides
+  "yabai",
+  "sugoi",
+  "daijōbu",
+  "maji",
+  "nani",
+  "gomen",
+  "ore",
+  "omae",
+  "beddo",
+  "Marī",
+  "ti",
   // Niveaux JLPT
   "JLPT",
   // Nom officiel (anglais) de l'examen

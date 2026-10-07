@@ -215,6 +215,120 @@ export const GUIDES: Guide[] = [
       { href: "/decks/officiels/jlpt-n5", label: "Le vocabulaire du N5 à réviser" },
     ],
   },
+  {
+    slug: "apprendre-japonais-avec-les-animes",
+    title: "Apprendre le japonais avec les animes : la bonne méthode",
+    seoTitle: "Apprendre le japonais avec les animes : méthode et pièges · MoriWords",
+    description:
+      "Peut-on apprendre le japonais en regardant des animes ? Oui, avec une méthode : les bases d'abord, les bons sous-titres, les mots qui reviennent, et les pièges à éviter.",
+    intro:
+      "Beaucoup de gens se mettent au japonais grâce aux animes, et c'est une excellente motivation. Mais regarder des épisodes en boucle ne suffit pas : avec quelques bases et une méthode simple, chaque épisode devient une vraie leçon d'écoute.",
+    sections: [
+      {
+        heading: "Ce que les animes apportent",
+        paragraphs: [
+          "Les animes entraînent l'oreille : le rythme de la langue, l'intonation, les mots courants répétés d'un épisode à l'autre. On retient aussi beaucoup mieux une phrase entendue dans une scène qu'on aime qu'une phrase lue dans un manuel.",
+          "Ils ont pourtant une limite : on ne peut pas apprendre à lire, ni comprendre la grammaire, seulement en écoutant. Les animes complètent un cours, ils ne le remplacent pas.",
+        ],
+      },
+      {
+        heading: "La méthode en cinq étapes",
+        paragraphs: ["Pour que le visionnage serve vraiment :"],
+        ordered: true,
+        list: [
+          "Apprends d'abord les kana et les bases de la grammaire : sans elles, tout reste un bruit agréable.",
+          "Choisis des animes de la vie quotidienne (école, travail, famille) : leurs dialogues ressemblent à la vraie langue.",
+          "Regarde un épisode avec les sous-titres français, puis revois une scène courte sans sous-titres ou avec des sous-titres japonais.",
+          "Note les mots qui reviennent souvent et ajoute-les à tes révisions.",
+          "Répète les répliques à voix haute, en imitant l'intonation : c'est le « shadowing ».",
+        ],
+      },
+      {
+        heading: "Les mots qu'on entend partout",
+        paragraphs: ["Quelques mots reviennent dans presque tous les animes :"],
+        list: [
+          "やばい (yabai) : « c'est dingue » ou « on est mal », selon la situation.",
+          "すごい (sugoi) : « incroyable ».",
+          "大丈夫 (daijōbu) : « ça va », « pas de souci ».",
+          "まじで (maji de) : « sérieux ? ».",
+          "なに (nani) : « quoi ? ».",
+          "ごめん (gomen) : « pardon », entre proches.",
+        ],
+      },
+      {
+        heading: "Le piège : parler comme un personnage",
+        paragraphs: [
+          "Les personnages parlent souvent de façon familière, voire brutale : 俺 (ore) pour dire « moi », お前 (omae) pour dire « toi », des fins de phrase comme ぜ ou ぞ. Dans un anime, c'est du caractère ; dans la vraie vie, c'est très impoli avec quelqu'un qu'on ne connaît pas.",
+          "Avec un inconnu, un professeur ou au travail, on utilise la forme polie (です, ます). Apprends-la en premier, et garde le langage des animes pour reconnaître ce que tu entends.",
+        ],
+      },
+      {
+        heading: "Ce que MoriWords propose",
+        paragraphs: [
+          "Colle une réplique entendue dans un épisode : MoriWords la découpe mot à mot, avec la lecture et le sens en français, puis l'ajoute à tes révisions. Les répliques les plus célèbres sont déjà expliquées, et deux mini-jeux permettent de retrouver un anime à partir de son titre japonais ou d'une réplique culte.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/repliques-anime", label: "Les répliques cultes expliquées" },
+      { href: "/jeux/repliques", label: "Jouer aux répliques cultes" },
+      { href: "/jeux/anime", label: "Retrouver un anime par son titre japonais" },
+    ],
+  },
+  {
+    slug: "apprendre-katakana",
+    title: "Apprendre les katakana : le guide pour débutants",
+    seoTitle: "Apprendre les katakana facilement : guide pour débutants · MoriWords",
+    description:
+      "À quoi servent les katakana, comment les apprendre en une semaine, les pièges シ/ツ et ソ/ン, et comment écrire ton prénom en japonais.",
+    intro:
+      "Les katakana sont le deuxième alphabet du japonais. Ils notent les mêmes sons que les hiragana, avec d'autres formes. Une fois les hiragana connus, une semaine suffit pour les apprendre.",
+    sections: [
+      {
+        heading: "À quoi servent les katakana ?",
+        paragraphs: ["On les utilise surtout pour :"],
+        list: [
+          "les mots venus d'autres langues : コーヒー (le café), テレビ (la télévision), パン (le pain) ;",
+          "les noms de pays et de personnes étrangers : フランス (la France), パリ (Paris) ;",
+          "certaines onomatopées et les mots qu'on veut mettre en valeur, un peu comme l'italique en français.",
+        ],
+      },
+      {
+        heading: "Comment les apprendre",
+        paragraphs: [
+          "Il y a 46 katakana de base, qui correspondent un à un aux hiragana : か et カ se lisent tous les deux « ka ». Apprends-les dans le même ordre, par ligne de cinq (ア, イ, ウ, エ, オ, puis カ, キ, ク, ケ, コ…).",
+          "Le plus efficace est de lire de vrais mots dès les premiers jours : menus de restaurant, noms de marques, titres d'animes. Beaucoup de mots en katakana viennent de l'anglais, ce qui aide à les deviner une fois qu'on sait les lire.",
+        ],
+      },
+      {
+        heading: "Les pièges classiques",
+        paragraphs: ["Quelques katakana se ressemblent beaucoup :"],
+        list: [
+          "シ (shi) et ツ (tsu) : les petits traits de シ sont à gauche et le long trait monte vers la droite ; ceux de ツ sont en haut et le long trait descend.",
+          "ン (n) et ソ (so) : même logique, le trait de ン monte, celui de ソ descend.",
+          "Le trait ー allonge la voyelle : コーヒー se lit « kōhī ».",
+          "Le petit ッ double la consonne qui suit : ベッド (beddo, le lit).",
+        ],
+      },
+      {
+        heading: "Écrire ton prénom en katakana",
+        paragraphs: [
+          "Les prénoms français s'écrivent en katakana, en suivant la prononciation et non l'orthographe : Thomas devient トマ (Toma), Marie devient マリー (Marī). Les sons absents du japonais sont adaptés, et des combinaisons comme ファ (fa) ou ティ (ti) servent aux sons étrangers.",
+        ],
+      },
+      {
+        heading: "S'entraîner avec MoriWords",
+        paragraphs: [
+          "Le tableau des kana de MoriWords montre chaque katakana avec son écoute et son ordre des traits. Les exercices de kana te font lire et écrire les katakana, et le jeu « Quel anime ? » te fait lire de vrais titres en katakana, comme ワンピース ou ドラゴンボール.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/kana", label: "Le tableau des katakana" },
+      { href: "/exercices/kana", label: "S'entraîner à lire les kana" },
+      { href: "/jeux/anime", label: "Lire des titres d'animes" },
+    ],
+  },
 ];
 
 export function findGuide(slug: string): Guide | undefined {

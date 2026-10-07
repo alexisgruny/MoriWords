@@ -19,12 +19,12 @@ export default function GuidesPage() {
           <h1 className="text-[var(--ink)]">Guides pour débuter le japonais</h1>
           <p className="mt-2 text-[var(--muted)] max-md:text-sm">Les réponses aux questions qu&apos;on se pose au début, en quelques minutes de lecture.</p>
         </header>
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-2 sm:gap-3">
           {GUIDES.map((guide) => (
             <li key={guide.slug}>
               <Link href={`/guides/${guide.slug}`} className="token-card mb-0! block transition hover:border-[var(--accent)]">
                 <span className="block font-bold text-[var(--ink)]">{guide.title}</span>
-                <span className="mt-1 block text-sm text-[var(--muted)] max-md:line-clamp-2">{guide.description}</span>
+                <span className="mt-1 block text-sm text-[var(--muted)] max-md:hidden">{guide.description}</span>
               </Link>
             </li>
           ))}

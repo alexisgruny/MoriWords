@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { WORD_LEVELS } from "@/lib/difficulty/classify";
 import { findUnknownWords } from "@/lib/spellcheck/check-french";
 import { ANIME_TITLES, animePoints } from "./anime";
+import { conjugationForms } from "@/lib/conjugation/forms";
 import { ANIME_QUOTES } from "./anime-quotes";
 import { buildCrossword, solutionCells, wordCells } from "./crossword";
 import { PARTICLE_SENTENCES } from "./particles";
@@ -102,9 +103,20 @@ describe("répliques cultes", () => {
   });
 
   it("have French texts without spelling mistakes (names apart)", () => {
-    const names = new Set(["Kenshiro", "Eren", "Erwin", "Luffy", "Naruto", "Gojo", "Tanjiro", "Giyu", "Goku", "Kamehameha", "Hawaï", "Conan", "Bunny", "Light", "Shinji", "Elric", "Pazu", "Sheeta", "Muska", "Laputa", "Moro", "Sacha", "Pikachu", "Jotaro", "Seiya", "Olive", "Kagome", "Anzai", "Kirito", "kosumo", "dōri", "ha", "turn", "draw"]);
-    const texts = ANIME_QUOTES.flatMap((quote) => [quote.fr, quote.speaker, ...quote.parts.map((part) => part.fr)]);
+    const names = new Set(["Kenshiro", "Eren", "Erwin", "Luffy", "Naruto", "Gojo", "Tanjiro", "Giyu", "Goku", "Kamehameha", "Hawaï", "Conan", "Bunny", "Light", "Shinji", "Elric", "Pazu", "Sheeta", "Muska", "Laputa", "Moro", "Sacha", "Pikachu", "Jotaro", "Seiya", "Olive", "Kagome", "Anzai", "Kirito", "kosumo", "dōri", "ha", "turn", "draw", "nani", "qu'Eren", "jutsu", "saikyō", "Rei", "Ashitaka", "pfff", ...ANIME_TITLES.flatMap((anime) => anime.fr.split(/[\s,]+/))]);
+    const texts = ANIME_QUOTES.flatMap((quote) => [quote.fr, quote.speaker, quote.context, ...quote.parts.map((part) => part.fr)]);
     expect(texts.flatMap((text) => findUnknownWords(text)).filter((word) => !names.has(word))).toEqual([]);
+  });
+});
+
+describe("pages des répliques", () => {
+  it("have unique lowercase slugs and existing grammar links", () => {
+    expect(new Set(ANIME_QUOTES.map((quote) => quote.slug)).size).toBe(ANIME_QUOTES.length);
+    const formIds = new Set(conjugationForms.map((form) => form.id));
+    for (const quote of ANIME_QUOTES) {
+      expect(quote.slug).toMatch(/^[a-z]+(?:-[a-z]+)*$/);
+      if (quote.grammar) expect(formIds.has(quote.grammar)).toBe(true);
+    }
   });
 });
 

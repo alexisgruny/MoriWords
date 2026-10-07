@@ -58,6 +58,13 @@ export default async function GamePage({ params }: PageProps<"/jeux/[gameId]">) 
           </h1>
         </header>
         <Game />
+        {game.id === "repliques" ? (
+          <p className="text-sm max-md:hidden">
+            <Link href="/repliques-anime" className="link-button text-sm!">
+              Toutes les répliques expliquées mot à mot →
+            </Link>
+          </p>
+        ) : null}
       </div>
     </main>
   );

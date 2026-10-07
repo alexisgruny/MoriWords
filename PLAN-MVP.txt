@@ -800,3 +800,12 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       « Quel anime ? » (indices lecture puis traduction, decomposition, qui
       parle). Une seule replique par anime dans une partie. Slam Dunk ajoute
       aux titres.
+134   Referencement, suite [TERMINE] :
+      - Une page par replique culte (/repliques-anime/[slug], 30 pages
+        statiques + index) : japonais, lecture avec ecoute, traduction, qui la
+        dit, contexte, mot a mot, titre japonais de l'anime, lien vers la forme
+        de conjugaison (ている, たら, ば, causatif…) et vers le jeu. Adresses
+        au romaji tape dans les recherches (omae-wa-mou-shindeiru). Article +
+        fil d'Ariane.
+      - 2 guides de plus : apprendre le japonais avec les animes, apprendre
+        les katakana (5 guides au total).

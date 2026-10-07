@@ -19,6 +19,7 @@ const PUBLIC_PATHS = [
   "/exercices/kana",
   "/jeux",
   "/guides",
+  "/repliques-anime",
   "/confidentialite",
   "/mentions-legales",
   // Image d'aperçu de partage (src/app/opengraph-image.tsx) : lue par les

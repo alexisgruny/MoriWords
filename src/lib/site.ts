@@ -1,6 +1,7 @@
 import { conjugationForms } from "@/lib/conjugation/forms";
 import { COURSES } from "@/lib/course/courses";
 import { OFFICIAL_DECKS } from "@/lib/decks/official-decks";
+import { ANIME_QUOTES } from "@/lib/games/anime-quotes";
 import { GAMES } from "@/lib/games/catalog";
 import { grammarPoints } from "@/lib/grammar/points";
 import { GUIDES } from "@/lib/guides/guides";
@@ -29,6 +30,8 @@ export const INDEXABLE_PATHS: string[] = [
   ...conjugationForms.map((form) => `/conjugaison/${form.id}`),
   "/jeux",
   ...GAMES.map((game) => `/jeux/${game.id}`),
+  "/repliques-anime",
+  ...ANIME_QUOTES.map((quote) => `/repliques-anime/${quote.slug}`),
   "/inscription",
   "/confidentialite",
   "/mentions-legales",
