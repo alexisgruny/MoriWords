@@ -7,8 +7,8 @@ import { ScreenPager } from "@/components/paged-list";
 import { JsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "MoriWords · Apprendre le japonais en français avec tes animes",
-  description: "Colle une réplique d'anime ou un passage de manga : MoriWords t'explique chaque mot en français et en fait des fiches de révision. Cours gratuits du débutant au N1.",
+  title: "MoriWords · Apprendre le japonais en français, mot par mot",
+  description: "Colle une phrase en japonais : MoriWords t'explique chaque mot en français et en fait des fiches de révision. Cours gratuits du débutant au N1.",
   path: "/bienvenue",
 });
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 const STEPS = [
   {
     title: "Colle",
-    text: "Une réplique de ton anime, les sous-titres d'un épisode entier, une bulle de manga. Ou laisse MoriWords t'en proposer une.",
+    text: "Une phrase de ton manuel, un article, une bulle de manga, des sous-titres. Ou laisse MoriWords t'en proposer une.",
   },
   {
     title: "Comprends",
@@ -54,10 +54,10 @@ export default function WelcomePage() {
               content: (
                 <section className="fade-in-up grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
                   <div>
-                    <p className="eyebrow mb-2">Le japonais, expliqué en français</p>
-                    <h1 className="text-[var(--ink)]">Tes animes deviennent tes cours de japonais.</h1>
+                    <p className="eyebrow mb-2">Du débutant au JLPT N1</p>
+                    <h1 className="text-[var(--ink)]">Comprends chaque mot de japonais, en français.</h1>
                     <p className="mt-4 text-lg text-[var(--muted)] max-md:mt-2 max-md:text-base">
-                      Colle une réplique, MoriWords t&apos;explique chaque mot en français et en fait des fiches de révision. Aucun réglage : ta première fiche
+                      Colle une phrase, MoriWords t&apos;explique chaque mot en français et en fait des fiches de révision. Aucun réglage : ta première fiche
                       est prête en moins d&apos;une minute.
                     </p>
                     <AccountCtas variant="hero" />

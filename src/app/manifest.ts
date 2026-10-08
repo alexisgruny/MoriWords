@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "MoriWords",
     short_name: "MoriWords",
-    description: "Tes animes deviennent tes cours de japonais, expliqués en français.",
+    description: "Comprends chaque mot de japonais, expliqué en français.",
     lang: "fr",
     start_url: "/",
     scope: "/",

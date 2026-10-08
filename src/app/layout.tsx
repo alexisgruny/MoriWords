@@ -34,8 +34,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "MoriWords",
-    title: "MoriWords · Tes animes deviennent tes cours de japonais",
-    description: "Colle une réplique d'anime : chaque mot expliqué en français, et des fiches de révision créées toutes seules.",
+    title: "MoriWords · Comprends chaque mot de japonais, en français",
+    description: "Colle une phrase en japonais : chaque mot expliqué en français, et des fiches de révision créées toutes seules.",
   },
   // Installée sur l'écran d'accueil d'un iPhone : plein écran, avec ce nom
   // sous l'icône (src/app/apple-icon.png).

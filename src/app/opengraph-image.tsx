@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // Aperçu affiché quand un lien MoriWords est partagé (Discord, réseaux…).
-export const alt = "MoriWords : tes animes deviennent tes cours de japonais";
+export const alt = "MoriWords : comprends chaque mot de japonais, en français";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,7 +30,7 @@ export default async function Image() {
         <img src={iconSrc} width={220} height={220} alt="" style={{ borderRadius: 48 }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 76, fontWeight: 800 }}>MoriWords</div>
-          <div style={{ fontSize: 42, lineHeight: 1.3, maxWidth: 720 }}>Tes animes deviennent tes cours de japonais.</div>
+          <div style={{ fontSize: 42, lineHeight: 1.3, maxWidth: 720 }}>Comprends chaque mot de japonais, en français.</div>
           <div style={{ fontSize: 30, color: "#cd2d1c" }}>Expliqué en français · gratuit pour commencer</div>
         </div>
       </div>
