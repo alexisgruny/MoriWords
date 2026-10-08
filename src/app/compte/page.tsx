@@ -6,7 +6,7 @@ import { FormEvent, useEffect, useState } from "react";
 
 import { AccessPanel } from "@/components/access-panel";
 import { ScreenPager } from "@/components/paged-list";
-import { InstallAppSection } from "@/components/install-app";
+import { InstallAppSection, useInstallMode } from "@/components/install-app";
 import { useToast } from "@/components/toast-provider";
 import { readApiError } from "@/lib/api-error";
 import { forgetCourseStatus } from "@/lib/course/course-status";
@@ -18,6 +18,7 @@ import { authClient } from "@/lib/auth/auth-client";
 export default function AccountPage() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
+  const installMode = useInstallMode();
   const [confirmation, setConfirmation] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -89,11 +90,10 @@ export default function AccountPage() {
               title: "Accès à l'IA",
               content: <AccessPanel />,
             },
-            {
-              key: "install",
-              title: "Installer l'app",
-              content: <InstallAppSection />,
-            },
+            // Seulement dans un navigateur mobile (sinon l'écran serait vide).
+            ...(installMode === "prompt" || installMode === "ios"
+              ? [{ key: "install", title: "Installer l'app", content: <InstallAppSection /> }]
+              : []),
             {
               key: "data",
               title: "Mes données",

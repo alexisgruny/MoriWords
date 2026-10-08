@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 
 import { type InstallMode, getInstallMode, promptInstall, subscribeInstall } from "@/lib/install-app";
 
-function useInstallMode(): InstallMode {
+export function useInstallMode(): InstallMode {
   return useSyncExternalStore(subscribeInstall, getInstallMode, () => "unavailable");
 }
 
@@ -23,41 +23,36 @@ function IosSteps() {
   );
 }
 
-// Section « Installer l'app » (page Mon compte) : bouton sur Android/Chrome,
-// marche à suivre sur iPhone, rien si c'est déjà installé ou impossible.
+// Section « Installer l'app » (page Mon compte), seulement dans un navigateur
+// mobile : bouton sur Android, marche à suivre sur iPhone. Rien sur
+// ordinateur ni dans l'appli déjà installée.
 export function InstallAppSection() {
   const mode = useInstallMode();
 
-  if (mode === "unavailable") {
+  if (mode !== "prompt" && mode !== "ios") {
     return null;
   }
 
   return (
     <section className="panel">
       <h2 className="text-[var(--ink)]">L&apos;app sur ton téléphone</h2>
-      {mode === "installed" ? (
-        <p className="mt-2 text-sm text-[var(--muted)]">MoriWords est installée sur cet appareil ✓</p>
+      <p className="mt-2 text-sm text-[var(--muted)]">
+        Ajoute MoriWords à ton écran d&apos;accueil : elle s&apos;ouvre en plein écran, comme une app, pour réviser en
+        deux secondes.
+      </p>
+      {mode === "prompt" ? (
+        <button type="button" onClick={() => void promptInstall()} className="primary-button mt-4">
+          Installer l&apos;app
+        </button>
       ) : (
-        <>
-          <p className="mt-2 text-sm text-[var(--muted)]">
-            Ajoute MoriWords à ton écran d&apos;accueil : elle s&apos;ouvre en plein écran, comme une app, pour
-            réviser en deux secondes.
-          </p>
-          {mode === "prompt" ? (
-            <button type="button" onClick={() => void promptInstall()} className="primary-button mt-4">
-              Installer l&apos;app
-            </button>
-          ) : (
-            <IosSteps />
-          )}
-        </>
+        <IosSteps />
       )}
     </section>
   );
 }
 
-// Entrée du menu du compte : un bouton sur Android/Chrome, la marche à suivre
-// dépliable sur iPhone.
+// Entrée du menu du compte (navigateur mobile seulement) : un bouton sur
+// Android, la marche à suivre dépliable sur iPhone.
 export function InstallAppMenuItem({ onDone }: { onDone: () => void }) {
   const mode = useInstallMode();
   const [showSteps, setShowSteps] = useState(false);

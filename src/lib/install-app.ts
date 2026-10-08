@@ -5,6 +5,8 @@
 // - iPhone / iPad (Safari) : pas d'événement, l'installation passe par le
 //   bouton Partager ; on affiche la marche à suivre.
 
+import { detectPlatform } from "@/lib/platform/detect";
+
 type InstallPromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
 export type InstallMode = "prompt" | "ios" | "installed" | "unavailable";
@@ -32,13 +34,6 @@ export function subscribeInstall(listener: () => void) {
   };
 }
 
-function isStandalone(): boolean {
-  return (
-    window.matchMedia("(display-mode: standalone)").matches ||
-    (navigator as Navigator & { standalone?: boolean }).standalone === true
-  );
-}
-
 function isAppleMobile(): boolean {
   // iPadOS se présente comme un Mac : on le reconnaît à l'écran tactile.
   return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
@@ -48,8 +43,14 @@ export function getInstallMode(): InstallMode {
   if (typeof window === "undefined") {
     return "unavailable";
   }
-  if (isStandalone()) {
+  const platform = detectPlatform();
+  if (platform === "app") {
     return "installed";
+  }
+  // L'installation n'est proposée que dans un navigateur de téléphone ou de
+  // tablette : sur ordinateur, le site suffit.
+  if (platform !== "mobile") {
+    return "unavailable";
   }
   if (deferredPrompt) {
     return "prompt";
