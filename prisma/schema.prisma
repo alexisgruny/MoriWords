@@ -353,8 +353,23 @@ model User {
   lessonProgress   LessonProgress[]
   examAttempts     ExamAttempt[]
   feedbacks        Feedback[]
+  platformVisits   PlatformVisit[]
 
   @@map("user")
+}
+
+// Une ligne par compte, type d'appareil et jour : de quoi compter les
+// utilisateurs actifs sur ordinateur, navigateur mobile ou appli installée.
+model PlatformVisit {
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // "desktop", "mobile" (navigateur) ou "app" (appli installée, plein écran)
+  platform String
+  // Jour UTC au format AAAA-MM-JJ
+  day      String
+
+  @@id([userId, platform, day])
+  @@index([day])
 }
 
 model Session {

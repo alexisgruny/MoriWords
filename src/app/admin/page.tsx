@@ -9,6 +9,8 @@ import { type AccountRow, listAccounts } from "@/lib/access/access";
 import { getUsageStats, isAdminEmail, type UsageTotals } from "@/lib/admin/usage-stats";
 import { auth } from "@/lib/auth/auth";
 import { type FeedbackEntry, listRecentFeedback } from "@/lib/feedback/feedback";
+import { PLATFORMS, type Platform } from "@/lib/platform/detect";
+import { getPlatformStats, type PlatformStats } from "@/lib/platform/visits";
 
 export const metadata: Metadata = { title: "Admin · MoriWords" };
 
@@ -159,6 +161,33 @@ function AccountList({ accounts, usage }: { accounts: AccountRow[]; usage: Recor
   );
 }
 
+const PLATFORM_LABELS: Record<Platform, string> = {
+  desktop: "🖥️ Ordinateur",
+  mobile: "📱 Navigateur mobile",
+  app: "📲 Appli installée",
+};
+
+// Comptes actifs par type d'appareil (un compte peut apparaître dans plusieurs).
+function PlatformCards({ stats }: { stats: PlatformStats }) {
+  return (
+    <section className="panel">
+      <h2 className="text-[var(--ink)]">Appareils des comptes actifs</h2>
+      <p className="mt-1 text-xs text-[var(--muted)]">
+        Comptes connectés au moins une fois depuis chaque type d&apos;appareil. Un même compte peut compter dans plusieurs colonnes.
+      </p>
+      <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+        {PLATFORMS.map((platform) => (
+          <div key={platform} className="border border-[var(--line)] p-3">
+            <dt className="text-sm text-[var(--muted)]">{PLATFORM_LABELS[platform]}</dt>
+            <dd className="mt-1 text-2xl font-bold text-[var(--ink)]">{stats[platform].last7Days}</dd>
+            <dd className="text-xs text-[var(--muted)]">sur 7 jours · {stats[platform].last30Days} sur 30 jours</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 // Tableau de bord du propriétaire : coût réel de Claude (appels hors cache)
 // par jour, par action et par compte. Invisible (404) pour les autres comptes.
 export default async function AdminPage() {
@@ -168,7 +197,12 @@ export default async function AdminPage() {
     notFound();
   }
 
-  const [stats, feedback, accounts] = await Promise.all([getUsageStats(), listRecentFeedback(), listAccounts()]);
+  const [stats, feedback, accounts, platformStats] = await Promise.all([
+    getUsageStats(),
+    listRecentFeedback(),
+    listAccounts(),
+    getPlatformStats(),
+  ]);
   const maxDailyCost = Math.max(...stats.daily.map((day) => day.costUsd), 0);
 
   return (
@@ -190,6 +224,7 @@ export default async function AdminPage() {
         <FeedbackList title="Avis" entries={feedback.filter((entry) => entry.kind !== "erreur")} accounts={accounts} />
         <FeedbackList title="Erreurs relevées" entries={feedback.filter((entry) => entry.kind === "erreur")} accounts={accounts} />
         <AccountList accounts={accounts} usage={stats.byUserId} />
+        <PlatformCards stats={platformStats} />
 
         <div className="grid gap-4 sm:grid-cols-3">
           <TotalsCard label="Aujourd'hui (UTC)" totals={stats.today} />

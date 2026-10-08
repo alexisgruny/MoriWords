@@ -7,6 +7,7 @@ import Footer from "@/components/footer";
 import { ErrorReporter } from "@/components/error-reporter";
 import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { OfflineBanner } from "@/components/offline-banner";
+import { PlatformPing } from "@/components/platform-ping";
 import { ServiceWorker } from "@/components/service-worker";
 import { ToastProvider } from "@/components/toast-provider";
 import { SITE_URL } from "@/lib/site";
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Mesure d'audience sans cookie (pages vues), active seulement sur Vercel. */}
         <Analytics />
         <SpeedInsights />
+        <PlatformPing />
       </body>
     </html>
   );
