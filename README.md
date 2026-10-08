@@ -1,48 +1,143 @@
 # MoriWords
 
-Pipeline personnel d'apprentissage de langues : texte → tokenization → traduction contextuelle → notebook façon Anki (SM-2).
+**Comprends chaque mot de japonais, en français.**
 
-MVP : japonais → français. Architecture pensée pour être multi-directionnelle (voir `src/lib/tokenizer/`).
+MoriWords est une application d'apprentissage du japonais pensée pour les francophones. On colle une phrase japonaise : chaque mot est analysé et expliqué en français, puis devient une fiche de révision à répétition espacée.
 
-## Stack
+🌐 **En ligne : [moriwords.com](https://moriwords.com)**
 
-- Next.js 16 (App Router) + TypeScript strict
-- PostgreSQL + Prisma 7
-- Tailwind CSS
-- API Claude (Anthropic) pour la traduction contextuelle
+---
 
-## Démarrage
+## Pourquoi
+
+Presque toutes les bonnes ressources pour apprendre le japonais (dictionnaires, grammaire, outils de révision) sont en anglais. Pour un francophone débutant, cela revient à apprendre une langue à travers une autre. MoriWords fait tout le parcours en français : du texte réel jusqu'à la mémorisation.
+
+## Fonctionnalités
+
+**Analyser un texte**
+- Découpage de la phrase en mots (kuromoji), avec lecture en hiragana, forme de base, catégorie grammaticale et niveau JLPT en couleur
+- Sens de chaque mot dans son contexte et traduction de la phrase entière
+- Import de sous-titres (`.srt`, `.vtt`, `.ass`) et textes proposés (dialogues, actualités simplifiées, extraits littéraires)
+
+**Réviser**
+- Decks personnels et decks officiels JLPT N5 à N1
+- Répétition espacée (algorithme SM-2), série de jours, courbe des mots bien ancrés
+- Phrases d'exemple par mot, traduction automatique des mots sans sens
+- Export Anki
+
+**Apprendre et s'entraîner**
+- Parcours débutant (hiragana, katakana, premières phrases) et cours par niveau
+- 79 points de grammaire, 27 formes de conjugaison avec conjugueur, plus de 2 000 fiches kanji avec ordre des traits
+- Exercices de traduction corrigés et expliqués, entraînement ciblé sur les points faibles
+- Examen blanc par niveau (paliers N5 à N1)
+- Mini-jeux : shiritori, mots croisés, « Quel anime ? », répliques cultes
+
+## Comment ça marche
+
+```
+texte japonais
+   │
+   ▼
+tokenisation (kuromoji)  ──►  lecture, forme de base, niveau JLPT
+   │
+   ▼
+sens en français  ──►  1. dictionnaire local (écrit à la main + sens JLPT pré-générés)
+   │                   2. cache partagé (TranslationCache)
+   │                   3. Claude, seulement si rien n'existe encore
+   ▼
+fiche de révision  ──►  SM-2  ──►  révision le jour où on allait l'oublier
+```
+
+**Coûts maîtrisés.** Chaque appel à Claude coûte de l'argent, donc tout ce qui est généré est mis en cache et réutilisé par tous les comptes : traductions, phrases d'exemple, corrections d'exercices. Les sens du vocabulaire JLPT N5 à N3 (environ 3 300 mots) ont été générés une seule fois et sont livrés avec l'appli. Les quiz et les mini-jeux ne font aucun appel. Des quotas par compte et un budget global protègent contre les abus.
+
+## Stack technique
+
+| Domaine | Outils |
+|---|---|
+| Application | Next.js 16 (App Router), React 19, TypeScript strict |
+| Interface | Tailwind CSS 4, pensée mobile d'abord, installable (PWA) |
+| Données | PostgreSQL (Neon en production), Prisma 7 |
+| Authentification | Better Auth (e-mail et Google) |
+| IA | Claude Haiku (Anthropic), réponses validées par des schémas Zod |
+| Japonais | kuromoji (tokenisation), wanakana (kana ↔ romaji), hanzi-writer (tracé des kanji) |
+| Tests | Vitest : tests unitaires et tests d'intégration sur une vraie base Postgres |
+| Hébergement | Vercel (déploiement continu depuis `master`, cron quotidien, Analytics, Speed Insights) |
+
+## Démarrer en local
+
+**Prérequis :** Node.js 20 ou plus récent, et une base PostgreSQL (locale, Docker, ou un service comme Neon).
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env      # puis remplir les variables (voir ci-dessous)
+npm run db:migrate        # crée les tables
+npm run dev               # http://localhost:3000
 ```
 
-## Base de données
+### Variables d'environnement
 
-1. Démarrer une instance PostgreSQL (options : `npx prisma dev` pour un Postgres local géré par Prisma, Docker, ou un service cloud comme Neon/Supabase).
-2. Renseigner `DATABASE_URL` dans `.env` (voir `.env` pour le format attendu).
-3. `npm run db:migrate` pour appliquer le schéma (à partir de l'étape 3 du projet, une fois `prisma/schema.prisma` rempli).
+| Variable | Rôle | Obligatoire |
+|---|---|---|
+| `DATABASE_URL` | Connexion PostgreSQL | oui |
+| `BETTER_AUTH_SECRET` | Secret de signature des sessions | oui |
+| `BETTER_AUTH_URL` | URL publique de l'appli (ex. `http://localhost:3000`) | oui |
+| `ANTHROPIC_API_KEY` | Clé API Claude. Sans elle, l'appli tourne avec le dictionnaire local et les caches | non |
+| `OWNER_EMAIL` | E-mail du compte propriétaire (accès à l'administration) | non |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Connexion avec Google | non |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Envoi d'e-mails (vérification, mot de passe oublié) | non |
+| `TESTER_INVITE_CODES` | Codes d'invitation pour les testeurs | non |
+| `CLAUDE_MAX_CALLS_PER_TESTER_PER_DAY` | Quota quotidien d'appels à Claude par testeur | non |
+| `CRON_SECRET` | Protège la route du cron quotidien | non |
+| `NEXT_PUBLIC_SITE_URL` | URL canonique (sitemap, partage). Par défaut : `https://moriwords.com` | non |
 
-Scripts disponibles : `db:generate`, `db:migrate`, `db:studio`, `db:push`.
+Les fichiers `.env*` sont ignorés par Git : aucun secret ne doit se trouver dans le code.
 
-## Structure
+## Scripts
+
+| Commande | Effet |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Génère le client Prisma, applique les migrations, puis construit l'appli |
+| `npm run lint` | ESLint |
+| `npm test` | Tous les tests. Ceux d'intégration ont besoin de `DATABASE_URL` |
+| `npm run db:migrate` | Crée et applique une migration à partir de `prisma/schema.prisma` |
+| `npm run db:studio` | Explorateur de la base (Prisma Studio) |
+
+Les tests n'appellent jamais l'API Claude : `vitest.config.ts` ne transmet que `DATABASE_URL` à l'environnement de test.
+
+## Organisation du code
 
 ```
 src/
-  app/            routes Next.js (App Router)
+  app/                pages et routes API (App Router)
+    api/              routes serveur, chacune vérifie la session (requireUser)
+  components/         composants React partagés
   lib/
-    tokenizer/    interface Tokenizer + implémentations par langue (étape 2)
-    db/           client Prisma singleton (étape 3)
-    translation/  appel API Claude + cache de traduction (étape 4)
-    srs/          algorithme SM-2 (étape 6)
-    difficulty/   estimation JLPT/CEFR (étape 10)
-    feeds/        alimentation automatique quotidienne (étape 11)
-  types/          types partagés
+    tokenizer/        tokenisation par langue (interface ouverte à d'autres langues)
+    translation/      traduction avec cache, dictionnaire local, sens JLPT pré-générés
+    feeds/            point d'entrée commun des appels à Claude (generateJsonFromClaude)
+    srs/              SM-2, série de jours, progression hebdomadaire
+    decks/            cartes, exemples, traduction des mots sans sens
+    grammar/          points de grammaire, exercices et corrections
+    course/           parcours débutant et cours par niveau
+    exams/            examens blancs par palier
+    games/            mini-jeux
+    kanji/            fiches kanji
+    conjugation/      conjugueur local
+    auth/, security/  sessions, limites de requêtes, quotas et budget Claude
+  proxy.ts            redirection des visiteurs sans session (pages publiques)
+  types/shared.ts     types partagés client / serveur
 prisma/
-  schema.prisma
+  schema.prisma       schéma de la base
+  migrations/         historique des migrations (ne jamais modifier une migration existante)
 ```
 
-## Note Next.js 16
+## Conventions
 
-Ce projet utilise Next.js 16, qui introduit des changements par rapport aux versions précédentes (APIs async pour `params`/`searchParams`, Server Functions, Turbopack par défaut). Voir `node_modules/next/dist/docs/` pour la doc exacte de cette version avant de modifier les conventions de routing.
+- Interface, messages d'erreur et commentaires en français.
+- Imports via l'alias `@/`, pas de `any`.
+- Tests à côté du code : `*.test.ts` pour l'unitaire, `*.integration.test.ts` pour la vraie base.
+- Chaque corps de requête est validé (Zod) et sa longueur limitée. Chaque route vérifie que la ressource appartient à l'utilisateur connecté.
+- Messages de commit en français, à l'infinitif (« Ajouter… », « Corriger… »).
+
+L'historique du projet et les priorités se trouvent dans [`PLAN-MVP.txt`](PLAN-MVP.txt).
