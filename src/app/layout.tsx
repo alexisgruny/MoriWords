@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import { ErrorReporter } from "@/components/error-reporter";
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </ToastProvider>
         {/* Mesure d'audience sans cookie (pages vues), active seulement sur Vercel. */}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
