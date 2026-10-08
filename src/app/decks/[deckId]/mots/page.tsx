@@ -10,6 +10,7 @@ import { FilterChips, SearchField } from "@/components/reference-toolbar";
 import { useToast } from "@/components/toast-provider";
 import { readApiError } from "@/lib/api-error";
 import { type CardStatus, getCardStatus, isLeechCard } from "@/lib/decks/card-utils";
+import { runTranslateMissing } from "@/lib/decks/translate-missing-client";
 import type { DeckCardWithOccurrences, DeckSummary } from "@/types/shared";
 
 type WordFilter = "all" | CardStatus | "no-meaning" | "leech";
@@ -173,8 +174,7 @@ export default function DeckWordsPage() {
   }
 
   // Traduit automatiquement tous les mots du deck qui n'ont pas de sens, par
-  // petits lots (l'API en traite quelques-uns à chaque appel). Les mots dont la
-  // traduction échoue sont mis de côté pour ne pas boucler dessus.
+  // petits lots (l'API en traite quelques-uns à chaque appel).
   async function handleTranslateMissing() {
     const total = cards.filter((card) => !card.meaning).length;
 
@@ -185,44 +185,18 @@ export default function DeckWordsPage() {
     setTranslateProgress({ done: 0, total });
     setError(null);
 
-    const failedIds = new Set<string>();
-    let translatedCount = 0;
-
     try {
-      let remaining = total;
+      const { translated, failed } = await runTranslateMissing(
+        `/api/decks/${deckId}/cards/translate-missing`,
+        (done) => setTranslateProgress({ done, total }),
+      );
 
-      while (remaining > 0) {
-        const response = await fetch(`/api/decks/${deckId}/cards/translate-missing`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ excludeIds: [...failedIds] }),
-        });
-        const data = (await response.json()) as {
-          translated?: number;
-          failedIds?: string[];
-          remaining?: number;
-        };
-
-        if (!response.ok || typeof data.translated !== "number" || typeof data.remaining !== "number") {
-          throw new Error("translate-missing failed");
-        }
-
-        translatedCount += data.translated;
-        (data.failedIds ?? []).forEach((id) => failedIds.add(id));
-        remaining = data.remaining;
-        setTranslateProgress({ done: translatedCount + failedIds.size, total });
-
-        if (data.translated === 0 && (data.failedIds ?? []).length === 0) {
-          break;
-        }
+      if (translated > 0) {
+        showToast(`${translated} mot(s) traduit(s).`);
       }
 
-      if (translatedCount > 0) {
-        showToast(`${translatedCount} mot(s) traduit(s).`);
-      }
-
-      if (failedIds.size > 0) {
-        showToast(`${failedIds.size} mot(s) n'ont pas pu être traduits.`, "error");
+      if (failed > 0) {
+        showToast(`${failed} mot(s) n'ont pas pu être traduits.`, "error");
       }
     } catch {
       showToast("La traduction des mots a échoué.", "error");

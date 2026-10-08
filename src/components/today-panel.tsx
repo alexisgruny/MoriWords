@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { DailyReminder } from "@/components/daily-reminder";
 import { FollowOfficialDeck } from "@/components/follow-official-deck";
 import type { TodaySummary } from "@/lib/srs/today";
+import type { WeekProgress } from "@/lib/srs/weekly-progress";
 
 // ~10 secondes par carte en moyenne : de quoi dire « 3 minutes » plutôt
 // qu'un nombre de cartes abstrait.
@@ -100,8 +101,49 @@ export function TodayPanel() {
         </div>
       </dl>
 
+      <WeeklyProgressChart weeks={summary.weeklyProgress ?? []} />
+
       <DailyReminder />
     </section>
+  );
+}
+
+// Courbe des mots bien ancrés sur 8 semaines, en barres : de quoi voir que
+// les révisions paient, au-delà d'un chiffre du jour.
+function WeeklyProgressChart({ weeks }: { weeks: WeekProgress[] }) {
+  if (!weeks.some((week) => week.reviews > 0 || week.mastered > 0)) {
+    return null;
+  }
+
+  const max = Math.max(1, ...weeks.map((week) => week.mastered));
+  const first = weeks[0].mastered;
+  const last = weeks[weeks.length - 1].mastered;
+  const formatDate = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+
+  return (
+    <figure className="mt-4 border-t border-[var(--line)] pt-4">
+      <figcaption className="mb-2 flex items-baseline justify-between gap-3 text-xs text-[var(--muted)]">
+        <span>Mots bien ancrés, 8 dernières semaines</span>
+        <span className="font-semibold text-[var(--ink)]">
+          {last - first >= 0 ? "+" : ""}
+          {last - first}
+        </span>
+      </figcaption>
+      <ol className="flex h-16 items-end gap-1.5" aria-label={`De ${first} à ${last} mots bien ancrés en 8 semaines`}>
+        {weeks.map((week) => (
+          <li
+            key={week.weekEnd}
+            className="flex-1 rounded-t-sm bg-[var(--accent)]"
+            style={{ height: `${Math.max(4, (week.mastered / max) * 100)}%`, opacity: week.mastered > 0 ? 1 : 0.25 }}
+            title={`Semaine jusqu'au ${formatDate(week.weekEnd)} : ${week.mastered} mot(s) bien ancré(s), ${week.reviews} révision(s)`}
+          >
+            <span className="sr-only">
+              Semaine finissant le {formatDate(week.weekEnd)} : {week.mastered} mot(s) bien ancré(s), {week.reviews} révision(s)
+            </span>
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }
 

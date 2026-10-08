@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db/prisma";
 import { MATURE_INTERVAL_DAYS } from "@/lib/decks/card-utils";
 import { computeStreak, type Streak } from "@/lib/srs/streak";
+import { computeWeeklyProgress, type WeekProgress } from "@/lib/srs/weekly-progress";
 
 export type TodaySummary = {
   dueCount: number;
@@ -9,6 +10,8 @@ export type TodaySummary = {
   matureCards: number;
   reviewsToday: number;
   streak: Streak;
+  // Mots bien ancrés et révisions, semaine par semaine (8 dernières).
+  weeklyProgress: WeekProgress[];
 };
 
 // Ce qu'il y a à faire aujourd'hui, pour le bloc en haut de l'accueil :
@@ -24,7 +27,7 @@ export async function getTodaySummary(userId: string, now: Date = new Date()): P
     prisma.card.count({ where: ownCards }),
     prisma.card.count({ where: { ...ownCards, interval: { gte: MATURE_INTERVAL_DAYS } } }),
     prisma.reviewLog.count({ where: { card: ownCards, reviewedAt: { gte: startOfDay } } }),
-    prisma.reviewLog.findMany({ where: { card: ownCards }, select: { reviewedAt: true } }),
+    prisma.reviewLog.findMany({ where: { card: ownCards }, select: { cardId: true, interval: true, reviewedAt: true } }),
   ]);
 
   return {
@@ -36,5 +39,6 @@ export async function getTodaySummary(userId: string, now: Date = new Date()): P
       reviewDates.map((log) => log.reviewedAt),
       now,
     ),
+    weeklyProgress: computeWeeklyProgress(reviewDates, now),
   };
 }

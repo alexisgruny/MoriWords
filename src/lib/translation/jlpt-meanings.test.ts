@@ -36,9 +36,17 @@ describe("sens générés du vocabulaire JLPT N5 à N3", () => {
     expect(lookupLocalMeaning("旅館")?.explanation).toContain("cours");
   });
 
-  it("n'ont presque pas de mots inconnus du correcteur (romaji, anglais)", () => {
-    const unknown = Object.values(meanings).flatMap((meaning) => findUnknownWords(meaning));
-    // Quelques emprunts tolérés (« out », noms propres) : un seuil, pas zéro.
-    expect(unknown.length).toBeLessThan(Object.keys(meanings).length * 0.03);
+  it("n'ont pas de mots inconnus du correcteur (anglais resté tel quel)", () => {
+    // Relu à la main (octobre 2026) : seuls ces emprunts et noms propres restent.
+    const accepted = new Set(["cola", "radio-cassette", "nori", "soba", "Ginza", "mi-mois", "tempura", "mi-parcours"]);
+    const unknown = Object.values(meanings)
+      .flatMap((meaning) => findUnknownWords(meaning))
+      .filter((word) => !accepted.has(word));
+    expect(unknown).toEqual([]);
+  });
+
+  it("gardent les corrections faites à la relecture", () => {
+    expect(meanings["よろしく"]).toBe("enchanté, merci d'avance");
+    expect(meanings["タオル"]).toBe("serviette");
   });
 });

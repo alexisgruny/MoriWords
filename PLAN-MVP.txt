@@ -53,7 +53,7 @@ Reference
 - /kana : hiragana et katakana (46 de base, 25 voises, 33 combines par
   ecriture) avec romaji, filtre par groupe, recherche par son ou par kana.
   Pas d'ajout au deck (une carte declencherait traduction + exemples Claude).
-- /grammaire (61 points N5-N1), /conjugaison (27 formes), /kanji (2 211
+- /grammaire (79 points N5-N1), /conjugaison (27 formes), /kanji (2 211
   kanji, sens traduits en francais) : filtre par niveau, recherche, barre
   collee en haut sur tablette/ordinateur ; ajout direct d'un kanji au deck.
 - /vocabulaire : tous les mots rencontres, avec recherche et niveau.
@@ -158,13 +158,13 @@ Points ouverts
 - [PARTIEL] Accessibilite : axe-core a 0 violation, focus et navigation
   clavier verifies ; manque un test avec un vrai lecteur d'ecran
   (VoiceOver / NVDA / TalkBack) sur appareil physique.
-- [PARTIEL] Traduction automatique des mots sans sens : deck par deck, pas
-  de bouton "tous les decks".
-- [PARTIEL] "Maitrise" = intervalle SM-2 >= 21 jours (seuil arbitraire) ;
-  pas encore de courbe de progression par jour/semaine.
+- [TERMINE, etape 138] Traduction automatique des mots sans sens : deck par
+  deck et "Tout traduire" sur /decks.
+- [TERMINE, etape 138] "Maitrise" = intervalle SM-2 >= 21 jours (convention
+  Anki des cartes "mures", garde) ; courbe sur 8 semaines dans "Aujourd'hui".
 - [PARTIEL] Colonnes VocabularyEntry.difficulty et TranslationCache.difficulty
   encore ecrites mais plus lues (niveau recalcule) : a supprimer un jour.
-- [PARTIEL] Jeu de grammaire (61 points) a etendre au fil de l'eau dans
+- [PARTIEL] Jeu de grammaire (79 points) a etendre au fil de l'eau dans
   src/lib/grammar/points.ts (id unique prefixe par le niveau, teste).
 - [BLOQUE] Categorie de contenu "gaming" : aucune source propre validee.
 - [A FAIRE] Strategie CEFR si l'anglais est ajoute un jour.
@@ -848,5 +848,23 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       entrees a variantes decoupees : キロ; キログラム, 嘘[うそ]…). Lu par le
       dictionnaire local apres les sens ecrits a la main : plus aucun appel
       pour ces mots, comptes demo compris. Cout reel ≈ 0,25 $.
-      [A FAIRE] Relire un echantillon des sens (tests : couverture, longueur,
-      correcteur).
+      [TERMINE, etape 138] Relecture des sens.
+138   Points ouverts et relecture [TERMINE] :
+      - « Tout traduire » sur /decks : route /api/decks/translate-missing (tous
+        les decks du compte, officiels exclus), logique commune avec la route
+        d'un deck (src/lib/decks/translate-missing.ts) et boucle client
+        partagee (translate-missing-client.ts). Test d'integration : decks
+        officiels et autres comptes jamais touches.
+      - Courbe « Mots bien ancres, 8 dernieres semaines » dans le bloc
+        Aujourd'hui : rejoue les ReviewLog (src/lib/srs/weekly-progress.ts,
+        teste), sans requete en plus. Seuil de 21 jours garde.
+      - Grammaire : 18 points de plus (9 N5 : も, の, か, ませんか, ました,
+        がほしい, てから, 前に, と ; 9 N4 : つもり, てしまう, てみる,
+        ようになる, し, たり, てくれる, かもしれない, やすい/にくい), avec
+        details (lecture, romaji, piege) et trous des paliers.
+      - Sens JLPT generes : tous les sens N5 relus + echantillon N4/N3 ;
+        41 corriges (anglais reste : towel, lid, impolite… ; contresens :
+        よろしく, 楽む, 今夜, さ来年…). Test du correcteur strict : seuls
+        8 emprunts acceptes.
+      Reste [PARTIEL] accessibilite : test avec un vrai lecteur d'ecran sur
+      appareil (a faire par l'utilisateur).

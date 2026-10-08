@@ -15,6 +15,7 @@ vi.mock("@/lib/translation/translate", async (importOriginal) => {
 import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { POST as translateMissing } from "@/app/api/decks/[deckId]/cards/translate-missing/route";
+import { POST as translateMissingAll } from "@/app/api/decks/translate-missing/route";
 
 const deckIdsToCleanUp: string[] = [];
 
@@ -142,5 +143,57 @@ describe("POST /api/decks/[deckId]/cards/translate-missing", () => {
   it("returns 404 for an unknown deck", async () => {
     const response = await callRoute("does-not-exist");
     expect(response.status).toBe(404);
+  });
+});
+
+describe("POST /api/decks/translate-missing (tous les decks)", () => {
+  function callAllDecks(body?: unknown) {
+    return translateMissingAll(
+      new Request("http://localhost/api/decks/translate-missing", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body ?? {}),
+      }),
+    );
+  }
+
+  it("translates the user's own decks but leaves official decks and other accounts alone", async () => {
+    translateTextMock.mockImplementation(async (text: string) => ({
+      translation: `trad-${text}`,
+      explanation: "x",
+      difficulty: "N5",
+    }));
+    const firstDeckId = await createDeckWithCards([{ lemma: "全部一", meaning: null }]);
+    const secondDeckId = await createDeckWithCards([{ lemma: "全部二", meaning: "" }]);
+
+    const official = await prisma.deck.create({
+      data: { userId: testUser.id, name: "Official translate-missing test", officialId: `test-official-${Date.now()}` },
+    });
+    deckIdsToCleanUp.push(official.id);
+    await prisma.card.create({
+      data: { deckId: official.id, lemma: "全部公式", meaning: null, sourceLanguage: "ja", targetLanguage: "fr" },
+    });
+
+    const otherUser = await createTestUser("translate-missing-other");
+    const otherDeck = await prisma.deck.create({ data: { userId: otherUser.id, name: "Other user deck" } });
+    deckIdsToCleanUp.push(otherDeck.id);
+    await prisma.card.create({
+      data: { deckId: otherDeck.id, lemma: "全部他人", meaning: null, sourceLanguage: "ja", targetLanguage: "fr" },
+    });
+
+    try {
+      const response = await callAllDecks();
+      const body = (await response.json()) as { translated: number; remaining: number };
+
+      expect(response.status).toBe(200);
+      expect(body.remaining).toBe(0);
+      expect(await meaningsByLemma(firstDeckId)).toEqual({ 全部一: "trad-全部一" });
+      expect(await meaningsByLemma(secondDeckId)).toEqual({ 全部二: "trad-全部二" });
+      expect(await meaningsByLemma(official.id)).toEqual({ 全部公式: null });
+      expect(await meaningsByLemma(otherDeck.id)).toEqual({ 全部他人: null });
+    } finally {
+      await prisma.deck.delete({ where: { id: otherDeck.id } });
+      await deleteTestUser(otherUser.id);
+    }
   });
 });

@@ -200,6 +200,123 @@ export const grammarPoints: GrammarPoint[] = [
     ],
   },
 
+  {
+    id: "n5-mo",
+    level: "N5",
+    pattern: "～も",
+    meaning: "aussi, non plus",
+    formation: "Nom + も",
+    explanation:
+      "も remplace は, が ou を pour dire « aussi ». Avec un verbe négatif, il signifie « non plus ».",
+    examples: [
+      { ja: "私も学生です。", fr: "Moi aussi, je suis étudiant(e)." },
+      { ja: "肉も魚も食べません。", fr: "Je ne mange ni viande ni poisson." },
+    ],
+  },
+  {
+    id: "n5-no",
+    level: "N5",
+    pattern: "AのB",
+    meaning: "B de A (appartenance, précision)",
+    formation: "Nom + の + Nom",
+    explanation:
+      "の relie deux noms : le premier précise le second (possession, origine, matière). L'ordre est l'inverse du français.",
+    examples: [
+      { ja: "これは母の車です。", fr: "C'est la voiture de ma mère." },
+      { ja: "日本の映画が好きです。", fr: "J'aime les films japonais." },
+    ],
+  },
+  {
+    id: "n5-ka",
+    level: "N5",
+    pattern: "～か",
+    meaning: "particule de question",
+    formation: "Phrase polie + か",
+    explanation:
+      "Placé en fin de phrase, か transforme une affirmation en question. À l'écrit, on termine souvent par « 。 » plutôt que par un point d'interrogation.",
+    examples: [
+      { ja: "学生ですか。", fr: "Êtes-vous étudiant(e) ?" },
+      { ja: "何を食べますか。", fr: "Qu'est-ce que vous mangez ?" },
+    ],
+  },
+  {
+    id: "n5-masen-ka",
+    level: "N5",
+    pattern: "～ませんか",
+    meaning: "et si on… ? (invitation)",
+    formation: "Verbe en ます sans ます + ませんか",
+    explanation:
+      "Forme négative interrogative qui sert à inviter poliment : plus délicate que ～ましょう, car elle laisse à l'autre la liberté de refuser.",
+    examples: [
+      { ja: "一緒に映画を見ませんか。", fr: "Ça vous dirait de voir un film ensemble ?" },
+      { ja: "お茶を飲みませんか。", fr: "Et si on buvait un thé ?" },
+    ],
+  },
+  {
+    id: "n5-mashita",
+    level: "N5",
+    pattern: "～ました／～ませんでした",
+    meaning: "passé poli (affirmatif et négatif)",
+    formation: "Verbe en ます : ます → ました, ません → ませんでした",
+    explanation:
+      "Pour parler d'une action passée en restant poli, ます devient ました ; au négatif, ません devient ませんでした.",
+    examples: [
+      { ja: "昨日、すしを食べました。", fr: "Hier, j'ai mangé des sushis." },
+      { ja: "今朝はコーヒーを飲みませんでした。", fr: "Ce matin, je n'ai pas bu de café." },
+    ],
+  },
+  {
+    id: "n5-hoshii",
+    level: "N5",
+    pattern: "～がほしい",
+    meaning: "vouloir (un objet)",
+    formation: "Nom + が + ほしい（です）",
+    explanation:
+      "ほしい exprime l'envie d'avoir une chose. Pour vouloir faire une action, on utilise ～たい à la place.",
+    examples: [
+      { ja: "新しいパソコンがほしいです。", fr: "Je voudrais un nouvel ordinateur." },
+      { ja: "猫がほしいです。", fr: "J'aimerais avoir un chat." },
+    ],
+  },
+  {
+    id: "n5-te-kara",
+    level: "N5",
+    pattern: "～てから",
+    meaning: "après avoir…",
+    formation: "Verbe en forme て + から",
+    explanation:
+      "Indique qu'une action se fait une fois la première terminée, en insistant sur l'ordre.",
+    examples: [
+      { ja: "手を洗ってから食べます。", fr: "Je mange après m'être lavé les mains." },
+      { ja: "宿題をしてから遊びます。", fr: "Je joue après avoir fait mes devoirs." },
+    ],
+  },
+  {
+    id: "n5-mae-ni",
+    level: "N5",
+    pattern: "～前に",
+    meaning: "avant (de)",
+    formation: "Verbe forme du dictionnaire + 前に / Nom + の + 前に",
+    explanation:
+      "Situe une action avant une autre. Le verbe devant 前に reste à la forme du dictionnaire, même si l'action est passée.",
+    examples: [
+      { ja: "寝る前に本を読みます。", fr: "Je lis un livre avant de dormir." },
+      { ja: "食事の前に手を洗います。", fr: "Je me lave les mains avant le repas." },
+    ],
+  },
+  {
+    id: "n5-to",
+    level: "N5",
+    pattern: "AとB",
+    meaning: "A et B, avec",
+    formation: "Nom + と + Nom / Personne + と + Verbe",
+    explanation:
+      "と relie des noms dans une liste complète (« A et B ») ou indique avec qui l'on fait quelque chose.",
+    examples: [
+      { ja: "パンと牛乳を買いました。", fr: "J'ai acheté du pain et du lait." },
+      { ja: "友達と映画を見ます。", fr: "Je regarde un film avec un ami." },
+    ],
+  },
   // ---------------------------------------------------------------- N4
   {
     id: "n4-koto-ga-aru",
@@ -367,6 +484,123 @@ export const grammarPoints: GrammarPoint[] = [
     ],
   },
 
+  {
+    id: "n4-tsumori",
+    level: "N4",
+    pattern: "～つもりだ",
+    meaning: "avoir l'intention de",
+    formation: "Verbe forme du dictionnaire / forme en ない + つもりだ",
+    explanation:
+      "Exprime une intention ferme, un projet déjà décidé. Pour ce qu'on ne compte pas faire, le verbe passe à la forme en ない.",
+    examples: [
+      { ja: "来年、日本に行くつもりです。", fr: "J'ai l'intention d'aller au Japon l'année prochaine." },
+      { ja: "今日は出かけないつもりだ。", fr: "Je n'ai pas l'intention de sortir aujourd'hui." },
+    ],
+  },
+  {
+    id: "n4-te-shimau",
+    level: "N4",
+    pattern: "～てしまう",
+    meaning: "finir complètement, faire par mégarde",
+    formation: "Verbe en forme て + しまう",
+    explanation:
+      "Indique qu'une action est complètement terminée, ou qu'elle s'est produite malgré soi, souvent avec une nuance de regret.",
+    examples: [
+      { ja: "財布をなくしてしまいました。", fr: "J'ai perdu mon portefeuille (hélas)." },
+      { ja: "ケーキを全部食べてしまった。", fr: "J'ai mangé tout le gâteau." },
+    ],
+  },
+  {
+    id: "n4-te-miru",
+    level: "N4",
+    pattern: "～てみる",
+    meaning: "essayer de faire (pour voir)",
+    formation: "Verbe en forme て + みる",
+    explanation:
+      "Exprime l'idée de faire quelque chose pour voir ce que cela donne, comme une expérience.",
+    examples: [
+      { ja: "この服を着てみてもいいですか。", fr: "Je peux essayer ce vêtement ?" },
+      { ja: "納豆を食べてみました。", fr: "J'ai goûté les haricots de soja fermentés, pour voir." },
+    ],
+  },
+  {
+    id: "n4-you-ni-naru",
+    level: "N4",
+    pattern: "～ようになる",
+    meaning: "en arriver à, devenir capable de",
+    formation: "Verbe forme du dictionnaire / potentielle + ようになる",
+    explanation:
+      "Décrit un changement progressif d'habitude ou de capacité : on n'en était pas capable avant, et maintenant si.",
+    examples: [
+      { ja: "日本語が話せるようになりました。", fr: "Je suis devenu capable de parler japonais." },
+      { ja: "毎朝走るようになった。", fr: "Je me suis mis à courir tous les matins." },
+    ],
+  },
+  {
+    id: "n4-shi",
+    level: "N4",
+    pattern: "～し",
+    meaning: "et en plus (énumération de raisons)",
+    formation: "Forme neutre + し",
+    explanation:
+      "Sert à énumérer plusieurs raisons ou qualités, en sous-entendant qu'il y en a d'autres.",
+    examples: [
+      { ja: "この店は安いし、おいしいです。", fr: "Ce restaurant est bon marché, et en plus c'est bon." },
+      { ja: "雨だし、寒いし、出かけたくない。", fr: "Il pleut, il fait froid : je n'ai pas envie de sortir." },
+    ],
+  },
+  {
+    id: "n4-tari",
+    level: "N4",
+    pattern: "～たり～たりする",
+    meaning: "faire des choses comme… et…",
+    formation: "Verbe au passé neutre + り, … + り + する",
+    explanation:
+      "Donne quelques exemples d'actions parmi d'autres, sans ordre précis.",
+    examples: [
+      { ja: "週末は本を読んだり、映画を見たりします。", fr: "Le week-end, je lis, je regarde des films, ce genre de choses." },
+      { ja: "昨日は掃除をしたり、洗濯をしたりした。", fr: "Hier, j'ai fait le ménage, la lessive, ce genre de choses." },
+    ],
+  },
+  {
+    id: "n4-te-kureru",
+    level: "N4",
+    pattern: "～てくれる",
+    meaning: "faire quelque chose pour moi",
+    formation: "Verbe en forme て + くれる",
+    explanation:
+      "Quelqu'un fait une action au profit de celui qui parle (ou de ses proches). La tournure exprime aussi la reconnaissance.",
+    examples: [
+      { ja: "友達が駅まで送ってくれました。", fr: "Mon ami m'a raccompagné jusqu'à la gare." },
+      { ja: "母が弁当を作ってくれた。", fr: "Ma mère m'a préparé mon déjeuner." },
+    ],
+  },
+  {
+    id: "n4-kamoshirenai",
+    level: "N4",
+    pattern: "～かもしれない",
+    meaning: "peut-être, il se peut que",
+    formation: "Forme neutre (sans だ) + かもしれない",
+    explanation:
+      "Exprime une possibilité dont on est assez peu sûr. Forme polie : かもしれません.",
+    examples: [
+      { ja: "明日は雨かもしれない。", fr: "Il pleuvra peut-être demain." },
+      { ja: "彼はもう帰ったかもしれません。", fr: "Il est peut-être déjà rentré." },
+    ],
+  },
+  {
+    id: "n4-yasui-nikui",
+    level: "N4",
+    pattern: "～やすい／～にくい",
+    meaning: "facile à, difficile à",
+    formation: "Verbe en ます sans ます + やすい／にくい",
+    explanation:
+      "Indique qu'une action est facile ou difficile à faire. Le tout se conjugue comme un adjectif en い.",
+    examples: [
+      { ja: "このペンは書きやすいです。", fr: "Ce stylo est agréable pour écrire." },
+      { ja: "この漢字は覚えにくい。", fr: "Ce kanji est difficile à retenir." },
+    ],
+  },
   // ---------------------------------------------------------------- N3
   {
     id: "n3-bakari",

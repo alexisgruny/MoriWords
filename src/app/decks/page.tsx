@@ -11,6 +11,7 @@ import { JlptProgressPanel } from "@/components/jlpt-progress-panel";
 import { TodayPanel } from "@/components/today-panel";
 import { useToast } from "@/components/toast-provider";
 import { readApiError } from "@/lib/api-error";
+import { runTranslateMissing } from "@/lib/decks/translate-missing-client";
 import type { DeckSummary } from "@/types/shared";
 
 // Une carte est due si elle n'a jamais été révisée, ou si sa date
@@ -30,6 +31,7 @@ export default function DecksPage() {
   // Sans cet état, "Aucun deck pour le moment" s'affichait une fraction de
   // seconde avant l'arrivée de la vraie liste.
   const [isLoading, setIsLoading] = useState(true);
+  const [translateProgress, setTranslateProgress] = useState<{ done: number; total: number } | null>(null);
 
   // Va chercher la liste de tous les decks sur le serveur.
   async function fetchDecks() {
@@ -113,6 +115,36 @@ export default function DecksPage() {
       showToast("Deck supprimé.");
     } catch (requestError) {
       showToast(requestError instanceof Error ? requestError.message : "La suppression du deck a échoué.", "error");
+    }
+  }
+
+  // Mots sans sens dans les decks modifiables (les officiels ont déjà un sens).
+  const missingMeaningCount = decks
+    .filter((deck) => !deck.officialId)
+    .reduce((sum, deck) => sum + deck.cards.filter((card) => !card.meaning).length, 0);
+
+  // Traduit d'un coup les mots sans sens de tous les decks, par petits lots.
+  async function handleTranslateAllMissing() {
+    const total = missingMeaningCount;
+    setTranslateProgress({ done: 0, total });
+
+    try {
+      const { translated, failed } = await runTranslateMissing("/api/decks/translate-missing", (done) =>
+        setTranslateProgress({ done, total }),
+      );
+
+      if (translated > 0) {
+        showToast(`${translated} mot(s) traduit(s).`);
+      }
+
+      if (failed > 0) {
+        showToast(`${failed} mot(s) n'ont pas pu être traduits.`, "error");
+      }
+    } catch {
+      showToast("La traduction des mots a échoué.", "error");
+    } finally {
+      await fetchDecks();
+      setTranslateProgress(null);
     }
   }
 
@@ -241,6 +273,24 @@ export default function DecksPage() {
                   </form>
 
                   {error ? <p className="error-banner mb-4">{error}</p> : null}
+
+                  {missingMeaningCount > 0 ? (
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-[var(--line)] bg-[var(--tint)] px-3 py-2 text-sm">
+                      <span className="text-[var(--ink)]" aria-live="polite">
+                        {translateProgress
+                          ? `Traduction en cours… ${translateProgress.done}/${translateProgress.total}`
+                          : `${missingMeaningCount} mot(s) sans sens dans tes decks.`}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => void handleTranslateAllMissing()}
+                        disabled={translateProgress !== null}
+                        className="secondary-button"
+                      >
+                        {translateProgress ? "Traduction..." : "Tout traduire"}
+                      </button>
+                    </div>
+                  ) : null}
 
                   {isLoading ? (
                     <div className="grid gap-3 sm:grid-cols-2">
