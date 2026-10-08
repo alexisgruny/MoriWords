@@ -5,17 +5,22 @@ import { ANIME_QUOTES } from "@/lib/games/anime-quotes";
 import { GAME_WORDS, GAME_WORDS_N4 } from "@/lib/games/words";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 
+// Sens généré une fois par IA pour le vocabulaire JLPT N5 à N3 (voir
+// scripts/generate-jlpt-meanings.mjs) : ne sert qu'après le contenu écrit à la main.
+import JLPT_MEANINGS from "./data/jlpt-meanings.json";
+
 // Dictionnaire tiré du contenu déjà écrit du site : vocabulaire des cours
-// (N5 à N1), mots des mini-jeux, mots des titres et répliques d'animes, et
-// sens des 2 211 kanji. Consulté avant
+// (N5 à N1), mots des mini-jeux, mots des titres et répliques d'animes,
+// vocabulaire JLPT N5 à N3 et sens des 2 211 kanji. Consulté avant
 // Claude : un mot courant reçoit son sens sans appel payant, y compris pour
 // les comptes démo (qui n'ont pas accès à Claude).
-type LocalMeaning = { meaning: string; source: "cours" | "jeux" | "anime" | "kanji" };
+type LocalMeaning = { meaning: string; source: "cours" | "jeux" | "anime" | "jlpt" | "kanji" };
 
 const SOURCE_LABELS: Record<LocalMeaning["source"], string> = {
   cours: "Sens tiré du vocabulaire des cours MoriWords.",
   jeux: "Sens tiré du vocabulaire des mini-jeux MoriWords.",
   anime: "Sens tiré des titres et répliques d'animes expliqués sur MoriWords.",
+  jlpt: "Sens général du mot (vocabulaire JLPT, traduit une fois par IA).",
   kanji: "Sens du kanji (référentiel des kanji JLPT).",
 };
 
@@ -23,7 +28,8 @@ let dictionary: Map<string, LocalMeaning> | null = null;
 
 function buildDictionary(): Map<string, LocalMeaning> {
   const entries = new Map<string, LocalMeaning>();
-  // Le premier sens trouvé l'emporte : cours, puis jeux, puis kanji seuls.
+  // Le premier sens trouvé l'emporte : cours, jeux, animes (écrits à la main),
+  // puis vocabulaire JLPT généré, puis kanji seuls.
   const add = (lemma: string, meaning: string, source: LocalMeaning["source"]) => {
     const key = lemma.trim();
     if (key && meaning.trim() && !entries.has(key)) entries.set(key, { meaning: meaning.trim(), source });
@@ -46,6 +52,8 @@ function buildDictionary(): Map<string, LocalMeaning> {
     if (/^[぀-ゟ]$/.test(part.ja)) continue;
     add(part.ja, part.fr.replace(/\s*\([^)]*\)/g, "").trim(), "anime");
   }
+
+  for (const [word, meaning] of Object.entries(JLPT_MEANINGS as Record<string, string>)) add(word, meaning, "jlpt");
 
   for (const entry of JLPT_KANJI) add(entry.kanji, entry.meaning, "kanji");
   return entries;

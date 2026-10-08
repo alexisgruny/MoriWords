@@ -840,5 +840,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         (local-sentences.ts, ponctuation ignoree).
       - Erreur de traduction affichee dans la fiche du mot / sous la phrase,
         avec le vrai message du serveur et un lien vers Mon compte.
-      [A DECIDER] Pre-generer une fois le sens francais du vocabulaire JLPT
+      [TERMINE, etape 137] Pre-generer une fois le sens francais du vocabulaire JLPT
       (TranslationCache) pour couvrir les textes libres des comptes demo.
+137   Sens francais du vocabulaire JLPT N5 a N3 genere une fois [TERMINE] :
+      scripts/generate-jlpt-meanings.mjs (Claude Haiku, lots de 50, reprise
+      possible) -> src/lib/translation/data/jlpt-meanings.json (3 269 mots,
+      entrees a variantes decoupees : キロ; キログラム, 嘘[うそ]…). Lu par le
+      dictionnaire local apres les sens ecrits a la main : plus aucun appel
+      pour ces mots, comptes demo compris. Cout reel ≈ 0,25 $.
+      [A FAIRE] Relire un echantillon des sens (tests : couverture, longueur,
+      correcteur).
