@@ -882,3 +882,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       Connexion Google [TERMINE] (2026-10-09) : identifiants OAuth sur Vercel,
       parcours complet verifie en prod, ecran de consentement publie
       (mode Production).
+140   Credit Anthropic epuise [TERMINE] (2026-10-09) : le credit est prepaye
+      sans recharge automatique. Quand l'API le signale (billing_error ou
+      « credit balance too low »), les visiteurs lisent « L'IA fait une pause »
+      (traduction d'un mot : sens general s'il est connu) et OWNER_EMAIL recoit
+      un e-mail Resend, au plus une fois toutes les 6 h
+      (src/lib/security/claude-credit.ts, teste).

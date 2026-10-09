@@ -1,9 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { messagesCreateMock, lookupLocalMeaningMock, quotaMock } = vi.hoisted(() => ({
+const { messagesCreateMock, lookupLocalMeaningMock, quotaMock, alertMock } = vi.hoisted(() => ({
   messagesCreateMock: vi.fn(),
   lookupLocalMeaningMock: vi.fn(),
   quotaMock: vi.fn(),
+  alertMock: vi.fn(),
+}));
+
+// L'alerte de crédit épuisé écrirait en base et enverrait un e-mail : simulée.
+vi.mock("@/lib/security/claude-credit", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/security/claude-credit")>()),
+  alertOwnerCreditExhausted: alertMock,
 }));
 
 // Quota par compte : accordé par défaut ; un test simule un compte démo.
@@ -70,6 +77,7 @@ beforeEach(() => {
   lookupLocalMeaningMock.mockReturnValue(null);
   quotaMock.mockReset();
   quotaMock.mockResolvedValue(null);
+  alertMock.mockReset();
 });
 
 describe("translateText", () => {
@@ -291,6 +299,18 @@ describe("translateText", () => {
     await expect(translateText("私", "ja", "fr")).rejects.toThrow(
       "Le service de traduction met trop de temps à répondre. Réessaie dans un instant.",
     );
+  });
+
+  it("explains the pause and alerts the owner when the Anthropic credit is exhausted", async () => {
+    process.env.ANTHROPIC_API_KEY = "test-key";
+    vi.mocked(prisma.translationCache.findUnique).mockResolvedValue(null);
+    messagesCreateMock.mockRejectedValue(
+      new Anthropic.APIError(400, undefined, "Your credit balance is too low to access the Anthropic API.", undefined),
+    );
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await expect(translateText("私", "ja", "fr")).rejects.toThrow("L'IA fait une pause");
+    expect(alertMock).toHaveBeenCalledTimes(1);
   });
 
   it("throws a generic error without leaking the raw Anthropic error body", async () => {
