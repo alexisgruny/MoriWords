@@ -14,6 +14,7 @@ vi.mock("@/lib/email/send-email", () => ({
   sendPasswordResetEmail: async (to: string, _name: string, url: string) => {
     sentEmails.push({ to, url });
   },
+  sendVerificationEmail: async () => {},
 }));
 
 import { auth } from "@/lib/auth/auth";

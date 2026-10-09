@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { accessLevelOf, claudeDailyLimit, isValidInviteCode } from "./access";
+import { accessLevelOf, awaitsEmailVerification, claudeDailyLimit, isValidInviteCode } from "./access";
 
 afterEach(() => {
   delete process.env.OWNER_EMAIL;
@@ -13,6 +13,21 @@ describe("niveaux d'accès", () => {
     expect(accessLevelOf({ email: "Moi@Example.com", access: "demo" })).toBe("owner");
     expect(accessLevelOf({ email: "lea@example.com", access: "tester" })).toBe("tester");
     expect(accessLevelOf({ email: "lea@example.com", access: "n'importe quoi" })).toBe("demo");
+  });
+
+  it("un code testeur en attente de confirmation n'ouvre pas l'IA", () => {
+    const pending = { email: "lea@example.com", access: "tester-pending" };
+    expect(accessLevelOf(pending)).toBe("demo");
+    expect(awaitsEmailVerification(pending)).toBe(true);
+    expect(awaitsEmailVerification({ ...pending, access: "tester" })).toBe(false);
+    expect(awaitsEmailVerification({ ...pending, access: "demo" })).toBe(false);
+  });
+
+  it("le propriétaire n'attend jamais de confirmation", () => {
+    process.env.OWNER_EMAIL = "moi@example.com";
+    const owner = { email: "moi@example.com", access: "tester-pending" };
+    expect(accessLevelOf(owner)).toBe("owner");
+    expect(awaitsEmailVerification(owner)).toBe(false);
   });
 
   it("un compte démo n'a droit à aucun appel, un testeur à 20 par jour par défaut", () => {

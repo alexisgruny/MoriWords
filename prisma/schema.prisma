@@ -339,8 +339,9 @@ model User {
   // débutant n'apparaît plus dans le menu.
   hideCourse    Boolean   @default(false)
   // Accès aux fonctions qui appellent Claude : "demo" (aucun appel payant, seul
-  // le contenu déjà établi et les caches) ou "tester" (quota quotidien). Le
-  // compte OWNER_EMAIL a toujours l'accès complet, quel que soit ce champ.
+  // le contenu déjà établi et les caches), "tester" (quota quotidien) ou
+  // "tester-pending" (code testeur saisi, adresse e-mail pas encore confirmée).
+  // Le compte OWNER_EMAIL a toujours l'accès complet, quel que soit ce champ.
   access        String    @default("demo")
 
   sessions         Session[]

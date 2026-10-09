@@ -195,5 +195,6 @@ describe("POST /api/decks/translate-missing (tous les decks)", () => {
       await prisma.deck.delete({ where: { id: otherDeck.id } });
       await deleteTestUser(otherUser.id);
     }
-  });
+    // Plusieurs comptes et decks : plus lent quand toute la suite tourne en parallèle.
+  }, 20_000);
 });

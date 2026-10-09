@@ -145,6 +145,7 @@ function AccountList({ accounts, usage }: { accounts: AccountRow[]; usage: Recor
           <li key={account.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] py-2 text-sm">
             <span className="min-w-0">
               <span className="font-semibold break-all text-[var(--ink)]">{account.email}</span>
+              {account.emailVerified ? null : <span className="ml-2 text-xs text-[var(--muted)]">(e-mail non confirmé)</span>}
               <span className="ml-2 text-xs text-[var(--muted)]">
                 {account.name} · {new Date(account.createdAt).toLocaleDateString("fr-FR")}
               </span>

@@ -56,7 +56,7 @@ export function AuthForm({
 
     try {
       const result = isSignup
-        ? await authClient.signUp.email({ name: name.trim(), email: email.trim(), password })
+        ? await authClient.signUp.email({ name: name.trim(), email: email.trim(), password, callbackURL: "/compte" })
         : await authClient.signIn.email({ email: email.trim(), password });
 
       if (result.error) {
