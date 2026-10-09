@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 
 import { isAdminEmail } from "@/lib/admin/usage-stats";
 import { prisma } from "@/lib/db/prisma";
+import { isEmailConfigured } from "@/lib/email/send-email";
 
 // Trois niveaux d'accès aux fonctions qui appellent Claude (payantes) :
 // - demo : tout nouveau compte. Contenu établi et caches uniquement, aucun
@@ -27,14 +28,35 @@ export function claudeDailyLimit(level: AccessLevel): number {
   return 0;
 }
 
-export function accessLevelOf(user: { email: string; access: string }): AccessLevel {
+export const EMAIL_NOT_VERIFIED_MESSAGE =
+  "Ton accès testeur s'active dès que ton adresse e-mail est confirmée. Clique sur le lien reçu par e-mail, ou renvoie-le depuis Mon compte.";
+
+type AccessUser = { email: string; access: string; emailVerified: boolean };
+
+// Un code testeur sans adresse confirmée n'ouvre pas encore l'IA : protège le
+// budget contre les comptes créés avec une fausse adresse. Sans envoi d'e-mails
+// configuré, la confirmation est impossible : elle n'est alors pas exigée.
+export function awaitsEmailVerification(user: AccessUser, requireVerifiedEmail = isEmailConfigured): boolean {
+  return user.access === "tester" && requireVerifiedEmail && !user.emailVerified && !isAdminEmail(user.email);
+}
+
+export function accessLevelOf(user: AccessUser, requireVerifiedEmail = isEmailConfigured): AccessLevel {
   if (isAdminEmail(user.email)) return "owner";
+  if (awaitsEmailVerification(user, requireVerifiedEmail)) return "demo";
   return user.access === "tester" ? "tester" : "demo";
 }
 
+const ACCESS_USER_SELECT = { email: true, access: true, emailVerified: true } as const;
+
 export async function getAccessLevel(userId: string): Promise<AccessLevel> {
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { email: true, access: true } });
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: ACCESS_USER_SELECT });
   return user ? accessLevelOf(user) : "demo";
+}
+
+// Message à afficher quand un appel à l'IA est refusé à un compte sans quota.
+export async function claudeRefusalMessage(userId: string): Promise<string> {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: ACCESS_USER_SELECT });
+  return user && awaitsEmailVerification(user) ? EMAIL_NOT_VERIFIED_MESSAGE : DEMO_CLAUDE_MESSAGE;
 }
 
 export async function setAccess(userId: string, access: "demo" | "tester"): Promise<boolean> {
@@ -76,13 +98,15 @@ async function claudeCallsToday(userId: string, now: Date = new Date()): Promise
   return row?.count ?? 0;
 }
 
-type AccessStatus = { level: AccessLevel; used: number; limit: number };
+// awaitingEmailVerification : code testeur accepté, adresse pas encore confirmée.
+type AccessStatus = { level: AccessLevel; used: number; limit: number; awaitingEmailVerification: boolean };
 
 export async function getAccessStatus(userId: string): Promise<AccessStatus> {
-  const level = await getAccessLevel(userId);
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: ACCESS_USER_SELECT });
+  const level = user ? accessLevelOf(user) : "demo";
   const limit = claudeDailyLimit(level);
   const used = level === "demo" ? 0 : Math.min(await claudeCallsToday(userId), limit);
-  return { level, used, limit };
+  return { level, used, limit, awaitingEmailVerification: user ? awaitsEmailVerification(user) : false };
 }
 
 export type AccountRow = {
@@ -91,6 +115,7 @@ export type AccountRow = {
   name: string;
   createdAt: string;
   level: AccessLevel;
+  emailVerified: boolean;
   // Appels réels à Claude aujourd'hui, et la limite du compte.
   callsToday: number;
   dailyLimit: number;
@@ -101,7 +126,7 @@ export async function listAccounts(limit = 100): Promise<AccountRow[]> {
   const users = await prisma.user.findMany({
     orderBy: { createdAt: "desc" },
     take: limit,
-    select: { id: true, email: true, name: true, createdAt: true, access: true },
+    select: { id: true, email: true, name: true, createdAt: true, access: true, emailVerified: true },
   });
 
   const windowMs = DAY_SECONDS * 1000;
@@ -121,6 +146,7 @@ export async function listAccounts(limit = 100): Promise<AccountRow[]> {
       name: user.name,
       createdAt: user.createdAt.toISOString(),
       level,
+      emailVerified: user.emailVerified,
       callsToday: Math.min(callsByKey.get(`claude:user:${user.id}:day`) ?? 0, dailyLimit),
       dailyLimit,
     };

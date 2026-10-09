@@ -3,7 +3,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 
 import { prisma } from "@/lib/db/prisma";
-import { isEmailConfigured, sendPasswordResetEmail } from "@/lib/email/send-email";
+import { isEmailConfigured, sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email/send-email";
 
 // Comptes utilisateurs : email + mot de passe (haché par la librairie) et
 // Google. Variables d'environnement :
@@ -12,7 +12,8 @@ import { isEmailConfigured, sendPasswordResetEmail } from "@/lib/email/send-emai
 // - GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET : bouton Google, masqué sans elles.
 // - OWNER_EMAIL : le compte créé avec cet email récupère les données d'avant
 //   les comptes (decks, textes, tentatives, vocabulaire sans propriétaire).
-// - RESEND_API_KEY / EMAIL_FROM : « mot de passe oublié » (voir src/lib/email).
+// - RESEND_API_KEY / EMAIL_FROM : « mot de passe oublié » et confirmation de
+//   l'adresse e-mail (voir src/lib/email).
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
@@ -47,6 +48,19 @@ export const auth = betterAuth({
         }
       : undefined,
   },
+  // Confirmation de l'adresse : envoyée à l'inscription, sans bloquer la
+  // connexion. Seul l'accès testeur (IA) l'exige (src/lib/access/access.ts).
+  // Les comptes Google arrivent déjà confirmés.
+  emailVerification: isEmailConfigured
+    ? {
+        sendOnSignUp: true,
+        autoSignInAfterVerification: true,
+        expiresIn: 24 * 60 * 60,
+        sendVerificationEmail: async ({ user, url }) => {
+          await sendVerificationEmail(user.email, user.name, url);
+        },
+      }
+    : undefined,
   socialProviders:
     googleClientId && googleClientSecret
       ? { google: { clientId: googleClientId, clientSecret: googleClientSecret } }

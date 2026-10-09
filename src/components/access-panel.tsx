@@ -5,8 +5,15 @@ import { type FormEvent, useEffect, useState } from "react";
 import { FeedbackButton } from "@/components/feedback-button";
 import { useToast } from "@/components/toast-provider";
 import { readApiError } from "@/lib/api-error";
+import { authClient } from "@/lib/auth/auth-client";
 
-type AccessStatus = { level: "demo" | "tester" | "owner"; used: number; limit: number };
+type AccessStatus = {
+  level: "demo" | "tester" | "owner";
+  used: number;
+  limit: number;
+  // Code testeur accepté, mais adresse e-mail pas encore confirmée.
+  awaitingEmailVerification: boolean;
+};
 
 // Section « Accès à l'IA » de Mon compte : compte démo (contenu établi, sans
 // appel payant), testeur (quota quotidien) ou propriétaire. Un compte démo
@@ -17,6 +24,8 @@ export function AccessPanel() {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [resending, setResending] = useState(false);
+  const { data: session } = authClient.useSession();
 
   useEffect(() => {
     let cancelled = false;
@@ -45,13 +54,30 @@ export function AccessPanel() {
         setError(await readApiError(response, "Impossible de vérifier ce code."));
         return;
       }
-      setStatus((await response.json()) as AccessStatus);
+      const next = (await response.json()) as AccessStatus;
+      setStatus(next);
       setCode("");
-      showToast("Bienvenue parmi les testeurs !", "success");
+      showToast(
+        next.awaitingEmailVerification ? "Code accepté ! Confirme ton adresse e-mail pour activer l'IA." : "Bienvenue parmi les testeurs !",
+        "success",
+      );
     } catch {
       setError("Impossible de vérifier ce code pour le moment.");
     } finally {
       setSending(false);
+    }
+  }
+
+  // Renvoie le lien de confirmation (mail perdu, arrivé dans les spams, expiré).
+  async function resendVerification() {
+    if (!session?.user.email) return;
+    setResending(true);
+    const { error: resendError } = await authClient.sendVerificationEmail({ email: session.user.email, callbackURL: "/compte" });
+    setResending(false);
+    if (resendError) {
+      showToast("Impossible de renvoyer l'e-mail pour le moment.", "error");
+    } else {
+      showToast(`E-mail envoyé à ${session.user.email}. Pense à regarder dans les spams.`, "success");
     }
   }
 
@@ -62,6 +88,19 @@ export function AccessPanel() {
       </h2>
       {status === null ? (
         <div className="skeleton h-12 w-64" aria-hidden="true" />
+      ) : status.awaitingEmailVerification ? (
+        <>
+          <p className="text-sm text-[var(--ink)]">
+            <span className="mr-2 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-dark)]">
+              Testeur · en attente
+            </span>
+            Ton code testeur est accepté. L&apos;accès à l&apos;IA s&apos;active dès que tu confirmes ton adresse e-mail
+            {session?.user.email ? <> ({session.user.email})</> : null}, avec le lien que tu as reçu.
+          </p>
+          <button type="button" onClick={() => void resendVerification()} disabled={resending} className="secondary-button self-start text-sm!">
+            {resending ? "Envoi…" : "Renvoyer l'e-mail de confirmation"}
+          </button>
+        </>
       ) : status.level === "demo" ? (
         <>
           <p className="text-sm text-[var(--ink)]">

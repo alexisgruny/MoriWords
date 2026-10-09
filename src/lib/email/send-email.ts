@@ -2,8 +2,8 @@
 // Variables d'environnement :
 // - RESEND_API_KEY : clé de l'API Resend (resend.com, offre gratuite).
 // - EMAIL_FROM : expéditeur vérifié chez Resend, ex. "MoriWords <bonjour@ton-domaine.fr>".
-// Sans elles, les fonctions qui envoient des emails (mot de passe oublié)
-// sont masquées : rien ne casse.
+// Sans elles, les fonctions qui envoient des emails (mot de passe oublié,
+// confirmation de l'adresse) sont masquées : rien ne casse.
 
 export const isEmailConfigured = Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 
@@ -43,6 +43,21 @@ export async function sendPasswordResetEmail(to: string, name: string, url: stri
 <p>Pour choisir un nouveau mot de passe, clique sur ce lien (valable une heure) :</p>
 <p><a href="${escapeHtml(url)}">Choisir un nouveau mot de passe</a></p>
 <p>Si tu n'as rien demandé, ignore cet email : ton mot de passe ne change pas.</p>
+<p>MoriWords</p>`,
+  });
+}
+
+export async function sendVerificationEmail(to: string, name: string, url: string) {
+  const greeting = name ? `Bonjour ${name},` : "Bonjour,";
+  await sendEmail({
+    to,
+    subject: "Confirme ton adresse e-mail MoriWords",
+    text: `${greeting}\n\nBienvenue sur MoriWords ! Pour confirmer ton adresse e-mail, ouvre ce lien (valable 24 heures) :\n${url}\n\nTu as un code testeur ? L'accès à l'IA s'active dès que ton adresse est confirmée.\n\nSi tu n'as pas créé de compte, ignore cet email.\n\nMoriWords`,
+    html: `<p>${escapeHtml(greeting)}</p>
+<p>Bienvenue sur MoriWords ! Pour confirmer ton adresse e-mail, clique sur ce lien (valable 24 heures) :</p>
+<p><a href="${escapeHtml(url)}">Confirmer mon adresse</a></p>
+<p>Tu as un code testeur ? L'accès à l'IA s'active dès que ton adresse est confirmée.</p>
+<p>Si tu n'as pas créé de compte, ignore cet email.</p>
 <p>MoriWords</p>`,
   });
 }

@@ -1,6 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 
-import { claudeDailyLimit, DEMO_CLAUDE_MESSAGE, getAccessLevel } from "@/lib/access/access";
+import { claudeDailyLimit, claudeRefusalMessage, getAccessLevel } from "@/lib/access/access";
 import { prisma } from "@/lib/db/prisma";
 import { hitRateLimit } from "./rate-limit";
 
@@ -39,7 +39,7 @@ export async function consumeUserClaudeQuota(now: Date = new Date()): Promise<st
 
   const limit = claudeDailyLimit(await getAccessLevel(context.userId));
   if (limit === 0) {
-    return DEMO_CLAUDE_MESSAGE;
+    return claudeRefusalMessage(context.userId);
   }
 
   const { allowed, count } = await hitRateLimit(`claude:user:${context.userId}:day`, limit, 24 * 60 * 60, now);
