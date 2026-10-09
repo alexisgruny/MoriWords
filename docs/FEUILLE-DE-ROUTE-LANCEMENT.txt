@@ -71,8 +71,9 @@ Déjà bien :
   [x] Longueur limitée sur les réponses d'exercices
 
 (!) À FAIRE AUJOURD'HUI (sans code) :
-  [ ] Console Anthropic : plafond de dépense mensuel (ex. 20 $) + alerte
-  [ ] Vercel : Spend Management (plafond de facture)
+  [x] Console Anthropic : 5 € de crédit prépayé sans recharge automatique
+      (plafond de fait ; ajouter une alerte de solde)
+  [x] Vercel : Spend Management (plafond de facture)
   [ ] Double authentification (2FA) : GitHub, Vercel, Anthropic, base de données, Stripe
   [ ] GitHub > Settings > Code security : Secret scanning + Push protection
   [ ] GitHub : activer Dependabot (alertes + mises à jour)
@@ -127,7 +128,7 @@ NÉCESSAIRES avant de faire payer :
   [x] Quotas par utilisateur sur toutes les routes qui appellent Claude
   [x] Enregistrer response.usage (tokens) par utilisateur et par action
       (nouvelle table ClaudeUsage, dans claude-json-generator.ts et translate.ts)
-  [ ] Passer sur Vercel Pro (le plan Hobby interdit l'usage commercial)
+  [x] Passer sur Vercel Pro (le plan Hobby interdit l'usage commercial)
   [~] Mentions légales, CGV, politique de confidentialité (RGPD) : mentions,
       confidentialité, export et suppression du compte faits ; CGV à écrire
       avec Stripe
@@ -258,7 +259,7 @@ coréen -> français (K-pop, K-drama), japonais -> espagnol ou portugais.
   3. [~] Domaine et stats faits ; posts LinkedIn et communautés en cours
      (docs/POSTS-LINKEDIN.txt)
   4. [x] Comptes utilisateurs (e-mail + Google) + quotas + response.usage
-  5. Stripe + CGV + Vercel Pro (mentions et confidentialité déjà faites)
+  5. Stripe + CGV (Vercel Pro, mentions et confidentialité déjà faites)
   6. Vidéos courtes + premières pages SEO
   7. Bêta privée, puis lancement
   8. Remplacer les hypothèses du prévisionnel par les vrais chiffres
