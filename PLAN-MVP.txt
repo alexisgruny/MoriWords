@@ -229,7 +229,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
 50    RGPD : Mon compte (export, suppression), confidentialite, mentions legales.
 51    Page /admin : cout Claude par jour, par action et par compte.
 52    Retrait du mode proprietaire (remplace par les comptes).
-53    Adaptation aux personas (PERSONAS.txt) : accueil public /bienvenue avec
+53    Adaptation aux personas (docs/PERSONAS.txt) : accueil public /bienvenue avec
       demo figee, textes orientes « colle une replique d'anime », navigation
       publique sans compte, barre mobile sans debordement, raccourcis
       clavier masques sur ecran tactile.
@@ -322,7 +322,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       mots grammaticaux caches par defaut, sens au toucher avec 🔊, lecture
       masquee quand elle est celle d'une forme conjuguee. Conseil « Commence
       par les kana » pour un compte sans carte (masquable).
-66    Idees 1-2-3 de IDEES.txt :
+66    Idees 1-2-3 de docs/IDEES.txt :
       - Parcours debutant gratuit (/parcours, public, 10 lecons de 5-10 min
         dans src/lib/course/lessons.ts : hiragana x2, katakana, AはBです,
         好き/たい, particules, verbes en ます, adjectifs, 20 premiers kanji,
@@ -753,7 +753,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       JSON-LD : Course (cours et parcours), LearningResource (lecons, points
       de grammaire), BreadcrumbList, WebSite (accueil). Description de
       /lecons corrigee (jusqu'au N1).
-      [A FAIRE par l'utilisateur] Google Search Console : declarer
+      Google Search Console [TERMINE] (2026-10-09) : declarer
       moriwords.com et soumettre le sitemap.
 128   Fiches kanji (/kanji/[kanji]) pour le referencement : 612 kanji N5 a N3,
       pages statiques sans IA (src/lib/kanji/kanji-pages.ts) : sens, lectures
@@ -879,6 +879,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Sans RESEND_API_KEY / EMAIL_FROM, rien n'est envoye ni exige.
         Comptes Google deja confirmes. Teste de bout en bout (email intercepte).
       Resend configure (2026-10-09).
-      [A FAIRE par l'utilisateur] Connexion Google : identifiants OAuth (redirection
-      https://moriwords.com/api/auth/callback/google), GOOGLE_CLIENT_ID et
-      GOOGLE_CLIENT_SECRET sur Vercel.
+      Connexion Google [TERMINE] (2026-10-09) : identifiants OAuth sur Vercel,
+      parcours complet verifie en prod. Verifier que l'ecran de consentement
+      est publie (mode Production) avant de partager.

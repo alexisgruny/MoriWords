@@ -1,0 +1,95 @@
+POSTS LINKEDIN · SÉRIE MORIWORDS
+================================
+
+Règle de la série : 1 post = 1 objectif = 1 appel à l'action.
+Les passages [entre crochets] sont à remplacer par tes propres détails.
+
+
+POST 1 · L'histoire
+-------------------
+Objectif : relancer le profil, sans lien.
+
+Il y a 4 mois, j'ai posé mes valises au Japon.
+
+Je pensais que le plus dur serait de trouver un logement. En réalité, le plus dur a été de comprendre ce qu'on me disait.
+
+À la mairie, la dame du guichet m'a posé des questions toutes simples, mon adresse et ma date de naissance. Pourtant, je n'ai rien compris. Elle ne les formulait pas du tout comme dans mes applis, et j'étais perdu.
+
+Alors je m'y suis mis sérieusement, le soir après le travail. Très vite, un problème m'a sauté aux yeux.
+
+Presque toutes les bonnes ressources sont en anglais. C'est vrai pour les dictionnaires, pour les explications de grammaire comme pour les outils de révision. Pour comprendre un mot japonais, je devais d'abord passer par l'anglais. Apprendre une langue à travers une autre, ça double l'effort.
+
+J'ai cherché un outil pensé pour les francophones. Je n'en ai pas trouvé.
+
+Le développement, c'est mon métier. J'ai donc décidé de construire cet outil moi-même.
+
+Je vous raconte la suite dans quelques jours. 🇯🇵
+
+
+POST 2 · Le marché et les problèmes
+-----------------------------------
+Objectif : recueillir les difficultés de la cible.
+Mentionner les pages Duolingo, WaniKani et Bunpro avec « @ ».
+Lien de l'appli dans le premier commentaire (voir en bas).
+
+J'ai testé une bonne partie des outils pour apprendre le japonais. Chacun a ses forces.
+
+Duolingo rend l'apprentissage ludique, mais on reste longtemps sur des phrases toutes faites.
+Anki est redoutable pour mémoriser, à condition de passer des heures à créer ses fiches.
+WaniKani et Bunpro sont excellents pour les kanji et la grammaire, mais ils sont entièrement en anglais et payants.
+Même Jisho, le dictionnaire que tout le monde utilise, est en anglais.
+
+Je jonglais entre cinq applis. Aucune ne faisait le lien entre le japonais que je croise vraiment (un panneau, un manga, un message) et ma mémoire.
+
+Trois problèmes revenaient sans cesse.
+1. Tout passe par l'anglais.
+2. Créer ses fiches de révision prend un temps fou.
+3. Les outils sont éparpillés.
+
+L'appli que je développe s'attaque à ces trois problèmes.
+
+Vous qui apprenez le japonais, qu'est-ce qui vous bloque le plus ? Dites-le-moi en commentaire, ça m'aidera à construire la meilleure appli possible.
+
+
+POST 3 · Un problème, une solution
+----------------------------------
+Objectif : faire tester l'appli. Lien dans le post.
+
+Quand on apprend le japonais en étant francophone, on finit presque toujours par passer par l'anglais.
+
+Vous croisez un mot dans un manga. Vous le cherchez dans un dictionnaire. La définition arrive en anglais. Si votre anglais est solide, c'est juste plus lent. Sinon, vous apprenez deux langues à la fois.
+
+J'ai construit MoriWords pour régler ça. Vous collez une phrase en japonais, et chaque mot s'affiche avec sa prononciation, son sens en français et son niveau JLPT.
+
+(Le JLPT est l'examen officiel de japonais. Il compte cinq niveaux, du N5 pour les débutants jusqu'au N1, proche du bilingue.)
+
+Un clic suffit ensuite pour transformer le mot en fiche de révision.
+
+Testez avec la première phrase japonaise qui vous tombe sous la main et dites-moi si l'explication vous parle.
+👉 https://moriwords.com
+
+Note : la virgule avant « et » dans « Vous collez une phrase en japonais, et chaque mot… » est correcte (deux sujets différents). Pour l'éviter, couper en deux phrases.
+
+
+POST 4 · Post technique
+-----------------------
+Objectif : parler aux développeurs.
+Lien de l'appli dans le premier commentaire (voir en bas).
+Attention : « Je me suis fixé » s'accorde au féminin (« fixée ») si besoin.
+
+Mon appli utilise une IA (Claude, d'Anthropic) pour traduire les mots et corriger les exercices. Chaque appel coûte une fraction de centime. Multiplié par des milliers de mots et d'utilisateurs, la facture peut vite s'envoler.
+
+Je me suis fixé une règle. Une même question ne doit jamais être posée deux fois à l'IA.
+
+Quand quelqu'un traduit un mot, la réponse est enregistrée et sert ensuite à tout le monde. Les phrases d'exemple et les corrections suivent le même principe.
+
+Pour les 3 300 mots les plus courants de l'examen de japonais, j'ai généré les traductions une seule fois, à l'avance. Ça m'a coûté 25 centimes de dollar. Depuis, ces mots ne déclenchent plus aucun appel.
+
+Résultat, plus l'appli a d'utilisateurs, moins chaque utilisateur coûte cher.
+
+Les devs qui travaillent avec des API d'IA, comment gérez-vous vos coûts ? Ça m'intéresse de connaître vos astuces.
+
+
+COMMENTAIRE À PUBLIER SOUS LES POSTS 2 ET 4
+-------------------------------------------
+Pour celles et ceux qui veulent voir où en est l'appli, elle s'appelle MoriWords 👉 https://moriwords.com

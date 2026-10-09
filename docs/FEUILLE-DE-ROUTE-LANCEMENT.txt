@@ -4,8 +4,9 @@ FEUILLE DE ROUTE - LANCEMENT DE MORIWORDS
 Résumé de la discussion du 2026-09-28 : coûts Claude, prix de l'abonnement,
 prévisionnel, optimisations, communication, sécurité et positionnement.
 À relire avant chaque grosse étape, et à cocher au fur et à mesure.
+Cases remises à jour le 2026-10-09 (comptes, domaine et sécurité du code faits).
 
-Légende : [ ] à faire   [x] fait   (!) urgent
+Légende : [ ] à faire   [x] fait   [~] en partie   (!) urgent
 
 
 ------------------------------------------------------------------
@@ -75,7 +76,9 @@ Déjà bien :
   [ ] Double authentification (2FA) : GitHub, Vercel, Anthropic, base de données, Stripe
   [ ] GitHub > Settings > Code security : Secret scanning + Push protection
   [ ] GitHub : activer Dependabot (alertes + mises à jour)
-  [ ] GitHub : protéger la branche main
+  [ ] GitHub : protéger la branche master
+  [ ] Google Cloud : publier l'écran de consentement OAuth (mode Production),
+      sinon seuls les testeurs déclarés peuvent se connecter avec Google
 
 (!) À FAIRE CETTE SEMAINE (code) :
   [x] Limiter la taille des textes sur /api/translate et /api/tokenize
@@ -85,8 +88,9 @@ Déjà bien :
   [x] Protéger temporairement les routes qui modifient ou suppriment
       (DELETE decks/cartes) tant qu'il n'y a pas de comptes
 
-Problème actuel : toutes les routes API sont publiques. N'importe qui peut
-appeler Claude en boucle (attaque « au portefeuille ») ou supprimer des decks.
+Réglé depuis : chaque route vérifie la session (requireUser), les appels à
+Claude passent par des quotas par compte et un budget global
+(src/lib/security/).
 
 DDoS : Vercel filtre déjà les grosses attaques. Le vrai risque, c'est la
 facture. En cas d'attaque : mode « Attack Challenge » dans Vercel.
@@ -96,8 +100,8 @@ qui viennent des outils CLI de Prisma et pas du code qui tourne sur le site.
 Risque faible. Mettre Prisma à jour quand un correctif sort.
 
 Open source :
-  [ ] Choisir une licence exprès (AGPL = décourage les copies hébergées)
-      ou passer le dépôt en privé
+  [x] Choisir une licence exprès (AGPL = décourage les copies hébergées)
+      ou passer le dépôt en privé : le dépôt est privé
   - Si une clé fuite : la RÉVOQUER tout de suite dans la console concernée
     (la supprimer du code ne suffit pas, elle reste dans l'historique Git)
 
@@ -158,12 +162,13 @@ Message clé : « Colle n'importe quel texte japonais et MoriWords en fait
 des fiches de révision en français, adaptées à ton niveau. »
 
 Préparer le terrain :
-  [ ] Nom de domaine (moriwords.fr ou .com) à la place de .vercel.app
-  [ ] Page d'accueil + liste d'attente (Brevo pour les emails)
-  [ ] Statistiques de visite : Plausible ou Umami (pas de bandeau cookies)
+  [x] Nom de domaine : moriwords.com
+  [~] Page d'accueil faite (/bienvenue). Pas de liste d'attente : les codes
+      testeurs et la confirmation de l'e-mail (Resend) la remplacent
+  [x] Statistiques de visite : Vercel Analytics (pas de bandeau cookies)
   [ ] Parcours utilisateur : PostHog
-  [ ] Référencement de base : titres, descriptions, image de partage,
-      sitemap, Google Search Console
+  [x] Référencement de base : titres, descriptions, image de partage,
+      sitemap et Google Search Console
 
 Canaux, par ordre de priorité :
   1. SEO : des pages publiques à partir de la base (grammaire, kanji,
@@ -249,10 +254,11 @@ coréen -> français (K-pop, K-drama), japonais -> espagnol ou portugais.
 ------------------------------------------------------------------
 
   1. (!) Aujourd'hui : plafonds Anthropic + Vercel, 2FA, secret scanning, Dependabot
-  2. (!) Cette semaine : limites de taille, limite de requêtes, protection des DELETE
-  3. Domaine + liste d'attente + stats, et commencer les communautés
-  4. Comptes utilisateurs + quotas + enregistrement de response.usage
-  5. Stripe + pages légales + Vercel Pro
+  2. [x] Limites de taille, limite de requêtes, protection des DELETE
+  3. [~] Domaine et stats faits ; posts LinkedIn et communautés en cours
+     (docs/POSTS-LINKEDIN.txt)
+  4. [x] Comptes utilisateurs (e-mail + Google) + quotas + response.usage
+  5. Stripe + CGV + Vercel Pro (mentions et confidentialité déjà faites)
   6. Vidéos courtes + premières pages SEO
   7. Bêta privée, puis lancement
   8. Remplacer les hypothèses du prévisionnel par les vrais chiffres
