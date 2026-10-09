@@ -3,6 +3,11 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/db/prisma";
 import { CLAUDE_BUDGET_EXCEEDED_MESSAGE, consumeClaudeBudget } from "@/lib/security/claude-budget";
+import {
+  alertOwnerCreditExhausted,
+  CLAUDE_CREDIT_EXHAUSTED_MESSAGE,
+  isCreditExhaustedError,
+} from "@/lib/security/claude-credit";
 import { consumeUserClaudeQuota, recordClaudeUsage } from "@/lib/security/claude-usage";
 
 import { classifyDifficulty } from "../difficulty/classify";
@@ -289,6 +294,17 @@ export async function translateText(
     if (apiError instanceof Anthropic.APIConnectionError) {
       console.error("Anthropic request failed:", apiError);
       throw new TranslationServiceError("Le service de traduction est injoignable pour le moment.");
+    }
+
+    if (isCreditExhaustedError(apiError)) {
+      console.error("Crédit Anthropic épuisé : traduction refusée.");
+      await alertOwnerCreditExhausted();
+      // Comme pour un quota atteint : le sens général du mot vaut mieux que rien.
+      const fallback = useCache ? null : await genericMeaning(cacheKey, sourceLanguage, targetLanguage);
+      if (fallback) {
+        return { ...fallback, explanation: `${fallback.explanation} (Sens général du mot : son sens précis dans la phrase demande l'IA.)` };
+      }
+      throw new TranslationServiceError(CLAUDE_CREDIT_EXHAUSTED_MESSAGE);
     }
 
     if (apiError instanceof Anthropic.APIError) {

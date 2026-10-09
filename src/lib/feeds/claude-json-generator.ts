@@ -2,6 +2,11 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 
 import { CLAUDE_BUDGET_EXCEEDED_MESSAGE, consumeClaudeBudget } from "@/lib/security/claude-budget";
+import {
+  alertOwnerCreditExhausted,
+  CLAUDE_CREDIT_EXHAUSTED_MESSAGE,
+  isCreditExhaustedError,
+} from "@/lib/security/claude-credit";
 import { consumeUserClaudeQuota, recordClaudeUsage } from "@/lib/security/claude-usage";
 
 // Délai maximum d'attente de la réponse de Claude avant d'abandonner.
@@ -100,6 +105,12 @@ export async function generateJsonFromClaude<T>({
     if (apiError instanceof Anthropic.APIConnectionError) {
       console.error("Anthropic generation request failed:", apiError);
       throw createError(messages.networkError);
+    }
+
+    if (isCreditExhaustedError(apiError)) {
+      console.error("Crédit Anthropic épuisé : génération refusée.");
+      await alertOwnerCreditExhausted();
+      throw createError(CLAUDE_CREDIT_EXHAUSTED_MESSAGE);
     }
 
     if (apiError instanceof Anthropic.APIError) {
