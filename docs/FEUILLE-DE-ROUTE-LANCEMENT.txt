@@ -73,7 +73,7 @@ Déjà bien :
 (!) À FAIRE AUJOURD'HUI (sans code) :
   [x] Console Anthropic : 5 € de crédit prépayé sans recharge automatique
       (plafond de fait ; ajouter une alerte de solde)
-  [ ] Vercel : Spend Management (plafond de facture)
+  [x] Vercel : Spend Management (plafond de facture)
   [ ] Double authentification (2FA) : GitHub, Vercel, Anthropic, base de données, Stripe
   [ ] GitHub > Settings > Code security : Secret scanning + Push protection
   [ ] GitHub : activer Dependabot (alertes + mises à jour)
