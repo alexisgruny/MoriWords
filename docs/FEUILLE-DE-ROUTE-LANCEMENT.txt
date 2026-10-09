@@ -6,7 +6,7 @@ prévisionnel, optimisations, communication, sécurité et positionnement.
 À relire avant chaque grosse étape, et à cocher au fur et à mesure.
 Cases remises à jour le 2026-10-09 (comptes, domaine et sécurité du code faits).
 
-Légende : [ ] à faire   [x] fait   [~] en partie   (!) urgent
+Légende : [ ] à faire   [x] fait   [~] en partie   [-] abandonné   (!) urgent
 
 
 ------------------------------------------------------------------
@@ -74,11 +74,13 @@ Déjà bien :
   [x] Console Anthropic : 5 € de crédit prépayé sans recharge automatique
       (plafond de fait ; ajouter une alerte de solde)
   [x] Vercel : Spend Management (plafond de facture)
-  [ ] Double authentification (2FA) : GitHub, Vercel, Anthropic, base de données, Stripe
-  [ ] GitHub > Settings > Code security : Secret scanning + Push protection
-  [ ] GitHub : activer Dependabot (alertes + mises à jour)
-  [ ] GitHub : protéger la branche master
-  [ ] Google Cloud : publier l'écran de consentement OAuth (mode Production),
+  [x] Double authentification (2FA) : GitHub, Vercel, Anthropic, base de données, Stripe
+  [-] GitHub > Settings > Code security : Secret scanning + Push protection
+      (indisponible sur un dépôt privé en offre gratuite ; .env* reste ignoré)
+  [x] GitHub : activer Dependabot (alertes + mises à jour)
+  [-] GitHub : protéger la branche master (demande GitHub Pro sur un dépôt
+      privé ; peu utile tant que tu es seul sur le dépôt)
+  [x] Google Cloud : publier l'écran de consentement OAuth (mode Production),
       sinon seuls les testeurs déclarés peuvent se connecter avec Google
 
 (!) À FAIRE CETTE SEMAINE (code) :
@@ -254,7 +256,7 @@ coréen -> français (K-pop, K-drama), japonais -> espagnol ou portugais.
 7. ORDRE DE BATAILLE (récap)
 ------------------------------------------------------------------
 
-  1. (!) Aujourd'hui : plafonds Anthropic + Vercel, 2FA, secret scanning, Dependabot
+  1. [x] Plafonds Anthropic + Vercel, 2FA, Dependabot
   2. [x] Limites de taille, limite de requêtes, protection des DELETE
   3. [~] Domaine et stats faits ; posts LinkedIn et communautés en cours
      (docs/POSTS-LINKEDIN.txt)

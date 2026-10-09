@@ -880,5 +880,5 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         Comptes Google deja confirmes. Teste de bout en bout (email intercepte).
       Resend configure (2026-10-09).
       Connexion Google [TERMINE] (2026-10-09) : identifiants OAuth sur Vercel,
-      parcours complet verifie en prod. Verifier que l'ecran de consentement
-      est publie (mode Production) avant de partager.
+      parcours complet verifie en prod, ecran de consentement publie
+      (mode Production).
