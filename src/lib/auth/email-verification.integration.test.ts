@@ -17,14 +17,15 @@ vi.mock("@/lib/email/send-email", () => ({
   },
 }));
 
-import { getAccessStatus, setAccess } from "@/lib/access/access";
+import { getAccessStatus, grantTesterFromCode, setAccess } from "@/lib/access/access";
 import { auth } from "@/lib/auth/auth";
 import { prisma } from "@/lib/db/prisma";
 
 const email = `safe-to-delete-verify-${Date.now()}@example.com`;
+const adminPicked = `safe-to-delete-verify-admin-${Date.now()}@example.com`;
 
 afterAll(async () => {
-  await prisma.user.deleteMany({ where: { email } });
+  await prisma.user.deleteMany({ where: { email: { in: [email, adminPicked] } } });
   delete process.env.RESEND_API_KEY;
   delete process.env.EMAIL_FROM;
   await prisma.$disconnect();
@@ -42,12 +43,18 @@ describe("confirmation de l'adresse e-mail", () => {
     const token = new URL(sent!.url, "http://localhost").searchParams.get("token") ?? "";
     expect(token.length).toBeGreaterThan(10);
 
-    await setAccess(user.id, "tester");
+    await grantTesterFromCode(user.id);
     expect(await getAccessStatus(user.id)).toMatchObject({ level: "demo", limit: 0, awaitingEmailVerification: true });
 
     await auth.api.verifyEmail({ query: { token } });
 
     expect((await prisma.user.findUnique({ where: { id: user.id } }))?.emailVerified).toBe(true);
     expect(await getAccessStatus(user.id)).toMatchObject({ level: "tester", limit: 20, awaitingEmailVerification: false });
+  });
+
+  it("un testeur choisi dans /admin a l'IA tout de suite, sans confirmation", async () => {
+    const { user } = await auth.api.signUpEmail({ body: { email: adminPicked, password: "mot-de-passe-jetable", name: "Admin jetable" } });
+    await setAccess(user.id, "tester");
+    expect(await getAccessStatus(user.id)).toMatchObject({ level: "tester", awaitingEmailVerification: false });
   });
 });

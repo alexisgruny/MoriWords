@@ -31,22 +31,24 @@ export function claudeDailyLimit(level: AccessLevel): number {
 export const EMAIL_NOT_VERIFIED_MESSAGE =
   "Ton accès testeur s'active dès que ton adresse e-mail est confirmée. Clique sur le lien reçu par e-mail, ou renvoie-le depuis Mon compte.";
 
-type AccessUser = { email: string; access: string; emailVerified: boolean };
+// Valeur du champ access pour un code testeur saisi avant la confirmation de
+// l'adresse : l'IA reste fermée (un code peut circuler, une fausse adresse ne
+// doit pas suffire). La confirmation la change en "tester" (voir auth.ts). Un
+// testeur choisi dans /admin passe directement en "tester", sans attente.
+export const TESTER_PENDING = "tester-pending";
 
-// Un code testeur sans adresse confirmée n'ouvre pas encore l'IA : protège le
-// budget contre les comptes créés avec une fausse adresse. Sans envoi d'e-mails
-// configuré, la confirmation est impossible : elle n'est alors pas exigée.
-export function awaitsEmailVerification(user: AccessUser, requireVerifiedEmail = isEmailConfigured): boolean {
-  return user.access === "tester" && requireVerifiedEmail && !user.emailVerified && !isAdminEmail(user.email);
+type AccessUser = { email: string; access: string };
+
+export function awaitsEmailVerification(user: AccessUser): boolean {
+  return user.access === TESTER_PENDING && !isAdminEmail(user.email);
 }
 
-export function accessLevelOf(user: AccessUser, requireVerifiedEmail = isEmailConfigured): AccessLevel {
+export function accessLevelOf(user: AccessUser): AccessLevel {
   if (isAdminEmail(user.email)) return "owner";
-  if (awaitsEmailVerification(user, requireVerifiedEmail)) return "demo";
   return user.access === "tester" ? "tester" : "demo";
 }
 
-const ACCESS_USER_SELECT = { email: true, access: true, emailVerified: true } as const;
+const ACCESS_USER_SELECT = { email: true, access: true } as const;
 
 export async function getAccessLevel(userId: string): Promise<AccessLevel> {
   const user = await prisma.user.findUnique({ where: { id: userId }, select: ACCESS_USER_SELECT });
@@ -62,6 +64,20 @@ export async function claudeRefusalMessage(userId: string): Promise<string> {
 export async function setAccess(userId: string, access: "demo" | "tester"): Promise<boolean> {
   const { count } = await prisma.user.updateMany({ where: { id: userId }, data: { access } });
   return count === 1;
+}
+
+// Code testeur valide : accès immédiat si l'adresse est confirmée (ou si
+// aucun e-mail ne peut être envoyé pour la confirmer), sinon en attente.
+export async function grantTesterFromCode(userId: string, requireVerifiedEmail = isEmailConfigured): Promise<void> {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { access: true, emailVerified: true } });
+  if (!user || user.access === "tester") return;
+  const access = requireVerifiedEmail && !user.emailVerified ? TESTER_PENDING : "tester";
+  await prisma.user.update({ where: { id: userId }, data: { access } });
+}
+
+// Appelé une fois l'adresse confirmée : un code en attente devient actif.
+export async function activatePendingTester(userId: string): Promise<void> {
+  await prisma.user.updateMany({ where: { id: userId, access: TESTER_PENDING }, data: { access: "tester" } });
 }
 
 // Codes d'invitation testeur : TESTER_INVITE_CODES, séparés par des virgules

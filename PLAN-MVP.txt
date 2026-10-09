@@ -868,14 +868,17 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         8 emprunts acceptes.
       Reste [PARTIEL] accessibilite : test avec un vrai lecteur d'ecran sur
       appareil (a faire par l'utilisateur).
-139   Confirmation de l'adresse e-mail [TERMINE, en attente de Resend] :
+139   Confirmation de l'adresse e-mail [TERMINE] :
       - E-mail envoye a l'inscription (Better Auth, lien valable 24 h, retour
         sur /compte connecte). La connexion n'est jamais bloquee.
-      - Un code testeur n'ouvre l'IA qu'une fois l'adresse confirmee (protege
-        le budget contre les fausses adresses) ; « Testeur · en attente » et
+      - Un code testeur n'ouvre l'IA qu'une fois l'adresse confirmee (access
+        "tester-pending" -> "tester" a la confirmation) ; un testeur choisi
+        dans /admin a l'acces tout de suite ; « Testeur · en attente » et
         bouton « Renvoyer l'e-mail de confirmation » dans Mon compte ; message
         dedie quand l'IA est refusee ; « e-mail non confirme » dans /admin.
       - Sans RESEND_API_KEY / EMAIL_FROM, rien n'est envoye ni exige.
         Comptes Google deja confirmes. Teste de bout en bout (email intercepte).
-      [A FAIRE par l'utilisateur] Compte Resend, domaine moriwords.com
-      verifie, RESEND_API_KEY et EMAIL_FROM sur Vercel.
+      Resend configure (2026-10-09).
+      [A FAIRE par l'utilisateur] Connexion Google : identifiants OAuth (redirection
+      https://moriwords.com/api/auth/callback/google), GOOGLE_CLIENT_ID et
+      GOOGLE_CLIENT_SECRET sur Vercel.

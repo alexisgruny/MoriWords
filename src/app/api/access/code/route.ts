@@ -1,4 +1,4 @@
-import { getAccessStatus, isValidInviteCode, setAccess } from "@/lib/access/access";
+import { getAccessStatus, grantTesterFromCode, isValidInviteCode } from "@/lib/access/access";
 import { requireUser } from "@/lib/auth/session";
 import { limitByIp } from "@/lib/security/rate-limit";
 
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await setAccess(user.id, "tester");
+    await grantTesterFromCode(user.id);
     return Response.json(await getAccessStatus(user.id));
   } catch (error) {
     console.error("Failed to redeem invite code:", error);

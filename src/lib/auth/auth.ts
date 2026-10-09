@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 
+import { activatePendingTester } from "@/lib/access/access";
 import { prisma } from "@/lib/db/prisma";
 import { isEmailConfigured, sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email/send-email";
 
@@ -49,8 +50,9 @@ export const auth = betterAuth({
       : undefined,
   },
   // Confirmation de l'adresse : envoyée à l'inscription, sans bloquer la
-  // connexion. Seul l'accès testeur (IA) l'exige (src/lib/access/access.ts).
-  // Les comptes Google arrivent déjà confirmés.
+  // connexion. Seul un code testeur l'exige (src/lib/access/access.ts) : la
+  // confirmation active un code saisi avant. Les comptes Google arrivent déjà
+  // confirmés.
   emailVerification: isEmailConfigured
     ? {
         sendOnSignUp: true,
@@ -58,6 +60,9 @@ export const auth = betterAuth({
         expiresIn: 24 * 60 * 60,
         sendVerificationEmail: async ({ user, url }) => {
           await sendVerificationEmail(user.email, user.name, url);
+        },
+        afterEmailVerification: async (user) => {
+          await activatePendingTester(user.id);
         },
       }
     : undefined,
