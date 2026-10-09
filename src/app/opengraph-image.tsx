@@ -31,7 +31,7 @@ export default async function Image() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 76, fontWeight: 800 }}>MoriWords</div>
           <div style={{ fontSize: 42, lineHeight: 1.3, maxWidth: 720 }}>Comprends chaque mot de japonais, en français.</div>
-          <div style={{ fontSize: 30, color: "#cd2d1c" }}>Expliqué en français · gratuit pour commencer</div>
+          <div style={{ fontSize: 30, color: "#cd2d1c" }}>Du débutant au JLPT N1 · moriwords.com</div>
         </div>
       </div>
     ),
