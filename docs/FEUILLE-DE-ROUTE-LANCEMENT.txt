@@ -80,7 +80,7 @@ Déjà bien :
   [x] GitHub : activer Dependabot (alertes + mises à jour)
   [-] GitHub : protéger la branche master (demande GitHub Pro sur un dépôt
       privé ; peu utile tant que tu es seul sur le dépôt)
-  [ ] Google Cloud : publier l'écran de consentement OAuth (mode Production),
+  [x] Google Cloud : publier l'écran de consentement OAuth (mode Production),
       sinon seuls les testeurs déclarés peuvent se connecter avec Google
 
 (!) À FAIRE CETTE SEMAINE (code) :
