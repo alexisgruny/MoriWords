@@ -167,8 +167,8 @@ Préparer le terrain :
       testeurs et la confirmation de l'e-mail (Resend) la remplacent
   [x] Statistiques de visite : Vercel Analytics (pas de bandeau cookies)
   [ ] Parcours utilisateur : PostHog
-  [~] Référencement de base : titres, descriptions, image de partage et
-      sitemap faits ; Google Search Console à déclarer (voir PLAN-MVP)
+  [x] Référencement de base : titres, descriptions, image de partage,
+      sitemap et Google Search Console
 
 Canaux, par ordre de priorité :
   1. SEO : des pages publiques à partir de la base (grammaire, kanji,
