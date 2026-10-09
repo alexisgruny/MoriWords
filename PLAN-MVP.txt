@@ -888,3 +888,11 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       (traduction d'un mot : sens general s'il est connu) et OWNER_EMAIL recoit
       un e-mail Resend, au plus une fois toutes les 6 h
       (src/lib/security/claude-credit.ts, teste).
+141   Suivi des inscriptions dans /admin [TERMINE] (2026-10-09) : pour mesurer
+      l'effet des posts. Inscriptions par jour sur 30 jours (sans le compte
+      du proprietaire), part des inscrits actifs le 1er jour (carte, lecon ou
+      exercice dans les 24 h), revenus un autre jour, revenus apres 7 jours
+      (seulement les comptes assez anciens ; visites notees depuis le
+      2026-10-08). src/lib/admin/signup-stats.ts, teste.
+      A surveiller : email-verification.integration.test.ts depasse parfois
+      30 s quand toute la suite tourne en parallele (passe seul).
