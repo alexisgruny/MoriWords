@@ -358,6 +358,114 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
     tip: "によって a plusieurs sens : « selon » (人によって), « par » (l'auteur, au passif), « à cause de ».",
     lessonId: "n3-relations",
   },
+  "n3-okage-de": {
+    formula: "Nom + の + [おかげで] / Verbe (forme た) + [おかげで]",
+    examples: [
+      { ja: "先生の[おかげで]、試験に合格しました。", reading: "せんせいの[おかげで]、しけんにごうかくしました。", romaji: "Sensei no [okage de], shiken ni goukaku shimashita.", fr: "Grâce à mon professeur, j'ai réussi l'examen." },
+      { ja: "薬を飲んだ[おかげで]、熱が下がった。", reading: "くすりをのんだ[おかげで]、ねつがさがった。", romaji: "Kusuri o nonda [okage de], netsu ga sagatta.", fr: "Grâce au médicament, ma fièvre a baissé." },
+    ],
+    tip: "おかげで annonce un bon résultat. Pour un mauvais résultat, on emploie せいで.",
+    lessonId: "n3-cause",
+  },
+  "n3-sei-de": {
+    formula: "Nom + の + [せいで] / Verbe (forme neutre) + [せいで]",
+    examples: [
+      { ja: "雨の[せいで]、試合が中止になった。", reading: "あめの[せいで]、しあいがちゅうしになった。", romaji: "Ame no [sei de], shiai ga chuushi ni natta.", fr: "À cause de la pluie, le match a été annulé." },
+      { ja: "寝坊した[せいで]、バスに遅れました。", reading: "ねぼうした[せいで]、バスにおくれました。", romaji: "Nebou shita [sei de], basu ni okuremashita.", fr: "Je me suis levé trop tard, du coup j'ai raté le bus." },
+    ],
+    tip: "せいで rejette la faute sur une cause : le résultat est toujours mauvais. Pour une cause neutre à l'écrit, on emploie ため.",
+    lessonId: "n3-cause",
+  },
+  "n3-you-ni": {
+    formula: "Verbe (forme dictionnaire / ない / potentielle) + [ように]",
+    examples: [
+      { ja: "忘れない[ように]、メモを書きます。", reading: "わすれない[ように]、メモをかきます。", romaji: "Wasurenai [you ni], memo o kakimasu.", fr: "J'écris une note pour ne pas oublier." },
+      { ja: "子どもにも分かる[ように]、ゆっくり話してください。", reading: "こどもにもわかる[ように]、ゆっくりはなしてください。", romaji: "Kodomo ni mo wakaru [you ni], yukkuri hanashite kudasai.", fr: "Parlez lentement pour que même les enfants comprennent." },
+    ],
+    tip: "ように suit un verbe qu'on ne contrôle pas (分かる, 忘れない, forme potentielle). ために suit une action voulue (勉強する).",
+    lessonId: "n3-but",
+  },
+  "n3-masu-you-ni": {
+    formula: "Verbe (forme en ます) + [ように]",
+    examples: [
+      { ja: "試験に合格できます[ように]。", reading: "しけんにごうかくできます[ように]。", romaji: "Shiken ni goukaku dekimasu [you ni].", fr: "Pourvu que je réussisse l'examen." },
+      { ja: "明日、晴れます[ように]。", reading: "あした、はれます[ように]。", romaji: "Ashita, haremasu [you ni].", fr: "Pourvu qu'il fasse beau demain." },
+    ],
+    tip: "La phrase s'arrête sur ように : pas besoin d'ajouter 願います.",
+    lessonId: "n3-but",
+  },
+  "n3-wake-da": {
+    formula: "Forme neutre (な-adjectif + な) + [わけだ]",
+    examples: [
+      { ja: "毎日練習しているから、上手な[わけだ]。", reading: "まいにちれんしゅうしているから、じょうずな[わけだ]。", romaji: "Mainichi renshuu shite iru kara, jouzu na [wake da].", fr: "Il s'entraîne tous les jours : pas étonnant qu'il soit doué." },
+      { ja: "窓が開いているから、寒い[わけです]。", reading: "まどがあいているから、さむい[わけです]。", romaji: "Mado ga aite iru kara, samui [wake desu].", fr: "La fenêtre est ouverte, c'est pour ça qu'il fait froid." },
+    ],
+    tip: "わけだ tire une conclusion (« c'est pour ça que »). À ne pas confondre avec わけではない, qui nuance une négation.",
+    lessonId: "n3-certitude",
+  },
+  "n3-ppoi": {
+    formula: "Nom / Verbe (radical) + [っぽい]",
+    examples: [
+      { ja: "この服は子ども[っぽい]です。", reading: "このふくはこども[っぽい]です。", romaji: "Kono fuku wa kodomo [ppoi] desu.", fr: "Ces vêtements font un peu enfantins." },
+      { ja: "最近、忘れ[っぽく]なった。", reading: "さいきん、わすれ[っぽく]なった。", romaji: "Saikin, wasure [ppoku] natta.", fr: "Ces derniers temps, j'oublie tout." },
+    ],
+    tip: "っぽい est familier : il décrit une impression (子どもっぽい) ou une tendance (忘れっぽい). On l'évite à l'écrit soigné.",
+    lessonId: "n3-apparence",
+  },
+  "n3-to-iu": {
+    formula: "Nom + [という] + Nom",
+    examples: [
+      { ja: "田中[という]人から電話がありました。", reading: "たなか[という]ひとからでんわがありました。", romaji: "Tanaka [to iu] hito kara denwa ga arimashita.", fr: "Un certain Tanaka a téléphoné." },
+      { ja: "これはおにぎり[という]食べ物です。", reading: "これはおにぎり[という]たべものです。", romaji: "Kore wa onigiri [to iu] tabemono desu.", fr: "C'est un plat qu'on appelle onigiri." },
+    ],
+    tip: "という présente un nom peu connu : « un certain », « appelé ». À l'oral, il devient souvent って.",
+    lessonId: "n3-citer",
+  },
+  "n3-tte": {
+    formula: "Forme neutre + [って]",
+    examples: [
+      { ja: "田中さんは来ない[って]。", reading: "たなかさんはこない[って]。", romaji: "Tanaka-san wa konai [tte].", fr: "Tanaka a dit qu'il ne viendrait pas." },
+      { ja: "明日は休みだ[って]聞いた。", reading: "あしたはやすみだ[って]きいた。", romaji: "Ashita wa yasumi da [tte] kiita.", fr: "On m'a dit que demain, c'est un jour de repos." },
+    ],
+    tip: "って remplace と言った ou と聞いた à l'oral. C'est familier : à l'écrit ou avec un supérieur, on garde と.",
+    lessonId: "n3-citer",
+  },
+  "n3-to-wa-kagiranai": {
+    formula: "Forme neutre + [とは限らない]",
+    examples: [
+      { ja: "高い物がいい物だ[とは限らない]。", reading: "たかいものがいいものだ[とはかぎらない]。", romaji: "Takai mono ga ii mono da [to wa kagiranai].", fr: "Ce qui est cher n'est pas forcément bon." },
+      { ja: "日本人がみんな寿司が好きだ[とは限りません]。", reading: "にほんじんがみんなすしがすきだ[とはかぎりません]。", romaji: "Nihonjin ga minna sushi ga suki da [to wa kagirimasen].", fr: "Les Japonais n'aiment pas forcément tous les sushis." },
+    ],
+    tip: "Souvent précédé de 必ずしも ou いつも : 必ずしも正しいとは限らない (pas forcément juste).",
+    lessonId: "n3-nier",
+  },
+  "n3-kuse-ni": {
+    formula: "Forme neutre (nom + の, な-adjectif + な) + [くせに]",
+    examples: [
+      { ja: "知っている[くせに]、教えてくれない。", reading: "しっている[くせに]、おしえてくれない。", romaji: "Shitte iru [kuse ni], oshiete kurenai.", fr: "Il le sait, et pourtant il ne veut pas me le dire." },
+      { ja: "子どもの[くせに]、生意気だ。", reading: "こどもの[くせに]、なまいきだ。", romaji: "Kodomo no [kuse ni], namaiki da.", fr: "Ce n'est qu'un enfant, et il se montre insolent." },
+    ],
+    tip: "くせに exprime un reproche : on ne l'emploie jamais pour parler de soi. Pour une simple opposition, のに suffit.",
+    lessonId: "n3-concession",
+  },
+  "n3-tatoe-temo": {
+    formula: "[たとえ] + Verbe (forme て) + [も]",
+    examples: [
+      { ja: "[たとえ]雨が降って[も]、行きます。", reading: "[たとえ]あめがふって[も]、いきます。", romaji: "[Tatoe] ame ga futte [mo], ikimasu.", fr: "Même s'il pleut, j'irai." },
+      { ja: "[たとえ]失敗して[も]、あきらめない。", reading: "[たとえ]しっぱいして[も]、あきらめない。", romaji: "[Tatoe] shippai shite [mo], akiramenai.", fr: "Même si j'échoue, je n'abandonnerai pas." },
+    ],
+    tip: "Avec un nom ou un な-adjectif, on dit たとえ雨でも (même s'il pleut).",
+    lessonId: "n3-concession",
+  },
+  "n3-ba-yokatta": {
+    formula: "Verbe (forme en ば) + [よかった]",
+    examples: [
+      { ja: "もっと早く起き[ればよかった]。", reading: "もっとはやくおき[ればよかった]。", romaji: "Motto hayaku oki[reba yokatta].", fr: "J'aurais dû me lever plus tôt." },
+      { ja: "あの時、彼に謝[ればよかった]。", reading: "あのとき、かれにあやま[ればよかった]。", romaji: "Ano toki, kare ni ayama[reba yokatta].", fr: "J'aurais dû m'excuser auprès de lui à ce moment-là." },
+    ],
+    tip: "Au négatif, なければよかった veut dire « je n'aurais pas dû ».",
+    lessonId: "n3-conditions",
+  },
   "n2-ni-chigainai": {
     formula: "Forme neutre (nom / な-adj sans だ) + [に違いない]",
     examples: [

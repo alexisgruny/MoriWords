@@ -905,3 +905,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Audit des routes API : session et appartenance verifiees partout.
       - Lien « Admin » du menu : verifie par compte (restait affiche apres un
         changement de compte sans rechargement).
+143   Grammaire N3 : 12 points de plus (2026-10-12) [TERMINE] : おかげで,
+      せいで, ように (but), ますように, わけだ, っぽい, という, って,
+      とは限らない, くせに, たとえ～ても, ばよかった. Chacun relie a sa lecon
+      N3, avec details (lecture, romaji, piege) et trous des paliers. N3 passe
+      de 12 a 24 points (91 en tout). [A FAIRE] faire relire ces exemples.

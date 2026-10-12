@@ -754,6 +754,162 @@ export const grammarPoints: GrammarPoint[] = [
       { ja: "この本は夏目漱石によって書かれた。", fr: "Ce livre a été écrit par Natsume Sōseki." },
     ],
   },
+  {
+    id: "n3-okage-de",
+    level: "N3",
+    pattern: "～おかげで",
+    meaning: "grâce à ～",
+    formation: "Nom + のおかげで / Verbe (forme た) + おかげで",
+    explanation:
+      "Cause d'un résultat positif, avec une nuance de reconnaissance envers la personne ou la chose qui l'a permis.",
+    examples: [
+      { ja: "先生のおかげで、試験に合格しました。", fr: "Grâce à mon professeur, j'ai réussi l'examen." },
+      { ja: "薬を飲んだおかげで、熱が下がった。", fr: "Grâce au médicament, ma fièvre a baissé." },
+    ],
+  },
+  {
+    id: "n3-sei-de",
+    level: "N3",
+    pattern: "～せいで",
+    meaning: "à cause de ～ (reproche)",
+    formation: "Nom + のせいで / Verbe (forme neutre) + せいで",
+    explanation:
+      "Cause d'un résultat négatif, sur laquelle on rejette la faute. C'est le contraire de おかげで.",
+    examples: [
+      { ja: "雨のせいで、試合が中止になった。", fr: "À cause de la pluie, le match a été annulé." },
+      { ja: "寝坊したせいで、バスに遅れました。", fr: "Je me suis levé trop tard, du coup j'ai raté le bus." },
+    ],
+  },
+  {
+    id: "n3-you-ni",
+    level: "N3",
+    pattern: "～ように",
+    meaning: "pour que ～, afin de ～",
+    formation: "Verbe (forme dictionnaire / ない / potentielle) + ように",
+    explanation:
+      "But qu'on ne contrôle pas directement : un état à atteindre (comprendre, ne pas oublier, pouvoir faire). Pour une action volontaire, on emploie ために.",
+    examples: [
+      { ja: "忘れないように、メモを書きます。", fr: "J'écris une note pour ne pas oublier." },
+      { ja: "子どもにも分かるように、ゆっくり話してください。", fr: "Parlez lentement pour que même les enfants comprennent." },
+    ],
+  },
+  {
+    id: "n3-masu-you-ni",
+    level: "N3",
+    pattern: "～ますように",
+    meaning: "pourvu que ～ (vœu)",
+    formation: "Verbe (forme en ます) + ように",
+    explanation:
+      "Formule de vœu, comme sur les plaquettes de prière des temples (絵馬) ou dans une carte. Elle se suffit à elle-même, sans verbe après.",
+    examples: [
+      { ja: "試験に合格できますように。", fr: "Pourvu que je réussisse l'examen." },
+      { ja: "明日、晴れますように。", fr: "Pourvu qu'il fasse beau demain." },
+    ],
+  },
+  {
+    id: "n3-wake-da",
+    level: "N3",
+    pattern: "～わけだ",
+    meaning: "c'est pour ça que ～, pas étonnant que ～",
+    formation: "Forme neutre (な-adjectif + な) + わけだ",
+    explanation:
+      "Conclusion logique tirée d'une information : on comprend enfin pourquoi les choses sont ainsi.",
+    examples: [
+      { ja: "毎日練習しているから、上手なわけだ。", fr: "Il s'entraîne tous les jours : pas étonnant qu'il soit doué." },
+      { ja: "窓が開いているから、寒いわけです。", fr: "La fenêtre est ouverte, c'est pour ça qu'il fait froid." },
+    ],
+  },
+  {
+    id: "n3-ppoi",
+    level: "N3",
+    pattern: "～っぽい",
+    meaning: "qui fait ～, qui a tendance à ～",
+    formation: "Nom / Verbe (radical) + っぽい",
+    explanation:
+      "Familier. Avec un nom, une impression (« qui fait enfant ») ; avec le radical d'un verbe, une tendance (« qui oublie facilement »). Se conjugue comme un adjectif en い.",
+    examples: [
+      { ja: "この服は子どもっぽいです。", fr: "Ces vêtements font un peu enfantins." },
+      { ja: "最近、忘れっぽくなった。", fr: "Ces derniers temps, j'oublie tout." },
+    ],
+  },
+  {
+    id: "n3-to-iu",
+    level: "N3",
+    pattern: "～という",
+    meaning: "appelé ～, un certain ～",
+    formation: "Nom + という + Nom",
+    explanation:
+      "Présente un nom que l'interlocuteur ne connaît peut-être pas : une personne, un lieu, un mot.",
+    examples: [
+      { ja: "田中という人から電話がありました。", fr: "Un certain Tanaka a téléphoné." },
+      { ja: "これはおにぎりという食べ物です。", fr: "C'est un plat qu'on appelle onigiri." },
+    ],
+  },
+  {
+    id: "n3-tte",
+    level: "N3",
+    pattern: "～って",
+    meaning: "il paraît que ～, il a dit que ～ (oral)",
+    formation: "Forme neutre + って",
+    explanation:
+      "Version orale et familière de と言った ou と聞いた : on rapporte ce qu'on a entendu.",
+    examples: [
+      { ja: "田中さんは来ないって。", fr: "Tanaka a dit qu'il ne viendrait pas." },
+      { ja: "明日は休みだって聞いた。", fr: "On m'a dit que demain, c'est un jour de repos." },
+    ],
+  },
+  {
+    id: "n3-to-wa-kagiranai",
+    level: "N3",
+    pattern: "～とは限らない",
+    meaning: "pas forcément ～",
+    formation: "Forme neutre + とは限らない",
+    explanation:
+      "Nuance une idée reçue : ce qui est vrai en général ne l'est pas toujours.",
+    examples: [
+      { ja: "高い物がいい物だとは限らない。", fr: "Ce qui est cher n'est pas forcément bon." },
+      { ja: "日本人がみんな寿司が好きだとは限りません。", fr: "Les Japonais n'aiment pas forcément tous les sushis." },
+    ],
+  },
+  {
+    id: "n3-kuse-ni",
+    level: "N3",
+    pattern: "～くせに",
+    meaning: "alors que ～ (reproche)",
+    formation: "Forme neutre (nom + の, な-adjectif + な) + くせに",
+    explanation:
+      "Opposition chargée de reproche ou de mépris envers quelqu'un d'autre : « alors qu'il sait, il ne dit rien ».",
+    examples: [
+      { ja: "知っているくせに、教えてくれない。", fr: "Il le sait, et pourtant il ne veut pas me le dire." },
+      { ja: "子どものくせに、生意気だ。", fr: "Ce n'est qu'un enfant, et il se montre insolent." },
+    ],
+  },
+  {
+    id: "n3-tatoe-temo",
+    level: "N3",
+    pattern: "たとえ～ても",
+    meaning: "même si ～ (vraiment)",
+    formation: "たとえ + Verbe (forme て) + も",
+    explanation:
+      "たとえ renforce ても : quelle que soit la situation, la suite reste vraie.",
+    examples: [
+      { ja: "たとえ雨が降っても、行きます。", fr: "Même s'il pleut, j'irai." },
+      { ja: "たとえ失敗しても、あきらめない。", fr: "Même si j'échoue, je n'abandonnerai pas." },
+    ],
+  },
+  {
+    id: "n3-ba-yokatta",
+    level: "N3",
+    pattern: "～ばよかった",
+    meaning: "j'aurais dû ～ (regret)",
+    formation: "Verbe (forme en ば) + よかった",
+    explanation:
+      "Regret sur ce qu'on n'a pas fait : « si j'avais fait…, ça aurait été bien ».",
+    examples: [
+      { ja: "もっと早く起きればよかった。", fr: "J'aurais dû me lever plus tôt." },
+      { ja: "あの時、彼に謝ればよかった。", fr: "J'aurais dû m'excuser auprès de lui à ce moment-là." },
+    ],
+  },
 
   // ---------------------------------------------------------------- N2
   {
