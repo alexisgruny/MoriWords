@@ -29,6 +29,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "ている / nom の + [最中に]",
         paragraphs: [
           "[最中に] : au beau milieu d'une action, souvent quand quelque chose l'**interrompt** : 会議の[最中に]電話が鳴った.",
+          "Le moment est précis et l'on est occupé. Pour toute une période, on emploie 間 : 夏休みの間.",
         ],
         examples: [
           { ja: "食事の[最中に]、地震があった。", reading: "しょくじの[さいちゅうに]、じしんがあった。", romaji: "Shokuji no [saichuu ni], jishin ga atta.", fr: "En plein repas, il y a eu un tremblement de terre." },

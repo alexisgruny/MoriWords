@@ -296,6 +296,7 @@ export const LESSONS: Lesson[] = [
         tip: "好き n'est pas un verbe mais un adjectif en な : au négatif, on dit 好きじゃないです.",
         paragraphs: [
           "Pour dire que tu aimes quelque chose, on met la chose aimée devant が, puis 好きです (suki desu). Attention, c'est bien が et pas を.",
+          "Pour dire que tu n'aimes pas, 好きです devient 好きじゃないです. Pour poser la question : いぬがすきですか (tu aimes les chiens ?).",
         ],
         examples: [
           { ja: "アニメが好きです。", reading: "アニメがすきです。", romaji: "anime ga suki desu.", fr: "J'aime les anime." },
@@ -307,6 +308,7 @@ export const LESSONS: Lesson[] = [
         tip: "たいです se conjugue comme un adjectif en い : 食べたくないです (je ne veux pas manger).",
         paragraphs: [
           "On prend le verbe à la forme en ます, on enlève ます et on ajoute たいです : 食べます (manger) devient 食べたいです (je veux manger).",
+          "たい parle de ta propre envie. Au négatif, たい devient たくない : いきたくないです (je ne veux pas y aller).",
         ],
         examples: [
           { ja: "日本に行きたいです。", reading: "にほんにいきたいです。", romaji: "nihon ni ikitai desu.", fr: "Je veux aller au Japon." },
@@ -542,6 +544,7 @@ export const LESSONS: Lesson[] = [
         tip: "きれい finit par い mais c'est un adjectif en な : きれいじゃないです, jamais きれくないです.",
         paragraphs: [
           "Ils prennent な devant un nom (静かな町, une ville calme) et se conjuguent comme un nom, avec です : じゃないです au négatif, でした au passé.",
+          "Pour relier deux adjectifs en な, on emploie で : しずかできれいです (c'est calme et joli).",
         ],
         examples: [
           { ja: "静かです", reading: "しずかです", romaji: "shizuka desu", fr: "c'est calme" },
@@ -602,7 +605,7 @@ export const LESSONS: Lesson[] = [
       {
         title: "Les chiffres",
         tip: "Pas de « un » devant cent et mille : 百 (hyaku), 千 (sen). Mais dix mille se dit 一万 (ichiman).",
-        paragraphs: ["Les chiffres de un à dix, puis cent et mille, se combinent comme en français : 二十 = deux-dix = vingt."],
+        paragraphs: ["Les chiffres de un à dix, puis cent et mille, se combinent comme en français : 二十 = deux-dix = vingt.", "Au-delà de dix, on combine : 十一 = dix-un = onze, 三十五 = trois-dix-cinq = trente-cinq. Quatre se dit souvent よん et sept なな, plus faciles à distinguer à l'oral."],
         examples: [
           { ja: "一 二 三 四 五", reading: "いち に さん よん ご", fr: "1 2 3 4 5" },
           { ja: "六 七 八 九 十", reading: "ろく なな はち きゅう じゅう", fr: "6 7 8 9 10" },

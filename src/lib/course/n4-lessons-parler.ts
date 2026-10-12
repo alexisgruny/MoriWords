@@ -310,6 +310,7 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
         formula: "Forme volitive + [と思います] (décision)　／　+ [と思っています] (projet)",
         paragraphs: [
           "Forme volitive + [と思います] : une décision qu'on vient de prendre. Avec [と思っています] : un projet qu'on a depuis un moment.",
+          "La forme volitive seule (行こう) est familière. Avec と思います, elle devient polie et sert à annoncer ses projets à n'importe qui.",
         ],
         examples: [
           { ja: "今年の夏、海に行[こうと思っています]。", reading: "ことしのなつ、うみにい[こうとおもっています]。", romaji: "Kotoshi no natsu, umi ni i[kou to omotte imasu].", fr: "Cet été, je compte aller à la mer." },

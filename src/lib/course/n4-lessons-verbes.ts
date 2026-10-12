@@ -481,6 +481,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         formula: "Verbe en ます sans ます + [やすい] / [にくい]",
         paragraphs: [
           "Verbe sans ます + [やすい] : « facile à… » ; + [にくい] : « difficile à… ». 読み[やすい]本, 食べ[にくい]料理. Le tout se conjugue comme un adjectif en い.",
+          "Avec un verbe d'accident, にくい veut dire « qui ne… pas facilement » : 割れにくいコップ (un verre qui ne se casse pas facilement).",
         ],
         examples: [
           { ja: "この本は字が大きくて読み[やすい]です。", reading: "このほんはじがおおきくてよみ[やすい]です。", romaji: "Kono hon wa ji ga ookikute yomi[yasui] desu.", fr: "Ce livre a de gros caractères : il est facile à lire." },
@@ -509,6 +510,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         formula: "Verbe en ます sans ます + [始める] / [終わる] / [続ける]",
         paragraphs: [
           "Verbe sans ます + [始める] : se mettre à… ; + [終わる] : finir de… ; + [続ける] : continuer à… 雨が降り[始めました], 本を読み[終わりました].",
+          "C'est la deuxième partie qui se conjugue : 読み始めました, 書き終わったら, 歩き続けている.",
         ],
         examples: [
           { ja: "雨が降り[始めました]。", reading: "あめがふり[はじめました]。", romaji: "Ame ga furi[hajimemashita].", fr: "Il s'est mis à pleuvoir." },

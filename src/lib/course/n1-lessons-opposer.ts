@@ -16,6 +16,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom / forme familière + [といえども]",
         paragraphs: [
           "[といえども] : « même s'il s'agit de », très **écrit** : 専門家[といえども]、間違えることはある.",
+          "Le nom désigne souvent quelqu'un d'exceptionnel ou un cas extrême : même lui n'échappe pas à la règle.",
         ],
         examples: [
           { ja: "専門家[といえども]、すべてを知っているわけではない。", reading: "せんもんか[といえども]、すべてをしっているわけではない。", romaji: "Senmonka [to iedomo], subete o shitte iru wake de wa nai.", fr: "Même un spécialiste ne sait pas tout." },
@@ -29,6 +30,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[たところで] : « même si on le faisait, **ça ne servirait à rien** » : 今から急いだ[ところで]、間に合わない.",
           "La suite est presque toujours négative ou décevante.",
+          "On le combine souvent avec いくら ou どんなに : いくら頼んだところで、無理だ.",
         ],
         examples: [
           { ja: "今さら謝った[ところで]、許してもらえないだろう。", reading: "いまさらあやまった[ところで]、ゆるしてもらえないだろう。", romaji: "Imasara ayamatta [tokoro de], yurushite moraenai darou.", fr: "Même si je m'excusais maintenant, il ne me pardonnerait sans doute pas." },
@@ -44,6 +46,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[であれ] / [であろうと] : « **quel que soit** », rien ne change : 誰[であれ]、規則は守るべきだ.",
           "Avec deux noms : A[であれ] B[であれ] (que ce soit A ou B).",
+          "C'est la version écrite de でも : 誰であれ = 誰でも.",
         ],
         examples: [
           { ja: "理由が何[であれ]、暴力は許されない。", reading: "りゆうがなん[であれ]、ぼうりょくはゆるされない。", romaji: "Riyuu ga nan [de are], bouryoku wa yurusarenai.", fr: "Quelle qu'en soit la raison, la violence est inacceptable." },
@@ -108,6 +111,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [をよそに]",
         paragraphs: [
           "[をよそに] : « sans tenir compte de » l'inquiétude ou l'opposition des autres : 親の心配[をよそに]、彼は旅に出た.",
+          "Le sujet agit sans tenir compte des sentiments des autres. Le ton est critique ou admiratif selon le contexte.",
         ],
         examples: [
           { ja: "家族の反対[をよそに]、彼は会社を辞めた。", reading: "かぞくのはんたい[をよそに]、かれはかいしゃをやめた。", romaji: "Kazoku no hantai [o yoso ni], kare wa kaisha o yameta.", fr: "Malgré l'opposition de sa famille, il a quitté son entreprise." },
@@ -120,6 +124,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom (obstacle) + [をものともせず(に)]",
         paragraphs: [
           "[をものともせず] : « en bravant », un obstacle n'arrête pas quelqu'un, c'est un **éloge** : 怪我[をものともせず]、最後まで走った.",
+          "C'est un éloge du courage face à un obstacle (blessure, tempête, critiques). On ne l'emploie pas pour parler de soi.",
         ],
         examples: [
           { ja: "彼は怪我[をものともせず]、最後まで戦った。", reading: "かれはけが[をものともせず]、さいごまでたたかった。", romaji: "Kare wa kega [o mono to mo sezu], saigo made tatakatta.", fr: "Malgré sa blessure, il s'est battu jusqu'au bout." },
@@ -134,6 +139,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom / forme familière の + [もかまわず]",
         paragraphs: [
           "[もかまわず] : « sans se soucier de », souvent pour un comportement **sans gêne** : 人目[もかまわず]泣いた.",
+          "Le comportement gêne souvent les autres : on agit sans se soucier du regard ou des conséquences.",
         ],
         examples: [
           { ja: "彼女は人目[もかまわず]、大声で泣いた。", reading: "かのじょはひとめ[もかまわず]、おおごえでないた。", romaji: "Kanojo wa hitome [mo kamawazu], oogoe de naita.", fr: "Elle a pleuré à grands cris, sans se soucier du regard des autres." },
@@ -198,6 +204,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière + [ものを]",
         paragraphs: [
           "[ものを] : un **regret** ou un reproche : « alors que… » : 言ってくれれば手伝った[ものを].",
+          "Souvent en fin de phrase, avec un sous-entendu : alors que c'était si simple. Le ton est plein de regret ou de reproche.",
         ],
         examples: [
           { ja: "早く病院に行けばよかった[ものを]。", reading: "はやくびょういんにいけばよかった[ものを]。", romaji: "Hayaku byouin ni ikeba yokatta [mono o].", fr: "Il aurait suffi d'aller plus tôt à l'hôpital…" },
@@ -211,6 +218,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe en ない + [までも]",
         paragraphs: [
           "[ないまでも] : « sans aller jusqu'à…, au moins… » : 毎日とは言わ[ないまでも]、週に三回は運動したい.",
+          "La première partie est un idéal qu'on n'atteint pas ; la seconde, le minimum qu'on vise quand même.",
         ],
         examples: [
           { ja: "毎日とは言わ[ないまでも]、週に三回は運動したい。", reading: "まいにちとはいわ[ないまでも]、しゅうにさんかいはうんどうしたい。", romaji: "Mainichi to wa iwa[nai made mo], shuu ni sankai wa undou shitai.", fr: "Sans aller jusqu'à tous les jours, je voudrais faire du sport au moins trois fois par semaine." },
@@ -223,6 +231,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire + [までもない]",
         paragraphs: [
           "[までもない] : c'est si évident qu'il est **inutile** de le faire : 言う[までもない] (cela va sans dire).",
+          "En début de phrase, 言うまでもなく (cela va sans dire) est une formule très courante.",
         ],
         examples: [
           { ja: "言う[までもなく]、健康が一番大切だ。", reading: "いう[までもなく]、けんこうがいちばんたいせつだ。", romaji: "Iu [made mo naku], kenkou ga ichiban taisetsu da.", fr: "Cela va sans dire, la santé passe avant tout." },
@@ -287,6 +296,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe en た + [が最後] / [ら最後]",
         paragraphs: [
           "[たが最後] : « une fois que… », la suite est **inévitable** et souvent fâcheuse : 彼は寝た[が最後]、朝まで起きない.",
+          "La suite décrit une situation sans retour, souvent fâcheuse. ら最後 est un peu plus familier.",
         ],
         examples: [
           { ja: "彼は一度寝た[が最後]、朝まで起きない。", reading: "かれはいちどねた[がさいご]、あさまでおきない。", romaji: "Kare wa ichido neta [ga saigo], asa made okinai.", fr: "Une fois endormi, il ne se réveille plus avant le matin." },
@@ -299,6 +309,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme volitive + [ものなら]",
         paragraphs: [
           "[ようものなら] : « si jamais on osait… », la conséquence serait **grave** : 遅刻しよう[ものなら]、先生に怒られる.",
+          "La forme volitive marque une hypothèse peu probable, aux conséquences graves. On l'emploie souvent pour mettre en garde.",
         ],
         examples: [
           { ja: "あの先生の前で居眠りしよう[ものなら]、大変なことになる。", reading: "あのせんせいのまえでいねむりしよう[ものなら]、たいへんなことになる。", romaji: "Ano sensei no mae de inemuri shiyou [mono nara], taihen na koto ni naru.", fr: "Si jamais on s'endormait devant ce professeur, ce serait terrible." },
@@ -313,6 +324,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme en ば + [それまでだ]",
         paragraphs: [
           "[ばそれまでだ] : « si…, c'en est fini », tout l'effort devient inutile : いくら練習しても、本番で緊張すれ[ばそれまでだ].",
+          "Une seule faiblesse suffit à tout gâcher : どんなにいい計画でも、実行しなければそれまでだ.",
         ],
         examples: [
           { ja: "いくら練習しても、本番で緊張すれ[ばそれまでだ]。", reading: "いくられんしゅうしても、ほんばんできんちょうすれ[ばそれまでだ]。", romaji: "Ikura renshuu shite mo, honban de kinchou sure[ba sore made da].", fr: "On a beau s'entraîner, si on panique le jour J, tout est perdu." },

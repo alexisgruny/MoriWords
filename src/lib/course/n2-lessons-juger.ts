@@ -31,6 +31,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[しかない] : « il n'y a plus qu'à » : 歩いて帰る[しかない] (il ne reste qu'à rentrer à pied).",
           "[ほかない] (ou よりほかない) a le même sens, en plus écrit.",
+          "Le ton est souvent résigné : on accepte la seule solution qui reste. 仕方がない exprime la même résignation, sans action précise.",
         ],
         examples: [
           { ja: "終電がないから、タクシーで帰る[しかない]。", reading: "しゅうでんがないから、タクシーでかえる[しかない]。", romaji: "Shuuden ga nai kara, takushii de kaeru [shika nai].", fr: "Il n'y a plus de train : il ne reste qu'à rentrer en taxi." },
@@ -123,6 +124,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire / nom の + [おそれがある]",
         paragraphs: [
           "[おそれがある] : un risque objectif, le style des **informations** et des avertissements : 大雨になる[おそれがあります].",
+          "On le lit dans les bulletins météo, les notices de médicaments et les avertissements officiels. À l'oral, on dit plutôt かもしれない.",
         ],
         examples: [
           { ja: "明日は大雨になる[おそれがあります]。", reading: "あしたはおおあめになる[おそれがあります]。", romaji: "Ashita wa ooame ni naru [osore ga arimasu].", fr: "Il risque d'y avoir de fortes pluies demain." },
@@ -200,6 +202,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière + [に決まっている]　（nom ou な : sans だ）",
         paragraphs: [
           "[に決まっている] : « c'est sûr et certain », une conviction très forte, plus **orale** que に違いない : そんな話、嘘[に決まっている].",
+          "Le ton est souvent agacé ou très sûr de soi. À l'oral, いる tombe : そんなの無理に決まってる！",
         ],
         examples: [
           { ja: "そんな話、嘘[に決まっている]。", reading: "そんなはなし、うそ[にきまっている]。", romaji: "Sonna hanashi, uso [ni kimatte iru].", fr: "Une histoire pareille, c'est forcément un mensonge." },
@@ -214,6 +217,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière / nom + [にすぎない]",
         paragraphs: [
           "[にすぎない] : « ce n'est que », on **minimise** : それは言い訳[にすぎない] (ce n'est qu'une excuse).",
+          "Pour insister au contraire (« rien d'autre que »), on emploie にほかならない : 努力の結果にほかならない.",
         ],
         examples: [
           { ja: "私は一社員[にすぎません]。", reading: "わたしはいちしゃいん[にすぎません]。", romaji: "Watashi wa ichi shain [ni sugimasen].", fr: "Je ne suis qu'un simple employé." },
@@ -319,6 +323,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière / nom + [だけあって]",
         paragraphs: [
           "[だけあって] : le résultat est **à la hauteur** de ce qu'on attend : プロ[だけあって]、上手だ (c'est un pro, ça se voit).",
+          "En fin de phrase, on dit だけのことはある : さすがプロだけのことはある (c'est bien un pro). Pour un résultat inattendu, on emploie にしては.",
         ],
         examples: [
           { ja: "さすがプロ[だけあって]、料理がおいしい。", reading: "さすがプロ[だけあって]、りょうりがおいしい。", romaji: "Sasuga puro [dake atte], ryouri ga oishii.", fr: "C'est un pro, et ça se voit : sa cuisine est délicieuse." },

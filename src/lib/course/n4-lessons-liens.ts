@@ -14,6 +14,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         formula: "Verbe en た + [ら]　（adjectif : 高かった[ら]、nom : 雨だった[ら]）",
         paragraphs: [
           "Forme en た + [ら] : 着いた → 着いた[ら], あった → あった[ら]. C'est la condition la plus courante à l'oral : « si… » ou « une fois que… ».",
+          "Au passé, たら marque aussi une découverte inattendue : 家に帰ったら、母がいました (en rentrant, j'ai trouvé ma mère à la maison).",
         ],
         examples: [
           { ja: "家に着いた[ら]、電話します。", reading: "いえについた[ら]、でんわします。", romaji: "Ie ni tsuita[ra], denwa shimasu.", fr: "Je t'appellerai quand je serai arrivé·e chez moi." },
@@ -40,7 +41,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         title: "« Même si… » : ～ても",
         tip: "Avec un nom ou un adjectif en な, on dit [でも] : 雨[でも]行きます (même s'il pleut).",
         formula: "Forme en て + [も]　（adjectif い : [くても]、nom : [でも]）",
-        paragraphs: ["Forme en て + [も] : 降って → 降って[も], 高くて → 高く[ても]. La suite se produit **malgré** la condition."],
+        paragraphs: ["Forme en て + [も] : 降って → 降って[も], 高くて → 高く[ても]. La suite se produit **malgré** la condition.", "Avec un mot interrogatif, ても veut dire « peu importe » : 何を食べても太らない (il ne grossit pas, quoi qu'il mange), いくら待っても来ない."],
         examples: [
           { ja: "雨が降って[も]、行きます。", reading: "あめがふって[も]、いきます。", romaji: "Ame ga futte [mo], ikimasu.", fr: "Même s'il pleut, j'y vais." },
           { ja: "高く[ても]、買いたいです。", reading: "たかく[ても]、かいたいです。", romaji: "Takaku[te mo], kaitai desu.", fr: "Même si c'est cher, je veux l'acheter." },

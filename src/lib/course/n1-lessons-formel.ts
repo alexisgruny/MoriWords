@@ -16,6 +16,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [に即して]　／　devant un nom : [に即した]",
         paragraphs: [
           "[に即して] : en se **conformant** à une réalité ou à une règle : 現状[に即して]計画を見直す.",
+          "On ajuste une action ou un jugement à une réalité concrète : la situation, les faits, la loi.",
         ],
         examples: [
           { ja: "現状[に即して]、計画を見直す必要がある。", reading: "げんじょう[にそくして]、けいかくをみなおすひつようがある。", romaji: "Genjou [ni sokushite], keikaku o minaosu hitsuyou ga aru.", fr: "Il faut revoir le plan en fonction de la situation actuelle." },
@@ -43,6 +44,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom (règle, expérience) + [に照らして]",
         paragraphs: [
           "[に照らして] : « à la lumière de », on **compare** avec une référence : 規則[に照らして]判断する.",
+          "Devant un nom, on dit に照らした : 法律に照らした判断 (un jugement conforme à la loi).",
         ],
         examples: [
           { ja: "過去の例[に照らして]、慎重に判断した。", reading: "かこのれい[にてらして]、しんちょうにはんだんした。", romaji: "Kako no rei [ni terashite], shinchou ni handan shita.", fr: "Nous avons jugé avec prudence, à la lumière des cas passés." },
@@ -106,6 +108,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire + [べく]　（する → [すべく]）",
         paragraphs: [
           "[べく] : « **afin de** », écrit et soutenu, pour un but volontaire : 夢を実現す[べく]、努力を続ける.",
+          "C'est un but écrit et formel. Après する, on dit すべく (ou するべく).",
         ],
         examples: [
           { ja: "夢を実現す[べく]、毎日努力している。", reading: "ゆめをじつげんす[べく]、まいにちどりょくしている。", romaji: "Yume o jitsugen su[beku], mainichi doryoku shite iru.", fr: "Afin de réaliser son rêve, il fait des efforts chaque jour." },
@@ -120,6 +123,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe en ない sans ない + [んがため(に)]　（する → [せんがため]）",
         paragraphs: [
           "[んがため] : « dans le seul but de », très écrit et fort, pour un but qu'on veut atteindre **à tout prix** : 勝た[んがため]、手段を選ばない.",
+          "C'est très littéraire. Le but est poursuivi avec acharnement, parfois sans regarder aux moyens.",
         ],
         examples: [
           { ja: "勝た[んがため]に、彼は手段を選ばなかった。", reading: "かた[んがため]に、かれはしゅだんをえらばなかった。", romaji: "Kata[n ga tame] ni, kare wa shudan o erabanakatta.", fr: "Pour gagner à tout prix, il n'a reculé devant aucun moyen." },
@@ -133,6 +137,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom (の) / forme familière + [ゆえ(に)]",
         paragraphs: [
           "[ゆえに] : « en raison de », style écrit ou littéraire : 若さ[ゆえ]の過ち (une erreur de jeunesse).",
+          "Après un verbe, on ajoute souvent が : 正直であるがゆえに (justement parce qu'il est honnête).",
         ],
         examples: [
           { ja: "若さ[ゆえ]の過ちだった。", reading: "わかさ[ゆえ]のあやまちだった。", romaji: "Wakasa [yue] no ayamachi datta.", fr: "C'était une erreur de jeunesse." },
@@ -196,6 +201,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom / dictionnaire + [に値する]",
         paragraphs: [
           "[に値する] : « **mériter** », être digne de : 称賛[に値する] (mériter des éloges).",
+          "Le nom qui précède désigne souvent un jugement : 称賛, 注目, 検討, 一読.",
         ],
         examples: [
           { ja: "彼の勇気は称賛[に値する]。", reading: "かれのゆうきはしょうさん[にあたいする]。", romaji: "Kare no yuuki wa shousan [ni atai suru].", fr: "Son courage mérite des éloges." },
@@ -209,6 +215,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire / nom + [に足る]　／　取る[に足らない] (insignifiant)",
         paragraphs: [
           "[に足る] : « suffisamment digne de » : 信頼する[に足る]人物. Au négatif, 取る[に足らない] : insignifiant.",
+          "取るに足らない veut dire « insignifiant », sans rapport avec le sens de « prendre ».",
         ],
         examples: [
           { ja: "彼は信頼する[に足る]人物だ。", reading: "かれはしんらいする[にたる]じんぶつだ。", romaji: "Kare wa shinrai suru [ni taru] jinbutsu da.", fr: "C'est quelqu'un de digne de confiance." },
@@ -223,6 +230,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[には及ばない] : « **pas besoin de** », formule polie pour décliner : わざわざ来る[には及びません].",
           "Aussi « ne pas égaler » : 料理では母[には及ばない].",
+          "Pour décliner poliment une attention, c'est une formule élégante : お気遣いには及びません.",
         ],
         examples: [
           { ja: "わざわざお越しいただく[には及びません]。", reading: "わざわざおこしいただく[にはおよびません]。", romaji: "Wazawaza okoshi itadaku [ni wa oyobimasen].", fr: "Inutile de vous déplacer spécialement." },
@@ -286,6 +294,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière / nom + [とあって]",
         paragraphs: [
           "[とあって] : une situation **spéciale** explique ce qu'on observe, le style des reportages : 連休[とあって]、観光地は大混雑だ.",
+          "Les circonstances citées sont souvent saisonnières ou exceptionnelles : 連休, 年末, セール, 初日.",
         ],
         examples: [
           { ja: "三連休[とあって]、空港は旅行客でいっぱいだ。", reading: "さんれんきゅう[とあって]、くうこうはりょこうきゃくでいっぱいだ。", romaji: "Sanrenkyuu [to atte], kuukou wa ryokoukyaku de ippai da.", fr: "Week-end de trois jours oblige, l'aéroport est rempli de voyageurs." },
@@ -299,6 +308,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière / nom + [とあれば]",
         paragraphs: [
           "[とあれば] : « s'il s'agit de… (alors je ferais tout) » : 子どものため[とあれば]、何でもする.",
+          "La suite exprime une forte détermination : pour cette raison-là, on est prêt à tout.",
         ],
         examples: [
           { ja: "家族のため[とあれば]、どんな苦労もいとわない。", reading: "かぞくのため[とあれば]、どんなくろうもいとわない。", romaji: "Kazoku no tame [to areba], donna kurou mo itowanai.", fr: "S'il s'agit de ma famille, je ne recule devant aucune peine." },

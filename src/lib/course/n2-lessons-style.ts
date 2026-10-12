@@ -16,6 +16,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe en ない + [ことには] + négatif",
         paragraphs: [
           "[ないことには] : « tant qu'on n'a pas… », la suite est **impossible** : 実際に見ない[ことには]、わからない.",
+          "Le sens est proche de なければ, mais ないことには insiste : sans cette condition, rien n'est possible.",
         ],
         examples: [
           { ja: "実際に使ってみない[ことには]、良さはわからない。", reading: "じっさいにつかってみない[ことには]、よさはわからない。", romaji: "Jissai ni tsukatte minai [koto ni wa], yosa wa wakaranai.", fr: "Tant qu'on ne l'a pas vraiment essayé, on ne peut pas en juger les qualités." },
@@ -30,6 +31,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[としても] : « même **à supposer** que » : 今から急いだ[としても]、間に合わないだろう.",
           "[にしても] a un sens proche, souvent avec un nom : 冗談[にしても]、ひどい.",
+          "Avec としても, l'hypothèse ne change rien à la conclusion. にしても admet aussi à moitié un fait réel : 忙しいにしても、電話くらいできるでしょう.",
         ],
         examples: [
           { ja: "今からタクシーに乗った[としても]、間に合わないだろう。", reading: "いまからタクシーにのった[としても]、まにあわないだろう。", romaji: "Ima kara takushii ni notta [to shite mo], maniawanai darou.", fr: "Même en prenant un taxi maintenant, on n'arrivera sans doute pas à temps." },
@@ -120,6 +122,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire / ない + [ことだ]",
         paragraphs: [
           "[ことだ] donne un **conseil** direct, souvent d'une personne expérimentée : 上手になりたければ、毎日練習する[ことだ].",
+          "C'est un conseil direct, souvent d'un aîné à un plus jeune. Avec un supérieur, on préfère ～たほうがいいと思います.",
         ],
         examples: [
           { ja: "合格したければ、毎日勉強する[ことだ]。", reading: "ごうかくしたければ、まいにちべんきょうする[ことだ]。", romaji: "Goukaku shitakereba, mainichi benkyou suru [koto da].", fr: "Si tu veux réussir, le mieux est d'étudier tous les jours." },
@@ -133,6 +136,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire + [ことはない]",
         paragraphs: [
           "[ことはない] : « **pas la peine** de », on rassure : 心配する[ことはない] (inutile de t'inquiéter).",
+          "ことはない rassure : ce n'est pas nécessaire. Ne le confonds pas avec たことはない, qui parle d'une expérience jamais vécue.",
         ],
         examples: [
           { ja: "簡単な試験だから、心配する[ことはない]。", reading: "かんたんなしけんだから、しんぱいする[ことはない]。", romaji: "Kantan na shiken da kara, shinpai suru [koto wa nai].", fr: "C'est un examen facile : pas la peine de t'inquiéter." },
@@ -197,6 +201,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [に関して]　／　devant un nom : [に関する]",
         paragraphs: [
           "[に関して] = について en plus **formel**, le style des rapports et des annonces. Devant un nom : [に関する].",
+          "Dans les mails de travail, この件に関して (au sujet de cette affaire) ouvre souvent une demande ou une réponse.",
         ],
         examples: [
           { ja: "この件[に関して]、ご意見をお聞かせください。", reading: "このけん[にかんして]、ごいけんをおきかせください。", romaji: "Kono ken [ni kanshite], goiken o okikase kudasai.", fr: "Merci de nous faire part de votre avis sur ce point." },
@@ -224,6 +229,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [に沿って]",
         paragraphs: [
           "[に沿って] : « **le long de** » (川[に沿って]歩く), ou « en suivant » un plan, une demande : 計画[に沿って]進める.",
+          "沿う veut dire « longer, suivre » : 川沿い (le long de la rivière) et 線路沿い (le long de la voie ferrée) sont très courants.",
         ],
         examples: [
           { ja: "川[に沿って]、桜の木が並んでいる。", reading: "かわ[にそって]、さくらのきがならんでいる。", romaji: "Kawa [ni sotte], sakura no ki ga narande iru.", fr: "Des cerisiers sont alignés le long de la rivière." },
@@ -302,6 +308,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[ずにはいられない] : « je ne peux pas **m'empêcher** de » : その映画を見て、泣か[ずにはいられなかった].",
           "Version orale : ないではいられない.",
+          "On ne peut pas retenir une réaction ou un sentiment. Le sujet est presque toujours le locuteur lui-même.",
         ],
         examples: [
           { ja: "あまりにおかしくて、笑わ[ずにはいられなかった]。", reading: "あまりにおかしくて、わらわ[ずにはいられなかった]。", romaji: "Amari ni okashikute, warawa[zu ni wa irarenakatta].", fr: "C'était si drôle que je n'ai pas pu m'empêcher de rire." },
@@ -315,6 +322,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe ou adjectif en て + [ならない]",
         paragraphs: [
           "[てならない] : un sentiment qui **s'impose** malgré soi, plutôt écrit : 将来が心配で[ならない], あの日のことが思い出されて[ならない].",
+          "C'est plus écrit et plus fort que てたまらない. On l'emploie surtout avec des sentiments (心配, 残念) et avec 思える ou 気がする.",
         ],
         examples: [
           { ja: "息子の将来が心配で[ならない]。", reading: "むすこのしょうらいがしんぱいで[ならない]。", romaji: "Musuko no shourai ga shinpai de [naranai].", fr: "L'avenir de mon fils m'inquiète énormément." },

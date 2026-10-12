@@ -43,6 +43,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "食べ[させる] (faire manger)　食べ[られる] (être mangé)　食べ[させられる] (être forcé de manger)",
         paragraphs: [
           "Trois points de vue : [させる] (je fais faire), [られる] (je subis l'action d'un autre), [させられる] (je fais moi-même, mais forcé·e).",
+          "Pour s'y retrouver, demande-toi qui décide. Avec させる, c'est le sujet. Avec させられる, le sujet agit, mais quelqu'un d'autre a décidé à sa place.",
         ],
         examples: [
           { ja: "先生は学生に作文を書か[せた]。", reading: "せんせいはがくせいにさくぶんをかか[せた]。", romaji: "Sensei wa gakusei ni sakubun o kaka[seta].", fr: "Le professeur a fait écrire une rédaction aux étudiants." },
@@ -199,6 +200,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[について] : le **sujet** dont on parle : 日本の文化[について]調べる.",
           "[にとって] : du **point de vue** de quelqu'un, avec un jugement : 私[にとって]、家族が一番大切です.",
+          "Devant un nom, について devient についての : 日本についての本 (un livre sur le Japon).",
         ],
         examples: [
           { ja: "日本の歴史[について]レポートを書いた。", reading: "にほんのれきし[について]レポートをかいた。", romaji: "Nihon no rekishi [ni tsuite] repooto o kaita.", fr: "J'ai écrit un rapport sur l'histoire du Japon." },
@@ -226,6 +228,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [によって] (selon, par, à cause de)",
         paragraphs: [
           "[によって] a plusieurs sens. « **Selon** » : 国[によって]習慣が違う. « **Par** » (l'auteur, au passif) : この本は有名な作家[によって]書かれた.",
+          "Devant un nom, によって devient による : 地域による違い (les différences selon les régions).",
         ],
         examples: [
           { ja: "人[によって]、考え方が違います。", reading: "ひと[によって]、かんがえかたがちがいます。", romaji: "Hito [ni yotte], kangaekata ga chigaimasu.", fr: "Les façons de penser varient selon les gens." },
@@ -290,6 +293,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe en ない + [で]　／　verbe sans ない + [ずに] (する → [せずに])",
         paragraphs: [
           "« Sans faire » : forme en ない + [で] (oral) ou sans ない + [ずに] (plus écrit) : 朝ご飯を食べ[ずに]出かけた.",
+          "する devient せずに, jamais しずに. 何も言わずに (sans rien dire) est une tournure très courante.",
         ],
         examples: [
           { ja: "朝ご飯を食べ[ずに]、会社に行った。", reading: "あさごはんをたべ[ずに]、かいしゃにいった。", romaji: "Asagohan o tabe[zu ni], kaisha ni itta.", fr: "Je suis allé·e au travail sans prendre de petit-déjeuner." },
@@ -304,6 +308,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[まま] : un état **reste inchangé** pendant qu'autre chose se passe : 窓を開けた[まま]寝てしまった.",
           "[そのまま] : tel quel, sans rien changer : そのままでいいです.",
+          "Avec un nom, on ajoute の : 子どものまま (resté un enfant). Un adjectif garde sa forme : 若いまま, きれいなまま.",
         ],
         examples: [
           { ja: "窓を開けた[まま]、寝てしまった。", reading: "まどをあけた[まま]、ねてしまった。", romaji: "Mado o aketa [mama], nete shimatta.", fr: "Je me suis endormi·e en laissant la fenêtre ouverte." },

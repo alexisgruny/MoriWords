@@ -15,6 +15,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[たりとも] insiste sur la **plus petite unité** : « pas même un seul » : 一円[たりとも]無駄にできない.",
           "Toujours avec 一 (一日, 一瞬, 一人) et une négation.",
+          "À l'oral courant, on dit plus simplement も : 一日も休まなかった. たりとも est plus soutenu et plus fort.",
         ],
         examples: [
           { ja: "一瞬[たりとも]油断できない。", reading: "いっしゅん[たりとも]ゆだんできない。", romaji: "Isshun [tari tomo] yudan dekinai.", fr: "On ne peut pas relâcher son attention une seule seconde." },
@@ -108,6 +109,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [をおいて] + ほかに～ない",
         paragraphs: [
           "[をおいてほかにない] : il n'y a **personne d'autre** que… : この役ができるのは、彼女[をおいて]ほかにいない.",
+          "C'est un éloge fort : rien ne peut remplacer ce qu'on cite. Le style est écrit ou solennel.",
         ],
         examples: [
           { ja: "この役ができるのは、彼女[をおいて]ほかにいない。", reading: "このやくができるのは、かのじょ[をおいて]ほかにいない。", romaji: "Kono yaku ga dekiru no wa, kanojo [o oite] hoka ni inai.", fr: "Personne d'autre qu'elle ne peut jouer ce rôle." },
@@ -122,6 +124,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[ならでは] : « que seul… peut offrir », un éloge : 京都[ならでは]の景色.",
           "Toujours suivi de の + nom, ou de だ en fin de phrase.",
+          "Le nom qui précède est souvent un lieu, une saison ou une personne : 冬ならではの楽しみ (un plaisir que seul l'hiver offre).",
         ],
         examples: [
           { ja: "これは職人[ならでは]の技だ。", reading: "これはしょくにん[ならでは]のわざだ。", romaji: "Kore wa shokunin [nara de wa] no waza da.", fr: "C'est un savoir-faire que seul un artisan possède." },
@@ -135,6 +138,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [に限ったことではない]",
         paragraphs: [
           "[に限ったことではない] : « ce n'est **pas propre** à… », le problème est plus général : 人手不足は日本[に限ったことではない].",
+          "On l'emploie souvent pour un problème : on montre qu'il est général et qu'il ne faut pas en accuser un seul cas.",
         ],
         examples: [
           { ja: "人手不足は日本[に限ったことではない]。", reading: "ひとでぶそくはにほん[にかぎったことではない]。", romaji: "Hitode busoku wa Nihon [ni kagitta koto de wa nai].", fr: "Le manque de main-d'œuvre n'est pas propre au Japon." },
@@ -199,6 +203,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "(A から) B + [に至るまで]",
         paragraphs: [
           "[に至るまで] : « jusqu'à », en insistant sur l'**étendue**, jusqu'au détail le plus inattendu : 子どもから大人[に至るまで].",
+          "On l'emploie souvent avec から : 北海道から沖縄に至るまで (du nord au sud du Japon).",
         ],
         examples: [
           { ja: "このホテルは、家具から食器[に至るまで]すべて手作りだ。", reading: "このホテルは、かぐからしょっき[にいたるまで]すべててづくりだ。", romaji: "Kono hoteru wa, kagu kara shokki [ni itaru made] subete tezukuri da.", fr: "Dans cet hôtel, tout est fait main, des meubles jusqu'à la vaisselle." },
@@ -212,6 +217,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [に至っては]",
         paragraphs: [
           "[に至っては] : on cite le cas **le plus extrême** d'une série, souvent négatif : 弟[に至っては]、お湯も沸かせない.",
+          "Le cas cité est le pire, ou le plus étonnant, d'une série déjà évoquée. Le ton est souvent critique ou ironique.",
         ],
         examples: [
           { ja: "みんな遅れたが、田中さん[に至っては]来もしなかった。", reading: "みんなおくれたが、たなかさん[にいたっては]きもしなかった。", romaji: "Minna okureta ga, Tanaka-san [ni itatte wa] ki mo shinakatta.", fr: "Tout le monde était en retard, et Tanaka, lui, n'est même pas venu." },
@@ -225,6 +231,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [を皮切りに]",
         paragraphs: [
           "[を皮切りに] : le **point de départ** d'une série d'événements : 東京公演[を皮切りに]、全国ツアーが始まった.",
+          "On l'emploie surtout pour des événements publics : tournées, ventes, campagnes. Les événements suivants sont de même nature.",
         ],
         examples: [
           { ja: "東京公演[を皮切りに]、全国ツアーが始まった。", reading: "とうきょうこうえん[をかわきりに]、ぜんこくツアーがはじまった。", romaji: "Toukyou kouen [o kawakiri ni], zenkoku tsuaa ga hajimatta.", fr: "La tournée nationale a commencé par un concert à Tokyo." },
@@ -289,6 +296,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom (statut, moment) + [ともなると] / [ともなれば]",
         paragraphs: [
           "[ともなると] : quand on **atteint** un certain statut ou moment, les choses changent naturellement : 大学生[ともなると]、責任も重くなる.",
+          "ともなれば a le même sens : 社長ともなれば、忙しいだろう.",
         ],
         examples: [
           { ja: "社長[ともなると]、休みもほとんどない。", reading: "しゃちょう[ともなると]、やすみもほとんどない。", romaji: "Shachou [to mo naru to], yasumi mo hotondo nai.", fr: "Quand on est directeur, on n'a presque plus de congés." },
@@ -302,6 +310,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom (rang) + [ともあろう] + 者・人 + が",
         paragraphs: [
           "[ともあろう者が] : « quelqu'un de ce rang, et pourtant… », un **reproche** : 教師[ともあろう者が]、うそをつくとは.",
+          "La phrase finit souvent par とは ou なんて, qui marquent l'indignation : ～ともあろう者が～とは (qu'un… puisse…).",
         ],
         examples: [
           { ja: "警察官[ともあろう者が]、法律を破るなんて。", reading: "けいさつかん[ともあろうものが]、ほうりつをやぶるなんて。", romaji: "Keisatsukan [to mo arou mono ga], houritsu o yaburu nante.", fr: "Un policier qui enfreint la loi, c'est impensable." },
@@ -314,6 +323,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [たる] + 者",
         paragraphs: [
           "[たる] : « en tant que, digne de ce nom », pour ce qu'un rang **exige** : 医者[たる]者、患者の命を第一に考えるべきだ.",
+          "C'est très écrit et solennel : on rappelle ce que doit être quelqu'un digne de son rôle. La suite contient souvent べきだ.",
         ],
         examples: [
           { ja: "医者[たる]者、患者の命を第一に考えるべきだ。", reading: "いしゃ[たる]もの、かんじゃのいのちをだいいちにかんがえるべきだ。", romaji: "Isha [taru] mono, kanja no inochi o daiichi ni kangaeru beki da.", fr: "Un médecin digne de ce nom doit faire passer la vie des patients avant tout." },

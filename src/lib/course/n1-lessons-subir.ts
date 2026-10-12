@@ -16,6 +16,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom (action) + [を余儀なくされる]",
         paragraphs: [
           "[を余儀なくされる] : on est **contraint** par les circonstances, très fréquent dans les informations : 試合は中止[を余儀なくされた].",
+          "La forme active を余儀なくさせる existe aussi : c'est alors la cause qui contraint : 台風が運休を余儀なくさせた.",
         ],
         examples: [
           { ja: "不況で、多くの店が閉店[を余儀なくされた]。", reading: "ふきょうで、おおくのみせがへいてん[をよぎなくされた]。", romaji: "Fukyou de, ooku no mise ga heiten [o yoginaku sareta].", fr: "Avec la crise, de nombreux magasins ont été contraints de fermer." },
@@ -43,6 +44,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom (émotion) + [を禁じ得ない]",
         paragraphs: [
           "[を禁じ得ない] : on ne peut **retenir** une émotion, très écrit : 涙[を禁じ得ない], 怒り[を禁じ得ない].",
+          "C'est très écrit : discours, éditoriaux, lettres. À l'oral, on dit ずにはいられない.",
         ],
         examples: [
           { ja: "被害者の話を聞いて、涙[を禁じ得なかった]。", reading: "ひがいしゃのはなしをきいて、なみだ[をきんじえなかった]。", romaji: "Higaisha no hanashi o kiite, namida [o kinjienakatta].", fr: "En écoutant le récit des victimes, je n'ai pu retenir mes larmes." },
@@ -107,6 +109,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe en て + [やまない]",
         paragraphs: [
           "[てやまない] : un sentiment **profond et durable**, réservé à quelques verbes : 願う, 祈る, 愛する, 尊敬する, 信じる.",
+          "On l'emploie surtout dans les discours et les lettres, pour un sentiment durable et sincère.",
         ],
         examples: [
           { ja: "皆様のご活躍を願って[やみません]。", reading: "みなさまのごかつやくをねがって[やみません]。", romaji: "Minasama no gokatsuyaku o negatte [yamimasen].", fr: "Je vous souhaite sincèrement à tous plein de succès." },
@@ -134,6 +137,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom / adjectif + [といったらない]",
         paragraphs: [
           "[といったらない] : un sentiment **indescriptible** tant il est fort : 恥ずかしい[といったらない].",
+          "On l'emploie à l'oral comme à l'écrit, pour un sentiment ou une qualité trop forte pour être décrite.",
         ],
         examples: [
           { ja: "人前で転んだときの恥ずかしさ[といったらなかった]。", reading: "ひとまえでころんだときのはずかしさ[といったらなかった]。", romaji: "Hitomae de koronda toki no hazukashisa [to ittara nakatta].", fr: "Quand je suis tombé·e devant tout le monde, j'avais une de ces hontes !" },
@@ -198,6 +202,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire / nom の + [かたわら]",
         paragraphs: [
           "[かたわら] : mener une **activité secondaire** en parallèle, sur une longue période : 会社で働く[かたわら]、小説を書いている.",
+          "Les deux activités durent dans le temps : un métier et un loisir, des études et un travail.",
         ],
         examples: [
           { ja: "彼は医者として働く[かたわら]、絵を描いている。", reading: "かれはいしゃとしてはたらく[かたわら]、えをかいている。", romaji: "Kare wa isha to shite hataraku [katawara], e o kaite iru.", fr: "Tout en exerçant comme médecin, il peint." },
@@ -210,6 +215,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe sans ます / nom + [がてら]",
         paragraphs: [
           "[がてら] : on **profite** d'une action pour en faire une autre, dans la même sortie : 散歩[がてら]、パンを買いに行く.",
+          "La première activité est la principale, et on en profite pour faire la seconde. C'est plutôt oral.",
         ],
         examples: [
           { ja: "散歩[がてら]、駅前の本屋に寄った。", reading: "さんぽ[がてら]、えきまえのほんやによった。", romaji: "Sanpo [gatera], ekimae no hon'ya ni yotta.", fr: "En faisant ma promenade, je suis passé·e à la librairie devant la gare." },
@@ -224,6 +230,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom (remerciement, salutation, rapport) + [かたがた]",
         paragraphs: [
           "[かたがた] : « à l'occasion de », très poli, dans les lettres et les visites : お礼[かたがた]、ご挨拶に伺います.",
+          "C'est bien plus poli que がてら, qui s'emploie dans la vie de tous les jours.",
         ],
         examples: [
           { ja: "お礼[かたがた]、ご挨拶に伺いました。", reading: "おれい[かたがた]、ごあいさつにうかがいました。", romaji: "Orei [katagata], goaisatsu ni ukagaimashita.", fr: "Je suis venu·e vous saluer, et vous remercier par la même occasion." },
@@ -288,6 +295,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire + [や否や] / [や]",
         paragraphs: [
           "[や否や] : « **à peine** … que », très écrit : ベルが鳴る[や否や]、学生たちは教室を飛び出した.",
+          "C'est très écrit. La suite décrit un fait passé, souvent soudain.",
         ],
         examples: [
           { ja: "ベルが鳴る[や否や]、学生たちは教室を飛び出した。", reading: "ベルがなる[やいなや]、がくせいたちはきょうしつをとびだした。", romaji: "Beru ga naru [ya ina ya], gakuseitachi wa kyoushitsu o tobidashita.", fr: "À peine la sonnerie retentit-elle que les élèves se ruèrent hors de la classe." },
@@ -300,6 +308,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire + [なり]",
         paragraphs: [
           "[なり] : juste **après** une action, une autre, souvent surprenante, faite par la **même personne** : 彼は部屋に入る[なり]、泣き出した.",
+          "Contrairement à や否や, なり ne s'emploie pas pour ses propres actions : la scène est observée de l'extérieur.",
         ],
         examples: [
           { ja: "彼は家に帰る[なり]、部屋に閉じこもった。", reading: "かれはいえにかえる[なり]、へやにとじこもった。", romaji: "Kare wa ie ni kaeru [nari], heya ni tojikomotta.", fr: "À peine rentré, il s'est enfermé dans sa chambre." },
@@ -314,6 +323,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire / verbe en た + [そばから]",
         paragraphs: [
           "[そばから] : à peine fait, c'est **défait**, encore et encore : 片付ける[そばから]、子どもが散らかす.",
+          "On l'emploie surtout pour se plaindre d'une situation qui se répète sans fin.",
         ],
         examples: [
           { ja: "片付ける[そばから]、子どもが部屋を散らかす。", reading: "かたづける[そばから]、こどもがへやをちらかす。", romaji: "Katazukeru [soba kara], kodomo ga heya o chirakasu.", fr: "À peine j'ai rangé que les enfants remettent du désordre." },

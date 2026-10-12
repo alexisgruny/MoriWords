@@ -17,6 +17,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[ものの] : on admet un fait, mais la suite **ne suit pas** : 買った[ものの]、一度も使っていない.",
           "C'est plus écrit que けれども.",
+          "Avec un nom ou un adjectif en な, on ajoute である : 学生であるものの (bien qu'étudiant).",
         ],
         examples: [
           { ja: "免許は取った[ものの]、ほとんど運転していない。", reading: "めんきょはとった[ものの]、ほとんどうんてんしていない。", romaji: "Menkyo wa totta [monono], hotondo unten shite inai.", fr: "J'ai certes eu mon permis, mais je ne conduis presque jamais." },
@@ -30,6 +31,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière / nom + [とはいえ]",
         paragraphs: [
           "[とはいえ] : « même si c'est vrai… », on **nuance** une affirmation : 春[とはいえ]、まだ寒い.",
+          "C'est plus écrit que けど. On l'emploie pour tempérer un argument : 便利とはいえ、高すぎる.",
         ],
         examples: [
           { ja: "春[とはいえ]、朝晩はまだ寒い。", reading: "はる[とはいえ]、あさばんはまださむい。", romaji: "Haru [to wa ie], asaban wa mada samui.", fr: "C'est le printemps, certes, mais matin et soir il fait encore froid." },
@@ -43,6 +45,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[反面] : une même chose a **deux faces** : 便利な[反面]、高い (pratique, mais cher).",
           "[一方で] compare deux éléments **différents** : 都会は便利な[一方で]、自然が少ない.",
+          "Les deux tournures sont fréquentes dans les dissertations et les articles, pour présenter avantages et inconvénients.",
         ],
         examples: [
           { ja: "この仕事は楽しい[反面]、責任も重い。", reading: "このしごとはたのしい[はんめん]、せきにんもおもい。", romaji: "Kono shigoto wa tanoshii [hanmen], sekinin mo omoi.", fr: "Ce travail est agréable, mais il comporte aussi de lourdes responsabilités." },
@@ -108,6 +111,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [をはじめ(として)]",
         paragraphs: [
           "[をはじめ] cite le premier exemple, le plus **représentatif** d'un ensemble : 社長[をはじめ]、社員全員が参加した.",
+          "Devant un nom, on dit をはじめとする : 東京をはじめとする大都市 (les grandes villes, Tokyo en tête).",
         ],
         examples: [
           { ja: "京都[をはじめ]、日本には古い町が多い。", reading: "きょうと[をはじめ]、にほんにはふるいまちがおおい。", romaji: "Kyouto [o hajime], Nihon ni wa furui machi ga ooi.", fr: "À commencer par Kyoto, le Japon compte beaucoup de villes anciennes." },
@@ -121,6 +125,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [に加えて]",
         paragraphs: [
           "[に加えて] ajoute un élément de même nature, souvent pour **renforcer** : 雨[に加えて]、風も強くなった.",
+          "C'est plus écrit que それに. À l'oral, on dirait plutôt 雨も降っているし、風も強い.",
         ],
         examples: [
           { ja: "雨[に加えて]、風も強くなってきた。", reading: "あめ[にくわえて]、かぜもつよくなってきた。", romaji: "Ame [ni kuwaete], kaze mo tsuyoku natte kita.", fr: "En plus de la pluie, le vent s'est mis à souffler fort." },
@@ -199,6 +204,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom + [からすると] / [から見ると]",
         paragraphs: [
           "[からすると] : on juge **depuis** un point de vue, ou d'après un indice : 親の立場[からすると]、心配だ ; あの顔[から見ると]、うまくいったようだ.",
+          "からすると, からすれば et から見ると sont très proches : ils indiquent le point de vue ou l'indice sur lequel on s'appuie.",
         ],
         examples: [
           { ja: "親の立場[からすると]、子どもの一人旅は心配だ。", reading: "おやのたちば[からすると]、こどものひとりたびはしんぱいだ。", romaji: "Oya no tachiba [kara suru to], kodomo no hitoritabi wa shinpai da.", fr: "Du point de vue des parents, un enfant qui voyage seul, c'est inquiétant." },
@@ -212,6 +218,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Nom / forme familière + [にしては]",
         paragraphs: [
           "[にしては] : le résultat est **différent** de ce qu'on attendrait de ce point de départ : 初めて[にしては]、上手だ (pour une première fois, c'est bien).",
+          "にしては juge un cas précis qui surprend. Pour un écart général entre deux choses, on emploie わりに.",
         ],
         examples: [
           { ja: "初めて作った[にしては]、おいしい。", reading: "はじめてつくった[にしては]、おいしい。", romaji: "Hajimete tsukutta [ni shite wa], oishii.", fr: "Pour une première fois, c'est délicieux." },
@@ -224,6 +231,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière / nom の + [わりに(は)]",
         paragraphs: [
           "[わりに] : proche de にしては, mais compare une **quantité** ou un degré : 値段の[わりに]、量が多い (pour le prix, il y en a beaucoup).",
+          "わりに est plus courant à l'oral que にしては. Il s'emploie avec un nom comme avec un adjectif : 値段のわりに, 若いわりに.",
         ],
         examples: [
           { ja: "この店は値段の[わりに]、量が多い。", reading: "このみせはねだんの[わりに]、りょうがおおい。", romaji: "Kono mise wa nedan no [wari ni], ryou ga ooi.", fr: "Dans ce restaurant, les portions sont copieuses pour le prix." },
@@ -288,6 +296,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière + [ことから]",
         paragraphs: [
           "[ことから] : on part d'un **constat** pour expliquer un nom ou tirer une conclusion : 道がぬれている[ことから]、雨が降ったとわかる.",
+          "Le verbe final est souvent わかる, 考えられる ou 呼ばれる : on tire une conclusion d'un indice.",
         ],
         examples: [
           { ja: "形が富士山に似ている[ことから]、この山は「小富士」と呼ばれる。", reading: "かたちがふじさんににている[ことから]、このやまは「こふじ」とよばれる。", romaji: "Katachi ga Fujisan ni nite iru [koto kara], kono yama wa « Kofuji » to yobareru.", fr: "Comme sa forme ressemble au mont Fuji, cette montagne est appelée « petit Fuji »." },

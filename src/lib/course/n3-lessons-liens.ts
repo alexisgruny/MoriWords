@@ -214,6 +214,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Forme familière + [としたら] / [とすれば]　（souvent avec もし）",
         paragraphs: [
           "[としたら] (ou [とすれば]) pose une **hypothèse**, réelle ou imaginaire : もし一億円あった[としたら]、何をしますか.",
+          "なら part plutôt de ce que l'autre vient de dire : 京都に行くなら (si tu vas à Kyoto, comme tu le dis). としたら pose une supposition qu'on construit soi-même.",
         ],
         examples: [
           { ja: "もし一億円あった[としたら]、何をしますか。", reading: "もしいちおくえんあった[としたら]、なにをしますか。", romaji: "Moshi ichiokuen atta [to shitara], nani o shimasu ka.", fr: "Si tu avais cent millions de yens, que ferais-tu ?" },
@@ -290,6 +291,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "[たとえ] + forme en て + [も]",
         paragraphs: [
           "[たとえ] renforce ても : même dans le cas extrême, rien ne change : たとえ反対されても、行きます.",
+          "Avec un nom ou un adjectif en な, on dit たとえ～でも : たとえ雨でも、行きます.",
         ],
         examples: [
           { ja: "[たとえ]雨が降っ[ても]、試合は行います。", reading: "[たとえ]あめがふっ[ても]、しあいはおこないます。", romaji: "[Tatoe] ame ga fut[te mo], shiai wa okonaimasu.", fr: "Même s'il pleut, le match aura lieu." },

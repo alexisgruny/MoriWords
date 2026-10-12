@@ -44,6 +44,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe en て + [からでないと] / [からでなければ] + négatif",
         paragraphs: [
           "[てからでないと] : « pas avant d'avoir… » : 確認して[からでないと]、返事できません.",
+          "La suite est toujours négative ou impossible. 確認してからでないと、お答えできません est une formule courante au travail.",
         ],
         examples: [
           { ja: "親と相談して[からでないと]、決められません。", reading: "おやとそうだんして[からでないと]、きめられません。", romaji: "Oya to soudan shite [kara de nai to], kimeraremasen.", fr: "Je ne peux pas décider avant d'en avoir parlé à mes parents." },
@@ -109,6 +110,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[において] est la version **écrite** de で : le lieu, le moment ou le domaine : 会議は東京[において]開かれた.",
           "Devant un nom : [における] : 日本[における]教育.",
+          "C'est le style des discours, des rapports et des annonces. À l'oral, で suffit : 東京で会議がある.",
         ],
         examples: [
           { ja: "式は大ホール[において]行われます。", reading: "しきはだいホール[において]おこなわれます。", romaji: "Shiki wa dai hooru [ni oite] okonawaremasu.", fr: "La cérémonie aura lieu dans la grande salle." },
@@ -122,6 +124,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Durée / étendue + [にわたって]　／　devant un nom : [にわたる]",
         paragraphs: [
           "[にわたって] : sur **toute l'étendue** d'une période ou d'un espace : 三日間[にわたって]会議が行われた.",
+          "L'étendue est souvent longue ou vaste, et on la souligne : 三時間にわたる手術 (une opération de trois heures), 全国にわたって (dans tout le pays).",
         ],
         examples: [
           { ja: "工事は二年[にわたって]続いた。", reading: "こうじはにねん[にわたって]つづいた。", romaji: "Kouji wa ninen [ni watatte] tsuzuita.", fr: "Les travaux ont duré deux ans." },
@@ -199,6 +202,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire + [一方だ]",
         paragraphs: [
           "[一方だ] : un changement qui va **toujours dans le même sens**, souvent négatif : 物価は上がる[一方だ] (les prix ne cessent de monter).",
+          "Pour un changement en cours plus neutre, on emploie つつある : 人口が減りつつある.",
         ],
         examples: [
           { ja: "最近、物価は上がる[一方だ]。", reading: "さいきん、ぶっかはあがる[いっぽうだ]。", romaji: "Saikin, bukka wa agaru [ippou da].", fr: "Ces temps-ci, les prix ne cessent d'augmenter." },
@@ -213,6 +217,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe sans ます + [つつある]",
         paragraphs: [
           "[つつある] : un changement **en cours**, progressif, en style écrit : 日本の人口は減り[つつある].",
+          "À l'oral, on dit ～てきている : 人口が減ってきている.",
         ],
         examples: [
           { ja: "日本の人口は減り[つつある]。", reading: "にほんのじんこうはへり[つつある]。", romaji: "Nihon no jinkou wa heri[tsutsu aru].", fr: "La population japonaise est en train de diminuer." },
@@ -227,6 +232,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[つつ] = ながら en style écrit : « tout en » : 景色を楽しみ[つつ]歩く.",
           "[つつも] : « **bien que** », souvent pour un regret : 体に悪いと知り[つつも]、やめられない.",
+          "Avec つつも, l'aveu est souvent sincère : 悪いと思いつつも、つい笑ってしまった (je savais que c'était mal, mais j'ai ri).",
         ],
         examples: [
           { ja: "体に悪いと知り[つつも]、たばこがやめられない。", reading: "からだにわるいとしり[つつも]、たばこがやめられない。", romaji: "Karada ni warui to shiri[tsutsu mo], tabako ga yamerarenai.", fr: "Bien que je sache que c'est mauvais pour la santé, je n'arrive pas à arrêter de fumer." },
@@ -291,6 +297,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[た上で] : faire une chose **d'abord**, comme base de la suivante : よく考えた[上で]、決めます.",
           "[る上で] : « pour, dans le cadre de » : 外国で暮らす[上で]、言葉は大切だ.",
+          "Après un nom, on dit の上で : 確認の上で (après vérification), 契約の上で (selon le contrat). La tournure est fréquente au travail.",
         ],
         examples: [
           { ja: "よく相談した[上で]、お返事します。", reading: "よくそうだんした[うえで]、おへんじします。", romaji: "Yoku soudan shita [ue de], ohenji shimasu.", fr: "Je vous répondrai après en avoir bien discuté." },
@@ -318,6 +325,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Verbe en た + [きり] + négatif",
         paragraphs: [
           "[たきり] : une action a eu lieu, puis **plus rien** depuis : 彼は出かけた[きり]、帰ってこない.",
+          "À l'oral, きり devient souvent っきり : 一度会ったっきり. Après un nombre, il veut aussi dire « seulement » : 二人きり (rien que nous deux).",
         ],
         examples: [
           { ja: "彼とは去年会った[きり]だ。", reading: "かれとはきょねんあった[きり]だ。", romaji: "Kare to wa kyonen atta [kiri] da.", fr: "Je ne l'ai pas revu depuis l'an dernier." },

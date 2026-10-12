@@ -131,7 +131,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
       {
         title: "Demander poliment : ～てください",
         formula: "Verbe en て + [ください]",
-        paragraphs: ["Pour demander à quelqu'un de faire quelque chose : forme en て + [ください]. C'est poli, on peut l'utiliser avec un inconnu ou un professeur."],
+        paragraphs: ["Pour demander à quelqu'un de faire quelque chose : forme en て + [ください]. C'est poli, on peut l'utiliser avec un inconnu ou un professeur.", "Pour être encore plus poli, on ajoute ませんか : 待ってくださいませんか. Entre amis, la forme en て suffit : ちょっと待って！"],
         examples: [
           { ja: "ここに名前を書[いてください]。", reading: "ここになまえをか[いてください]。", romaji: "Koko ni namae o ka[ite kudasai].", fr: "Écrivez votre nom ici, s'il vous plaît." },
           { ja: "ゆっくり話[してください]。", reading: "ゆっくりはな[してください]。", romaji: "Yukkuri hana[shite kudasai].", fr: "Parlez lentement, s'il vous plaît." },
@@ -411,7 +411,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         title: "Le plus : いちばん",
         tip: "Pour comparer deux choses seulement, on n'emploie pas いちばん mais [より] : 犬より猫が好きです.",
         formula: "Groupe + の中で + A が [いちばん] + adjectif",
-        paragraphs: ["[いちばん] (一番, « numéro un ») veut dire « le plus ». Le groupe dans lequel on compare se dit avec の中で (« parmi ») ou で (« dans »)."],
+        paragraphs: ["[いちばん] (一番, « numéro un ») veut dire « le plus ». Le groupe dans lequel on compare se dit avec の中で (« parmi ») ou で (« dans »).", "Pour poser la question, on met un mot interrogatif à la place : スポーツの中で、何がいちばん好きですか (quel sport préfères-tu ?)."],
         examples: [
           { ja: "果物の中で、りんごが[いちばん]好きです。", reading: "くだもののなかで、りんごが[いちばん]すきです。", romaji: "Kudamono no naka de, ringo ga [ichiban] suki desu.", fr: "Parmi les fruits, c'est la pomme que je préfère." },
           { ja: "富士山は日本で[いちばん]高い山です。", reading: "ふじさんはにほんで[いちばん]たかいやまです。", romaji: "Fujisan wa Nihon de [ichiban] takai yama desu.", fr: "Le mont Fuji est la plus haute montagne du Japon." },

@@ -105,7 +105,7 @@ export const N4_NUANCES_LESSONS: Omit<Lesson, "number">[] = [
       {
         title: "« À l'avance » : ～ておく",
         formula: "Verbe en て + [おく]",
-        paragraphs: ["Forme en て + [おく] : 予約して → 予約し[ておきます]. On prépare quelque chose pour plus tard, ou on laisse une chose dans un état."],
+        paragraphs: ["Forme en て + [おく] : 予約して → 予約し[ておきます]. On prépare quelque chose pour plus tard, ou on laisse une chose dans un état.", "À l'oral, ておく se raccourcit souvent : 買っておく devient 買っとく, et 読んでおく devient 読んどく."],
         examples: [
           { ja: "ホテルを予約し[ておきます]。", reading: "ホテルをよやくし[ておきます]。", romaji: "Hoteru o yoyaku shi[te okimasu].", fr: "Je réserve l'hôtel à l'avance." },
           { ja: "窓を開け[ておいて]ください。", reading: "まどをあけ[ておいて]ください。", romaji: "Mado o ake[te oite] kudasai.", fr: "Laisse la fenêtre ouverte, s'il te plaît." },
@@ -118,6 +118,7 @@ export const N4_NUANCES_LESSONS: Omit<Lesson, "number">[] = [
         formula: "Dictionnaire ou forme en ない + [ようにしています]",
         paragraphs: [
           "Un **effort régulier**, une habitude qu'on s'impose. Au négatif : 食べない[ようにしています], « j'évite de manger ».",
+          "Pour demander à quelqu'un de faire attention, on dit ようにしてください : 遅れないようにしてください (faites en sorte de ne pas être en retard).",
         ],
         examples: [
           { ja: "毎日運動する[ようにしています]。", reading: "まいにちうんどうする[ようにしています]。", romaji: "Mainichi undou suru [you ni shite imasu].", fr: "Je m'efforce de faire du sport tous les jours." },
@@ -131,6 +132,7 @@ export const N4_NUANCES_LESSONS: Omit<Lesson, "number">[] = [
         formula: "Verbe sans ます, ou adjectif sans い (sans な) + [すぎる]",
         paragraphs: [
           "食べます → 食べ[すぎる], 難しい → 難し[すぎる], 静か → 静か[すぎる]. Le résultat se conjugue comme un verbe du groupe 2 : すぎました.",
+          "Avec ない, on dit なさすぎる : 時間がなさすぎる (on manque vraiment de temps). Avec いい, on dit よすぎる.",
         ],
         examples: [
           { ja: "食べ[すぎました]。", reading: "たべ[すぎました]。", romaji: "Tabe[sugimashita].", fr: "J'ai trop mangé." },

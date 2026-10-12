@@ -45,6 +45,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[に違いない] : une **conviction** forte, plus sûre que でしょう : あの人は先生[に違いない].",
           "C'est plutôt écrit ; à l'oral, on dit souvent きっと～と思う.",
+          "はずだ s'appuie sur une logique ou une information ; に違いない exprime une intuition forte, presque une certitude.",
         ],
         examples: [
           { ja: "電気がついているから、家にいる[に違いない]。", reading: "でんきがついているから、いえにいる[にちがいない]。", romaji: "Denki ga tsuite iru kara, ie ni iru [ni chigainai].", fr: "La lumière est allumée : il est sûrement chez lui." },
@@ -229,6 +230,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Source + [によると] / [によれば] … + そうです / らしいです",
         paragraphs: [
           "[によると] (ou [によれば]) donne la **source** d'une information ; la phrase finit par そうだ ou らしい : ニュース[によると]、台風が来るそうです.",
+          "Pour donner sa propre opinion, on n'emploie pas によると : on dit 私の考えでは (à mon avis).",
         ],
         examples: [
           { ja: "ニュース[によると]、明日は雪になる[そうです]。", reading: "ニュース[によると]、あしたはゆきになる[そうです]。", romaji: "Nyuusu [ni yoru to], ashita wa yuki ni naru [sou desu].", fr: "D'après les informations, il va neiger demain." },
@@ -322,6 +324,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         paragraphs: [
           "[とは限らない] : « ce n'est pas forcément le cas » : 高い物がいい物だ[とは限らない].",
           "On le renforce souvent avec [必ずしも] au début de la phrase.",
+          "On nuance souvent une idée reçue : お金持ちが幸せだとは限らない (les riches ne sont pas forcément heureux).",
         ],
         examples: [
           { ja: "高い物がいい物だ[とは限らない]。", reading: "たかいものがいいものだ[とはかぎらない]。", romaji: "Takai mono ga ii mono da [to wa kagiranai].", fr: "Ce qui est cher n'est pas forcément bon." },
