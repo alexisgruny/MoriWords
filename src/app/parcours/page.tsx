@@ -23,7 +23,7 @@ export default function CoursePage() {
             <header className="fade-in-up">
               <p className="eyebrow">Gratuit · 10 leçons</p>
               <h1 className="mt-1 text-2xl! text-[var(--ink)] sm:text-[2.1rem]!">Parcours débutant</h1>
-              <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">
+              <p className="mt-2 text-[var(--muted)] max-md:text-sm">
                 De zéro à ton premier texte en japonais : les kana, les phrases de base, les verbes, les premiers kanji. 5 à 10 minutes par leçon, chacune
                 validée par un petit exercice.
               </p>

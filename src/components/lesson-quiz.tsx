@@ -2,25 +2,41 @@
 
 import { useState } from "react";
 
+import { AnswerDiff } from "@/components/answer-diff";
+import { ChoiceMark } from "@/components/choice-mark";
 import { SpeakButton } from "@/components/speak-button";
+import { similarity } from "@/lib/course/answer-diff";
+import { frenchSpacing } from "@/lib/french-typography";
 import type { LessonQuestion } from "@/lib/course/lessons";
 import { shuffle } from "@/lib/shuffle";
 
 type Round = { question: LessonQuestion; choices: string[] };
 
 // Choix d'une question : la bonne réponse, ses pièges (erreurs typiques),
-// complétés si besoin par les réponses d'autres questions de la leçon.
+// complétés si besoin par les réponses d'autres questions de la leçon, les
+// plus ressemblantes d'abord (même début ou même fin) : un leurre sans aucun
+// rapport s'élimine sans réfléchir.
 // random = false : ordre fixe (tri des choix), identique côté serveur et
 // navigateur pour le premier affichage (sinon erreur d'hydratation React).
 function buildRound(question: LessonQuestion, all: LessonQuestion[], random: boolean): Round {
-  const others = all.map((other) => other.answer).filter((answer) => answer !== question.answer && !question.wrong.includes(answer));
-  const wrong = [...question.wrong, ...(random ? shuffle(others) : others)].slice(0, 3);
+  const others = all
+    .map((other) => other.answer)
+    .filter((answer) => answer !== question.answer && !question.wrong.includes(answer))
+    .sort((a, b) => similarity(b, question.answer) - similarity(a, question.answer));
+  // Mélange parmi les trois plus proches seulement, pour varier sans perdre en qualité.
+  const closest = random ? [...shuffle(others.slice(0, 3)), ...others.slice(3)] : others;
+  const wrong = [...question.wrong, ...closest].slice(0, 3);
   const choices = [question.answer, ...wrong];
   return { question, choices: random ? shuffle(choices) : choices.sort((a, b) => a.localeCompare(b, "ja")) };
 }
 
-function buildSeries(questions: LessonQuestion[], random: boolean): Round[] {
-  return (random ? shuffle(questions) : questions).map((question) => buildRound(question, questions, random));
+// missed : questions ratées dans la série d'avant, reposées en premier
+// (on retient mieux ce qu'on revoit juste après l'avoir raté).
+function buildSeries(questions: LessonQuestion[], random: boolean, missed: string[] = []): Round[] {
+  const ordered = random
+    ? [...shuffle(questions.filter((question) => missed.includes(question.answer))), ...shuffle(questions.filter((question) => !missed.includes(question.answer)))]
+    : questions;
+  return ordered.map((question) => buildRound(question, questions, random));
 }
 
 // QCM d'une leçon du parcours : phrase française, 4 phrases japonaises, avec
@@ -50,6 +66,7 @@ export function LessonQuiz({
   const [position, setPosition] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [mistakes, setMistakes] = useState(0);
+  const [missed, setMissed] = useState<string[]>([]);
 
   const round = series[position];
   const isAnswered = chosen !== null;
@@ -61,6 +78,7 @@ export function LessonQuiz({
     setChosen(choice);
     if (choice !== round.question.answer) {
       setMistakes(mistakes + 1);
+      setMissed([...missed, round.question.answer]);
     }
     onAnswered(choice === round.question.answer);
   }
@@ -71,13 +89,15 @@ export function LessonQuiz({
   function next() {
     setChosen(null);
     if (mustRestart) {
-      setSeries(buildSeries(questions, true));
+      setSeries(buildSeries(questions, true, missed));
       setPosition(0);
       setMistakes(0);
+      setMissed([]);
       onRestart?.();
     } else if (position + 1 >= series.length) {
       setMistakes(0);
-      setSeries(buildSeries(questions, true));
+      setSeries(buildSeries(questions, true, missed));
+      setMissed([]);
       setPosition(0);
     } else {
       setPosition(position + 1);
@@ -90,8 +110,8 @@ export function LessonQuiz({
         Question {position + 1} / {series.length}
       </p>
       <div className="rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-3 sm:p-4">
-        <p className="eyebrow">{prompt}</p>
-        <p className="mt-1 text-lg font-semibold text-[var(--ink)] sm:text-xl">{round.question.fr}</p>
+        <p className="eyebrow">{frenchSpacing(prompt)}</p>
+        <p className="mt-1 text-lg font-semibold text-[var(--ink)] sm:text-xl">{frenchSpacing(round.question.fr)}</p>
       </div>
 
       <div className="mt-3 grid gap-2 sm:mt-4">
@@ -105,7 +125,7 @@ export function LessonQuiz({
               onClick={() => choose(choice)}
               disabled={isAnswered}
               lang={choicesLang}
-              className={`min-h-11 cursor-pointer rounded-xl border px-4 py-2 text-left sm:min-h-12 sm:py-2.5 ${choicesLang === "ja" ? "text-lg" : ""} text-[var(--ink)] transition disabled:cursor-default ${
+              className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl border px-4 py-2 text-left sm:min-h-12 sm:py-2.5 ${choicesLang === "ja" ? "text-lg" : ""} text-[var(--ink)] transition disabled:cursor-default ${
                 isRight
                   ? "border-[var(--success)] bg-[var(--success-soft)]"
                   : isWrongPick
@@ -113,7 +133,8 @@ export function LessonQuiz({
                     : "border-[var(--line-strong)] bg-[var(--paper)] hover:border-[var(--ink)]"
               }`}
             >
-              {choice}
+              <span>{choice}</span>
+              <ChoiceMark right={isRight} wrong={isWrongPick} />
             </button>
           );
         })}
@@ -121,10 +142,20 @@ export function LessonQuiz({
 
       {isAnswered ? (
         <div className="fade-in-up mt-3 flex flex-wrap items-center gap-3 sm:mt-4" role="status">
-          <p className="font-bold text-[var(--ink)]">
-            {chosen === round.question.answer ? "Bonne réponse !" : "Pas tout à fait : la bonne réponse est en vert."}
-          </p>
-          {choicesLang === "ja" ? <SpeakButton text={round.question.answer} label="Écouter la bonne réponse" size="sm" /> : null}
+          {chosen !== round.question.answer && choicesLang === "ja" && chosen ? (
+            // Erreur : ce qui change entre le piège choisi et la bonne réponse.
+            <div className="w-full">
+              <p className="font-bold text-[var(--ink)]">Pas tout à fait, regarde la différence :</p>
+              <AnswerDiff given={chosen} expected={round.question.answer} />
+            </div>
+          ) : (
+            <>
+              <p className="font-bold text-[var(--ink)]">
+                {chosen === round.question.answer ? "Bonne réponse !" : "Pas tout à fait : la bonne réponse est en vert."}
+              </p>
+              {choicesLang === "ja" ? <SpeakButton text={round.question.answer} label="Écouter la bonne réponse" size="sm" /> : null}
+            </>
+          )}
           {mustRestart ? null : (
             <button type="button" onClick={next} className="primary-button ml-auto">
               Question suivante →

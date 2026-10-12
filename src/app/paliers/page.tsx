@@ -216,7 +216,7 @@ export default function LevelsPage() {
         <header className="fade-in-up">
           <p className="eyebrow mb-1">Suivi</p>
           <h1 className="text-[var(--ink)]">Paliers MoriWords</h1>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Un examen blanc par niveau : 40 questions à choix (kanji, vocabulaire, grammaire, conjugaison), réussi à partir de 75 %. Chaque examen est tiré au
             hasard. Si tu le rates, tu pourras le repasser 24 h plus tard. C&apos;est un repère pour progresser, pas le JLPT officiel ni un certificat.
           </p>

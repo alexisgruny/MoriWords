@@ -25,13 +25,16 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "En plein milieu : 最中に",
+        tip: "Avec un verbe, [最中に] demande la forme en ている : 食べている[最中に], jamais 食べる最中に.",
         formula: "ている / nom の + [最中に]",
         paragraphs: [
           "[最中に] : au beau milieu d'une action, souvent quand quelque chose l'**interrompt** : 会議の[最中に]電話が鳴った.",
+          "Le moment est précis et l'on est occupé. Pour toute une période, on emploie 間 : 夏休みの間.",
         ],
         examples: [
           { ja: "食事の[最中に]、地震があった。", reading: "しょくじの[さいちゅうに]、じしんがあった。", romaji: "Shokuji no [saichuu ni], jishin ga atta.", fr: "En plein repas, il y a eu un tremblement de terre." },
           { ja: "話している[最中に]、電話が鳴った。", reading: "はなしている[さいちゅうに]、でんわがなった。", romaji: "Hanashite iru [saichuu ni], denwa ga natta.", fr: "Au beau milieu de la conversation, le téléphone a sonné." },
+          { ja: "試験の[最中に]、お腹が痛くなった。", reading: "しけんの[さいちゅうに]、おなかがいたくなった。", romaji: "Shiken no [saichuu ni], onaka ga itaku natta.", fr: "En plein examen, j'ai eu mal au ventre." },
         ],
       },
       {
@@ -44,6 +47,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "家を出た[とたん]、雨が降り出した。", reading: "いえをでた[とたん]、あめがふりだした。", romaji: "Ie o deta [totan], ame ga furidashita.", fr: "À peine sorti·e de chez moi, il s'est mis à pleuvoir." },
           { ja: "ちょうど出かける[ところに]、母から電話があった。", reading: "ちょうどでかける[ところに]、ははからでんわがあった。", romaji: "Choudo dekakeru [tokoro ni], haha kara denwa ga atta.", fr: "Juste au moment où je sortais, ma mère a téléphoné." },
+          { ja: "窓を開けた[とたん]、虫が入ってきた。", reading: "まどをあけた[とたん]、むしがはいってきた。", romaji: "Mado o aketa [totan], mushi ga haitte kita.", fr: "À peine la fenêtre ouverte, un insecte est entré." },
         ],
         tip: "とたん décrit une surprise : pas de volonté ni de demande après (着いたとたん、電話してください est faux).",
       },
@@ -66,16 +70,16 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Tant que je suis jeune, je veux voyager.", answer: "若いうちに、旅行したい。", wrong: ["若いのうちに、旅行したい。", "若かったうちに、旅行したい。"] },
-        { fr: "Rentrons avant qu'il fasse nuit.", answer: "暗くならないうちに、帰りましょう。", wrong: ["暗くなるうちに、帰りましょう。", "暗くならないとたん、帰りましょう。"] },
-        { fr: "Mange tant que c'est chaud.", answer: "温かいうちに食べてください。", wrong: ["温かいとたんに食べてください。", "温かい最中に食べてください。"] },
-        { fr: "En plein repas, il y a eu un séisme.", answer: "食事の最中に、地震があった。", wrong: ["食事最中に、地震があった。", "食事のとたん、地震があった。"] },
-        { fr: "Au beau milieu de la réunion, le téléphone a sonné.", answer: "会議の最中に、電話が鳴った。", wrong: ["会議したとたん、電話が鳴った。", "会議の最中な、電話が鳴った。"] },
-        { fr: "À peine sorti·e, il s'est mis à pleuvoir.", answer: "家を出たとたん、雨が降り出した。", wrong: ["家を出るとたん、雨が降り出した。", "家を出たうちに、雨が降り出した。"] },
-        { fr: "À peine levé·e, j'ai eu mal à la tête.", answer: "立ち上がったとたん、頭が痛くなった。", wrong: ["立ち上がるとたん、頭が痛くなった。", "立ち上がった最中、頭が痛くなった。"] },
-        { fr: "Juste au moment où je sortais, un ami est venu.", answer: "出かけるところに、友達が来た。", wrong: ["出かけるうちに、友達が来た。", "出かけるの最中に、友達が来た。"] },
-        { fr: "En parlant, nous sommes devenus amis.", answer: "話しているうちに、仲良くなった。", wrong: ["話したうちに、仲良くなった。", "話しているとたん、仲良くなった。"] },
-        { fr: "Fais-le tant que tu t'en souviens.", answer: "覚えているうちに、やってください。", wrong: ["覚えているとたん、やってください。", "覚えたうちに、やってください。"] },
+        { fr: "Tant que je suis jeune, je veux voyager.", answer: "若いうちに、旅行したい。", wrong: ["若いのうちに、旅行したい。", "若かったうちに、旅行したい。", "若いとたんに、旅行したい。"] },
+        { fr: "Rentrons avant qu'il fasse nuit.", answer: "暗くならないうちに、帰りましょう。", wrong: ["暗くなるうちに、帰りましょう。", "暗くならないとたん、帰りましょう。", "暗くなったうちに、帰りましょう。"] },
+        { fr: "Mange tant que c'est chaud.", answer: "温かいうちに食べてください。", wrong: ["温かいとたんに食べてください。", "温かい最中に食べてください。", "温かくないうちに食べてください。"] },
+        { fr: "En plein repas, il y a eu un séisme.", answer: "食事の最中に、地震があった。", wrong: ["食事最中に、地震があった。", "食事のとたん、地震があった。", "食事したとたんに、地震があった。"] },
+        { fr: "Au beau milieu de la réunion, le téléphone a sonné.", answer: "会議の最中に、電話が鳴った。", wrong: ["会議したとたん、電話が鳴った。", "会議の最中な、電話が鳴った。", "会議するうちに、電話が鳴った。"] },
+        { fr: "À peine sorti·e, il s'est mis à pleuvoir.", answer: "家を出たとたん、雨が降り出した。", wrong: ["家を出るとたん、雨が降り出した。", "家を出たうちに、雨が降り出した。", "家を出る最中に、雨が降り出した。"] },
+        { fr: "À peine levé·e, j'ai eu mal à la tête.", answer: "立ち上がったとたん、頭が痛くなった。", wrong: ["立ち上がるとたん、頭が痛くなった。", "立ち上がった最中、頭が痛くなった。", "立ち上がるうちに、頭が痛くなった。"] },
+        { fr: "Juste au moment où je sortais, un ami est venu.", answer: "出かけるところに、友達が来た。", wrong: ["出かけるうちに、友達が来た。", "出かけるの最中に、友達が来た。", "出かけたところに、友達が来た。"] },
+        { fr: "En parlant, nous sommes devenus amis.", answer: "話しているうちに、仲良くなった。", wrong: ["話したうちに、仲良くなった。", "話しているとたん、仲良くなった。", "話す最中に、仲良くなった。"] },
+        { fr: "Fais-le tant que tu t'en souviens.", answer: "覚えているうちに、やってください。", wrong: ["覚えているとたん、やってください。", "覚えたうちに、やってください。", "忘れたうちに、やってください。"] },
       ],
     },
     goal: 7,
@@ -108,6 +112,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "日本語は少し[だけ]話せます。", reading: "にほんごはすこし[だけ]はなせます。", romaji: "Nihongo wa sukoshi [dake] hanasemasu.", fr: "Je parle juste un peu japonais." },
           { ja: "財布に千円[しか]ありません。", reading: "さいふにせんえん[しか]ありません。", romaji: "Saifu ni sen'en [shika] arimasen.", fr: "Je n'ai que mille yens dans mon portefeuille." },
+          { ja: "昨日は三時間[しか]寝なかった。", reading: "きのうはさんじかん[しか]ねなかった。", romaji: "Kinou wa sanjikan [shika] nenakatta.", fr: "Hier, je n'ai dormi que trois heures." },
         ],
         tip: "しか demande **toujours** un verbe négatif : 千円しかあります est faux.",
       },
@@ -121,11 +126,13 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "弟は遊んで[ばかりいる]。", reading: "おとうとはあそんで[ばかりいる]。", romaji: "Otouto wa asonde [bakari iru].", fr: "Mon petit frère ne fait que s'amuser." },
           { ja: "最近、雨[ばかり]ですね。", reading: "さいきん、あめ[ばかり]ですね。", romaji: "Saikin, ame [bakari] desu ne.", fr: "Ces temps-ci, il ne fait que pleuvoir." },
+          { ja: "日本に来た[ばかり]なので、まだ友達がいない。", reading: "にほんにきた[ばかり]なので、まだともだちがいない。", romaji: "Nihon ni kita [bakari] na node, mada tomodachi ga inai.", fr: "Je viens d'arriver au Japon, alors je n'ai pas encore d'amis." },
         ],
         tip: "Avec un verbe : forme en て + [ばかりいる] (遊んでばかりいる), pas 遊ぶばかり.",
       },
       {
         title: "C'est justement… : こそ",
+        tip: "こそ remplace は ou が : 今年[こそ], jamais 今年はこそ.",
         formula: "Nom + [こそ] (justement, précisément)",
         paragraphs: [
           "[こそ] met en valeur avec force : 今年[こそ]合格したい (cette année, c'est la bonne !).",
@@ -134,6 +141,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "今年[こそ]、日本に行きたい。", reading: "ことし[こそ]、にほんにいきたい。", romaji: "Kotoshi [koso], Nihon ni ikitai.", fr: "Cette année, c'est décidé, je vais au Japon." },
           { ja: "「ありがとう。」「こちら[こそ]。」", reading: "「ありがとう。」「こちら[こそ]。」", romaji: "« Arigatou. » « Kochira [koso]. »", fr: "« Merci. » « C'est moi qui te remercie. »" },
+          { ja: "次[こそ]勝ちたい。", reading: "つぎ[こそ]かちたい。", romaji: "Tsugi [koso] kachitai.", fr: "La prochaine fois, je veux vraiment gagner." },
         ],
       },
     ],
@@ -155,16 +163,16 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Je n'ai que mille yens.", answer: "千円しかありません。", wrong: ["千円しかあります。", "千円だけありません。"] },
-        { fr: "Un seul, s'il vous plaît.", answer: "一つだけください。", wrong: ["一つしかください。", "一つばかりください。"] },
-        { fr: "Mon petit frère ne fait que jouer.", answer: "弟は遊んでばかりいる。", wrong: ["弟は遊ぶばかりいる。", "弟は遊んでしかいる。"] },
-        { fr: "Ces temps-ci, il ne fait que pleuvoir.", answer: "最近、雨ばかりですね。", wrong: ["最近、雨しかですね。", "最近、雨こそですね。"] },
-        { fr: "Cette année, c'est la bonne : je veux réussir.", answer: "今年こそ合格したい。", wrong: ["今年しか合格したい。", "今年ばかり合格したい。"] },
-        { fr: "« Merci. » « C'est moi qui te remercie. »", answer: "こちらこそ。", wrong: ["こちらだけ。", "こちらばかり。"] },
-        { fr: "Seul Tanaka est venu.", answer: "田中さんしか来なかった。", wrong: ["田中さんしか来た。", "田中さんばかり来なかった。"] },
-        { fr: "Je ne mange que des sucreries.", answer: "甘い物ばかり食べている。", wrong: ["甘い物しか食べている。", "甘い物こそ食べている。"] },
-        { fr: "Je parle juste un peu.", answer: "少しだけ話せます。", wrong: ["少ししか話せます。", "少しこそ話せます。"] },
-        { fr: "Il ne reste que cinq minutes.", answer: "あと五分しかない。", wrong: ["あと五分しかある。", "あと五分ばかりない。"] },
+        { fr: "Je n'ai que mille yens.", answer: "千円しかありません。", wrong: ["千円しかあります。", "千円だけありません。", "千円ばかりあります。"] },
+        { fr: "Un seul, s'il vous plaît.", answer: "一つだけください。", wrong: ["一つしかください。", "一つばかりください。", "一つこそください。"] },
+        { fr: "Mon petit frère ne fait que jouer.", answer: "弟は遊んでばかりいる。", wrong: ["弟は遊ぶばかりいる。", "弟は遊んでしかいる。", "弟は遊んだばかりいる。"] },
+        { fr: "Ces temps-ci, il ne fait que pleuvoir.", answer: "最近、雨ばかりですね。", wrong: ["最近、雨しかですね。", "最近、雨こそですね。", "最近、雨ばかりじゃないですね。"] },
+        { fr: "Cette année, c'est la bonne : je veux réussir.", answer: "今年こそ合格したい。", wrong: ["今年しか合格したい。", "今年ばかり合格したい。", "今年だけ合格したい。"] },
+        { fr: "« Merci. » « C'est moi qui te remercie. »", answer: "こちらこそ。", wrong: ["こちらだけ。", "こちらばかり。", "こちらしか。"] },
+        { fr: "Seul Tanaka est venu.", answer: "田中さんしか来なかった。", wrong: ["田中さんしか来た。", "田中さんばかり来なかった。", "田中さんだけ来なかった。"] },
+        { fr: "Je ne mange que des sucreries.", answer: "甘い物ばかり食べている。", wrong: ["甘い物しか食べている。", "甘い物こそ食べている。", "甘い物ばかり食べていない。"] },
+        { fr: "Je parle juste un peu.", answer: "少しだけ話せます。", wrong: ["少ししか話せます。", "少しこそ話せます。", "少しばかり話せません。"] },
+        { fr: "Il ne reste que cinq minutes.", answer: "あと五分しかない。", wrong: ["あと五分しかある。", "あと五分ばかりない。", "あと五分だけない。"] },
       ],
     },
     goal: 7,
@@ -203,6 +211,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "Petit à petit : ようになる, なくなる",
+        tip: "Pour une capacité, le verbe se met au potentiel : 読める[ようになった]. 読むようになった parle d'une nouvelle habitude.",
         formula: "Dictionnaire / potentiel + [ようになる]　／　verbe en ない sans い + [くなる]",
         paragraphs: [
           "[ようになる] : un **changement progressif** d'habitude ou de capacité : 自分で弁当を作る[ようになった].",
@@ -211,6 +220,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "毎朝、自分で弁当を作る[ようになりました]。", reading: "まいあさ、じぶんでべんとうをつくる[ようになりました]。", romaji: "Maiasa, jibun de bentou o tsukuru [you ni narimashita].", fr: "Je me suis mis·e à préparer mon bento moi-même tous les matins." },
           { ja: "忙しくて、テレビを見[なくなった]。", reading: "いそがしくて、テレビをみ[なくなった]。", romaji: "Isogashikute, terebi o mi[naku natta].", fr: "Je suis trop occupé·e : je ne regarde plus la télé." },
+          { ja: "毎日練習して、漢字が読める[ようになった]。", reading: "まいにちれんしゅうして、かんじがよめる[ようになった]。", romaji: "Mainichi renshuu shite, kanji ga yomeru [you ni natta].", fr: "À force de m'entraîner tous les jours, je sais maintenant lire les kanji." },
         ],
       },
       {
@@ -246,16 +256,16 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Il va faire de plus en plus froid (à partir de maintenant).", answer: "これから寒くなっていくでしょう。", wrong: ["これから寒くなっていったでしょう。", "これから寒いになっていくでしょう。"] },
-        { fr: "Je commence à comprendre le japonais.", answer: "日本語がわかってきました。", wrong: ["日本語がわかっていきました。", "日本語がわかるてきました。"] },
-        { fr: "Je fais un saut à la supérette.", answer: "コンビニに行ってきます。", wrong: ["コンビニに行っていきます。", "コンビニに行きてきます。"] },
-        { fr: "Je me suis mis·e à me lever tôt.", answer: "早く起きるようになりました。", wrong: ["早く起きることになりました。", "早く起きようになりました。"] },
-        { fr: "Je ne regarde plus la télé.", answer: "テレビを見なくなりました。", wrong: ["テレビを見ないになりました。", "テレビを見なくにしました。"] },
-        { fr: "J'ai décidé de vivre seul·e.", answer: "一人で暮らすことにしました。", wrong: ["一人で暮らすことになりました。", "一人で暮らすようにしました。"] },
-        { fr: "Il a été décidé que je travaillerai à Tokyo.", answer: "東京で働くことになりました。", wrong: ["東京で働くことにしました。", "東京で働くようになりました。"] },
-        { fr: "À la maison, on enlève ses chaussures (c'est la règle).", answer: "家の中では靴を脱ぐことになっています。", wrong: ["家の中では靴を脱ぐことにしています。", "家の中では靴を脱ぐようになっています。"] },
-        { fr: "Je me suis fixé de ne pas boire d'alcool.", answer: "お酒を飲まないことにしています。", wrong: ["お酒を飲まないことになっています。", "お酒を飲まないようになっています。"] },
-        { fr: "Il commence à pleuvoir.", answer: "雨が降ってきました。", wrong: ["雨が降っていきました。", "雨が降るてきました。"] },
+        { fr: "Il va faire de plus en plus froid (à partir de maintenant).", answer: "これから寒くなっていくでしょう。", wrong: ["これから寒くなっていったでしょう。", "これから寒いになっていくでしょう。", "これから寒くなってきたでしょう。"] },
+        { fr: "Je commence à comprendre le japonais.", answer: "日本語がわかってきました。", wrong: ["日本語がわかっていきました。", "日本語がわかるてきました。", "日本語がわかってしまいました。"] },
+        { fr: "Je fais un saut à la supérette.", answer: "コンビニに行ってきます。", wrong: ["コンビニに行っていきます。", "コンビニに行きてきます。", "コンビニに行ってきました。"] },
+        { fr: "Je me suis mis·e à me lever tôt.", answer: "早く起きるようになりました。", wrong: ["早く起きることになりました。", "早く起きようになりました。", "早く起きるようにしました。"] },
+        { fr: "Je ne regarde plus la télé.", answer: "テレビを見なくなりました。", wrong: ["テレビを見ないになりました。", "テレビを見なくにしました。", "テレビを見るようになりました。"] },
+        { fr: "J'ai décidé de vivre seul·e.", answer: "一人で暮らすことにしました。", wrong: ["一人で暮らすことになりました。", "一人で暮らすようにしました。", "一人で暮らすようになりました。"] },
+        { fr: "Il a été décidé que je travaillerai à Tokyo.", answer: "東京で働くことになりました。", wrong: ["東京で働くことにしました。", "東京で働くようになりました。", "東京で働くことになっています。"] },
+        { fr: "À la maison, on enlève ses chaussures (c'est la règle).", answer: "家の中では靴を脱ぐことになっています。", wrong: ["家の中では靴を脱ぐことにしています。", "家の中では靴を脱ぐようになっています。", "家の中では靴を脱ぐことになりました。"] },
+        { fr: "Je me suis fixé de ne pas boire d'alcool.", answer: "お酒を飲まないことにしています。", wrong: ["お酒を飲まないことになっています。", "お酒を飲まないようになっています。", "お酒を飲むことにしています。"] },
+        { fr: "Il commence à pleuvoir.", answer: "雨が降ってきました。", wrong: ["雨が降っていきました。", "雨が降るてきました。", "雨が降ってしまいました。"] },
       ],
     },
     goal: 7,
@@ -280,6 +290,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Plus…, plus… : ば～ほど",
+        tip: "C'est le même mot qui revient deux fois : 練習すれ[ば]する[ほど], 安けれ[ば]安い[ほど].",
         formula: "Forme en [ば] + même mot au dictionnaire + [ほど]",
         paragraphs: [
           "On répète le même mot : forme en ば, puis forme du dictionnaire + [ほど] : 練習すれ[ば]する[ほど]、上手になる.",
@@ -315,6 +326,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "死ぬ[ほど]疲れた。", reading: "しぬ[ほど]つかれた。", romaji: "Shinu [hodo] tsukareta.", fr: "Je suis mort·e de fatigue." },
           { ja: "今年の夏は去年[ほど]暑くない。", reading: "ことしのなつはきょねん[ほど]あつくない。", romaji: "Kotoshi no natsu wa kyonen [hodo] atsukunai.", fr: "Cet été n'est pas aussi chaud que l'an dernier." },
+          { ja: "泣きたい[ほど]うれしかった。", reading: "なきたい[ほど]うれしかった。", romaji: "Nakitai [hodo] ureshikatta.", fr: "J'étais tellement content que j'en aurais pleuré." },
         ],
         tip: "A は B ほど～ない compare toujours avec une **négation** : 去年ほど暑い est faux.",
       },
@@ -337,16 +349,16 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Plus on s'entraîne, plus on progresse.", answer: "練習すればするほど、上手になる。", wrong: ["練習するばするほど、上手になる。", "練習すればしたほど、上手になる。"] },
-        { fr: "Plus c'est grand, mieux c'est.", answer: "広ければ広いほどいい。", wrong: ["広いれば広いほどいい。", "広ければ広くほどいい。"] },
-        { fr: "Plus j'y pense, moins je comprends.", answer: "考えれば考えるほど、わからなくなる。", wrong: ["考えるば考えるほど、わからなくなる。", "考えれば考えたほど、わからなくなる。"] },
-        { fr: "Avec le temps, la ville a changé.", answer: "時間がたつにつれて、町は変わった。", wrong: ["時間がたったにつれて、町は変わった。", "時間がたつにつれる、町は変わった。"] },
-        { fr: "Plus on montait, plus il faisait froid.", answer: "上に登るに従って、寒くなった。", wrong: ["上に登るに従った、寒くなった。", "上に登ったに従って、寒くなった。"] },
-        { fr: "Suivez les instructions.", answer: "指示に従ってください。", wrong: ["指示を従ってください。", "指示につれてください。"] },
-        { fr: "Je suis mort·e de fatigue.", answer: "死ぬほど疲れた。", wrong: ["死ぬばかり疲れた。", "死んだほど疲れた。"] },
-        { fr: "Aujourd'hui, il ne fait pas aussi froid qu'hier.", answer: "今日は昨日ほど寒くない。", wrong: ["今日は昨日ほど寒い。", "今日は昨日ほど寒くなる。"] },
-        { fr: "Heureux·se à en pleurer.", answer: "泣きたいほどうれしい。", wrong: ["泣きたいばうれしい。", "泣きたいにつれてうれしい。"] },
-        { fr: "En grandissant, il est devenu calme.", answer: "大きくなるにつれて、静かになった。", wrong: ["大きくなったにつれて、静かになった。", "大きいになるにつれて、静かになった。"] },
+        { fr: "Plus on s'entraîne, plus on progresse.", answer: "練習すればするほど、上手になる。", wrong: ["練習するばするほど、上手になる。", "練習すればしたほど、上手になる。", "練習すればするほど、下手になる。"] },
+        { fr: "Plus c'est grand, mieux c'est.", answer: "広ければ広いほどいい。", wrong: ["広いれば広いほどいい。", "広ければ広くほどいい。", "狭ければ狭いほどいい。"] },
+        { fr: "Plus j'y pense, moins je comprends.", answer: "考えれば考えるほど、わからなくなる。", wrong: ["考えるば考えるほど、わからなくなる。", "考えれば考えたほど、わからなくなる。", "考えれば考えるほど、わかるようになる。"] },
+        { fr: "Avec le temps, la ville a changé.", answer: "時間がたつにつれて、町は変わった。", wrong: ["時間がたったにつれて、町は変わった。", "時間がたつにつれる、町は変わった。", "時間がたつにつれて、町は変わらなかった。"] },
+        { fr: "Plus on montait, plus il faisait froid.", answer: "上に登るに従って、寒くなった。", wrong: ["上に登るに従った、寒くなった。", "上に登ったに従って、寒くなった。", "上に登るに従って、暑くなった。"] },
+        { fr: "Suivez les instructions.", answer: "指示に従ってください。", wrong: ["指示を従ってください。", "指示につれてください。", "指示に従わないでください。"] },
+        { fr: "Je suis mort·e de fatigue.", answer: "死ぬほど疲れた。", wrong: ["死ぬばかり疲れた。", "死んだほど疲れた。", "死ぬほど疲れなかった。"] },
+        { fr: "Aujourd'hui, il ne fait pas aussi froid qu'hier.", answer: "今日は昨日ほど寒くない。", wrong: ["今日は昨日ほど寒い。", "今日は昨日ほど寒くなる。", "昨日は今日ほど寒くない。"] },
+        { fr: "Heureux·se à en pleurer.", answer: "泣きたいほどうれしい。", wrong: ["泣きたいばうれしい。", "泣きたいにつれてうれしい。", "泣きたいほど悲しい。"] },
+        { fr: "En grandissant, il est devenu calme.", answer: "大きくなるにつれて、静かになった。", wrong: ["大きくなったにつれて、静かになった。", "大きいになるにつれて、静かになった。", "大きくなるにつれて、うるさくなった。"] },
       ],
     },
     goal: 7,

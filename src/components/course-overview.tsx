@@ -69,8 +69,27 @@ export function CourseOverview({
         lessons: lessons.slice(index * 5, index * 5 + 5),
       }));
 
-  const progress = isLoggedIn ? (
-    <div className="panel">
+  // La carte de progression mène à la prochaine leçon : on a envie de toucher
+  // la carte, et le bouton « Suivant » du bas ne fait que changer d'écran.
+  const nextLesson = lessons.find((lesson) => lesson.id === nextId) ?? lessons[0];
+  const cta = nextLesson ? (
+    <span className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[var(--accent)] px-4 py-2.5 font-semibold text-white">
+      <span className="min-w-0">
+        {doneCount === 0 ? "Commencer" : doneCount === lessons.length ? "Revoir" : "Continuer"} : leçon {nextLesson.number}
+        <span className="block text-sm font-normal opacity-90">{nextLesson.title}</span>
+      </span>
+      <span aria-hidden="true">→</span>
+    </span>
+  ) : null;
+
+  const progress = !isLoggedIn ? (
+    nextLesson ? (
+      <Link href={`${basePath}/${nextLesson.id}`} className="block [&>span]:mt-0!">
+        {cta}
+      </Link>
+    ) : null
+  ) : (
+    <Link href={`${basePath}/${nextLesson?.id ?? ""}`} className="panel block transition hover:border-[var(--accent)]">
       <div className="flex items-baseline justify-between gap-3">
         <p className="font-semibold text-[var(--ink)]">Ta progression</p>
         <p className="text-sm text-[var(--muted)]">
@@ -85,8 +104,9 @@ export function CourseOverview({
           Kanji appris : <strong className="text-[var(--ink)]">{kanjiSeen}</strong> / {kanjiTotal}
         </p>
       ) : null}
-    </div>
-  ) : null;
+      {cta}
+    </Link>
+  );
 
   // Sur téléphone : l'en-tête et la progression, puis une partie par écran.
   const screens = [

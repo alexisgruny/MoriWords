@@ -81,7 +81,7 @@ export default function RevisionPage() {
             </Link>
           </p>
           <h1 className="mt-1 text-[var(--ink)] sm:mt-3">Révision des points faibles</h1>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Les exercices ci-dessous ne piochent que dans les points où tu as le plus de mal.
           </p>
         </header>

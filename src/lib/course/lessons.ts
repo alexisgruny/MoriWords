@@ -72,6 +72,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Trois écritures",
+        tip: "Les kanji ne remplacent pas les hiragana : une phrase japonaise mélange presque toujours les deux (日本に行きます).",
         paragraphs: [
           "Le japonais mélange trois écritures : les hiragana (pour les mots japonais et la grammaire), les katakana (pour les mots étrangers) et les kanji (des caractères venus de Chine, qui portent le sens).",
           "On commence par les hiragana : avec eux, tu peux déjà écrire n'importe quel mot japonais, même ceux qu'on écrit d'habitude en kanji.",
@@ -79,10 +80,11 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Un signe, une syllabe",
+        tip: "Certains signes se ressemblent : さ (sa) et ち (chi), ぬ (nu) et め (me), る (ru) et ろ (ro). Regarde le sens du trait et la petite boucle.",
         paragraphs: [
           "Chaque hiragana note une syllabe : une voyelle seule (あ a, い i, う u, え e, お o) ou une consonne suivie d'une voyelle (か ka, き ki, く ku…). Il y en a 46.",
           "Bonne nouvelle : un hiragana se prononce toujours pareil. Pas de lettres muettes, pas d'exceptions comme en français.",
-          "Quelques pièges de lecture : し se lit « shi », ち « chi », つ « tsu », ふ « fu », et ん, le seul signe qui est une consonne seule, se lit « n ».",
+          "Quelques signes ne suivent pas tout à fait le son de leur ligne. Dans la ligne さ (sa, **shi**, su, se, so), し se lit « shi » et pas « si ». Dans la ligne た (ta, **chi**, **tsu**, te, to), ち se lit « chi » et つ « tsu ». Dans la ligne は (ha, hi, **fu**, he, ho), ふ se lit « fu ». ん, le seul signe sans voyelle, se lit « n ». Tu les retrouveras dans le tableau juste après.",
         ],
         examples: [
           { ja: "あい", fr: "l'amour (a-i)" },
@@ -94,7 +96,7 @@ export const LESSONS: Lesson[] = [
       {
         title: "Comment les apprendre",
         paragraphs: [
-          "Ligne par ligne (a, ka, sa, ta…), 5 signes à la fois. Lis-les à voix haute, puis écris-les dans le bon ordre des traits : la page Kana montre l'animation de chaque signe.",
+          "Une ligne du tableau à la fois, soit 5 signes : あいうえお (a i u e o), puis かきくけこ (ka ki ku ke ko), puis さしすせそ… Lis-les à voix haute, puis écris-les dans le bon ordre des traits : dans le tableau qui suit, touche un signe pour voir son tracé animé.",
           "Pas besoin de tout savoir aujourd'hui : fais l'exercice ci-dessous, puis refais-le demain.",
         ],
       },
@@ -103,7 +105,7 @@ export const LESSONS: Lesson[] = [
     keyPoints: [
       "46 hiragana de base, chacun se lit toujours de la même façon.",
       "Pièges : し = shi, ち = chi, つ = tsu, ふ = fu, ん = n.",
-      "Apprends-les par ligne (あいうえお, かきくけこ…), pas tous d'un coup.",
+      "Apprends-les une ligne à la fois (あいうえお, puis かきくけこ…), pas tous d'un coup.",
     ],
     goal: 15,
   },
@@ -116,6 +118,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Les sons voisés (ten-ten et maru)",
+        tip: "Seule la ligne は prend le petit rond : ぱ, ぴ, ぷ, ぺ, ぽ. Les autres lignes n'ont que les deux petits traits.",
         paragraphs: [
           "Deux petits traits en haut à droite (appelés ten-ten, ゛) rendent la consonne plus « sonore » : か ka devient が ga, さ sa devient ざ za, た ta devient だ da, は ha devient ば ba.",
           "Un petit rond (maru, ゜) transforme la ligne h en p : は ha devient ぱ pa, ひ hi devient ぴ pi.",
@@ -128,6 +131,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les combinaisons avec ゃ, ゅ, ょ",
+        tip: "La taille compte : きゃく (kyaku, client) avec un petit ゃ n'est pas きやく (kiyaku, règlement) avec un grand や.",
         paragraphs: [
           "Écrits en petit après un signe en « i », や, ゆ et よ forment une seule syllabe : き + ゃ = きゃ (kya), し + ょ = しょ (sho), ち + ゅ = ちゅ (chu).",
           "Un petit っ double la consonne suivante : on marque une courte pause avant elle, comme dans きって (kitte, timbre).",
@@ -156,6 +160,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "À quoi servent les katakana",
+        tip: "Le trait ー change le mot : ビル (biru, immeuble) et ビール (bīru, bière) sont deux mots différents.",
         paragraphs: [
           "Les katakana notent les mêmes sons que les hiragana, avec des traits plus droits. On les utilise surtout pour les mots empruntés à d'autres langues, les noms étrangers et parfois pour faire ressortir un mot, comme on mettrait des italiques.",
           "Dans les katakana, un trait horizontal ー allonge la voyelle d'avant : コーヒー se lit « kōhī ».",
@@ -169,8 +174,9 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les signes qui se ressemblent",
+        tip: "シ a ses deux petits traits à gauche, l'un sous l'autre ; ツ les a en haut, côte à côte.",
         paragraphs: [
-          "Attention aux paires faciles à confondre : シ (shi) et ツ (tsu), ソ (so) et ン (n). Regarde le sens du dernier trait : il monte de bas en haut pour シ et ン, et descend de haut en bas pour ツ et ソ. L'animation de la page Kana le montre bien.",
+          "Attention aux paires faciles à confondre : シ (shi) et ツ (tsu), ソ (so) et ン (n). Regarde le sens du dernier trait : il monte de bas en haut pour シ et ン, et descend de haut en bas pour ツ et ソ. Touche-les dans le tableau qui suit, l'animation le montre bien.",
         ],
       },
     ],
@@ -184,6 +190,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "se-presenter",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "Je suis japonais(e).", answers: ["わたしは日本人です。", "わたしはにほんじんです。"] },
+        { fr: "Mon ami est professeur.", answers: ["ともだちはせんせいです。"] },
+        { fr: "C'est un chat ?", answers: ["これはねこですか。"] },
+        { fr: "Ça, c'est un livre.", answers: ["それはほんです。"] },
+        { fr: "Tu es étudiant(e) ?", answers: ["あなたはがくせいですか。"] },
+        { fr: "Oui, c'est un chien.", answers: ["はい、いぬです。", "はい、これはいぬです。", "はい、それはいぬです。"] },
+      ],
+    },
     number: 4,
     title: "Se présenter : AはBです",
     minutes: 8,
@@ -191,6 +209,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "La structure",
+        tip: "は se prononce « wa » quand c'est une particule, mais reste « ha » dans un mot : はな (hana, fleur).",
         paragraphs: [
           "AはBです veut dire « A est B ». は se prononce « wa » quand il sert de particule : il annonce le sujet dont on parle. です termine la phrase de façon polie.",
           "Le japonais n'a ni article (le, un) ni pluriel à marquer : 学生 veut dire « étudiant », « un étudiant » ou « des étudiants » selon le contexte.",
@@ -202,6 +221,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les phrases de présentation",
+        tip: "On évite あなた avec quelqu'un qu'on connaît : on l'appelle par son nom suivi de さん (田中さん).",
         paragraphs: [
           "はじめまして (« enchanté ») ouvre une première rencontre, et よろしくおねがいします la conclut : quelque chose comme « je compte sur vous, ravi de faire votre connaissance ».",
           "Pour poser une question, il suffit d'ajouter か à la fin : 学生ですか。 « Êtes-vous étudiant ? ».",
@@ -232,16 +252,16 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "Je suis étudiant(e).", answer: "わたしはがくせいです。", wrong: ["わたしはせんせいです。","わたしをがくせいです。"] },
-      { fr: "Je suis professeur.", answer: "わたしはせんせいです。", wrong: ["わたしはがくせいです。","あなたはせんせいです。"] },
-      { fr: "Je suis français(e).", answer: "わたしはフランス人です。", wrong: ["わたしは日本人です。","わたしがフランス人ですか。"] },
-      { fr: "Tu es japonais(e) ?", answer: "あなたは日本人ですか。", wrong: ["あなたは日本人です。","わたしは日本人ですか。"] },
-      { fr: "C'est un livre.", answer: "これはほんです。", wrong: ["これはねこです。","それはほんですか。"] },
-      { fr: "Ça, c'est un chat.", answer: "それはねこです。", wrong: ["それはいぬです。","これはねこですか。"] },
-      { fr: "C'est un chien ?", answer: "これはいぬですか。", wrong: ["これはいぬです。","これはねこですか。"] },
-      { fr: "Le professeur est japonais.", answer: "せんせいは日本人です。", wrong: ["せんせいはフランス人です。","がくせいは日本人です。"] },
-      { fr: "Mon ami est étudiant.", answer: "ともだちはがくせいです。", wrong: ["ともだちはせんせいです。","わたしはがくせいです。"] },
-      { fr: "Oui, je suis étudiant(e).", answer: "はい、がくせいです。", wrong: ["いいえ、がくせいです。","はい、せんせいです。"] },
+      { fr: "Je suis étudiant(e).", answer: "わたしはがくせいです。", wrong: ["わたしはせんせいです。","わたしをがくせいです。", "わたしはがくせいですか。"] },
+      { fr: "Je suis professeur.", answer: "わたしはせんせいです。", wrong: ["わたしはがくせいです。","あなたはせんせいです。", "わたしをせんせいです。"] },
+      { fr: "Je suis français(e).", answer: "わたしはフランス人です。", wrong: ["わたしは日本人です。","わたしがフランス人ですか。", "わたしはフランス人ですか。"] },
+      { fr: "Tu es japonais(e) ?", answer: "あなたは日本人ですか。", wrong: ["あなたは日本人です。","わたしは日本人ですか。", "あなたを日本人ですか。"] },
+      { fr: "C'est un livre.", answer: "これはほんです。", wrong: ["これはねこです。","それはほんですか。", "これをほんです。"] },
+      { fr: "Ça, c'est un chat.", answer: "それはねこです。", wrong: ["それはいぬです。","これはねこですか。", "それをねこです。"] },
+      { fr: "C'est un chien ?", answer: "これはいぬですか。", wrong: ["これはいぬです。","これはねこですか。", "これをいぬですか。"] },
+      { fr: "Le professeur est japonais.", answer: "せんせいは日本人です。", wrong: ["せんせいはフランス人です。","がくせいは日本人です。", "せんせいを日本人です。"] },
+      { fr: "Mon ami est étudiant.", answer: "ともだちはがくせいです。", wrong: ["ともだちはせんせいです。","わたしはがくせいです。", "ともだちはがくせいですか。"] },
+      { fr: "Oui, je suis étudiant(e).", answer: "はい、がくせいです。", wrong: ["いいえ、がくせいです。","はい、せんせいです。", "はい、がくせいですか。"] },
       ],
     },
     morePractice: { href: "/exercices/grammaire?point=n5-wa-desu", label: "Plus de phrases sur AはBです" },
@@ -254,6 +274,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "gouts-envies",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "J'aime les sushis.", answers: ["すしがすきです。"] },
+        { fr: "J'aime les films.", answers: ["えいががすきです。"] },
+        { fr: "Je veux boire du thé.", answers: ["おちゃをのみたいです。"] },
+        { fr: "Je veux regarder un anime.", answers: ["アニメをみたいです。"] },
+        { fr: "Tu aimes le Japon ?", answers: ["日本がすきですか。", "にほんがすきですか。"] },
+        { fr: "Tu veux boire de l'eau ?", answers: ["みずをのみたいですか。"] },
+      ],
+    },
     number: 5,
     title: "Ce que tu aimes, ce que tu veux faire",
     minutes: 8,
@@ -261,8 +293,10 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "J'aime : ～が好きです",
+        tip: "好き n'est pas un verbe mais un adjectif en な : au négatif, on dit 好きじゃないです.",
         paragraphs: [
           "Pour dire que tu aimes quelque chose, on met la chose aimée devant が, puis 好きです (suki desu). Attention, c'est bien が et pas を.",
+          "Pour dire que tu n'aimes pas, 好きです devient 好きじゃないです. Pour poser la question : いぬがすきですか (tu aimes les chiens ?).",
         ],
         examples: [
           { ja: "アニメが好きです。", reading: "アニメがすきです。", romaji: "anime ga suki desu.", fr: "J'aime les anime." },
@@ -271,8 +305,10 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Je veux faire : ～たいです",
+        tip: "たいです se conjugue comme un adjectif en い : 食べたくないです (je ne veux pas manger).",
         paragraphs: [
           "On prend le verbe à la forme en ます, on enlève ます et on ajoute たいです : 食べます (manger) devient 食べたいです (je veux manger).",
+          "たい parle de ta propre envie. Au négatif, たい devient たくない : いきたくないです (je ne veux pas y aller).",
         ],
         examples: [
           { ja: "日本に行きたいです。", reading: "にほんにいきたいです。", romaji: "nihon ni ikitai desu.", fr: "Je veux aller au Japon." },
@@ -297,16 +333,16 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "J'aime les chats.", answer: "ねこがすきです。", wrong: ["ねこをすきです。","いぬがすきです。"] },
-      { fr: "J'aime les anime.", answer: "アニメがすきです。", wrong: ["アニメをすきです。","アニメがみたいです。"] },
-      { fr: "J'aime le café.", answer: "コーヒーがすきです。", wrong: ["コーヒーをのみたいです。","おちゃがすきです。"] },
-      { fr: "Tu aimes les chiens ?", answer: "いぬがすきですか。", wrong: ["いぬがすきです。","いぬをみたいですか。"] },
-      { fr: "Je veux manger des sushis.", answer: "すしをたべたいです。", wrong: ["すしがすきです。","すしをのみたいです。"] },
-      { fr: "Je veux boire un café.", answer: "コーヒーをのみたいです。", wrong: ["コーヒーをたべたいです。","コーヒーがすきです。"] },
-      { fr: "Je veux boire de l'eau.", answer: "みずをのみたいです。", wrong: ["みずをのみます。","みずがすきです。"] },
-      { fr: "Je veux voir un film.", answer: "えいがをみたいです。", wrong: ["えいがをたべたいです。","えいがをみます。"] },
-      { fr: "Je veux aller au Japon.", answer: "日本にいきたいです。", wrong: ["日本をいきたいです。","日本がすきです。"] },
-      { fr: "J'aime le thé.", answer: "おちゃがすきです。", wrong: ["おちゃをすきです。","おちゃをのみたいです。"] },
+      { fr: "J'aime les chats.", answer: "ねこがすきです。", wrong: ["ねこをすきです。","いぬがすきです。", "ねこがすきですか。"] },
+      { fr: "J'aime les anime.", answer: "アニメがすきです。", wrong: ["アニメをすきです。","アニメがみたいです。", "アニメがすきですか。"] },
+      { fr: "J'aime le café.", answer: "コーヒーがすきです。", wrong: ["コーヒーをのみたいです。","おちゃがすきです。", "コーヒーをすきです。"] },
+      { fr: "Tu aimes les chiens ?", answer: "いぬがすきですか。", wrong: ["いぬがすきです。","いぬをみたいですか。", "いぬをすきですか。"] },
+      { fr: "Je veux manger des sushis.", answer: "すしをたべたいです。", wrong: ["すしがすきです。","すしをのみたいです。", "すしをたべます。"] },
+      { fr: "Je veux boire un café.", answer: "コーヒーをのみたいです。", wrong: ["コーヒーをたべたいです。","コーヒーがすきです。", "コーヒーをのみます。"] },
+      { fr: "Je veux boire de l'eau.", answer: "みずをのみたいです。", wrong: ["みずをのみます。","みずがすきです。", "みずをたべたいです。"] },
+      { fr: "Je veux voir un film.", answer: "えいがをみたいです。", wrong: ["えいがをたべたいです。","えいがをみます。", "えいががすきです。"] },
+      { fr: "Je veux aller au Japon.", answer: "日本にいきたいです。", wrong: ["日本をいきたいです。","日本がすきです。", "日本にいきます。"] },
+      { fr: "J'aime le thé.", answer: "おちゃがすきです。", wrong: ["おちゃをすきです。","おちゃをのみたいです。", "おちゃがすきですか。"] },
       ],
     },
     morePractice: { href: "/exercices/grammaire?point=n5-ga-suki", label: "Plus de phrases sur ～が好きです" },
@@ -318,6 +354,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "particules",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "Je bois de l'eau.", answers: ["みずをのみます。"] },
+        { fr: "Je vais à la bibliothèque.", answers: ["としょかんにいきます。", "としょかんへいきます。"] },
+        { fr: "Je rentre à la maison en bus.", answers: ["バスでいえにかえります。", "バスでいえへかえります。", "いえにバスでかえります。"] },
+        { fr: "Je mange du pain au parc.", answers: ["こうえんでパンをたべます。", "パンをこうえんでたべます。"] },
+        { fr: "Je lis un livre à la maison.", answers: ["いえでほんをよみます。", "ほんをいえでよみます。"] },
+        { fr: "Je vais au restaurant en train.", answers: ["でんしゃでレストランにいきます。", "でんしゃでレストランへいきます。", "レストランにでんしゃでいきます。"] },
+      ],
+    },
     number: 6,
     title: "Les particules essentielles : を, に, へ, で",
     minutes: 10,
@@ -325,12 +373,14 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Le principe",
+        tip: "La particule vient toujours après le mot qu'elle marque : がっこうに (à l'école), jamais に がっこう.",
         paragraphs: [
           "En japonais, le verbe arrive à la fin, et chaque nom est suivi d'une particule qui dit son rôle : ce qu'on fait, où on va, où on le fait. Grâce à elles, l'ordre des mots est assez libre.",
         ],
       },
       {
         title: "を, に et へ, で",
+        tip: "On mange [で] un lieu (レストランで食べます) mais on va [に] un lieu (レストランに行きます) : ne confonds pas les deux.",
         paragraphs: [
           "を (prononcé « o ») marque ce sur quoi porte l'action : l'objet. に et へ (prononcé « e ») marquent la destination. で marque le lieu où l'action se passe, ou le moyen utilisé.",
         ],
@@ -362,16 +412,16 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "Je mange du pain.", answer: "パンをたべます。", wrong: ["パンでたべます。","パンにたべます。"] },
-      { fr: "Je lis un livre.", answer: "ほんをよみます。", wrong: ["ほんによみます。","ほんでよみます。"] },
-      { fr: "Je vais à l'école.", answer: "がっこうにいきます。", wrong: ["がっこうをいきます。","がっこうでいきます。"] },
-      { fr: "Je rentre à la maison.", answer: "いえにかえります。", wrong: ["いえをかえります。","いえでかえります。"] },
-      { fr: "Je vais au parc.", answer: "こうえんへいきます。", wrong: ["こうえんをいきます。","こうえんでいきます。"] },
-      { fr: "Je mange au restaurant.", answer: "レストランでたべます。", wrong: ["レストランをたべます。","レストランにたべます。"] },
-      { fr: "J'y vais en bus.", answer: "バスでいきます。", wrong: ["バスをいきます。","バスはいきます。"] },
-      { fr: "Je lis un livre à la bibliothèque.", answer: "としょかんでほんをよみます。", wrong: ["としょかんにほんをよみます。","としょかんでほんによみます。"] },
-      { fr: "Je bois de l'eau à l'école.", answer: "がっこうでみずをのみます。", wrong: ["がっこうにみずをのみます。","がっこうでみずにのみます。"] },
-      { fr: "Je vais à l'école en train.", answer: "でんしゃでがっこうにいきます。", wrong: ["でんしゃをがっこうにいきます。","でんしゃでがっこうをいきます。"] },
+      { fr: "Je mange du pain.", answer: "パンをたべます。", wrong: ["パンでたべます。","パンにたべます。", "パンへたべます。"] },
+      { fr: "Je lis un livre.", answer: "ほんをよみます。", wrong: ["ほんによみます。","ほんでよみます。", "ほんへよみます。"] },
+      { fr: "Je vais à l'école.", answer: "がっこうにいきます。", wrong: ["がっこうをいきます。","がっこうでいきます。", "がっこうがいきます。"] },
+      { fr: "Je rentre à la maison.", answer: "いえにかえります。", wrong: ["いえをかえります。","いえでかえります。", "いえがかえります。"] },
+      { fr: "Je vais au parc.", answer: "こうえんへいきます。", wrong: ["こうえんをいきます。","こうえんでいきます。", "こうえんがいきます。"] },
+      { fr: "Je mange au restaurant.", answer: "レストランでたべます。", wrong: ["レストランをたべます。","レストランにたべます。", "レストランへたべます。"] },
+      { fr: "J'y vais en bus.", answer: "バスでいきます。", wrong: ["バスをいきます。","バスはいきます。", "バスにいきます。"] },
+      { fr: "Je lis un livre à la bibliothèque.", answer: "としょかんでほんをよみます。", wrong: ["としょかんにほんをよみます。","としょかんでほんによみます。", "としょかんをほんでよみます。"] },
+      { fr: "Je bois de l'eau à l'école.", answer: "がっこうでみずをのみます。", wrong: ["がっこうにみずをのみます。","がっこうでみずにのみます。", "がっこうをみずでのみます。"] },
+      { fr: "Je vais à l'école en train.", answer: "でんしゃでがっこうにいきます。", wrong: ["でんしゃをがっこうにいきます。","でんしゃでがっこうをいきます。", "でんしゃにがっこうでいきます。"] },
       ],
     },
     morePractice: { href: "/exercices/grammaire?point=n5-wo", label: "Plus de phrases sur les particules" },
@@ -384,6 +434,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "verbes-masu",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "Je lis.", answers: ["よみます。"] },
+        { fr: "Je n'écris pas.", answers: ["かきません。"] },
+        { fr: "Je me suis levé(e).", answers: ["おきました。"] },
+        { fr: "Je n'ai pas dormi.", answers: ["ねませんでした。"] },
+        { fr: "Hier, j'ai lu un livre.", answers: ["きのうほんをよみました。", "きのう、ほんをよみました。"] },
+        { fr: "Demain, je ne vais pas à l'école.", answers: ["あしたはがっこうにいきません。", "あしたがっこうにいきません。", "あした、がっこうにいきません。"] },
+      ],
+    },
     number: 7,
     title: "Les verbes en ます : présent, négatif, passé",
     minutes: 10,
@@ -391,6 +453,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Quatre terminaisons à connaître",
+        tip: "Au passé négatif, on ajoute でした à ません : 食べませんでした, et non 食べましたません.",
         paragraphs: [
           "À la forme polie, un verbe se termine par ます au présent (et au futur : le japonais ne les distingue pas), ません au négatif, ました au passé et ませんでした au passé négatif.",
         ],
@@ -403,6 +466,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Pas de sujet obligatoire",
+        tip: "Répéter わたしは à chaque phrase sonne peu naturel : une fois le sujet connu, on le laisse tomber.",
         paragraphs: [
           "Quand on comprend de qui on parle, on ne dit pas le sujet : 行きます peut vouloir dire « je vais », « il va » ou « nous allons ». C'est le contexte qui décide.",
         ],
@@ -424,16 +488,16 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "Je mange.", answer: "たべます。", wrong: ["たべません。","たべました。"] },
-      { fr: "Je ne bois pas.", answer: "のみません。", wrong: ["のみます。","のみませんでした。"] },
-      { fr: "Je suis allé(e).", answer: "いきました。", wrong: ["いきます。","いきませんでした。"] },
-      { fr: "Je n'ai pas regardé.", answer: "みませんでした。", wrong: ["みません。","みました。"] },
-      { fr: "J'écris.", answer: "かきます。", wrong: ["かきません。","かきました。"] },
-      { fr: "Je n'ai pas lu.", answer: "よみませんでした。", wrong: ["よみました。","よみません。"] },
-      { fr: "Je me couche.", answer: "ねます。", wrong: ["おきます。","ねません。"] },
-      { fr: "Hier, j'ai mangé du pain.", answer: "きのうパンをたべました。", wrong: ["きのうパンをたべます。","きのうパンをたべませんでした。"] },
-      { fr: "Demain, je vais à l'école.", answer: "あしたがっこうにいきます。", wrong: ["あしたがっこうにいきました。","あしたがっこうにいきません。"] },
-      { fr: "Aujourd'hui, je ne bois pas de café.", answer: "きょうはコーヒーをのみません。", wrong: ["きょうはコーヒーをのみます。","きょうはコーヒーをのみませんでした。"] },
+      { fr: "Je mange.", answer: "たべます。", wrong: ["たべません。","たべました。", "たべませんでした。"] },
+      { fr: "Je ne bois pas.", answer: "のみません。", wrong: ["のみます。","のみませんでした。", "のみました。"] },
+      { fr: "Je suis allé(e).", answer: "いきました。", wrong: ["いきます。","いきませんでした。", "いきません。"] },
+      { fr: "Je n'ai pas regardé.", answer: "みませんでした。", wrong: ["みません。","みました。", "みます。"] },
+      { fr: "J'écris.", answer: "かきます。", wrong: ["かきません。","かきました。", "かきませんでした。"] },
+      { fr: "Je n'ai pas lu.", answer: "よみませんでした。", wrong: ["よみました。","よみません。", "よみます。"] },
+      { fr: "Je me couche.", answer: "ねます。", wrong: ["おきます。","ねません。", "ねました。"] },
+      { fr: "Hier, j'ai mangé du pain.", answer: "きのうパンをたべました。", wrong: ["きのうパンをたべます。","きのうパンをたべませんでした。", "きのうパンをたべません。"] },
+      { fr: "Demain, je vais à l'école.", answer: "あしたがっこうにいきます。", wrong: ["あしたがっこうにいきました。","あしたがっこうにいきません。", "あしたがっこうにいきませんでした。"] },
+      { fr: "Aujourd'hui, je ne bois pas de café.", answer: "きょうはコーヒーをのみません。", wrong: ["きょうはコーヒーをのみます。","きょうはコーヒーをのみませんでした。", "きょうはコーヒーをのみました。"] },
       ],
     },
     morePractice: { href: "/exercices/conjugaison?forme=n5-masu", label: "Plus d'exercices sur la forme en ます" },
@@ -445,6 +509,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "adjectifs",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "C'est bon marché.", answers: ["やすいです。"] },
+        { fr: "Ce n'est pas petit.", answers: ["ちいさくないです。"] },
+        { fr: "C'était cher.", answers: ["たかかったです。"] },
+        { fr: "Ce n'est pas bien.", answers: ["よくないです。"] },
+        { fr: "C'était calme.", answers: ["しずかでした。"] },
+        { fr: "Ce livre est joli.", answers: ["このほんはきれいです。"] },
+      ],
+    },
     number: 8,
     title: "Les adjectifs en い et en な",
     minutes: 8,
@@ -452,6 +528,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Les adjectifs en い",
+        tip: "Pas de でした après un adjectif en い : 高かったです, jamais 高いでした.",
         paragraphs: [
           "Ils finissent par い (高い, cher ; おいしい, bon) et se conjuguent eux-mêmes : on remplace le い final par くない pour le négatif et par かった pour le passé.",
           "Exception à retenir : いい (bien) devient よくない et よかった.",
@@ -464,8 +541,10 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les adjectifs en な",
+        tip: "きれい finit par い mais c'est un adjectif en な : きれいじゃないです, jamais きれくないです.",
         paragraphs: [
           "Ils prennent な devant un nom (静かな町, une ville calme) et se conjuguent comme un nom, avec です : じゃないです au négatif, でした au passé.",
+          "Pour relier deux adjectifs en な, on emploie で : しずかできれいです (c'est calme et joli).",
         ],
         examples: [
           { ja: "静かです", reading: "しずかです", romaji: "shizuka desu", fr: "c'est calme" },
@@ -489,16 +568,16 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "C'est cher.", answer: "たかいです。", wrong: ["たかくないです。","たかかったです。"] },
-      { fr: "Ce n'est pas cher.", answer: "たかくないです。", wrong: ["たかいじゃないです。","たかかったです。"] },
-      { fr: "C'était bon (délicieux).", answer: "おいしかったです。", wrong: ["おいしいでした。","おいしくないです。"] },
-      { fr: "Ce n'était pas grand.", answer: "おおきくなかったです。", wrong: ["おおきくないです。","おおきいじゃなかったです。"] },
-      { fr: "C'était bien.", answer: "よかったです。", wrong: ["いかったです。","いいでした。"] },
-      { fr: "C'est calme.", answer: "しずかです。", wrong: ["しずかいです。","しずかでした。"] },
-      { fr: "Ce n'est pas calme.", answer: "しずかじゃないです。", wrong: ["しずかくないです。","しずかです。"] },
-      { fr: "C'était joli.", answer: "きれいでした。", wrong: ["きれかったです。","きれいです。"] },
-      { fr: "Je suis en forme.", answer: "げんきです。", wrong: ["げんきいです。","げんきでした。"] },
-      { fr: "Ce chat est petit.", answer: "このねこはちいさいです。", wrong: ["このねこはおおきいです。","このねこはちいさかったです。"] },
+      { fr: "C'est cher.", answer: "たかいです。", wrong: ["たかくないです。","たかかったです。", "たかいでした。"] },
+      { fr: "Ce n'est pas cher.", answer: "たかくないです。", wrong: ["たかいじゃないです。","たかかったです。", "たかくなかったです。"] },
+      { fr: "C'était bon (délicieux).", answer: "おいしかったです。", wrong: ["おいしいでした。","おいしくないです。", "おいしいです。"] },
+      { fr: "Ce n'était pas grand.", answer: "おおきくなかったです。", wrong: ["おおきくないです。","おおきいじゃなかったです。", "おおきかったです。"] },
+      { fr: "C'était bien.", answer: "よかったです。", wrong: ["いかったです。","いいでした。", "いいです。"] },
+      { fr: "C'est calme.", answer: "しずかです。", wrong: ["しずかいです。","しずかでした。", "しずかなです。"] },
+      { fr: "Ce n'est pas calme.", answer: "しずかじゃないです。", wrong: ["しずかくないです。","しずかです。", "しずかじゃなかったです。"] },
+      { fr: "C'était joli.", answer: "きれいでした。", wrong: ["きれかったです。","きれいです。", "きれいかったです。"] },
+      { fr: "Je suis en forme.", answer: "げんきです。", wrong: ["げんきいです。","げんきでした。", "げんきじゃないです。"] },
+      { fr: "Ce chat est petit.", answer: "このねこはちいさいです。", wrong: ["このねこはおおきいです。","このねこはちいさかったです。", "このねこはちいさいでした。"] },
       ],
     },
     morePractice: { href: "/exercices/conjugaison?forme=n5-i-adjective", label: "Plus d'exercices sur les adjectifs" },
@@ -518,13 +597,15 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Un kanji, un sens",
+        tip: "Un même kanji change de lecture selon le mot : 日 se lit に dans 日本 et ひ quand il est seul (le jour, le soleil).",
         paragraphs: [
           "Un kanji porte un sens, et souvent plusieurs lectures : une lecture d'origine chinoise (on'yomi, notée en katakana dans les dictionnaires) et une lecture japonaise (kun'yomi, en hiragana). Pas de panique : on les apprend mot par mot, pas en liste.",
         ],
       },
       {
         title: "Les chiffres",
-        paragraphs: ["Les chiffres de un à dix, puis cent et mille, se combinent comme en français : 二十 = deux-dix = vingt."],
+        tip: "Pas de « un » devant cent et mille : 百 (hyaku), 千 (sen). Mais dix mille se dit 一万 (ichiman).",
+        paragraphs: ["Les chiffres de un à dix, puis cent et mille, se combinent comme en français : 二十 = deux-dix = vingt.", "Au-delà de dix, on combine : 十一 = dix-un = onze, 三十五 = trois-dix-cinq = trente-cinq. Quatre se dit souvent よん et sept なな, plus faciles à distinguer à l'oral."],
         examples: [
           { ja: "一 二 三 四 五", reading: "いち に さん よん ご", fr: "1 2 3 4 5" },
           { ja: "六 七 八 九 十", reading: "ろく なな はち きゅう じゅう", fr: "6 7 8 9 10" },
@@ -533,6 +614,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les jours de la semaine",
+        tip: "曜日 est indispensable : 月 seul veut dire « lune » ou « mois », 月曜日 veut dire « lundi ».",
         paragraphs: [
           "Chaque jour porte le nom d'un élément : 月 lune (lundi), 火 feu (mardi), 水 eau (mercredi), 木 arbre (jeudi), 金 or (vendredi), 土 terre (samedi), 日 soleil (dimanche). On ajoute 曜日 : 月曜日 = lundi.",
           "Et 人 veut dire « personne » : フランス人, un(e) Français(e).",

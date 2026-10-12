@@ -141,7 +141,7 @@ export default function VocabularyPage() {
       <div className="mx-auto max-w-6xl">
         <header className="fade-in-up mb-8">
           <h1 className="text-[var(--ink)]">Mon vocabulaire</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Les mots de tes textes analysés, des plus vus aux plus rares. Touche un mot pour voir son sens.
           </p>
         </header>

@@ -142,7 +142,8 @@ export function WritingCanvas({
   return (
     <div className="flex flex-col items-center gap-2 sm:gap-3">
       {/* Quadrillage d'entraînement, comme un cahier d'écriture japonais. */}
-      <div className="relative rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)]" style={{ width: size, height: size }}>
+      {/* data-no-swipe : tracer un trait horizontal ne doit pas changer d'écran. */}
+      <div data-no-swipe="" className="relative rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)]" style={{ width: size, height: size }}>
         <svg className="pointer-events-none absolute inset-0" width={size} height={size} aria-hidden="true">
           <line x1={size / 2} y1="0" x2={size / 2} y2={size} stroke="var(--line)" strokeDasharray="6 6" />
           <line x1="0" y1={size / 2} x2={size} y2={size / 2} stroke="var(--line)" strokeDasharray="6 6" />
@@ -170,7 +171,13 @@ export function WritingCanvas({
             Voir l&apos;ordre des traits
           </button>
         )}
-        <button type="button" onClick={handleToggleOutline} aria-pressed={isOutlineShown} className="chip max-md:px-2.5! max-md:py-1! max-md:text-xs!">
+        {/* L'état du modèle se voit sur le bouton : l'aide est-elle allumée ? */}
+        <button
+          type="button"
+          onClick={handleToggleOutline}
+          aria-pressed={isOutlineShown}
+          className={`chip max-md:px-2.5! max-md:py-1! max-md:text-xs! ${isOutlineShown ? "border-[var(--accent)]! bg-[var(--accent-soft)]!" : ""}`}
+        >
           {isOutlineShown ? "Masquer le modèle" : "Afficher le modèle"}
         </button>
         <button type="button" onClick={handleRestart} className="chip max-md:px-2.5! max-md:py-1! max-md:text-xs!">

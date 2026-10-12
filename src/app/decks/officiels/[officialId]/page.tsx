@@ -48,7 +48,7 @@ export default async function OfficialDeckPage({ params }: PageProps<"/decks/off
             <span className={`${jlptBadgeClass(deck.level)} mr-2 align-middle`}>{deck.level}</span>
             {deck.name}
           </h1>
-          <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">
+          <p className="mt-2 text-[var(--muted)] max-md:text-sm">
             {deck.description} {cards.length} cartes, qui suivent les leçons : elles ne se modifient pas.
           </p>
           <div className="mt-3 sm:mt-4">

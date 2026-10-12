@@ -35,7 +35,7 @@ export default function GrammarPage() {
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Grammaire par niveau JLPT</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
               Les structures à connaître de N5 à N1. Ouvre un point pour sa règle, ses exemples
               (lecture, romaji, audio) et le piège à éviter. Choisis un niveau ou cherche un motif.
             </p>

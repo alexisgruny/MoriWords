@@ -12,29 +12,36 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Tant qu'on n'a pas : ないことには",
+        tip: "La suite est toujours négative : ～ない[ことには]、わからない ou できない.",
         formula: "Verbe en ない + [ことには] + négatif",
         paragraphs: [
           "[ないことには] : « tant qu'on n'a pas… », la suite est **impossible** : 実際に見ない[ことには]、わからない.",
+          "Le sens est proche de なければ, mais ないことには insiste : sans cette condition, rien n'est possible.",
         ],
         examples: [
           { ja: "実際に使ってみない[ことには]、良さはわからない。", reading: "じっさいにつかってみない[ことには]、よさはわからない。", romaji: "Jissai ni tsukatte minai [koto ni wa], yosa wa wakaranai.", fr: "Tant qu'on ne l'a pas vraiment essayé, on ne peut pas en juger les qualités." },
           { ja: "社長が来ない[ことには]、会議が始められない。", reading: "しゃちょうがこない[ことには]、かいぎがはじめられない。", romaji: "Shachou ga konai [koto ni wa], kaigi ga hajimerarenai.", fr: "Tant que le directeur n'est pas là, on ne peut pas commencer la réunion." },
+          { ja: "先生に聞かない[ことには]、正しい答えはわからない。", reading: "せんせいにきかない[ことには]、ただしいこたえはわからない。", romaji: "Sensei ni kikanai [koto ni wa], tadashii kotae wa wakaranai.", fr: "Tant qu'on n'a pas demandé au professeur, on ne peut pas connaître la bonne réponse." },
         ],
       },
       {
         title: "Même à supposer que : としても, にしても",
+        tip: "[としても] pose une hypothèse. Pour un fait certain, on emploie plutôt ても : 今から行っても間に合わない.",
         formula: "Forme familière + [としても]　／　nom + [にしても]",
         paragraphs: [
           "[としても] : « même **à supposer** que » : 今から急いだ[としても]、間に合わないだろう.",
           "[にしても] a un sens proche, souvent avec un nom : 冗談[にしても]、ひどい.",
+          "Avec としても, l'hypothèse ne change rien à la conclusion. にしても admet aussi à moitié un fait réel : 忙しいにしても、電話くらいできるでしょう.",
         ],
         examples: [
           { ja: "今からタクシーに乗った[としても]、間に合わないだろう。", reading: "いまからタクシーにのった[としても]、まにあわないだろう。", romaji: "Ima kara takushii ni notta [to shite mo], maniawanai darou.", fr: "Même en prenant un taxi maintenant, on n'arrivera sans doute pas à temps." },
           { ja: "冗談[にしても]、言いすぎだ。", reading: "じょうだん[にしても]、いいすぎだ。", romaji: "Joudan [ni shite mo], iisugi da.", fr: "Même pour une plaisanterie, c'est aller trop loin." },
+          { ja: "雨が降った[としても]、試合は中止しない。", reading: "あめがふった[としても]、しあいはちゅうししない。", romaji: "Ame ga futta [to shite mo], shiai wa chuushi shinai.", fr: "Même s'il pleut, le match ne sera pas annulé." },
         ],
       },
       {
         title: "Si seulement, tant que : ものなら, 限り",
+        tip: "Au sens de « si seulement », [ものなら] suit un potentiel : 戻れる[ものなら], et non 戻るものなら.",
         formula: "Potentiel + [ものなら] (si seulement)　／　forme familière + [限り] (tant que)",
         paragraphs: [
           "[ものなら] après un potentiel : un souhait **difficile** à réaliser : 戻れる[ものなら]、学生時代に戻りたい.",
@@ -43,6 +50,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "できる[ものなら]、もう一度やり直したい。", reading: "できる[ものなら]、もういちどやりなおしたい。", romaji: "Dekiru [mono nara], mou ichido yarinaoshitai.", fr: "Si seulement c'était possible, j'aimerais tout recommencer." },
           { ja: "体が元気な[限り]、働き続けたい。", reading: "からだがげんきな[かぎり]、はたらきつづけたい。", romaji: "Karada ga genki na [kagiri], hatarakitsuzuketai.", fr: "Tant que je suis en bonne santé, je veux continuer à travailler." },
+          { ja: "戻れる[ものなら]、子どもの頃に戻りたい。", reading: "もどれる[ものなら]、こどものころにもどりたい。", romaji: "Modoreru [mono nara], kodomo no koro ni modoritai.", fr: "Si seulement c'était possible, je retournerais en enfance." },
         ],
       },
     ],
@@ -64,16 +72,16 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Tant qu'on n'a pas essayé, on ne sait pas.", answer: "やってみないことには、わからない。", wrong: ["やってみることには、わからない。", "やってみないことには、わかる。"] },
-        { fr: "Tant que le directeur n'est pas là, on ne peut pas commencer.", answer: "社長が来ないことには、始められない。", wrong: ["社長が来ることには、始められない。", "社長が来ないことは、始められない。"] },
-        { fr: "Même en prenant un taxi, on ne sera pas à l'heure.", answer: "タクシーに乗ったとしても、間に合わない。", wrong: ["タクシーに乗ったとしたら、間に合わない。", "タクシーに乗るとしてもも、間に合わない。"] },
-        { fr: "Même pour une plaisanterie, c'est trop.", answer: "冗談にしても、言いすぎだ。", wrong: ["冗談にしたら、言いすぎだ。", "冗談としては、言いすぎない。"] },
-        { fr: "Si seulement c'était possible, je recommencerais.", answer: "できるものなら、やり直したい。", wrong: ["できるものだから、やり直したい。", "できたものなら、やり直したい。"] },
-        { fr: "Tant que je suis en bonne santé, je veux travailler.", answer: "元気な限り、働きたい。", wrong: ["元気の限り、働きたい。", "元気な限らず、働きたい。"] },
-        { fr: "Si seulement je pouvais revenir en arrière…", answer: "戻れるものなら、戻りたい。", wrong: ["戻るものなら、戻りたい。", "戻れるものだから、戻りたい。"] },
-        { fr: "Tant que je vis, je n'abandonnerai pas.", answer: "生きている限り、あきらめない。", wrong: ["生きている限り、あきらめる。", "生きているのかぎりに、あきらめない。"] },
-        { fr: "Même si c'est vrai, je ne le crois pas.", answer: "本当だとしても、信じない。", wrong: ["本当だとしても、信じる。", "本当なとしても、信じない。"] },
-        { fr: "Tant qu'on ne voit pas, on ne peut pas juger.", answer: "見ないことには、判断できない。", wrong: ["見ないことに、判断できない。", "見ることには、判断できない。"] },
+        { fr: "Tant qu'on n'a pas essayé, on ne sait pas.", answer: "やってみないことには、わからない。", wrong: ["やってみることには、わからない。", "やってみないことには、わかる。", "やってみたことには、わからない。"] },
+        { fr: "Tant que le directeur n'est pas là, on ne peut pas commencer.", answer: "社長が来ないことには、始められない。", wrong: ["社長が来ることには、始められない。", "社長が来ないことは、始められない。", "社長が来ないことには、始めよう。"] },
+        { fr: "Même en prenant un taxi, on ne sera pas à l'heure.", answer: "タクシーに乗ったとしても、間に合わない。", wrong: ["タクシーに乗ったとしたら、間に合わない。", "タクシーに乗るとしてもも、間に合わない。", "タクシーに乗ったとしても、間に合う。"] },
+        { fr: "Même pour une plaisanterie, c'est trop.", answer: "冗談にしても、言いすぎだ。", wrong: ["冗談にしたら、言いすぎだ。", "冗談としては、言いすぎない。", "冗談にしても、ちょうどいい。"] },
+        { fr: "Si seulement c'était possible, je recommencerais.", answer: "できるものなら、やり直したい。", wrong: ["できるものだから、やり直したい。", "できたものなら、やり直したい。", "できるものなら、やり直したくない。"] },
+        { fr: "Tant que je suis en bonne santé, je veux travailler.", answer: "元気な限り、働きたい。", wrong: ["元気の限り、働きたい。", "元気な限らず、働きたい。", "元気な限り、働きたくない。"] },
+        { fr: "Si seulement je pouvais revenir en arrière…", answer: "戻れるものなら、戻りたい。", wrong: ["戻るものなら、戻りたい。", "戻れるものだから、戻りたい。", "戻れるものなら、戻りたくない。"] },
+        { fr: "Tant que je vis, je n'abandonnerai pas.", answer: "生きている限り、あきらめない。", wrong: ["生きている限り、あきらめる。", "生きているのかぎりに、あきらめない。", "生きていない限り、あきらめない。"] },
+        { fr: "Même si c'est vrai, je ne le crois pas.", answer: "本当だとしても、信じない。", wrong: ["本当だとしても、信じる。", "本当なとしても、信じない。", "本当じゃないとしても、信じない。"] },
+        { fr: "Tant qu'on ne voit pas, on ne peut pas juger.", answer: "見ないことには、判断できない。", wrong: ["見ないことに、判断できない。", "見ることには、判断できない。", "見ないことには、判断できる。"] },
       ],
     },
     goal: 7,
@@ -97,6 +105,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "C'est ainsi, et les souvenirs : ものだ",
+        tip: "La forme du verbe change tout : 遊ぶ[ものだ] (c'est ce qu'on fait) et 遊んだ[ものだ] (je jouais souvent, autrefois).",
         formula: "Dictionnaire + [ものだ] (en général)　／　verbe en た + [ものだ] (souvenir)　／　+ [ものではない] (ça ne se fait pas)",
         paragraphs: [
           "[ものだ] énonce une **vérité générale** ou ce qui se fait : 時間がたつのは早い[ものだ]. Au négatif, un interdit social : そんな言い方をする[ものではない].",
@@ -113,10 +122,12 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire / ない + [ことだ]",
         paragraphs: [
           "[ことだ] donne un **conseil** direct, souvent d'une personne expérimentée : 上手になりたければ、毎日練習する[ことだ].",
+          "C'est un conseil direct, souvent d'un aîné à un plus jeune. Avec un supérieur, on préfère ～たほうがいいと思います.",
         ],
         examples: [
           { ja: "合格したければ、毎日勉強する[ことだ]。", reading: "ごうかくしたければ、まいにちべんきょうする[ことだ]。", romaji: "Goukaku shitakereba, mainichi benkyou suru [koto da].", fr: "Si tu veux réussir, le mieux est d'étudier tous les jours." },
           { ja: "風邪のときは、無理をしない[ことだ]。", reading: "かぜのときは、むりをしない[ことだ]。", romaji: "Kaze no toki wa, muri o shinai [koto da].", fr: "Quand on est enrhumé, le mieux est de ne pas forcer." },
+          { ja: "上手になりたいなら、たくさん話す[ことだ]。", reading: "じょうずになりたいなら、たくさんはなす[ことだ]。", romaji: "Jouzu ni naritai nara, takusan hanasu [koto da].", fr: "Si tu veux progresser, le mieux est de parler beaucoup." },
         ],
         tip: "ことだ s'adresse à quelqu'un de même rang ou plus jeune : à un supérieur, il serait trop direct.",
       },
@@ -125,10 +136,12 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "Dictionnaire + [ことはない]",
         paragraphs: [
           "[ことはない] : « **pas la peine** de », on rassure : 心配する[ことはない] (inutile de t'inquiéter).",
+          "ことはない rassure : ce n'est pas nécessaire. Ne le confonds pas avec たことはない, qui parle d'une expérience jamais vécue.",
         ],
         examples: [
           { ja: "簡単な試験だから、心配する[ことはない]。", reading: "かんたんなしけんだから、しんぱいする[ことはない]。", romaji: "Kantan na shiken da kara, shinpai suru [koto wa nai].", fr: "C'est un examen facile : pas la peine de t'inquiéter." },
           { ja: "君が謝る[ことはない]よ。", reading: "きみがあやまる[ことはない]よ。", romaji: "Kimi ga ayamaru [koto wa nai] yo.", fr: "Tu n'as pas à t'excuser." },
+          { ja: "まだ時間があるから、急ぐ[ことはない]。", reading: "まだじかんがあるから、いそぐ[ことはない]。", romaji: "Mada jikan ga aru kara, isogu [koto wa nai].", fr: "Il reste du temps, pas la peine de se presser." },
         ],
         tip: "Avec la forme en た, le sens change : 行った[ことはない] = je n'y suis jamais allé·e.",
       },
@@ -151,16 +164,16 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Le temps passe vite (c'est ainsi).", answer: "時間がたつのは早いものだ。", wrong: ["時間がたつのは早いことだ。", "時間がたつのは早いものではない。"] },
-        { fr: "Enfant, je jouais souvent ici.", answer: "子どものころ、よくここで遊んだものだ。", wrong: ["子どものころ、よくここで遊ぶものだ。", "子どものころ、よくここで遊んだことだ。"] },
-        { fr: "On ne parle pas comme ça aux aînés.", answer: "目上の人にそんな言い方をするものではない。", wrong: ["目上の人にそんな言い方をすることはない。", "目上の人にそんな言い方をしたものではない。"] },
-        { fr: "Si tu veux réussir, étudie tous les jours (conseil).", answer: "合格したければ、毎日勉強することだ。", wrong: ["合格したければ、毎日勉強したことだ。", "合格したければ、毎日勉強することはない。"] },
-        { fr: "Quand on est malade, le mieux est de ne pas forcer.", answer: "無理をしないことだ。", wrong: ["無理をしなかったことだ。", "無理をしないことはない。"] },
-        { fr: "Pas la peine de t'inquiéter.", answer: "心配することはない。", wrong: ["心配したことはない。", "心配することだ。"] },
-        { fr: "Tu n'as pas à t'excuser.", answer: "君が謝ることはないよ。", wrong: ["君が謝ったことはないよ。", "君が謝ることだよ。"] },
-        { fr: "Les gens changent (c'est ainsi).", answer: "人は変わるものだ。", wrong: ["人は変わることだ。", "人は変わったものではない。"] },
-        { fr: "Pas la peine d'y aller.", answer: "行くことはない。", wrong: ["行ったことはない。", "行くものだ。"] },
-        { fr: "Autrefois, je lisais beaucoup.", answer: "昔はよく本を読んだものだ。", wrong: ["昔はよく本を読むことだ。", "昔はよく本を読んだことはない。"] },
+        { fr: "Le temps passe vite (c'est ainsi).", answer: "時間がたつのは早いものだ。", wrong: ["時間がたつのは早いことだ。", "時間がたつのは早いものではない。", "時間がたつのは遅いものだ。"] },
+        { fr: "Enfant, je jouais souvent ici.", answer: "子どものころ、よくここで遊んだものだ。", wrong: ["子どものころ、よくここで遊ぶものだ。", "子どものころ、よくここで遊んだことだ。", "子どものころ、よくここで遊ぶことはない。"] },
+        { fr: "On ne parle pas comme ça aux aînés.", answer: "目上の人にそんな言い方をするものではない。", wrong: ["目上の人にそんな言い方をすることはない。", "目上の人にそんな言い方をしたものではない。", "目上の人にそんな言い方をするものだ。"] },
+        { fr: "Si tu veux réussir, étudie tous les jours (conseil).", answer: "合格したければ、毎日勉強することだ。", wrong: ["合格したければ、毎日勉強したことだ。", "合格したければ、毎日勉強することはない。", "合格したければ、毎日勉強するものではない。"] },
+        { fr: "Quand on est malade, le mieux est de ne pas forcer.", answer: "無理をしないことだ。", wrong: ["無理をしなかったことだ。", "無理をしないことはない。", "無理をすることだ。"] },
+        { fr: "Pas la peine de t'inquiéter.", answer: "心配することはない。", wrong: ["心配したことはない。", "心配することだ。", "心配するものだ。"] },
+        { fr: "Tu n'as pas à t'excuser.", answer: "君が謝ることはないよ。", wrong: ["君が謝ったことはないよ。", "君が謝ることだよ。", "君が謝るものだよ。"] },
+        { fr: "Les gens changent (c'est ainsi).", answer: "人は変わるものだ。", wrong: ["人は変わることだ。", "人は変わったものではない。", "人は変わらないものだ。"] },
+        { fr: "Pas la peine d'y aller.", answer: "行くことはない。", wrong: ["行ったことはない。", "行くものだ。", "行かないことはない。"] },
+        { fr: "Autrefois, je lisais beaucoup.", answer: "昔はよく本を読んだものだ。", wrong: ["昔はよく本を読むことだ。", "昔はよく本を読んだことはない。", "昔はよく本を読むものではない。"] },
       ],
     },
     goal: 7,
@@ -184,13 +197,16 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Concernant : に関して",
+        tip: "Devant un nom, on emploie [に関する] : 環境[に関する]本.",
         formula: "Nom + [に関して]　／　devant un nom : [に関する]",
         paragraphs: [
           "[に関して] = について en plus **formel**, le style des rapports et des annonces. Devant un nom : [に関する].",
+          "Dans les mails de travail, この件に関して (au sujet de cette affaire) ouvre souvent une demande ou une réponse.",
         ],
         examples: [
           { ja: "この件[に関して]、ご意見をお聞かせください。", reading: "このけん[にかんして]、ごいけんをおきかせください。", romaji: "Kono ken [ni kanshite], goiken o okikase kudasai.", fr: "Merci de nous faire part de votre avis sur ce point." },
           { ja: "環境問題[に関する]本を読んだ。", reading: "かんきょうもんだい[にかんする]ほんをよんだ。", romaji: "Kankyou mondai [ni kansuru] hon o yonda.", fr: "J'ai lu un livre sur les problèmes d'environnement." },
+          { ja: "新しい制度[に関して]、説明会を開きます。", reading: "あたらしいせいど[にかんして]、せつめいかいをひらきます。", romaji: "Atarashii seido [ni kanshite], setsumeikai o hirakimasu.", fr: "Nous organisons une réunion d'information concernant le nouveau système." },
         ],
       },
       {
@@ -203,18 +219,22 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "法律[に基づいて]判断します。", reading: "ほうりつ[にもとづいて]はんだんします。", romaji: "Houritsu [ni motozuite] handan shimasu.", fr: "Nous jugerons conformément à la loi." },
           { ja: "この映画は実話[をもとに]作られた。", reading: "このえいがはじつわ[をもとに]つくられた。", romaji: "Kono eiga wa jitsuwa [o moto ni] tsukurareta.", fr: "Ce film a été tiré d'une histoire vraie." },
+          { ja: "アンケートの結果[に基づいて]、商品を改良した。", reading: "アンケートのけっか[にもとづいて]、しょうひんをかいりょうした。", romaji: "Ankeeto no kekka [ni motozuite], shouhin o kairyou shita.", fr: "Nous avons amélioré le produit d'après les résultats du questionnaire." },
         ],
         tip: "に基づいて = suivre fidèlement ; をもとに = partir de, puis créer.",
       },
       {
         title: "Le long de, en suivant : に沿って",
+        tip: "Devant un nom, on dit [に沿った] : 希望[に沿った]プラン (un plan qui répond à vos souhaits).",
         formula: "Nom + [に沿って]",
         paragraphs: [
           "[に沿って] : « **le long de** » (川[に沿って]歩く), ou « en suivant » un plan, une demande : 計画[に沿って]進める.",
+          "沿う veut dire « longer, suivre » : 川沿い (le long de la rivière) et 線路沿い (le long de la voie ferrée) sont très courants.",
         ],
         examples: [
           { ja: "川[に沿って]、桜の木が並んでいる。", reading: "かわ[にそって]、さくらのきがならんでいる。", romaji: "Kawa [ni sotte], sakura no ki ga narande iru.", fr: "Des cerisiers sont alignés le long de la rivière." },
           { ja: "計画[に沿って]、作業を進めてください。", reading: "けいかく[にそって]、さぎょうをすすめてください。", romaji: "Keikaku [ni sotte], sagyou o susumete kudasai.", fr: "Avancez dans le travail en suivant le plan." },
+          { ja: "海岸[に沿って]、道が続いている。", reading: "かいがん[にそって]、みちがつづいている。", romaji: "Kaigan [ni sotte], michi ga tsuzuite iru.", fr: "La route longe la côte." },
         ],
       },
     ],
@@ -236,16 +256,16 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Concernant ce point, donnez votre avis.", answer: "この件に関して、ご意見をください。", wrong: ["この件に関する、ご意見をください。", "この件に沿って、ご意見をください。"] },
-        { fr: "Un livre sur l'environnement", answer: "環境に関する本", wrong: ["環境に関して本", "環境に基づく本"] },
-        { fr: "Nous jugerons selon la loi.", answer: "法律に基づいて判断します。", wrong: ["法律に関して判断します。", "法律に沿う判断します。"] },
-        { fr: "Un film tiré d'une histoire vraie", answer: "実話をもとにした映画", wrong: ["実話にもとにした映画", "実話に関した映画"] },
-        { fr: "Des cerisiers le long de la rivière", answer: "川に沿って桜が並んでいる。", wrong: ["川に基づいて桜が並んでいる。", "川に関して桜が並んでいる。"] },
-        { fr: "Avancez en suivant le plan.", answer: "計画に沿って進めてください。", wrong: ["計画に関して進めてください。", "計画をもとで進めてください。"] },
-        { fr: "Établir un plan d'après les résultats de l'enquête", answer: "調査結果に基づいて計画を立てる", wrong: ["調査結果に関する計画を立てる", "調査結果に沿う計画を立てて"] },
-        { fr: "Une question concernant le prix", answer: "値段に関する質問", wrong: ["値段に関して質問", "値段に基づく質問"] },
-        { fr: "Un roman inspiré de sa propre expérience", answer: "自分の経験をもとにした小説", wrong: ["自分の経験にもとにした小説", "自分の経験に関した小説"] },
-        { fr: "Marcher le long de la mer", answer: "海に沿って歩く", wrong: ["海に関して歩く", "海をもとに歩く"] },
+        { fr: "Concernant ce point, donnez votre avis.", answer: "この件に関して、ご意見をください。", wrong: ["この件に関する、ご意見をください。", "この件に沿って、ご意見をください。", "この件にもとづく、ご意見をください。"] },
+        { fr: "Un livre sur l'environnement", answer: "環境に関する本", wrong: ["環境に関して本", "環境に基づく本", "環境に沿って本"] },
+        { fr: "Nous jugerons selon la loi.", answer: "法律に基づいて判断します。", wrong: ["法律に関して判断します。", "法律に沿う判断します。", "法律に基づかないで判断します。"] },
+        { fr: "Un film tiré d'une histoire vraie", answer: "実話をもとにした映画", wrong: ["実話にもとにした映画", "実話に関した映画", "実話に沿って映画"] },
+        { fr: "Des cerisiers le long de la rivière", answer: "川に沿って桜が並んでいる。", wrong: ["川に基づいて桜が並んでいる。", "川に関して桜が並んでいる。", "川をもとに桜が並んでいる。"] },
+        { fr: "Avancez en suivant le plan.", answer: "計画に沿って進めてください。", wrong: ["計画に関して進めてください。", "計画をもとで進めてください。", "計画に沿わないで進めてください。"] },
+        { fr: "Établir un plan d'après les résultats de l'enquête", answer: "調査結果に基づいて計画を立てる", wrong: ["調査結果に関する計画を立てる", "調査結果に沿う計画を立てて", "調査結果に沿わずに計画を立てる"] },
+        { fr: "Une question concernant le prix", answer: "値段に関する質問", wrong: ["値段に関して質問", "値段に基づく質問", "値段に沿う質問"] },
+        { fr: "Un roman inspiré de sa propre expérience", answer: "自分の経験をもとにした小説", wrong: ["自分の経験にもとにした小説", "自分の経験に関した小説", "自分の経験に基づかない小説"] },
+        { fr: "Marcher le long de la mer", answer: "海に沿って歩く", wrong: ["海に関して歩く", "海をもとに歩く", "海に基づいて歩く"] },
       ],
     },
     goal: 7,
@@ -277,30 +297,37 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "合格して、うれしく[てたまらない]。", reading: "ごうかくして、うれしく[てたまらない]。", romaji: "Goukaku shite, ureshiku[te tamaranai].", fr: "J'ai réussi, je suis fou·folle de joie." },
           { ja: "昨日あまり寝ていないので、眠く[てしょうがない]。", reading: "きのうあまりねていないので、ねむく[てしょうがない]。", romaji: "Kinou amari nete inai node, nemuku[te shou ga nai].", fr: "Je n'ai presque pas dormi hier, je tombe de sommeil." },
+          { ja: "一人暮らしで、寂しく[てたまらない]。", reading: "ひとりぐらしで、さびしく[てたまらない]。", romaji: "Hitorigurashi de, sabishiku[te tamaranai].", fr: "Je vis seul et la solitude me pèse terriblement." },
         ],
         tip: "Ces formes parlent de **tes** sentiments ; pour quelqu'un d'autre, ajoute ようだ ou らしい.",
       },
       {
         title: "Ne pas pouvoir s'empêcher : ずにはいられない",
+        tip: "する devient [せずにはいられない], jamais しずにはいられない.",
         formula: "Verbe en ない sans ない + [ずにはいられない]　（する → [せずにはいられない]）",
         paragraphs: [
           "[ずにはいられない] : « je ne peux pas **m'empêcher** de » : その映画を見て、泣か[ずにはいられなかった].",
           "Version orale : ないではいられない.",
+          "On ne peut pas retenir une réaction ou un sentiment. Le sujet est presque toujours le locuteur lui-même.",
         ],
         examples: [
           { ja: "あまりにおかしくて、笑わ[ずにはいられなかった]。", reading: "あまりにおかしくて、わらわ[ずにはいられなかった]。", romaji: "Amari ni okashikute, warawa[zu ni wa irarenakatta].", fr: "C'était si drôle que je n'ai pas pu m'empêcher de rire." },
           { ja: "困っている人を見ると、助け[ずにはいられない]。", reading: "こまっているひとをみると、たすけ[ずにはいられない]。", romaji: "Komatte iru hito o miru to, tasuke[zu ni wa irarenai].", fr: "Quand je vois quelqu'un en difficulté, je ne peux pas m'empêcher de l'aider." },
+          { ja: "その話を聞いて、泣か[ずにはいられなかった]。", reading: "そのはなしをきいて、なか[ずにはいられなかった]。", romaji: "Sono hanashi o kiite, naka[zu ni wa irarenakatta].", fr: "En entendant cette histoire, je n'ai pas pu retenir mes larmes." },
         ],
       },
       {
         title: "Malgré soi : てならない",
+        tip: "[てならない] décrit un sentiment ou une sensation, jamais une action volontaire.",
         formula: "Verbe ou adjectif en て + [ならない]",
         paragraphs: [
           "[てならない] : un sentiment qui **s'impose** malgré soi, plutôt écrit : 将来が心配で[ならない], あの日のことが思い出されて[ならない].",
+          "C'est plus écrit et plus fort que てたまらない. On l'emploie surtout avec des sentiments (心配, 残念) et avec 思える ou 気がする.",
         ],
         examples: [
           { ja: "息子の将来が心配で[ならない]。", reading: "むすこのしょうらいがしんぱいで[ならない]。", romaji: "Musuko no shourai ga shinpai de [naranai].", fr: "L'avenir de mon fils m'inquiète énormément." },
           { ja: "あの日のことが思い出されて[ならない]。", reading: "あのひのことがおもいだされて[ならない]。", romaji: "Ano hi no koto ga omoidasarete [naranai].", fr: "Je ne peux m'empêcher de repenser à ce jour-là." },
+          { ja: "試験の結果が気になって[ならない]。", reading: "しけんのけっかがきになって[ならない]。", romaji: "Shiken no kekka ga ki ni natte [naranai].", fr: "Les résultats de l'examen me préoccupent énormément." },
         ],
       },
     ],
@@ -322,16 +349,16 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Je suis fou·folle de joie.", answer: "うれしくてたまらない。", wrong: ["うれしいてたまらない。", "うれしくてたまる。"] },
-        { fr: "Je tombe de sommeil.", answer: "眠くてしょうがない。", wrong: ["眠いてしょうがない。", "眠くてしょうがある。"] },
-        { fr: "Je n'ai pas pu m'empêcher de rire.", answer: "笑わずにはいられなかった。", wrong: ["笑いずにはいられなかった。", "笑わないずにはいられなかった。"] },
-        { fr: "Je ne peux pas m'empêcher d'aider.", answer: "助けずにはいられない。", wrong: ["助けないずにはいられない。", "助かずにはいられない。"] },
-        { fr: "Je ne peux pas m'empêcher de le dire.", answer: "言わずにはいられない。", wrong: ["言いずにはいられない。", "言うずにはいられない。"] },
-        { fr: "L'avenir de mon fils m'inquiète énormément.", answer: "将来が心配でならない。", wrong: ["将来が心配くてならない。", "将来が心配でなる。"] },
-        { fr: "Il fait une chaleur insupportable.", answer: "暑くてたまらない。", wrong: ["暑いでたまらない。", "暑くてたまります。"] },
-        { fr: "Je ne peux pas m'empêcher d'en parler.", answer: "話さずにはいられない。", wrong: ["話しずにはいられない。", "話すずにはいられない。"] },
-        { fr: "Je ne peux pas m'empêcher de m'inquiéter.", answer: "心配せずにはいられない。", wrong: ["心配しずにはいられない。", "心配すずにはいられない。"] },
-        { fr: "J'ai terriblement envie de le voir.", answer: "会いたくてたまらない。", wrong: ["会いたいでたまらない。", "会いたくてたまった。"] },
+        { fr: "Je suis fou·folle de joie.", answer: "うれしくてたまらない。", wrong: ["うれしいてたまらない。", "うれしくてたまる。", "悲しくてたまらない。"] },
+        { fr: "Je tombe de sommeil.", answer: "眠くてしょうがない。", wrong: ["眠いてしょうがない。", "眠くてしょうがある。", "眠くなくてしょうがない。"] },
+        { fr: "Je n'ai pas pu m'empêcher de rire.", answer: "笑わずにはいられなかった。", wrong: ["笑いずにはいられなかった。", "笑わないずにはいられなかった。", "泣かずにはいられなかった。"] },
+        { fr: "Je ne peux pas m'empêcher d'aider.", answer: "助けずにはいられない。", wrong: ["助けないずにはいられない。", "助かずにはいられない。", "助けてはいられない。"] },
+        { fr: "Je ne peux pas m'empêcher de le dire.", answer: "言わずにはいられない。", wrong: ["言いずにはいられない。", "言うずにはいられない。", "言ってはいられない。"] },
+        { fr: "L'avenir de mon fils m'inquiète énormément.", answer: "将来が心配でならない。", wrong: ["将来が心配くてならない。", "将来が心配でなる。", "将来が楽しみでならない。"] },
+        { fr: "Il fait une chaleur insupportable.", answer: "暑くてたまらない。", wrong: ["暑いでたまらない。", "暑くてたまります。", "寒くてたまらない。"] },
+        { fr: "Je ne peux pas m'empêcher d'en parler.", answer: "話さずにはいられない。", wrong: ["話しずにはいられない。", "話すずにはいられない。", "話してはいられない。"] },
+        { fr: "Je ne peux pas m'empêcher de m'inquiéter.", answer: "心配せずにはいられない。", wrong: ["心配しずにはいられない。", "心配すずにはいられない。", "安心せずにはいられない。"] },
+        { fr: "J'ai terriblement envie de le voir.", answer: "会いたくてたまらない。", wrong: ["会いたいでたまらない。", "会いたくてたまった。", "会いたくなくてたまらない。"] },
       ],
     },
     goal: 7,

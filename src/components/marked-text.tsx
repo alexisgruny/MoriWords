@@ -1,9 +1,11 @@
 import { Fragment } from "react";
 
+import { frenchSpacing } from "@/lib/french-typography";
+
 // Affiche un texte de leçon avec sa mise en forme légère (voir LessonSection) :
 // [は] en couleur (la partie dont parle la règle), **mot** en gras.
 export function MarkedText({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]*\]|\*\*[^*]*\*\*)/g);
+  const parts = frenchSpacing(text).split(/(\[[^\]]*\]|\*\*[^*]*\*\*)/g);
   return (
     <>
       {parts.map((part, index) => {

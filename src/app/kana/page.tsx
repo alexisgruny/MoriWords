@@ -7,7 +7,16 @@ import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } fr
 import { ScrollList } from "@/components/paged-list";
 import { FilterChips, SearchField } from "@/components/reference-toolbar";
 import { CharacterDialog } from "@/components/character-dialog";
-import { KANA, KANA_GROUP_LABELS, type KanaEntry, type KanaGroup, type KanaScript, filterKana } from "@/lib/kana/kana";
+import {
+  KANA,
+  KANA_GROUP_LABELS,
+  type KanaEntry,
+  type KanaGroup,
+  type KanaScript,
+  filterKana,
+  kanaTable,
+  kanaTableColumns,
+} from "@/lib/kana/kana";
 
 const SCRIPT_LABELS: Record<KanaScript, string> = { hiragana: "Hiragana", katakana: "Katakana" };
 const GROUPS: KanaGroup[] = ["base", "dakuten", "combo"];
@@ -27,6 +36,9 @@ export default function KanaPage() {
   const [opened, setOpened] = useState<KanaEntry | null>(null);
 
   const results = filterKana(KANA, script, group, query);
+  // Un seul groupe sans recherche : disposition du tableau classique, alignée par voyelle.
+  const asTable = group !== "all" && !query.trim();
+  const cells = asTable ? kanaTable(results, group) : results;
   const mastery = useMastery("kana");
 
   return (
@@ -36,9 +48,9 @@ export default function KanaPage() {
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Hiragana et katakana</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
-              Les deux alphabets syllabiques du japonais, avec leur prononciation en romaji.
-              Commence par les hiragana de base : ce sont eux qu&apos;on lit le plus.
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
+              <span className="max-md:hidden">Les deux alphabets syllabiques du japonais, avec leur prononciation en romaji. </span>
+              Commence par les hiragana de base, ce sont eux qu&apos;on lit le plus.
             </p>
           </div>
           <Link href="/exercices/kana" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">
@@ -71,7 +83,8 @@ export default function KanaPage() {
               label="Groupe"
             />
           </div>
-          <div className="mb-3 sm:mb-4">
+          {/* Sur téléphone, la grille passe avant la recherche (46 kana se parcourent d'un coup d'œil). */}
+          <div className="mb-3 max-md:hidden sm:mb-4">
             <SearchField
               value={query}
               onChange={setQuery}
@@ -86,11 +99,18 @@ export default function KanaPage() {
 
           {results.length > 0 ? (
             <ScrollList
-              items={results}
+              items={cells}
               resetKey={`${script}|${group}|${query}`}
               label="kana"
-              className="grid grid-cols-5 gap-1.5 sm:gap-2.5 lg:grid-cols-8"
-              render={(entry) => (
+              className={
+                asTable
+                  ? `mx-auto grid max-w-3xl gap-1.5 sm:gap-2.5 ${kanaTableColumns(group) === 3 ? "grid-cols-3" : "grid-cols-5"}`
+                  : "grid grid-cols-5 gap-1.5 sm:gap-2.5 lg:grid-cols-8"
+              }
+              render={(entry, index) =>
+                entry === null ? (
+                  <span key={`vide-${index}`} aria-hidden="true" />
+                ) : (
                 <button
                   type="button"
                   key={entry.kana}
@@ -110,7 +130,8 @@ export default function KanaPage() {
                     {entry.counterpart}
                   </span>
                 </button>
-              )}
+                )
+              }
             />
           ) : (
             <div className="empty-state min-h-48">

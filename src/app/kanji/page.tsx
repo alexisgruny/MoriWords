@@ -165,7 +165,7 @@ export default function KanjiPage() {
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Kanji par niveau JLPT</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
               Les kanji à connaître de N5 à N1, avec leurs lectures on&apos;yomi et
               kun&apos;yomi et leur sens. Choisis un niveau ou cherche un kanji, une
               lecture ou un sens.

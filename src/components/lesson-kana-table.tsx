@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 
 import { CharacterDialog } from "@/components/character-dialog";
-import { KANA, KANA_GROUP_LABELS, type KanaEntry, type KanaGroup } from "@/lib/kana/kana";
+import { KANA, KANA_GROUP_LABELS, type KanaEntry, type KanaGroup, kanaTable, kanaTableColumns } from "@/lib/kana/kana";
 
 // Les kana d'une leçon, directement dans la leçon (plus besoin d'aller sur
 // la page Kana pour les apprendre) : toucher un kana ouvre son ordre des
@@ -25,14 +24,8 @@ export function LessonKanaTable({
 
   return (
     <section className="panel" aria-label="Les kana de la leçon">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-bold text-[var(--ink)]">
-          Les kana de la leçon
-        </h2>
-        <Link href="/kana" className="link-button text-sm!">
-          Page Kana complète →
-        </Link>
-      </div>
+      {/* Pas de lien vers la page Kana : on quittait la leçon sans moyen simple d'y revenir. */}
+      <h2 className="text-lg font-bold text-[var(--ink)]">Les kana de la leçon</h2>
       <p className="mt-1 text-sm text-[var(--muted)]">Touche un kana pour voir comment il s&apos;écrit, trait par trait.</p>
 
       {groups.map((group) => {
@@ -41,8 +34,11 @@ export function LessonKanaTable({
         return (
           <div key={group} className="mt-4">
             {groups.length > 1 ? <p className="eyebrow mb-2">{KANA_GROUP_LABELS[group]}</p> : null}
-            <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-8">
-              {entries.map((entry) => (
+            <div className={`grid gap-1.5 ${kanaTableColumns(group) === 3 ? "grid-cols-3" : "grid-cols-5"}`}>
+              {kanaTable(entries, group).map((entry, index) =>
+                entry === null ? (
+                  <span key={`vide-${index}`} aria-hidden="true" />
+                ) : (
                 <button
                   key={entry.kana}
                   type="button"
@@ -55,7 +51,8 @@ export function LessonKanaTable({
                   </span>
                   <span className="text-xs font-semibold text-[var(--accent-dark)]">{entry.romaji}</span>
                 </button>
-              ))}
+                ),
+              )}
             </div>
           </div>
         );

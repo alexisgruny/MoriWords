@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { ChoiceMark } from "@/components/choice-mark";
 import { RecordLine } from "@/components/games/game-word";
 import { SpeakButton } from "@/components/speak-button";
 import { PARTICLE_SENTENCES, type ParticleSentence } from "@/lib/games/particles";
@@ -130,6 +131,7 @@ export function ParticlesGame() {
               }`}
             >
               {choice}
+              <ChoiceMark right={isRight} wrong={isWrongPick} />
             </button>
           );
         })}

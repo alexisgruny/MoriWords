@@ -31,7 +31,7 @@ export default function OfficialDecksPage() {
             </Link>
           </p>
           <h1 className="mt-1 text-[var(--ink)] sm:mt-3">Decks officiels JLPT</h1>
-          <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">
+          <p className="mt-2 text-[var(--muted)] max-md:text-sm">
             Le vocabulaire et les kanji des leçons de chaque niveau, prêts à réviser en répétition espacée. Leur contenu suit les cours et ne se
             modifie pas ; ta progression, elle, t&apos;appartient.
           </p>

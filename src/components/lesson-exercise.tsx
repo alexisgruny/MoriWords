@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { JapaneseText } from "@/components/japanese-text";
 import { KanaQuiz } from "@/components/kana-quiz";
@@ -38,6 +38,9 @@ export function LessonExercise({
   const { data: session, isPending } = authClient.useSession();
   const [correctCount, setCorrectCount] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
+  // Validée pendant cette visite : une fenêtre propose la suite, au lieu d'un
+  // bandeau « validée » au-dessus d'un quiz qui continue (15 / 46…).
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const savedRef = useRef(false);
   const countRef = useRef(0);
   // Leçons avec exercice écrit : QCM d'abord, puis l'écrit (étape 2).
@@ -71,6 +74,7 @@ export function LessonExercise({
 
   function complete() {
     setIsCompleted(true);
+    setIsDialogOpen(true);
     if (isLoggedIn && !savedRef.current) {
       savedRef.current = true;
       void fetch("/api/course", {
@@ -155,20 +159,37 @@ export function LessonExercise({
         </div>
       ) : null}
 
-      {isCompleted ? (
-        <div className="fade-in-up rounded-2xl border border-[var(--success)] bg-[var(--success-soft)] p-4" role="status">
-          <p className="font-bold text-[var(--ink)]">{nextLesson ? "Leçon validée ✓" : `🎉 ${course.title} terminé !`}</p>
+      {isCompleted && !isDialogOpen ? (
+        // Fenêtre fermée (ou leçon validée lors d'une visite précédente) : une
+        // ligne discrète, l'exercice reste au premier plan.
+        <p className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] px-3 py-2 text-sm" role="status">
+          <span className="font-semibold text-[var(--ink)]">✓ Leçon validée, tu peux continuer à t&apos;entraîner.</span>
+          {nextLesson ? (
+            <Link href={`${course.basePath}/${nextLesson.id}`} className="link-button text-sm!">
+              Leçon suivante →
+            </Link>
+          ) : (
+            <button type="button" onClick={() => setIsDialogOpen(true)} className="link-button text-sm!">
+              Et maintenant ?
+            </button>
+          )}
+        </p>
+      ) : null}
+
+      {isCompleted && isDialogOpen ? (
+        <CompletedDialog onClose={() => setIsDialogOpen(false)}>
+          <p className="text-lg font-bold text-[var(--ink)]">{nextLesson ? "Leçon validée ✓" : `🎉 ${course.title} terminé !`}</p>
           <p className="mt-1 text-sm text-[var(--muted)]">
             {isLoggedIn ? "Elle est cochée dans ton parcours." : "Crée un compte pour garder ta progression d'une fois sur l'autre."}
           </p>
           {nextLesson ? (
-            <div className="mt-3 flex flex-wrap gap-3">
-              <Link href={`${course.basePath}/${nextLesson.id}`} className="primary-button">
-                Leçon suivante →
+            <div className="mt-4 flex flex-col gap-2">
+              <Link href={`${course.basePath}/${nextLesson.id}`} className="primary-button text-center">
+                Leçon suivante : {nextLesson.title} →
               </Link>
-              <Link href={course.basePath} className="secondary-button">
-                Retour au cours
-              </Link>
+              <button type="button" onClick={() => setIsDialogOpen(false)} className="secondary-button">
+                Continuer l&apos;exercice
+              </button>
             </div>
           ) : (
             // Fin du parcours : les trois suites naturelles, de la plus utile à
@@ -190,9 +211,12 @@ export function LessonExercise({
               <Link href="/jeux" className="secondary-button text-center">
                 🎮 Réviser en jouant
               </Link>
+              <button type="button" onClick={() => setIsDialogOpen(false)} className="link-button mt-1 text-sm!">
+                Continuer l&apos;exercice
+              </button>
             </div>
           )}
-        </div>
+        </CompletedDialog>
       ) : null}
 
       {isWritingStep && lesson.writing ? (
@@ -284,5 +308,40 @@ export function LessonExercise({
         </div>
       )}
     </section>
+  );
+}
+
+// Fenêtre de fin de leçon : Échap ou un clic à côté la ferment, le premier
+// choix (la leçon suivante) reçoit le focus.
+function CompletedDialog({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  // Une seule fois à l'ouverture : sinon le focus reviendrait à chaque rendu.
+  useEffect(() => {
+    panelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onCloseRef.current();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={onClose}>
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Leçon validée"
+        onClick={(event) => event.stopPropagation()}
+        className="fade-in-up w-full max-w-sm rounded-2xl border border-[var(--success)] bg-[var(--paper)] p-5 shadow-xl"
+      >
+        {children}
+      </div>
+    </div>
   );
 }

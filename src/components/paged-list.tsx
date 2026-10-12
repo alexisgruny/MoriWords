@@ -360,12 +360,13 @@ export function ScreenPager({
     window.scrollTo({ top: 0 });
   }
 
-  const nextTitle = current + 1 < groups.length ? screens[groups[current + 1][0]].title : "";
   const innerNext = inner !== null && inner.current < inner.count - 1;
   const innerPrevious = inner !== null && inner.current > 0;
+  // Juste le compteur entre les boutons : « ensuite : … » ne tenait pas sur
+  // un téléphone et n'apportait rien d'essentiel.
   const status = inner
     ? `${current + 1}/${groups.length} · ${inner.label} ${inner.current + 1}/${inner.count}`
-    : `${current + 1}/${groups.length}${nextTitle ? ` · ensuite : ${nextTitle}` : ""}`;
+    : `${current + 1}/${groups.length}`;
 
   return (
     <div ref={fillRef} className={`max-md:flex max-md:flex-col max-md:gap-3 ${desktopClassName}`}>

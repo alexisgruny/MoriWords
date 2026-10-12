@@ -74,8 +74,20 @@ describe("parcours débutant", () => {
       expect(new Set(answers).size, lesson.id).toBe(answers.length);
       expect(answers.length, lesson.id).toBeGreaterThanOrEqual(lesson.goal);
       for (const question of lesson.exercise.questions) {
-        expect(question.wrong.length, question.fr).toBeGreaterThanOrEqual(1);
+        // Trois pièges écrits à la main : un leurre tiré au hasard s'élimine trop facilement.
+        expect(question.wrong.length, question.fr).toBeGreaterThanOrEqual(3);
         expect(question.wrong, question.fr).not.toContain(question.answer);
+      }
+    }
+  });
+
+  it("adds a writing step, typable in kana, to every QCM lesson", () => {
+    for (const lesson of LESSONS.filter((candidate) => candidate.exercise.kind === "lesson-qcm")) {
+      expect(lesson.writing, lesson.id).toBeDefined();
+      expect(lesson.writing!.questions.length, lesson.id).toBeGreaterThanOrEqual(lesson.writing!.goal);
+      for (const question of lesson.writing!.questions) {
+        expect(question.answers.some((answer) => !/[一-龯]/.test(answer)), question.fr).toBe(true);
+        expect(new Set(question.answers).size, question.fr).toBe(question.answers.length);
       }
     }
   });
@@ -84,7 +96,7 @@ describe("parcours débutant", () => {
     const texts = LESSONS.flatMap((lesson) => [
       lesson.title,
       lesson.summary,
-      ...lesson.sections.flatMap((section) => [section.title, ...section.paragraphs, ...(section.examples ?? []).map((example) => example.fr)]),
+      ...lesson.sections.flatMap((section) => [section.title, section.tip ?? "", ...section.paragraphs, ...(section.examples ?? []).map((example) => example.fr)]),
       ...(lesson.exercise.kind === "reading"
         ? [
             lesson.exercise.translation,
@@ -93,6 +105,7 @@ describe("parcours débutant", () => {
         : []),
       ...(lesson.keyPoints ?? []),
       ...(lesson.exercise.kind === "lesson-qcm" ? lesson.exercise.questions.map((question) => question.fr) : []),
+      ...(lesson.writing?.questions ?? []).map((question) => question.fr),
       ...(lesson.vocabulary ?? []).map((word) => word.fr),
       ...(lesson.morePractice ? [lesson.morePractice.label] : []),
     ]);

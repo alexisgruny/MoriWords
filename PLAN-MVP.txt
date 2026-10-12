@@ -916,3 +916,46 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       de fin de lecon, « Fiches de grammaire : … » relie aux points dont la
       lecon est la reference (sens inverse du lien qui existait). Masque sur
       telephone comme « Pour aller plus loin », present dans le HTML (SEO).
+146   Amelioration des lecons et de leurs exercices (2026-10-12) [TERMINE] :
+      - Exercices (les 96 lecons) : apres une erreur, la difference entre la
+        reponse donnee et la bonne est surlignee (QCM et ecrit, comparaison
+        avec la reponse acceptee la plus proche, kana ou kanji) ; les
+        questions ratees reviennent en premier a la serie suivante ; quiz de
+        fin de partie : bouton « Revoir mes erreurs » ; 3e choix du QCM pris
+        parmi les reponses de la lecon les plus ressemblantes
+        (src/lib/course/answer-diff.ts, teste).
+      - Parcours debutant : etape ecrite (6 phrases, 4 a reussir) pour les
+        5 lecons de grammaire, comme les cours N5 a N1.
+      - Contenu : un 3e exemple (lecture, romaji, partie en couleur) pour
+        chaque partie qui n'en avait que 2 (170 exemples, N5 a N1) : 616 ->
+        786 exemples, 574 -> 744 questions de quiz de fin de partie.
+        Encadre « Piege » ajoute aux 120 parties qui n'en avaient pas (seuls
+        les bilans de lecture n'en ont pas).
+      [A FAIRE] faire relire les nouveaux exemples et pieges (page
+      /admin/relecture), en priorite N5 et N4.
+      Reste possible : un 3e piege ecrit a la main pour les 852 questions de
+      QCM (2 aujourd'hui), exercice ecrit pour les bilans.
+147   Lecons, deuxieme passe (2026-10-12) [TERMINE] :
+      - QCM : un 3e piege ecrit a la main pour les 852 questions (erreur
+        typique : particule, temps, forme voisine, sens inverse), exige par
+        les tests (lessons.test.ts, courses.test.ts).
+      - Kanji : jusqu'a 3 mots d'exemple par kanji (carte et fenetre du
+        kanji dans les lecons, fiches /kanji). Mots ecrits a la main d'abord,
+        puis vocabulaire JLPT N5-N3 avec lecture kuromoji d'un seul tenant,
+        relue (table READING_FIXES de scripts/generate-kanji-words.mts,
+        donnees src/lib/kanji/data/kanji-words.json). Couverture des kanji
+        des lecons : N5 100 %, N4 99 %, N3 97 %, N2 75 %, N1 26 %.
+      - Vocabulaire : 8 mots pour toutes les lecons N5 (10 mots ajoutes).
+      - Explications : un paragraphe de plus (registre, variante devant un
+        nom, equivalent oral, faux-amis) pour les 97 parties les plus courtes.
+      [A FAIRE] relecture humaine des pieges, paragraphes et mots ajoutes.
+
+148. Retours d'une testeuse sur mobile (branche retours-amelie) [PARTIEL]
+      - [TERMINE] Espaces insecables (: ; ! ? et guillemets), marques
+        accessibles sur les QCM, tableau des kana aligne par voyelle,
+        ecrans vides du parcours, fenetre "Lecon validee", carte de
+        progression cliquable, glisser pour changer d'ecran, textes plus
+        coupes sur telephone, meilleure voix japonaise.
+      - [A FAIRE] Reproduire le souci du bouton de trace avec la testeuse.
+      - [V2] Choisir ou exclure des animes dans les jeux de repliques.
+      - [NON] Vrais extraits audio d'anime : droits d'auteur.

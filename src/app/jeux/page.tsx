@@ -17,7 +17,7 @@ export default function GamesPage() {
         <header className="fade-in-up">
           <p className="eyebrow mb-1 max-md:hidden">Pour s&apos;amuser</p>
           <h1 className="text-[var(--ink)]">Mini-jeux</h1>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Des parties courtes pour réviser le vocabulaire et les particules du N5. Pas besoin de compte : tes records restent
             sur cet appareil. Memory et Contre la montre proposent aussi les mots N4 et, avec un compte, ceux de tes decks.
           </p>

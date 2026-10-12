@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { ChoiceMark } from "@/components/choice-mark";
 import { SpeakButton } from "@/components/speak-button";
 import type { ModuleQuizItem } from "@/lib/course/module-quiz";
 import { shuffle } from "@/lib/shuffle";
@@ -16,6 +17,7 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
   const [chosen, setChosen] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [isDone, setIsDone] = useState(false);
+  const [missed, setMissed] = useState<ModuleQuizItem[]>([]);
 
   if (items.length === 0) {
     return null;
@@ -28,6 +30,7 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
     if (isAnswered) return;
     setChosen(choice);
     if (choice === item.answer) setScore(score + 1);
+    else setMissed([...missed, item]);
   }
 
   function next() {
@@ -39,8 +42,10 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
     }
   }
 
-  function restart() {
-    setSeries(shuffle(items).map((entry) => ({ ...entry, choices: shuffle(entry.choices) })));
+  // onlyMissed : ne refaire que les questions ratées au tour d'avant.
+  function restart(onlyMissed = false) {
+    setSeries(shuffle(onlyMissed ? missed : items).map((entry) => ({ ...entry, choices: shuffle(entry.choices) })));
+    setMissed([]);
     setPosition(0);
     setScore(0);
     setChosen(null);
@@ -63,9 +68,16 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
                 ? "Pas mal ! Relis les points manqués, puis recommence."
                 : "Relis le module, puis recommence : ça viendra."}
           </p>
-          <button type="button" onClick={restart} className="secondary-button mt-3">
-            Recommencer ↺
-          </button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {missed.length > 0 ? (
+              <button type="button" onClick={() => restart(true)} className="primary-button">
+                Revoir mes erreurs ({missed.length}) ↺
+              </button>
+            ) : null}
+            <button type="button" onClick={() => restart()} className="secondary-button">
+              Tout recommencer ↺
+            </button>
+          </div>
         </div>
       ) : (
         <>
@@ -86,7 +98,7 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
                   onClick={() => choose(choice)}
                   disabled={isAnswered}
                   lang={item.choicesLang}
-                  className={`min-h-11 cursor-pointer rounded-xl border px-3 py-2 text-left text-[var(--ink)] transition disabled:cursor-default ${
+                  className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl border px-3 py-2 text-left text-[var(--ink)] transition disabled:cursor-default ${
                     isRight
                       ? "border-[var(--success)] bg-[var(--success-soft)]"
                       : isWrongPick
@@ -94,7 +106,8 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
                         : "border-[var(--line-strong)] bg-[var(--paper)] hover:border-[var(--ink)]"
                   }`}
                 >
-                  {choice}
+                  <span>{choice}</span>
+                  <ChoiceMark right={isRight} wrong={isWrongPick} />
                 </button>
               );
             })}

@@ -31,7 +31,7 @@ export default function KanaExercisePage() {
           </p>
           <h1 className="mt-1 text-[var(--ink)] sm:mt-3">Exercice de hiragana et katakana</h1>
           <ExerciseOptions>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Retrouve tous les kana et ceux que tu maîtrises déjà sur la{" "}
             <Link href="/kana" className="link-button text-sm!">
               page Kana

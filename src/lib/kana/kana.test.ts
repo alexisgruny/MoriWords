@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { KANA, filterKana, isCorrectKanaAnswer, toKatakana } from "./kana";
+import { KANA, filterKana, isCorrectKanaAnswer, kanaRowLengths, kanaTable, toKatakana } from "./kana";
 
 const byKana = (kana: string) => KANA.find((entry) => entry.kana === kana)!;
 
@@ -31,6 +31,33 @@ describe("filterKana", () => {
     const ks = filterKana(KANA, "hiragana", "base", "k").map((entry) => entry.kana);
     expect(ks).toEqual(["か", "き", "く", "け", "こ"]);
     expect(filterKana(KANA, "katakana", "all", "あ").map((entry) => entry.kana)).toEqual(["ア"]);
+  });
+});
+
+describe("kanaTable", () => {
+  it("leaves empty cells so the ya and wa rows keep the a-i-u-e-o columns", () => {
+    for (const script of ["hiragana", "katakana"] as const) {
+      const table = kanaTable(filterKana(KANA, script, "base", ""), "base");
+      const cells = table.map((entry) => entry?.romaji ?? null);
+      expect(cells).toHaveLength(51);
+      const row = (index: number) => cells.slice(index * 5, index * 5 + 5);
+      expect(row(7)).toEqual(["ya", null, "yu", null, "yo"]);
+      expect(row(8)).toEqual(["ra", "ri", "ru", "re", "ro"]);
+      expect(row(9)).toEqual(["wa", null, null, null, "wo"]);
+      expect(row(10)).toEqual(["n"]);
+    }
+  });
+
+  it("knows the length of every row, so lessons never cut one in half", () => {
+    for (const group of ["base", "dakuten", "combo"] as const) {
+      const total = kanaRowLengths(group).reduce((sum, length) => sum + length, 0);
+      expect(total).toBe(filterKana(KANA, "hiragana", group, "").length);
+    }
+  });
+
+  it("keeps the other groups unchanged", () => {
+    const combo = filterKana(KANA, "hiragana", "combo", "");
+    expect(kanaTable(combo, "combo")).toEqual(combo);
   });
 });
 

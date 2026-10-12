@@ -11,6 +11,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Grâce à : おかげで",
+        tip: "Avec un mauvais résultat, おかげで devient ironique : pour un vrai reproche, on emploie [せいで].",
         formula: "Forme familière / nom の + [おかげで]",
         paragraphs: [
           "[おかげで] : une cause à un **bon** résultat, avec de la gratitude : 先生の[おかげで]、合格できました.",
@@ -19,6 +20,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "先生の[おかげで]、試験に合格できました。", reading: "せんせいの[おかげで]、しけんにごうかくできました。", romaji: "Sensei no [okage de], shiken ni goukaku dekimashita.", fr: "Grâce au professeur, j'ai pu réussir l'examen." },
           { ja: "薬を飲んだ[おかげで]、熱が下がった。", reading: "くすりをのんだ[おかげで]、ねつがさがった。", romaji: "Kusuri o nonda [okage de], netsu ga sagatta.", fr: "Grâce au médicament, ma fièvre a baissé." },
+          { ja: "友達が手伝ってくれた[おかげで]、早く終わった。", reading: "ともだちがてつだってくれた[おかげで]、はやくおわった。", romaji: "Tomodachi ga tetsudatte kureta [okage de], hayaku owatta.", fr: "Grâce à l'aide d'un ami, j'ai fini tôt." },
         ],
       },
       {
@@ -31,6 +33,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "寝坊した[せいで]、電車に乗り遅れた。", reading: "ねぼうした[せいで]、でんしゃにのりおくれた。", romaji: "Nebou shita [sei de], densha ni noriokureta.", fr: "Je ne me suis pas réveillé·e à temps : j'ai raté le train." },
           { ja: "疲れている[せいか]、頭が痛い。", reading: "つかれている[せいか]、あたまがいたい。", romaji: "Tsukarete iru [sei ka], atama ga itai.", fr: "Peut-être à cause de la fatigue, j'ai mal à la tête." },
+          { ja: "雪の[せいで]、飛行機が飛ばなかった。", reading: "ゆきの[せいで]、ひこうきがとばなかった。", romaji: "Yuki no [sei de], hikouki ga tobanakatta.", fr: "À cause de la neige, l'avion n'a pas décollé." },
         ],
         tip: "おかげで pour un bon résultat, せいで pour un mauvais : 雨のおかげで試合が中止になった serait ironique.",
       },
@@ -44,6 +47,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "事故の[ため]、電車が遅れています。", reading: "じこの[ため]、でんしゃがおくれています。", romaji: "Jiko no [tame], densha ga okurete imasu.", fr: "En raison d'un accident, les trains sont en retard." },
           { ja: "大雨[によって]、道が通れなくなった。", reading: "おおあめ[によって]、みちがとおれなくなった。", romaji: "Ooame [ni yotte], michi ga toorenaku natta.", fr: "À cause des fortes pluies, la route est devenue impraticable." },
+          { ja: "工事の[ため]、この道は通れません。", reading: "こうじの[ため]、このみちはとおれません。", romaji: "Kouji no [tame], kono michi wa tooremasen.", fr: "En raison de travaux, cette route est fermée." },
         ],
         tip: "ため a deux sens : après un verbe volontaire, c'est un **but** (pour) ; après un fait, une **cause** (en raison de).",
       },
@@ -66,16 +70,16 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Grâce au professeur, j'ai réussi.", answer: "先生のおかげで、合格しました。", wrong: ["先生のせいで、合格しました。", "先生おかげで、合格しました。"] },
-        { fr: "À cause de la pluie, le match a été annulé.", answer: "雨のせいで、試合が中止になった。", wrong: ["雨のおかげで、試合が中止になった。", "雨せいで、試合が中止になった。"] },
-        { fr: "Grâce au médicament, ma fièvre a baissé.", answer: "薬を飲んだおかげで、熱が下がった。", wrong: ["薬を飲んだせいで、熱が下がった。", "薬を飲んだのおかげで、熱が下がった。"] },
-        { fr: "Je me suis levé·e trop tard, j'ai raté le train.", answer: "寝坊したせいで、電車に乗り遅れた。", wrong: ["寝坊したおかげで、電車に乗り遅れた。", "寝坊したのせいで、電車に乗り遅れた。"] },
-        { fr: "Peut-être à cause de la fatigue, j'ai mal à la tête.", answer: "疲れているせいか、頭が痛い。", wrong: ["疲れているおかげか、頭が痛い。", "疲れているせいが、頭が痛い。"] },
-        { fr: "En raison d'un accident, les trains sont en retard.", answer: "事故のため、電車が遅れています。", wrong: ["事故ため、電車が遅れています。", "事故のおかげ、電車が遅れています。"] },
-        { fr: "Les dégâts dus au typhon", answer: "台風による被害", wrong: ["台風によって被害", "台風のよる被害"] },
-        { fr: "« Ça va ? » « Oui, merci (grâce à vous). »", answer: "おかげさまで、元気です。", wrong: ["せいさまで、元気です。", "おかげでさまで、元気です。"] },
-        { fr: "C'est de ta faute !", answer: "君のせいだ！", wrong: ["君のおかげだ！", "君せいだ！"] },
-        { fr: "Grâce à toi, c'était amusant.", answer: "君のおかげで、楽しかった。", wrong: ["君のせいで、楽しかった。", "君おかげで、楽しかった。"] },
+        { fr: "Grâce au professeur, j'ai réussi.", answer: "先生のおかげで、合格しました。", wrong: ["先生のせいで、合格しました。", "先生おかげで、合格しました。", "先生のおかげで、落ちました。"] },
+        { fr: "À cause de la pluie, le match a été annulé.", answer: "雨のせいで、試合が中止になった。", wrong: ["雨のおかげで、試合が中止になった。", "雨せいで、試合が中止になった。", "雨のせいで、試合が始まった。"] },
+        { fr: "Grâce au médicament, ma fièvre a baissé.", answer: "薬を飲んだおかげで、熱が下がった。", wrong: ["薬を飲んだせいで、熱が下がった。", "薬を飲んだのおかげで、熱が下がった。", "薬を飲んだおかげで、熱が上がった。"] },
+        { fr: "Je me suis levé·e trop tard, j'ai raté le train.", answer: "寝坊したせいで、電車に乗り遅れた。", wrong: ["寝坊したおかげで、電車に乗り遅れた。", "寝坊したのせいで、電車に乗り遅れた。", "寝坊したせいで、電車に間に合った。"] },
+        { fr: "Peut-être à cause de la fatigue, j'ai mal à la tête.", answer: "疲れているせいか、頭が痛い。", wrong: ["疲れているおかげか、頭が痛い。", "疲れているせいが、頭が痛い。", "疲れていないせいか、頭が痛い。"] },
+        { fr: "En raison d'un accident, les trains sont en retard.", answer: "事故のため、電車が遅れています。", wrong: ["事故ため、電車が遅れています。", "事故のおかげ、電車が遅れています。", "事故のため、電車が早く着きました。"] },
+        { fr: "Les dégâts dus au typhon", answer: "台風による被害", wrong: ["台風によって被害", "台風のよる被害", "台風にとっての被害"] },
+        { fr: "« Ça va ? » « Oui, merci (grâce à vous). »", answer: "おかげさまで、元気です。", wrong: ["せいさまで、元気です。", "おかげでさまで、元気です。", "おかげさまで、病気です。"] },
+        { fr: "C'est de ta faute !", answer: "君のせいだ！", wrong: ["君のおかげだ！", "君せいだ！", "君のためだ！"] },
+        { fr: "Grâce à toi, c'était amusant.", answer: "君のおかげで、楽しかった。", wrong: ["君のせいで、楽しかった。", "君おかげで、楽しかった。", "君のおかげで、つまらなかった。"] },
       ],
     },
     goal: 7,
@@ -113,6 +117,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "Rapporter une demande : ように言う",
+        tip: "Le verbe de la demande reste au dictionnaire ou en ない devant ように : 来る[ように], jamais 来てように.",
         formula: "Dictionnaire / ない + [ように] + 言う・頼む・伝える",
         paragraphs: [
           "Pour rapporter un **ordre ou une demande** : 先生に早く来る[ように言われました] (le professeur m'a dit de venir tôt).",
@@ -121,10 +126,12 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "医者にお酒を飲まない[ように言われました]。", reading: "いしゃにおさけをのまない[ようにいわれました]。", romaji: "Isha ni osake o nomanai [you ni iwaremashita].", fr: "Le médecin m'a dit de ne pas boire d'alcool." },
           { ja: "田中さんに電話する[ように伝えてください]。", reading: "たなかさんにでんわする[ようにつたえてください]。", romaji: "Tanaka-san ni denwa suru [you ni tsutaete kudasai].", fr: "Dites à Tanaka de m'appeler, s'il vous plaît." },
+          { ja: "母に早く帰る[ように言われた]。", reading: "ははにはやくかえる[ようにいわれた]。", romaji: "Haha ni hayaku kaeru [you ni iwareta].", fr: "Ma mère m'a dit de rentrer tôt." },
         ],
       },
       {
         title: "Un souhait : ～ますように",
+        tip: "Seul en fin de phrase, ～ますように est un vœu. Au milieu d'une phrase, ように exprime un but (partie précédente).",
         formula: "Verbe en ます + [ように] (pourvu que…)",
         paragraphs: [
           "En fin de phrase, [～ますように] exprime un **souhait** ou une prière : 合格できます[ように] (pourvu que je réussisse).",
@@ -133,6 +140,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "試験に合格できます[ように]。", reading: "しけんにごうかくできます[ように]。", romaji: "Shiken ni goukaku dekimasu [you ni].", fr: "Pourvu que je réussisse l'examen." },
           { ja: "明日、晴れます[ように]。", reading: "あした、はれます[ように]。", romaji: "Ashita, haremasu [you ni].", fr: "Pourvu qu'il fasse beau demain." },
+          { ja: "家族がみんな元気でいられます[ように]。", reading: "かぞくがみんなげんきでいられます[ように]。", romaji: "Kazoku ga minna genki de iraremasu [you ni].", fr: "Pourvu que toute ma famille reste en bonne santé." },
         ],
       },
     ],
@@ -154,16 +162,16 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "J'économise pour acheter une maison.", answer: "家を買うために、貯金しています。", wrong: ["家を買ったために、貯金しています。", "家を買うようで、貯金しています。"] },
-        { fr: "Je parle fort pour qu'on m'entende.", answer: "聞こえるように、大きな声で話す。", wrong: ["聞こえるために、大きな声で話す。", "聞こえたように、大きな声で話す。"] },
-        { fr: "Fais attention à ne pas attraper froid.", answer: "風邪をひかないように、気をつけて。", wrong: ["風邪をひくように、気をつけて。", "風邪をひかないようで、気をつけて。"] },
-        { fr: "Le médecin m'a dit de ne pas boire.", answer: "医者に飲まないように言われました。", wrong: ["医者に飲まないために言われました。", "医者に飲まないようと言われました。"] },
-        { fr: "Dites-lui de m'appeler.", answer: "電話するように伝えてください。", wrong: ["電話するために伝えてください。", "電話したように伝えてください。"] },
-        { fr: "Pourvu que je réussisse.", answer: "合格できますように。", wrong: ["合格できるために。", "合格できますようで。"] },
-        { fr: "Pourvu qu'il fasse beau demain.", answer: "明日、晴れますように。", wrong: ["明日、晴れるために。", "明日、晴れましたように。"] },
-        { fr: "J'écris en hiragana pour que les enfants puissent lire.", answer: "子どもが読めるように、ひらがなで書く。", wrong: ["子どもが読めるために、ひらがなで書く。", "子どもが読めたように、ひらがなで書く。"] },
-        { fr: "Le professeur m'a dit de venir tôt.", answer: "先生に早く来るように言われた。", wrong: ["先生に早く来るために言われた。", "先生に早く来るようで言われた。"] },
-        { fr: "Je vais au Japon pour étudier.", answer: "勉強するために、日本に行きます。", wrong: ["勉強するように、日本に行きます。", "勉強したために、日本に行きます。"] },
+        { fr: "J'économise pour acheter une maison.", answer: "家を買うために、貯金しています。", wrong: ["家を買ったために、貯金しています。", "家を買うようで、貯金しています。", "家を買うように、貯金しています。"] },
+        { fr: "Je parle fort pour qu'on m'entende.", answer: "聞こえるように、大きな声で話す。", wrong: ["聞こえるために、大きな声で話す。", "聞こえたように、大きな声で話す。", "聞こえないように、大きな声で話す。"] },
+        { fr: "Fais attention à ne pas attraper froid.", answer: "風邪をひかないように、気をつけて。", wrong: ["風邪をひくように、気をつけて。", "風邪をひかないようで、気をつけて。", "風邪をひくために、気をつけて。"] },
+        { fr: "Le médecin m'a dit de ne pas boire.", answer: "医者に飲まないように言われました。", wrong: ["医者に飲まないために言われました。", "医者に飲まないようと言われました。", "医者に飲むように言われました。"] },
+        { fr: "Dites-lui de m'appeler.", answer: "電話するように伝えてください。", wrong: ["電話するために伝えてください。", "電話したように伝えてください。", "電話しないように伝えてください。"] },
+        { fr: "Pourvu que je réussisse.", answer: "合格できますように。", wrong: ["合格できるために。", "合格できますようで。", "合格できませんように。"] },
+        { fr: "Pourvu qu'il fasse beau demain.", answer: "明日、晴れますように。", wrong: ["明日、晴れるために。", "明日、晴れましたように。", "明日、雨が降りますように。"] },
+        { fr: "J'écris en hiragana pour que les enfants puissent lire.", answer: "子どもが読めるように、ひらがなで書く。", wrong: ["子どもが読めるために、ひらがなで書く。", "子どもが読めたように、ひらがなで書く。", "子どもが読めないように、ひらがなで書く。"] },
+        { fr: "Le professeur m'a dit de venir tôt.", answer: "先生に早く来るように言われた。", wrong: ["先生に早く来るために言われた。", "先生に早く来るようで言われた。", "先生に早く帰るように言われた。"] },
+        { fr: "Je vais au Japon pour étudier.", answer: "勉強するために、日本に行きます。", wrong: ["勉強するように、日本に行きます。", "勉強したために、日本に行きます。", "勉強するので、日本に行きます。"] },
       ],
     },
     goal: 7,
@@ -196,18 +204,22 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "京都に行く[なら]、秋がいいですよ。", reading: "きょうとにいく[なら]、あきがいいですよ。", romaji: "Kyouto ni iku [nara], aki ga ii desu yo.", fr: "Si tu vas à Kyoto, l'automne, c'est bien." },
           { ja: "ラーメン[なら]、駅前の店が一番です。", reading: "ラーメン[なら]、えきまえのみせがいちばんです。", romaji: "Raamen [nara], ekimae no mise ga ichiban desu.", fr: "Pour les ramen, le restaurant devant la gare est le meilleur." },
+          { ja: "日本語を勉強する[なら]、このアプリがいいですよ。", reading: "にほんごをべんきょうする[なら]、このアプリがいいですよ。", romaji: "Nihongo o benkyou suru [nara], kono apuri ga ii desu yo.", fr: "Si tu étudies le japonais, cette application est bien." },
         ],
         tip: "Avec なら, la suite peut se passer **avant** : 行くなら、切符を先に買ってね (si tu y vas, achète d'abord le billet).",
       },
       {
         title: "Supposons que : としたら, とすれば",
+        tip: "Pour une hypothèse imaginaire, la forme en た est fréquente : もし宝くじが当たった[としたら].",
         formula: "Forme familière + [としたら] / [とすれば]　（souvent avec もし）",
         paragraphs: [
           "[としたら] (ou [とすれば]) pose une **hypothèse**, réelle ou imaginaire : もし一億円あった[としたら]、何をしますか.",
+          "なら part plutôt de ce que l'autre vient de dire : 京都に行くなら (si tu vas à Kyoto, comme tu le dis). としたら pose une supposition qu'on construit soi-même.",
         ],
         examples: [
           { ja: "もし一億円あった[としたら]、何をしますか。", reading: "もしいちおくえんあった[としたら]、なにをしますか。", romaji: "Moshi ichiokuen atta [to shitara], nani o shimasu ka.", fr: "Si tu avais cent millions de yens, que ferais-tu ?" },
           { ja: "明日行く[とすれば]、朝早く出なければならない。", reading: "あしたいく[とすれば]、あさはやくでなければならない。", romaji: "Ashita iku [to sureba], asa hayaku denakereba naranai.", fr: "Si on y va demain, il faudra partir tôt le matin." },
+          { ja: "生まれ変わる[としたら]、鳥になりたい。", reading: "うまれかわる[としたら]、とりになりたい。", romaji: "Umarekawaru [to shitara], tori ni naritai.", fr: "Si je devais renaître, je voudrais être un oiseau." },
         ],
       },
       {
@@ -243,16 +255,16 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Si tu vas à Kyoto, l'automne est bien.", answer: "京都に行くなら、秋がいいですよ。", wrong: ["京都に行くだら、秋がいいですよ。", "京都に行けばなら、秋がいいですよ。"] },
-        { fr: "Pour les ramen, ce restaurant est le meilleur.", answer: "ラーメンなら、この店が一番です。", wrong: ["ラーメンだら、この店が一番です。", "ラーメンのなら、この店が一番です。"] },
-        { fr: "Si tu avais un million de yens, que ferais-tu ?", answer: "もし百万円あったとしたら、何をしますか。", wrong: ["もし百万円あったとしたら、何をしましたか。", "もし百万円あるとしたなら、何をしますか。"] },
-        { fr: "J'aurais dû étudier plus.", answer: "もっと勉強すればよかった。", wrong: ["もっと勉強したらいい。", "もっと勉強すればいい。"] },
-        { fr: "Je n'aurais pas dû le dire.", answer: "言わなければよかった。", wrong: ["言えばよかった。", "言わないばよかった。"] },
-        { fr: "Que dois-je faire ?", answer: "どうしたらいいですか。", wrong: ["どうしたらよかったです。", "どうするといいでした。"] },
-        { fr: "Tu n'as qu'à appuyer ici.", answer: "ここを押せばいい。", wrong: ["ここを押すばいい。", "ここを押せばよかった。"] },
-        { fr: "J'aurais dû venir plus tôt.", answer: "もっと早く来ればよかった。", wrong: ["もっと早く来るばよかった。", "もっと早く来たらいい。"] },
-        { fr: "Comment aller à la gare ?", answer: "駅までどう行ったらいいですか。", wrong: ["駅までどう行くたらいいですか。", "駅までどう行ったらよかったです。"] },
-        { fr: "Si on y va demain, il faudra partir tôt.", answer: "明日行くとすれば、早く出なければならない。", wrong: ["明日行くとすれば、早く出ればよかった。", "明日行くなら、早く出なければよかった。"] },
+        { fr: "Si tu vas à Kyoto, l'automne est bien.", answer: "京都に行くなら、秋がいいですよ。", wrong: ["京都に行くだら、秋がいいですよ。", "京都に行けばなら、秋がいいですよ。", "京都に行ったなら、秋がよかったです。"] },
+        { fr: "Pour les ramen, ce restaurant est le meilleur.", answer: "ラーメンなら、この店が一番です。", wrong: ["ラーメンだら、この店が一番です。", "ラーメンのなら、この店が一番です。", "ラーメンなら、この店が一番まずいです。"] },
+        { fr: "Si tu avais un million de yens, que ferais-tu ?", answer: "もし百万円あったとしたら、何をしますか。", wrong: ["もし百万円あったとしたら、何をしましたか。", "もし百万円あるとしたなら、何をしますか。", "もし百万円あったとしたら、何をしませんか。"] },
+        { fr: "J'aurais dû étudier plus.", answer: "もっと勉強すればよかった。", wrong: ["もっと勉強したらいい。", "もっと勉強すればいい。", "もっと勉強しなければよかった。"] },
+        { fr: "Je n'aurais pas dû le dire.", answer: "言わなければよかった。", wrong: ["言えばよかった。", "言わないばよかった。", "言わなくてもよかった。"] },
+        { fr: "Que dois-je faire ?", answer: "どうしたらいいですか。", wrong: ["どうしたらよかったです。", "どうするといいでした。", "どうしたらよくないですか。"] },
+        { fr: "Tu n'as qu'à appuyer ici.", answer: "ここを押せばいい。", wrong: ["ここを押すばいい。", "ここを押せばよかった。", "ここを押さなければいい。"] },
+        { fr: "J'aurais dû venir plus tôt.", answer: "もっと早く来ればよかった。", wrong: ["もっと早く来るばよかった。", "もっと早く来たらいい。", "もっと遅く来ればよかった。"] },
+        { fr: "Comment aller à la gare ?", answer: "駅までどう行ったらいいですか。", wrong: ["駅までどう行くたらいいですか。", "駅までどう行ったらよかったです。", "駅までどこ行ったらいいですか。"] },
+        { fr: "Si on y va demain, il faudra partir tôt.", answer: "明日行くとすれば、早く出なければならない。", wrong: ["明日行くとすれば、早く出ればよかった。", "明日行くなら、早く出なければよかった。", "明日行くとすれば、早く出なくてもいい。"] },
       ],
     },
     goal: 7,
@@ -279,10 +291,12 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         formula: "[たとえ] + forme en て + [も]",
         paragraphs: [
           "[たとえ] renforce ても : même dans le cas extrême, rien ne change : たとえ反対されても、行きます.",
+          "Avec un nom ou un adjectif en な, on dit たとえ～でも : たとえ雨でも、行きます.",
         ],
         examples: [
           { ja: "[たとえ]雨が降っ[ても]、試合は行います。", reading: "[たとえ]あめがふっ[ても]、しあいはおこないます。", romaji: "[Tatoe] ame ga fut[te mo], shiai wa okonaimasu.", fr: "Même s'il pleut, le match aura lieu." },
           { ja: "[たとえ]失敗し[ても]、あきらめない。", reading: "[たとえ]しっぱいし[ても]、あきらめない。", romaji: "[Tatoe] shippai shi[te mo], akiramenai.", fr: "Même si j'échoue, je n'abandonnerai pas." },
+          { ja: "[たとえ]親に反対され[ても]、留学したい。", reading: "[たとえ]おやにはんたいされ[ても]、りゅうがくしたい。", romaji: "[Tatoe] oya ni hantai sare[te mo], ryuugaku shitai.", fr: "Même si mes parents s'y opposent, je veux partir étudier à l'étranger." },
         ],
         tip: "Avec un nom : たとえ子ども[でも] (même un enfant).",
       },
@@ -296,11 +310,13 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "自分はしない[くせに]、人には文句を言う。", reading: "じぶんはしない[くせに]、ひとにはもんくをいう。", romaji: "Jibun wa shinai [kuse ni], hito ni wa monku o iu.", fr: "Il ne le fait pas lui-même, mais il critique les autres." },
           { ja: "子ども[のくせに]、生意気だ。", reading: "こども[のくせに]、なまいきだ。", romaji: "Kodomo [no kuse ni], namaiki da.", fr: "Ce n'est qu'un enfant, et il est insolent." },
+          { ja: "知っている[くせに]、知らないふりをする。", reading: "しっている[くせに]、しらないふりをする。", romaji: "Shitte iru [kuse ni], shiranai furi o suru.", fr: "Il le sait très bien, mais il fait semblant de ne pas savoir." },
         ],
         tip: "Avec un supérieur ou en parlant de soi, on reste avec のに.",
       },
       {
         title: "Bien que : ながらも, にもかかわらず",
+        tip: "ながら veut dire « bien que » seulement avec un état (知っている, 狭い). Avec une action, c'est « tout en » : 歩きながら.",
         formula: "Verbe sans ます (état) / adjectif + [ながら(も)]　／　forme familière / nom + [にもかかわらず]",
         paragraphs: [
           "Avec un verbe d'état ou un adjectif, [ながら] veut dire « **bien que** » : 狭い[ながらも]、快適な部屋 (une chambre petite mais confortable).",
@@ -309,6 +325,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "知ってい[ながら]、何も言わなかった。", reading: "しってい[ながら]、なにもいわなかった。", romaji: "Shitte i[nagara], nani mo iwanakatta.", fr: "Bien qu'il le sache, il n'a rien dit." },
           { ja: "雨[にもかかわらず]、大勢の人が集まった。", reading: "あめ[にもかかわらず]、おおぜいのひとがあつまった。", romaji: "Ame [ni mo kakawarazu], oozei no hito ga atsumatta.", fr: "Malgré la pluie, beaucoup de gens se sont rassemblés." },
+          { ja: "狭い[ながらも]、快適な部屋です。", reading: "せまい[ながらも]、かいてきなへやです。", romaji: "Semai [nagara mo], kaiteki na heya desu.", fr: "C'est une chambre petite mais confortable." },
         ],
       },
     ],
@@ -330,16 +347,16 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Même s'il pleut, le match aura lieu.", answer: "たとえ雨が降っても、試合はあります。", wrong: ["たとえ雨が降ったら、試合はあります。", "たとえ雨が降るも、試合はあります。"] },
-        { fr: "Même si j'échoue, je n'abandonne pas.", answer: "たとえ失敗しても、あきらめない。", wrong: ["たとえ失敗すれば、あきらめない。", "たとえ失敗したのに、あきらめない。"] },
-        { fr: "Même un enfant le sait.", answer: "たとえ子どもでも、知っている。", wrong: ["たとえ子どもだも、知っている。", "たとえ子どもなら、知っている。"] },
-        { fr: "Il le sait, et pourtant il ne me le dit pas (agaçant).", answer: "知っているくせに、教えてくれない。", wrong: ["知っているくせで、教えてくれない。", "知っているおかげで、教えてくれない。"] },
-        { fr: "Ce n'est qu'un enfant, et il est insolent.", answer: "子どものくせに、生意気だ。", wrong: ["子どもくせに、生意気だ。", "子どもなくせに、生意気だ。"] },
-        { fr: "Il critique les autres sans rien faire lui-même.", answer: "自分はしないくせに、文句を言う。", wrong: ["自分はしないせいで、文句を言う。", "自分はしなかったくせ、文句を言う。"] },
-        { fr: "Bien qu'il le sache, il n'a rien dit.", answer: "知っていながら、何も言わなかった。", wrong: ["知っているながら、何も言わなかった。", "知っていながらも、何も言った。"] },
-        { fr: "Une chambre petite mais confortable", answer: "狭いながらも、快適な部屋", wrong: ["狭くながらも、快適な部屋", "狭いのながらも、快適な部屋"] },
-        { fr: "Malgré la pluie, beaucoup de gens sont venus.", answer: "雨にもかかわらず、大勢の人が来た。", wrong: ["雨のにもかかわらず、大勢の人が来た。", "雨にもかかわらない、大勢の人が来た。"] },
-        { fr: "Malgré ses efforts, il a échoué.", answer: "努力したにもかかわらず、失敗した。", wrong: ["努力したにもかかわらず、成功した。", "努力するにかかわらず、失敗した。"] },
+        { fr: "Même s'il pleut, le match aura lieu.", answer: "たとえ雨が降っても、試合はあります。", wrong: ["たとえ雨が降ったら、試合はあります。", "たとえ雨が降るも、試合はあります。", "たとえ雨が降っても、試合はありません。"] },
+        { fr: "Même si j'échoue, je n'abandonne pas.", answer: "たとえ失敗しても、あきらめない。", wrong: ["たとえ失敗すれば、あきらめない。", "たとえ失敗したのに、あきらめない。", "たとえ失敗しても、あきらめる。"] },
+        { fr: "Même un enfant le sait.", answer: "たとえ子どもでも、知っている。", wrong: ["たとえ子どもだも、知っている。", "たとえ子どもなら、知っている。", "たとえ子どもでも、知らない。"] },
+        { fr: "Il le sait, et pourtant il ne me le dit pas (agaçant).", answer: "知っているくせに、教えてくれない。", wrong: ["知っているくせで、教えてくれない。", "知っているおかげで、教えてくれない。", "知らないくせに、教えてくれない。"] },
+        { fr: "Ce n'est qu'un enfant, et il est insolent.", answer: "子どものくせに、生意気だ。", wrong: ["子どもくせに、生意気だ。", "子どもなくせに、生意気だ。", "子どものくせに、まじめだ。"] },
+        { fr: "Il critique les autres sans rien faire lui-même.", answer: "自分はしないくせに、文句を言う。", wrong: ["自分はしないせいで、文句を言う。", "自分はしなかったくせ、文句を言う。", "自分はするくせに、文句を言う。"] },
+        { fr: "Bien qu'il le sache, il n'a rien dit.", answer: "知っていながら、何も言わなかった。", wrong: ["知っているながら、何も言わなかった。", "知っていながらも、何も言った。", "知らないながら、何も言わなかった。"] },
+        { fr: "Une chambre petite mais confortable", answer: "狭いながらも、快適な部屋", wrong: ["狭くながらも、快適な部屋", "狭いのながらも、快適な部屋", "狭いながらも、不便な部屋"] },
+        { fr: "Malgré la pluie, beaucoup de gens sont venus.", answer: "雨にもかかわらず、大勢の人が来た。", wrong: ["雨のにもかかわらず、大勢の人が来た。", "雨にもかかわらない、大勢の人が来た。", "雨にもかかわらず、誰も来なかった。"] },
+        { fr: "Malgré ses efforts, il a échoué.", answer: "努力したにもかかわらず、失敗した。", wrong: ["努力したにもかかわらず、成功した。", "努力するにかかわらず、失敗した。", "努力しないにもかかわらず、失敗した。"] },
       ],
     },
     goal: 7,

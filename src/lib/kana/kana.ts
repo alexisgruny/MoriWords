@@ -97,6 +97,32 @@ export function filterKana(
   );
 }
 
+// Kana disposés comme dans le tableau classique : 5 colonnes (a i u e o),
+// avec des cases vides (null) pour les sons qui n'existent pas, sinon les
+// lignes ya et wa décalent les suivantes. Les combinés vont par 3 (ya yu yo).
+// わ est suivi de 3 cases vides : を tombe dans la colonne « o », ん commence une ligne.
+const GAPS_AFTER: Record<string, number> = { や: 1, ゆ: 1, わ: 3 };
+
+export function kanaTable(entries: KanaEntry[], group: KanaGroup | "all"): Array<KanaEntry | null> {
+  if (group !== "base") {
+    return entries;
+  }
+  return entries.flatMap((entry) => {
+    const hiragana = entry.script === "hiragana" ? entry.kana : entry.counterpart;
+    return [entry, ...Array<null>(GAPS_AFTER[hiragana] ?? 0).fill(null)];
+  });
+}
+
+// Longueur de chaque ligne du tableau (sans les cases vides), pour découper
+// les leçons en écrans sans couper une ligne : や ゆ よ (3), わ を (2), ん (1).
+export function kanaRowLengths(group: KanaGroup): number[] {
+  if (group === "base") return [5, 5, 5, 5, 5, 5, 5, 3, 5, 2, 1];
+  if (group === "dakuten") return [5, 5, 5, 5, 5];
+  return Array<number>(COMBO.length / 3).fill(3);
+}
+
+export const kanaTableColumns =(group: KanaGroup | "all") => (group === "combo" ? 3 : 5);
+
 // Correction locale d'un exercice : le romaji principal ou une variante
 // acceptée, sans tenir compte de la casse ni des espaces.
 export function isCorrectKanaAnswer(entry: KanaEntry, answer: string): boolean {
