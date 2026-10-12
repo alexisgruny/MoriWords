@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { AnswerDiff } from "@/components/answer-diff";
 import { SpeakButton } from "@/components/speak-button";
 import type { LessonQuestion } from "@/lib/course/lessons";
 import { shuffle } from "@/lib/shuffle";
@@ -19,8 +20,13 @@ function buildRound(question: LessonQuestion, all: LessonQuestion[], random: boo
   return { question, choices: random ? shuffle(choices) : choices.sort((a, b) => a.localeCompare(b, "ja")) };
 }
 
-function buildSeries(questions: LessonQuestion[], random: boolean): Round[] {
-  return (random ? shuffle(questions) : questions).map((question) => buildRound(question, questions, random));
+// missed : questions ratées dans la série d'avant, reposées en premier
+// (on retient mieux ce qu'on revoit juste après l'avoir raté).
+function buildSeries(questions: LessonQuestion[], random: boolean, missed: string[] = []): Round[] {
+  const ordered = random
+    ? [...shuffle(questions.filter((question) => missed.includes(question.answer))), ...shuffle(questions.filter((question) => !missed.includes(question.answer)))]
+    : questions;
+  return ordered.map((question) => buildRound(question, questions, random));
 }
 
 // QCM d'une leçon du parcours : phrase française, 4 phrases japonaises, avec
@@ -50,6 +56,7 @@ export function LessonQuiz({
   const [position, setPosition] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [mistakes, setMistakes] = useState(0);
+  const [missed, setMissed] = useState<string[]>([]);
 
   const round = series[position];
   const isAnswered = chosen !== null;
@@ -61,6 +68,7 @@ export function LessonQuiz({
     setChosen(choice);
     if (choice !== round.question.answer) {
       setMistakes(mistakes + 1);
+      setMissed([...missed, round.question.answer]);
     }
     onAnswered(choice === round.question.answer);
   }
@@ -71,13 +79,15 @@ export function LessonQuiz({
   function next() {
     setChosen(null);
     if (mustRestart) {
-      setSeries(buildSeries(questions, true));
+      setSeries(buildSeries(questions, true, missed));
       setPosition(0);
       setMistakes(0);
+      setMissed([]);
       onRestart?.();
     } else if (position + 1 >= series.length) {
       setMistakes(0);
-      setSeries(buildSeries(questions, true));
+      setSeries(buildSeries(questions, true, missed));
+      setMissed([]);
       setPosition(0);
     } else {
       setPosition(position + 1);
@@ -121,10 +131,20 @@ export function LessonQuiz({
 
       {isAnswered ? (
         <div className="fade-in-up mt-3 flex flex-wrap items-center gap-3 sm:mt-4" role="status">
-          <p className="font-bold text-[var(--ink)]">
-            {chosen === round.question.answer ? "Bonne réponse !" : "Pas tout à fait : la bonne réponse est en vert."}
-          </p>
-          {choicesLang === "ja" ? <SpeakButton text={round.question.answer} label="Écouter la bonne réponse" size="sm" /> : null}
+          {chosen !== round.question.answer && choicesLang === "ja" && chosen ? (
+            // Erreur : ce qui change entre le piège choisi et la bonne réponse.
+            <div className="w-full">
+              <p className="font-bold text-[var(--ink)]">Pas tout à fait, regarde la différence :</p>
+              <AnswerDiff given={chosen} expected={round.question.answer} />
+            </div>
+          ) : (
+            <>
+              <p className="font-bold text-[var(--ink)]">
+                {chosen === round.question.answer ? "Bonne réponse !" : "Pas tout à fait : la bonne réponse est en vert."}
+              </p>
+              {choicesLang === "ja" ? <SpeakButton text={round.question.answer} label="Écouter la bonne réponse" size="sm" /> : null}
+            </>
+          )}
           {mustRestart ? null : (
             <button type="button" onClick={next} className="primary-button ml-auto">
               Question suivante →
