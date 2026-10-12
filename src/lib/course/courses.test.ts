@@ -109,6 +109,7 @@ describe.each(ENRICHED_COURSES)("cours $name (format enrichi)", ({ name, lessons
         for (const question of lesson.exercise.questions) {
           expect(question.wrong, question.fr).not.toContain(question.answer);
           expect(new Set(question.wrong).size, question.fr).toBe(question.wrong.length);
+          expect(question.wrong.length, question.fr).toBeGreaterThanOrEqual(3);
         }
       }
     }

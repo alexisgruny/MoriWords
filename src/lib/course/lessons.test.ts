@@ -74,7 +74,8 @@ describe("parcours débutant", () => {
       expect(new Set(answers).size, lesson.id).toBe(answers.length);
       expect(answers.length, lesson.id).toBeGreaterThanOrEqual(lesson.goal);
       for (const question of lesson.exercise.questions) {
-        expect(question.wrong.length, question.fr).toBeGreaterThanOrEqual(1);
+        // Trois pièges écrits à la main : un leurre tiré au hasard s'élimine trop facilement.
+        expect(question.wrong.length, question.fr).toBeGreaterThanOrEqual(3);
         expect(question.wrong, question.fr).not.toContain(question.answer);
       }
     }
