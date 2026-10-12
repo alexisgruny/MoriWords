@@ -19,11 +19,13 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "一瞬[たりとも]油断できない。", reading: "いっしゅん[たりとも]ゆだんできない。", romaji: "Isshun [tari tomo] yudan dekinai.", fr: "On ne peut pas relâcher son attention une seule seconde." },
           { ja: "一日[たりとも]練習を休んだことがない。", reading: "いちにち[たりとも]れんしゅうをやすんだことがない。", romaji: "Ichinichi [tari tomo] renshuu o yasunda koto ga nai.", fr: "Je n'ai jamais manqué l'entraînement, pas un seul jour." },
+          { ja: "一円[たりとも]無駄にはできない。", reading: "いちえん[たりとも]むだにはできない。", romaji: "Ichien [tari tomo] muda ni wa dekinai.", fr: "Je ne peux pas gaspiller un seul yen." },
         ],
         tip: "Sans 一 ni négation, たりとも ne s'emploie pas : 三円たりとも est faux.",
       },
       {
         title: "Même : すら, さえ",
+        tip: "[さえ]～[ば] ne veut pas dire « même » : 時間[さえ]あれ[ば] veut dire « pourvu que j'aie le temps ».",
         formula: "Nom + [すら] / [さえ]　／　[さえ] ～[ば] (il suffit que)",
         paragraphs: [
           "[すら] (écrit) et [さえ] : « **même** », pour un exemple extrême : 名前[すら]書けない (il ne sait même pas écrire son nom).",
@@ -32,10 +34,12 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "疲れて、立つこと[すら]できなかった。", reading: "つかれて、たつこと[すら]できなかった。", romaji: "Tsukarete, tatsu koto [sura] dekinakatta.", fr: "J'étais si épuisé·e que je ne pouvais même pas me lever." },
           { ja: "お金[さえ]あれ[ば]、何でもできると思っている。", reading: "おかね[さえ]あれ[ば]、なんでもできるとおもっている。", romaji: "Okane [sae] are[ba], nan demo dekiru to omotte iru.", fr: "Il pense qu'il suffit d'avoir de l'argent pour tout faire." },
+          { ja: "彼は自分の名前[すら]書けない。", reading: "かれはじぶんのなまえ[すら]かけない。", romaji: "Kare wa jibun no namae [sura] kakenai.", fr: "Il ne sait même pas écrire son propre nom." },
         ],
       },
       {
         title: "Rien que de : だに",
+        tip: "[だに] ne s'emploie qu'avec quelques verbes (想像する, 考える, 思い出す) : on ne dit pas 見るだに.",
         formula: "想像する・考える・思い出す + [だに]　／　夢に[だに]思わない",
         paragraphs: [
           "[だに] (très écrit) : « rien que de… » ou « même pas » : 想像する[だに]恐ろしい (rien que d'y penser, ça fait peur).",
@@ -44,6 +48,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "事故のことは、思い出す[だに]恐ろしい。", reading: "じこのことは、おもいだす[だに]おそろしい。", romaji: "Jiko no koto wa, omoidasu [dani] osoroshii.", fr: "Rien que de repenser à l'accident, j'en ai des frissons." },
           { ja: "優勝するとは、夢に[だに]思わなかった。", reading: "ゆうしょうするとは、ゆめに[だに]おもわなかった。", romaji: "Yuushou suru to wa, yume ni [dani] omowanakatta.", fr: "Je n'aurais même pas osé rêver de gagner." },
+          { ja: "地球が温暖化した未来は、想像する[だに]恐ろしい。", reading: "ちきゅうがおんだんかしたみらいは、そうぞうする[だに]おそろしい。", romaji: "Chikyuu ga ondanka shita mirai wa, souzou suru [dani] osoroshii.", fr: "Rien que d'imaginer l'avenir d'une Terre réchauffée, j'ai peur." },
         ],
       },
     ],
@@ -99,6 +104,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Personne d'autre que : をおいて",
+        tip: "[をおいて] est toujours suivi de ほかに et d'un négatif : 彼女[をおいて]ほかにいない.",
         formula: "Nom + [をおいて] + ほかに～ない",
         paragraphs: [
           "[をおいてほかにない] : il n'y a **personne d'autre** que… : この役ができるのは、彼女[をおいて]ほかにいない.",
@@ -106,10 +112,12 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "この役ができるのは、彼女[をおいて]ほかにいない。", reading: "このやくができるのは、かのじょ[をおいて]ほかにいない。", romaji: "Kono yaku ga dekiru no wa, kanojo [o oite] hoka ni inai.", fr: "Personne d'autre qu'elle ne peut jouer ce rôle." },
           { ja: "留学するなら、今[をおいて]ほかにない。", reading: "りゅうがくするなら、いま[をおいて]ほかにない。", romaji: "Ryuugaku suru nara, ima [o oite] hoka ni nai.", fr: "Si je dois partir étudier à l'étranger, c'est maintenant ou jamais." },
+          { ja: "この問題を解決できるのは、田中さん[をおいて]ほかにいない。", reading: "このもんだいをかいけつできるのは、たなかさん[をおいて]ほかにいない。", romaji: "Kono mondai o kaiketsu dekiru no wa, Tanaka-san [o oite] hoka ni inai.", fr: "Personne d'autre que Tanaka ne peut résoudre ce problème." },
         ],
       },
       {
         title: "Propre à : ならでは",
+        tip: "[ならでは] est un éloge : pour un défaut propre à un lieu, on dit plutôt 特有 (東京特有の問題).",
         formula: "Nom + [ならでは]の + nom",
         paragraphs: [
           "[ならでは] : « que seul… peut offrir », un éloge : 京都[ならでは]の景色.",
@@ -118,10 +126,12 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "これは職人[ならでは]の技だ。", reading: "これはしょくにん[ならでは]のわざだ。", romaji: "Kore wa shokunin [nara de wa] no waza da.", fr: "C'est un savoir-faire que seul un artisan possède." },
           { ja: "旅館[ならでは]のおもてなしを楽しんだ。", reading: "りょかん[ならでは]のおもてなしをたのしんだ。", romaji: "Ryokan [nara de wa] no omotenashi o tanoshinda.", fr: "J'ai profité de l'hospitalité propre aux auberges japonaises." },
+          { ja: "手作り[ならでは]の温かみがある。", reading: "てづくり[ならでは]のあたたかみがある。", romaji: "Tezukuri [nara de wa] no atatakami ga aru.", fr: "Il a cette chaleur que seul le fait main peut donner." },
         ],
       },
       {
         title: "Pas propre à : に限ったことではない",
+        tip: "Ne le confonds pas avec に限る (rien de tel que) : に限ったことではない veut dire « ce n'est pas seulement le cas de ».",
         formula: "Nom + [に限ったことではない]",
         paragraphs: [
           "[に限ったことではない] : « ce n'est **pas propre** à… », le problème est plus général : 人手不足は日本[に限ったことではない].",
@@ -129,6 +139,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "人手不足は日本[に限ったことではない]。", reading: "ひとでぶそくはにほん[にかぎったことではない]。", romaji: "Hitode busoku wa Nihon [ni kagitta koto de wa nai].", fr: "Le manque de main-d'œuvre n'est pas propre au Japon." },
           { ja: "彼の遅刻は今日[に限ったことではない]。", reading: "かれのちこくはきょう[にかぎったことではない]。", romaji: "Kare no chikoku wa kyou [ni kagitta koto de wa nai].", fr: "Ce n'est pas la première fois qu'il est en retard." },
+          { ja: "子どもの読書離れは、この町[に限ったことではない]。", reading: "こどものどくしょばなれは、このまち[にかぎったことではない]。", romaji: "Kodomo no dokusho banare wa, kono machi [ni kagitta koto de wa nai].", fr: "Le désintérêt des enfants pour la lecture n'est pas propre à cette ville." },
         ],
       },
     ],
@@ -184,6 +195,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Jusqu'à : に至るまで",
+        tip: "[に至るまで] insiste sur l'étendue, jusqu'au détail : pour une simple limite, まで suffit.",
         formula: "(A から) B + [に至るまで]",
         paragraphs: [
           "[に至るまで] : « jusqu'à », en insistant sur l'**étendue**, jusqu'au détail le plus inattendu : 子どもから大人[に至るまで].",
@@ -191,10 +203,12 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "このホテルは、家具から食器[に至るまで]すべて手作りだ。", reading: "このホテルは、かぐからしょっき[にいたるまで]すべててづくりだ。", romaji: "Kono hoteru wa, kagu kara shokki [ni itaru made] subete tezukuri da.", fr: "Dans cet hôtel, tout est fait main, des meubles jusqu'à la vaisselle." },
           { ja: "細かい点[に至るまで]、丁寧に説明してくれた。", reading: "こまかいてん[にいたるまで]、ていねいにせつめいしてくれた。", romaji: "Komakai ten [ni itaru made], teinei ni setsumei shite kureta.", fr: "Il m'a tout expliqué avec soin, jusqu'aux moindres détails." },
+          { ja: "この祭りには、子どもからお年寄り[に至るまで]、町中の人が参加する。", reading: "このまつりには、こどもからおとしより[にいたるまで]、まちじゅうのひとがさんかする。", romaji: "Kono matsuri ni wa, kodomo kara otoshiyori [ni itaru made], machijuu no hito ga sanka suru.", fr: "Des enfants jusqu'aux personnes âgées, toute la ville participe à cette fête." },
         ],
       },
       {
         title: "Quant à…, c'est pire : に至っては",
+        tip: "[に至っては] cite le cas extrême d'une série : on parle d'abord des autres cas, puis du pire.",
         formula: "Nom + [に至っては]",
         paragraphs: [
           "[に至っては] : on cite le cas **le plus extrême** d'une série, souvent négatif : 弟[に至っては]、お湯も沸かせない.",
@@ -202,10 +216,12 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "みんな遅れたが、田中さん[に至っては]来もしなかった。", reading: "みんなおくれたが、たなかさん[にいたっては]きもしなかった。", romaji: "Minna okureta ga, Tanaka-san [ni itatte wa] ki mo shinakatta.", fr: "Tout le monde était en retard, et Tanaka, lui, n'est même pas venu." },
           { ja: "兄は料理が苦手で、弟[に至っては]お湯も沸かせない。", reading: "あにはりょうりがにがてで、おとうと[にいたっては]おゆもわかせない。", romaji: "Ani wa ryouri ga nigate de, otouto [ni itatte wa] oyu mo wakasenai.", fr: "Mon grand frère cuisine mal, et le petit ne sait même pas faire bouillir de l'eau." },
+          { ja: "物価が上がり、野菜[に至っては]去年の倍になった。", reading: "ぶっかがあがり、やさい[にいたっては]きょねんのばいになった。", romaji: "Bukka ga agari, yasai [ni itatte wa] kyonen no bai ni natta.", fr: "Les prix ont augmenté ; quant aux légumes, ils ont carrément doublé depuis l'an dernier." },
         ],
       },
       {
         title: "Point de départ : を皮切りに",
+        tip: "[を皮切りに] ouvre une série d'événements du même type : pas pour un événement isolé.",
         formula: "Nom + [を皮切りに]",
         paragraphs: [
           "[を皮切りに] : le **point de départ** d'une série d'événements : 東京公演[を皮切りに]、全国ツアーが始まった.",
@@ -213,6 +229,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "東京公演[を皮切りに]、全国ツアーが始まった。", reading: "とうきょうこうえん[をかわきりに]、ぜんこくツアーがはじまった。", romaji: "Toukyou kouen [o kawakiri ni], zenkoku tsuaa ga hajimatta.", fr: "La tournée nationale a commencé par un concert à Tokyo." },
           { ja: "彼の発言[を皮切りに]、次々と意見が出た。", reading: "かれのはつげん[をかわきりに]、つぎつぎといけんがでた。", romaji: "Kare no hatsugen [o kawakiri ni], tsugitsugi to iken ga deta.", fr: "À partir de sa remarque, les avis se sont enchaînés." },
+          { ja: "大阪店[を皮切りに]、全国に店を広げた。", reading: "おおさかてん[をかわきりに]、ぜんこくにみせをひろげた。", romaji: "Oosaka-ten [o kawakiri ni], zenkoku ni mise o hirogeta.", fr: "En commençant par sa boutique d'Osaka, l'enseigne s'est étendue dans tout le pays." },
         ],
       },
     ],
@@ -268,6 +285,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Quand on en arrive là : ともなると",
+        tip: "Le nom désigne un statut ou un moment particulier (社長, 年末), pas un nom ordinaire comme 本.",
         formula: "Nom (statut, moment) + [ともなると] / [ともなれば]",
         paragraphs: [
           "[ともなると] : quand on **atteint** un certain statut ou moment, les choses changent naturellement : 大学生[ともなると]、責任も重くなる.",
@@ -275,10 +293,12 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "社長[ともなると]、休みもほとんどない。", reading: "しゃちょう[ともなると]、やすみもほとんどない。", romaji: "Shachou [to mo naru to], yasumi mo hotondo nai.", fr: "Quand on est directeur, on n'a presque plus de congés." },
           { ja: "年末[ともなれば]、街はにぎやかになる。", reading: "ねんまつ[ともなれば]、まちはにぎやかになる。", romaji: "Nenmatsu [to mo nareba], machi wa nigiyaka ni naru.", fr: "À la fin de l'année, la ville s'anime." },
+          { ja: "十二月[ともなると]、夜はかなり冷える。", reading: "じゅうにがつ[ともなると]、よるはかなりひえる。", romaji: "Juunigatsu [to mo naru to], yoru wa kanari hieru.", fr: "Une fois en décembre, les nuits deviennent vraiment froides." },
         ],
       },
       {
         title: "Quelqu'un de ce rang, et pourtant : ともあろう",
+        tip: "C'est toujours un reproche envers quelqu'un dont on attendait mieux (教師, 警察官).",
         formula: "Nom (rang) + [ともあろう] + 者・人 + が",
         paragraphs: [
           "[ともあろう者が] : « quelqu'un de ce rang, et pourtant… », un **reproche** : 教師[ともあろう者が]、うそをつくとは.",
@@ -286,6 +306,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "警察官[ともあろう者が]、法律を破るなんて。", reading: "けいさつかん[ともあろうものが]、ほうりつをやぶるなんて。", romaji: "Keisatsukan [to mo arou mono ga], houritsu o yaburu nante.", fr: "Un policier qui enfreint la loi, c'est impensable." },
           { ja: "大臣[ともあろう人が]、そんな発言をするべきではない。", reading: "だいじん[ともあろうひとが]、そんなはつげんをするべきではない。", romaji: "Daijin [to mo arou hito ga], sonna hatsugen o suru beki de wa nai.", fr: "Un ministre ne devrait pas tenir de tels propos." },
+          { ja: "医者[ともあろう者が]、たばこを吸うとは。", reading: "いしゃ[ともあろうものが]、たばこをすうとは。", romaji: "Isha [to mo arou mono ga], tabako o suu to wa.", fr: "Un médecin qui fume, c'est un comble." },
         ],
       },
       {
@@ -297,6 +318,7 @@ export const N1_INSISTER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "医者[たる]者、患者の命を第一に考えるべきだ。", reading: "いしゃ[たる]もの、かんじゃのいのちをだいいちにかんがえるべきだ。", romaji: "Isha [taru] mono, kanja no inochi o daiichi ni kangaeru beki da.", fr: "Un médecin digne de ce nom doit faire passer la vie des patients avant tout." },
           { ja: "リーダー[たる]者は、責任から逃げてはいけない。", reading: "リーダー[たる]ものは、せきにんからにげてはいけない。", romaji: "Riidaa [taru] mono wa, sekinin kara nigete wa ikenai.", fr: "Un vrai chef ne doit pas fuir ses responsabilités." },
+          { ja: "教師[たる]者、生徒の手本でなければならない。", reading: "きょうし[たる]もの、せいとのてほんでなければならない。", romaji: "Kyoushi [taru] mono, seito no tehon de nakereba naranai.", fr: "Un enseignant digne de ce nom doit être un modèle pour ses élèves." },
         ],
         tip: "ともあろう reproche un écart ; たる rappelle une exigence.",
       },

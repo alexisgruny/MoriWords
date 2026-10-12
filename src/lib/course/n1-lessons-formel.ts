@@ -12,6 +12,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "En se conformant à : に即して",
+        tip: "Devant un nom, on emploie [に即した] : 事実[に即した]報告.",
         formula: "Nom + [に即して]　／　devant un nom : [に即した]",
         paragraphs: [
           "[に即して] : en se **conformant** à une réalité ou à une règle : 現状[に即して]計画を見直す.",
@@ -19,10 +20,12 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "現状[に即して]、計画を見直す必要がある。", reading: "げんじょう[にそくして]、けいかくをみなおすひつようがある。", romaji: "Genjou [ni sokushite], keikaku o minaosu hitsuyou ga aru.", fr: "Il faut revoir le plan en fonction de la situation actuelle." },
           { ja: "事実[に即した]報告をしてください。", reading: "じじつ[にそくした]ほうこくをしてください。", romaji: "Jijitsu [ni sokushita] houkoku o shite kudasai.", fr: "Faites un rapport fidèle aux faits." },
+          { ja: "法律[に即して]、公平に判断する。", reading: "ほうりつ[にそくして]、こうへいにはんだんする。", romaji: "Houritsu [ni sokushite], kouhei ni handan suru.", fr: "Nous jugerons de manière équitable, conformément à la loi." },
         ],
       },
       {
         title: "Par, en ce jour : をもって",
+        tip: "Avec une date, [をもって] annonce une fin officielle : trop solennel pour la vie de tous les jours.",
         formula: "Nom + [をもって] (au moyen de ; à la date de)",
         paragraphs: [
           "[をもって] : « au **moyen** de » (書面[をもって]通知する) ou, avec une date, « en ce jour » : 本日[をもって]閉店いたします.",
@@ -31,10 +34,12 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "本日[をもって]、閉店いたします。", reading: "ほんじつ[をもって]、へいてんいたします。", romaji: "Honjitsu [o motte], heiten itashimasu.", fr: "Le magasin ferme définitivement ce jour." },
           { ja: "結果は書面[をもって]お知らせします。", reading: "けっかはしょめん[をもって]おしらせします。", romaji: "Kekka wa shomen [o motte] oshirase shimasu.", fr: "Les résultats vous seront communiqués par écrit." },
+          { ja: "三月三十一日[をもって]、退職いたします。", reading: "さんがつさんじゅういちにち[をもって]、たいしょくいたします。", romaji: "Sangatsu sanjuuichinichi [o motte], taishoku itashimasu.", fr: "Je quitterai mes fonctions le 31 mars." },
         ],
       },
       {
         title: "À la lumière de : に照らして",
+        tip: "[に照らして] suit une référence (règle, loi, expérience), jamais une personne.",
         formula: "Nom (règle, expérience) + [に照らして]",
         paragraphs: [
           "[に照らして] : « à la lumière de », on **compare** avec une référence : 規則[に照らして]判断する.",
@@ -42,6 +47,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "過去の例[に照らして]、慎重に判断した。", reading: "かこのれい[にてらして]、しんちょうにはんだんした。", romaji: "Kako no rei [ni terashite], shinchou ni handan shita.", fr: "Nous avons jugé avec prudence, à la lumière des cas passés." },
           { ja: "規則[に照らして]、処分を決める。", reading: "きそく[にてらして]、しょぶんをきめる。", romaji: "Kisoku [ni terashite], shobun o kimeru.", fr: "La sanction sera décidée conformément au règlement." },
+          { ja: "自分の経験[に照らして]、アドバイスをした。", reading: "じぶんのけいけん[にてらして]、アドバイスをした。", romaji: "Jibun no keiken [ni terashite], adobaisu o shita.", fr: "J'ai donné des conseils à la lumière de ma propre expérience." },
         ],
       },
     ],
@@ -104,11 +110,13 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "夢を実現す[べく]、毎日努力している。", reading: "ゆめをじつげんす[べく]、まいにちどりょくしている。", romaji: "Yume o jitsugen su[beku], mainichi doryoku shite iru.", fr: "Afin de réaliser son rêve, il fait des efforts chaque jour." },
           { ja: "真相を明らかにす[べく]、調査が始まった。", reading: "しんそうをあきらかにす[べく]、ちょうさがはじまった。", romaji: "Shinsou o akiraka ni su[beku], chousa ga hajimatta.", fr: "Une enquête a été ouverte afin de faire la lumière sur la vérité." },
+          { ja: "新しい市場を開拓す[べく]、海外に支社を作った。", reading: "あたらしいしじょうをかいたくす[べく]、かいがいにししゃをつくった。", romaji: "Atarashii shijou o kaitaku su[beku], kaigai ni shisha o tsukutta.", fr: "Afin de conquérir de nouveaux marchés, l'entreprise a ouvert une filiale à l'étranger." },
         ],
         tip: "する donne [すべく] (plus courant que するべく).",
       },
       {
         title: "Dans le seul but de : んがため",
+        tip: "する devient [せんがため], jamais しんがため.",
         formula: "Verbe en ない sans ない + [んがため(に)]　（する → [せんがため]）",
         paragraphs: [
           "[んがため] : « dans le seul but de », très écrit et fort, pour un but qu'on veut atteindre **à tout prix** : 勝た[んがため]、手段を選ばない.",
@@ -116,10 +124,12 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "勝た[んがため]に、彼は手段を選ばなかった。", reading: "かた[んがため]に、かれはしゅだんをえらばなかった。", romaji: "Kata[n ga tame] ni, kare wa shudan o erabanakatta.", fr: "Pour gagner à tout prix, il n'a reculé devant aucun moyen." },
           { ja: "生き[んがため]、彼らは懸命に働いた。", reading: "いき[んがため]、かれらはけんめいにはたらいた。", romaji: "Iki[n ga tame], karera wa kenmei ni hataraita.", fr: "Pour survivre, ils ont travaillé de toutes leurs forces." },
+          { ja: "自分の意見を通さ[んがため]に、彼はうそまでついた。", reading: "じぶんのいけんをとおさ[んがため]に、かれはうそまでついた。", romaji: "Jibun no iken o toosa[n ga tame] ni, kare wa uso made tsuita.", fr: "Pour imposer son avis à tout prix, il est allé jusqu'à mentir." },
         ],
       },
       {
         title: "En raison de : ゆえ(に)",
+        tip: "Devant un nom, on dit [ゆえの] : 若さ[ゆえの]過ち. Après un verbe, souvent [がゆえに].",
         formula: "Nom (の) / forme familière + [ゆえ(に)]",
         paragraphs: [
           "[ゆえに] : « en raison de », style écrit ou littéraire : 若さ[ゆえ]の過ち (une erreur de jeunesse).",
@@ -127,6 +137,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "若さ[ゆえ]の過ちだった。", reading: "わかさ[ゆえ]のあやまちだった。", romaji: "Wakasa [yue] no ayamachi datta.", fr: "C'était une erreur de jeunesse." },
           { ja: "資金不足の[ゆえに]、計画は中止された。", reading: "しきんぶそくの[ゆえに]、けいかくはちゅうしされた。", romaji: "Shikin busoku no [yue ni], keikaku wa chuushi sareta.", fr: "En raison d'un manque de fonds, le projet a été abandonné." },
+          { ja: "彼は正直である[がゆえに]、損をすることが多い。", reading: "かれはしょうじきである[がゆえに]、そんをすることがおおい。", romaji: "Kare wa shoujiki de aru [ga yue ni], son o suru koto ga ooi.", fr: "C'est justement parce qu'il est honnête qu'il est souvent perdant." },
         ],
       },
     ],
@@ -181,6 +192,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Mériter : に値する",
+        tip: "Au négatif, [に値しない] est courant : 検討[に値しない] (ça ne vaut pas la peine d'être étudié).",
         formula: "Nom / dictionnaire + [に値する]",
         paragraphs: [
           "[に値する] : « **mériter** », être digne de : 称賛[に値する] (mériter des éloges).",
@@ -188,10 +200,12 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼の勇気は称賛[に値する]。", reading: "かれのゆうきはしょうさん[にあたいする]。", romaji: "Kare no yuuki wa shousan [ni atai suru].", fr: "Son courage mérite des éloges." },
           { ja: "この本は一読[に値する]。", reading: "このほんはいちどく[にあたいする]。", romaji: "Kono hon wa ichidoku [ni atai suru].", fr: "Ce livre mérite d'être lu." },
+          { ja: "彼の意見は検討する[に値する]。", reading: "かれのいけんはけんとうする[にあたいする]。", romaji: "Kare no iken wa kentou suru [ni atai suru].", fr: "Son avis mérite d'être examiné." },
         ],
       },
       {
         title: "Digne de, insignifiant : に足る, に足らない",
+        tip: "取るに足らない est une expression figée : on ne change pas le verbe.",
         formula: "Dictionnaire / nom + [に足る]　／　取る[に足らない] (insignifiant)",
         paragraphs: [
           "[に足る] : « suffisamment digne de » : 信頼する[に足る]人物. Au négatif, 取る[に足らない] : insignifiant.",
@@ -199,10 +213,12 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼は信頼する[に足る]人物だ。", reading: "かれはしんらいする[にたる]じんぶつだ。", romaji: "Kare wa shinrai suru [ni taru] jinbutsu da.", fr: "C'est quelqu'un de digne de confiance." },
           { ja: "そんな取る[に足らない]ことで悩むな。", reading: "そんなとる[にたらない]ことでなやむな。", romaji: "Sonna toru [ni taranai] koto de nayamu na.", fr: "Ne te tracasse pas pour une chose aussi insignifiante." },
+          { ja: "この資料は信じる[に足る]ものだ。", reading: "このしりょうはしんじる[にたる]ものだ。", romaji: "Kono shiryou wa shinjiru [ni taru] mono da.", fr: "Ce document est digne de foi." },
         ],
       },
       {
         title: "Pas la peine, ne pas égaler : には及ばない",
+        tip: "Pour décliner poliment, on emploie la forme polie [には及びません].",
         formula: "Dictionnaire / nom + [には及ばない]",
         paragraphs: [
           "[には及ばない] : « **pas besoin de** », formule polie pour décliner : わざわざ来る[には及びません].",
@@ -211,6 +227,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "わざわざお越しいただく[には及びません]。", reading: "わざわざおこしいただく[にはおよびません]。", romaji: "Wazawaza okoshi itadaku [ni wa oyobimasen].", fr: "Inutile de vous déplacer spécialement." },
           { ja: "料理の腕では、母[には及ばない]。", reading: "りょうりのうでは、はは[にはおよばない]。", romaji: "Ryouri no ude de wa, haha [ni wa oyobanai].", fr: "En cuisine, je n'arrive pas à la cheville de ma mère." },
+          { ja: "この程度のけがなら、心配する[には及びません]。", reading: "このていどのけがなら、しんぱいする[にはおよびません]。", romaji: "Kono teido no kega nara, shinpai suru [ni wa oyobimasen].", fr: "Pour une blessure aussi légère, inutile de vous inquiéter." },
         ],
       },
     ],
@@ -265,6 +282,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Situation spéciale oblige : とあって",
+        tip: "[とあって] explique ce qu'on observe chez les autres, pas sa propre décision.",
         formula: "Forme familière / nom + [とあって]",
         paragraphs: [
           "[とあって] : une situation **spéciale** explique ce qu'on observe, le style des reportages : 連休[とあって]、観光地は大混雑だ.",
@@ -272,10 +290,12 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "三連休[とあって]、空港は旅行客でいっぱいだ。", reading: "さんれんきゅう[とあって]、くうこうはりょこうきゃくでいっぱいだ。", romaji: "Sanrenkyuu [to atte], kuukou wa ryokoukyaku de ippai da.", fr: "Week-end de trois jours oblige, l'aéroport est rempli de voyageurs." },
           { ja: "人気歌手が来る[とあって]、会場は若者で埋まった。", reading: "にんきかしゅがくる[とあって]、かいじょうはわかものでうまった。", romaji: "Ninki kashu ga kuru [to atte], kaijou wa wakamono de umatta.", fr: "Comme une chanteuse populaire venait, la salle s'est remplie de jeunes." },
+          { ja: "初雪[とあって]、子どもたちは大喜びだ。", reading: "はつゆき[とあって]、こどもたちはおおよろこびだ。", romaji: "Hatsuyuki [to atte], kodomotachi wa ooyorokobi da.", fr: "Première neige oblige, les enfants sont fous de joie." },
         ],
       },
       {
         title: "S'il s'agit de : とあれば",
+        tip: "La suite exprime une forte détermination (je ferais tout), pas un simple fait.",
         formula: "Forme familière / nom + [とあれば]",
         paragraphs: [
           "[とあれば] : « s'il s'agit de… (alors je ferais tout) » : 子どものため[とあれば]、何でもする.",
@@ -283,10 +303,12 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "家族のため[とあれば]、どんな苦労もいとわない。", reading: "かぞくのため[とあれば]、どんなくろうもいとわない。", romaji: "Kazoku no tame [to areba], donna kurou mo itowanai.", fr: "S'il s'agit de ma famille, je ne recule devant aucune peine." },
           { ja: "必要[とあれば]、明日でも伺います。", reading: "ひつよう[とあれば]、あしたでもうかがいます。", romaji: "Hitsuyou [to areba], ashita demo ukagaimasu.", fr: "S'il le faut, je passerai même demain." },
+          { ja: "君の頼み[とあれば]、断れない。", reading: "きみのたのみ[とあれば]、ことわれない。", romaji: "Kimi no tanomi [to areba], kotowarenai.", fr: "Si c'est toi qui me le demandes, je ne peux pas refuser." },
         ],
       },
       {
         title: "Sans y penser : ともなく",
+        tip: "Avec un verbe, on reprend souvent le même verbe ou un proche : 見る[ともなく]見ていた.",
         formula: "Verbe + [ともなく]　／　interrogatif + [ともなく]",
         paragraphs: [
           "[ともなく] : faire quelque chose **sans y penser**, sans intention : 見る[ともなく]テレビを見ていた.",
@@ -295,6 +317,7 @@ export const N1_FORMEL_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "見る[ともなく]、窓の外を眺めていた。", reading: "みる[ともなく]、まどのそとをながめていた。", romaji: "Miru [to mo naku], mado no soto o nagamete ita.", fr: "Je regardais distraitement par la fenêtre." },
           { ja: "どこから[ともなく]、いい匂いがしてきた。", reading: "どこから[ともなく]、いいにおいがしてきた。", romaji: "Doko kara [to mo naku], ii nioi ga shite kita.", fr: "Une bonne odeur est arrivée de nulle part." },
+          { ja: "聞く[ともなく]、隣の人の話を聞いていた。", reading: "きく[ともなく]、となりのひとのはなしをきいていた。", romaji: "Kiku [to mo naku], tonari no hito no hanashi o kiite ita.", fr: "J'écoutais distraitement la conversation de mes voisins." },
         ],
       },
     ],

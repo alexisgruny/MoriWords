@@ -12,6 +12,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Contraint de : を余儀なくされる",
+        tip: "Le sujet subit la contrainte. Avec を余儀なくさせる, c'est la cause qui contraint les autres.",
         formula: "Nom (action) + [を余儀なくされる]",
         paragraphs: [
           "[を余儀なくされる] : on est **contraint** par les circonstances, très fréquent dans les informations : 試合は中止[を余儀なくされた].",
@@ -19,6 +20,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "不況で、多くの店が閉店[を余儀なくされた]。", reading: "ふきょうで、おおくのみせがへいてん[をよぎなくされた]。", romaji: "Fukyou de, ooku no mise ga heiten [o yoginaku sareta].", fr: "Avec la crise, de nombreux magasins ont été contraints de fermer." },
           { ja: "大雪のため、飛行機は着陸地の変更[を余儀なくされた]。", reading: "おおゆきのため、ひこうきはちゃくりくちのへんこう[をよぎなくされた]。", romaji: "Ooyuki no tame, hikouki wa chakurikuchi no henkou [o yoginaku sareta].", fr: "À cause de la neige, l'avion a dû se dérouter." },
+          { ja: "台風の影響で、大会は延期[を余儀なくされた]。", reading: "たいふうのえいきょうで、たいかいはえんき[をよぎなくされた]。", romaji: "Taifuu no eikyou de, taikai wa enki [o yoginaku sareta].", fr: "À cause du typhon, la compétition a dû être reportée." },
         ],
       },
       {
@@ -31,11 +33,13 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "この映画は見る人を泣かせ[ずにはおかない]。", reading: "このえいがはみるひとをなかせ[ずにはおかない]。", romaji: "Kono eiga wa miru hito o nakase[zu ni wa okanai].", fr: "Ce film ne peut que faire pleurer ceux qui le voient." },
           { ja: "警察は必ず犯人を捕まえ[ずにはおかない]だろう。", reading: "けいさつはかならずはんにんをつかまえ[ずにはおかない]だろう。", romaji: "Keisatsu wa kanarazu hannin o tsukamae[zu ni wa okanai] darou.", fr: "La police ne manquera pas d'arrêter le coupable." },
+          { ja: "彼の演説は聞く人の心を動かさ[ずにはおかない]。", reading: "かれのえんぜつはきくひとのこころをうごかさ[ずにはおかない]。", romaji: "Kare no enzetsu wa kiku hito no kokoro o ugokasa[zu ni wa okanai].", fr: "Son discours ne peut que toucher ceux qui l'écoutent." },
         ],
         tip: "ずにはいられない (N2) parle de soi (je ne peux m'empêcher) ; ずにはおかない parle de ce qui provoque fatalement une réaction.",
       },
       {
         title: "L'émotion qu'on ne retient pas : を禁じ得ない",
+        tip: "Le nom est toujours une émotion (涙, 怒り, 同情), jamais une action.",
         formula: "Nom (émotion) + [を禁じ得ない]",
         paragraphs: [
           "[を禁じ得ない] : on ne peut **retenir** une émotion, très écrit : 涙[を禁じ得ない], 怒り[を禁じ得ない].",
@@ -43,6 +47,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "被害者の話を聞いて、涙[を禁じ得なかった]。", reading: "ひがいしゃのはなしをきいて、なみだ[をきんじえなかった]。", romaji: "Higaisha no hanashi o kiite, namida [o kinjienakatta].", fr: "En écoutant le récit des victimes, je n'ai pu retenir mes larmes." },
           { ja: "その無責任な発言には、怒り[を禁じ得ない]。", reading: "そのむせきにんなはつげんには、いかり[をきんじえない]。", romaji: "Sono musekinin na hatsugen ni wa, ikari [o kinjienai].", fr: "Je ne peux contenir ma colère face à ces propos irresponsables." },
+          { ja: "彼の不運には、同情[を禁じ得ない]。", reading: "かれのふうんには、どうじょう[をきんじえない]。", romaji: "Kare no fuun ni wa, doujou [o kinjienai].", fr: "Je ne peux m'empêcher d'éprouver de la compassion devant son malheur." },
         ],
       },
     ],
@@ -98,6 +103,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Profondément : てやまない",
+        tip: "Réservé à quelques verbes de sentiment (願う, 祈る, 信じる, 愛する) : on ne dit pas 食べてやまない.",
         formula: "Verbe en て + [やまない]",
         paragraphs: [
           "[てやまない] : un sentiment **profond et durable**, réservé à quelques verbes : 願う, 祈る, 愛する, 尊敬する, 信じる.",
@@ -105,10 +111,12 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "皆様のご活躍を願って[やみません]。", reading: "みなさまのごかつやくをねがって[やみません]。", romaji: "Minasama no gokatsuyaku o negatte [yamimasen].", fr: "Je vous souhaite sincèrement à tous plein de succès." },
           { ja: "私は彼の才能を信じて[やまない]。", reading: "わたしはかれのさいのうをしんじて[やまない]。", romaji: "Watashi wa kare no sainou o shinjite [yamanai].", fr: "Je crois profondément en son talent." },
+          { ja: "世界の平和を祈って[やまない]。", reading: "せかいのへいわをいのって[やまない]。", romaji: "Sekai no heiwa o inotte [yamanai].", fr: "Je prie de tout cœur pour la paix dans le monde." },
         ],
       },
       {
         title: "Au plus haut point : 極まりない, の極み",
+        tip: "Après un adjectif en な, pas de な : 失礼[極まりない], jamais 失礼な極まりない.",
         formula: "Adjectif en な + [極まりない]　／　nom + [の極み]",
         paragraphs: [
           "[極まりない] : « on ne peut plus… », souvent négatif : 失礼[極まりない] (d'une impolitesse sans nom).",
@@ -117,10 +125,12 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼の態度は失礼[極まりない]。", reading: "かれのたいどはしつれい[きわまりない]。", romaji: "Kare no taido wa shitsurei [kiwamarinai].", fr: "Son attitude est d'une impolitesse sans nom." },
           { ja: "このような賞をいただき、光栄[の極み]です。", reading: "このようなしょうをいただき、こうえい[のきわみ]です。", romaji: "Kono you na shou o itadaki, kouei [no kiwami] desu.", fr: "Recevoir un tel prix est pour moi le plus grand des honneurs." },
+          { ja: "飲酒運転は危険[極まりない]。", reading: "いんしゅうんてんはきけん[きわまりない]。", romaji: "Inshu unten wa kiken [kiwamarinai].", fr: "Conduire en état d'ivresse est on ne peut plus dangereux." },
         ],
       },
       {
         title: "C'est d'un… ! : といったらない",
+        tip: "Un adjectif devient souvent un nom en さ : 恥ずかしさ[といったらない].",
         formula: "Nom / adjectif + [といったらない]",
         paragraphs: [
           "[といったらない] : un sentiment **indescriptible** tant il est fort : 恥ずかしい[といったらない].",
@@ -128,6 +138,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "人前で転んだときの恥ずかしさ[といったらなかった]。", reading: "ひとまえでころんだときのはずかしさ[といったらなかった]。", romaji: "Hitomae de koronda toki no hazukashisa [to ittara nakatta].", fr: "Quand je suis tombé·e devant tout le monde, j'avais une de ces hontes !" },
           { ja: "頂上から見た景色の美しさ[といったらない]。", reading: "ちょうじょうからみたけしきのうつくしさ[といったらない]。", romaji: "Choujou kara mita keshiki no utsukushisa [to ittara nai].", fr: "La beauté du paysage vu du sommet est indescriptible." },
+          { ja: "一人で留守番をしていた夜の心細さ[といったらなかった]。", reading: "ひとりでるすばんをしていたよるのこころぼそさ[といったらなかった]。", romaji: "Hitori de rusuban o shite ita yoru no kokorobososa [to ittara nakatta].", fr: "Le soir où je gardais seul la maison, je me sentais terriblement inquiet." },
         ],
       },
     ],
@@ -183,6 +194,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Tout en (sur la durée) : かたわら",
+        tip: "[かたわら] parle d'une activité suivie sur une longue période ; pour deux actions brèves et simultanées, on emploie ながら.",
         formula: "Dictionnaire / nom の + [かたわら]",
         paragraphs: [
           "[かたわら] : mener une **activité secondaire** en parallèle, sur une longue période : 会社で働く[かたわら]、小説を書いている.",
@@ -190,6 +202,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼は医者として働く[かたわら]、絵を描いている。", reading: "かれはいしゃとしてはたらく[かたわら]、えをかいている。", romaji: "Kare wa isha to shite hataraku [katawara], e o kaite iru.", fr: "Tout en exerçant comme médecin, il peint." },
           { ja: "子育ての[かたわら]、大学で勉強を続けた。", reading: "こそだての[かたわら]、だいがくでべんきょうをつづけた。", romaji: "Kosodate no [katawara], daigaku de benkyou o tsuzuketa.", fr: "Tout en élevant ses enfants, elle a poursuivi ses études à l'université." },
+          { ja: "彼女は会社勤めの[かたわら]、ボランティア活動をしている。", reading: "かのじょはかいしゃづとめの[かたわら]、ボランティアかつどうをしている。", romaji: "Kanojo wa kaishazutome no [katawara], borantia katsudou o shite iru.", fr: "Tout en travaillant en entreprise, elle fait du bénévolat." },
         ],
       },
       {
@@ -201,11 +214,13 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "散歩[がてら]、駅前の本屋に寄った。", reading: "さんぽ[がてら]、えきまえのほんやによった。", romaji: "Sanpo [gatera], ekimae no hon'ya ni yotta.", fr: "En faisant ma promenade, je suis passé·e à la librairie devant la gare." },
           { ja: "友達を駅まで送り[がてら]、買い物をした。", reading: "ともだちをえきまでおくり[がてら]、かいものをした。", romaji: "Tomodachi o eki made okuri [gatera], kaimono o shita.", fr: "En raccompagnant mon ami à la gare, j'en ai profité pour faire des courses." },
+          { ja: "花見[がてら]、公園でお弁当を食べた。", reading: "はなみ[がてら]、こうえんでおべんとうをたべた。", romaji: "Hanami [gatera], kouen de obentou o tabeta.", fr: "En allant admirer les cerisiers, nous avons pique-niqué au parc." },
         ],
         tip: "かたわら : deux activités sur la durée ; がてら : deux actions dans une même sortie.",
       },
       {
         title: "Par la même occasion (poli) : かたがた",
+        tip: "[かたがた] suit seulement quelques noms : お礼, ご挨拶, ご報告, お見舞い.",
         formula: "Nom (remerciement, salutation, rapport) + [かたがた]",
         paragraphs: [
           "[かたがた] : « à l'occasion de », très poli, dans les lettres et les visites : お礼[かたがた]、ご挨拶に伺います.",
@@ -213,6 +228,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "お礼[かたがた]、ご挨拶に伺いました。", reading: "おれい[かたがた]、ごあいさつにうかがいました。", romaji: "Orei [katagata], goaisatsu ni ukagaimashita.", fr: "Je suis venu·e vous saluer, et vous remercier par la même occasion." },
           { ja: "ご報告[かたがた]、お手紙を差し上げます。", reading: "ごほうこく[かたがた]、おてがみをさしあげます。", romaji: "Gohoukoku [katagata], otegami o sashiagemasu.", fr: "Je vous écris, notamment pour vous tenir informé·e." },
+          { ja: "お見舞い[かたがた]、先生のお宅を訪ねた。", reading: "おみまい[かたがた]、せんせいのおたくをたずねた。", romaji: "Omimai [katagata], sensei no otaku o tazuneta.", fr: "Je suis passé chez mon professeur, notamment pour prendre de ses nouvelles." },
         ],
       },
     ],
@@ -268,6 +284,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "À peine… que : や否や",
+        tip: "La suite décrit un fait passé et observé : pas d'ordre ni de volonté après [や否や].",
         formula: "Dictionnaire + [や否や] / [や]",
         paragraphs: [
           "[や否や] : « **à peine** … que », très écrit : ベルが鳴る[や否や]、学生たちは教室を飛び出した.",
@@ -275,6 +292,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "ベルが鳴る[や否や]、学生たちは教室を飛び出した。", reading: "ベルがなる[やいなや]、がくせいたちはきょうしつをとびだした。", romaji: "Beru ga naru [ya ina ya], gakuseitachi wa kyoushitsu o tobidashita.", fr: "À peine la sonnerie retentit-elle que les élèves se ruèrent hors de la classe." },
           { ja: "ドアが開く[や否や]、客が店に殺到した。", reading: "ドアがあく[やいなや]、きゃくがみせにさっとうした。", romaji: "Doa ga aku [ya ina ya], kyaku ga mise ni sattou shita.", fr: "À peine la porte ouverte, les clients se sont précipités dans le magasin." },
+          { ja: "彼は電話を切る[や否や]、家を飛び出した。", reading: "かれはでんわをきる[やいなや]、いえをとびだした。", romaji: "Kare wa denwa o kiru [ya ina ya], ie o tobidashita.", fr: "À peine eut-il raccroché qu'il se précipita hors de chez lui." },
         ],
       },
       {
@@ -286,11 +304,13 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼は家に帰る[なり]、部屋に閉じこもった。", reading: "かれはいえにかえる[なり]、へやにとじこもった。", romaji: "Kare wa ie ni kaeru [nari], heya ni tojikomotta.", fr: "À peine rentré, il s'est enfermé dans sa chambre." },
           { ja: "娘は私の顔を見る[なり]、泣き出した。", reading: "むすめはわたしのかおをみる[なり]、なきだした。", romaji: "Musume wa watashi no kao o miru [nari], nakidashita.", fr: "Dès qu'elle a vu mon visage, ma fille s'est mise à pleurer." },
+          { ja: "父は帰ってくる[なり]、ソファーで寝てしまった。", reading: "ちちはかえってくる[なり]、ソファーでねてしまった。", romaji: "Chichi wa kaette kuru [nari], sofaa de nete shimatta.", fr: "À peine rentré, mon père s'est endormi sur le canapé." },
         ],
         tip: "なり ne s'emploie ni pour soi-même ni devant une demande : 帰るなり電話してください est faux.",
       },
       {
         title: "Aussitôt défait : そばから",
+        tip: "La scène se répète : à peine fait, c'est défait, encore et encore. Pour un fait unique, on emploie たとたん.",
         formula: "Dictionnaire / verbe en た + [そばから]",
         paragraphs: [
           "[そばから] : à peine fait, c'est **défait**, encore et encore : 片付ける[そばから]、子どもが散らかす.",
@@ -298,6 +318,7 @@ export const N1_SUBIR_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "片付ける[そばから]、子どもが部屋を散らかす。", reading: "かたづける[そばから]、こどもがへやをちらかす。", romaji: "Katazukeru [soba kara], kodomo ga heya o chirakasu.", fr: "À peine j'ai rangé que les enfants remettent du désordre." },
           { ja: "覚えた[そばから]忘れてしまう。", reading: "おぼえた[そばから]わすれてしまう。", romaji: "Oboeta [soba kara] wasurete shimau.", fr: "J'oublie aussitôt ce que je viens d'apprendre." },
+          { ja: "雪かきをする[そばから]、また雪が積もる。", reading: "ゆきかきをする[そばから]、またゆきがつもる。", romaji: "Yukikaki o suru [soba kara], mata yuki ga tsumoru.", fr: "À peine ai-je déblayé la neige qu'elle s'accumule de nouveau." },
         ],
       },
     ],

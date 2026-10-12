@@ -12,6 +12,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Même s'il s'agit de : といえども",
+        tip: "C'est du style écrit : à l'oral, on dit でも ou であっても.",
         formula: "Nom / forme familière + [といえども]",
         paragraphs: [
           "[といえども] : « même s'il s'agit de », très **écrit** : 専門家[といえども]、間違えることはある.",
@@ -19,6 +20,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "専門家[といえども]、すべてを知っているわけではない。", reading: "せんもんか[といえども]、すべてをしっているわけではない。", romaji: "Senmonka [to iedomo], subete o shitte iru wake de wa nai.", fr: "Même un spécialiste ne sait pas tout." },
           { ja: "子ども[といえども]、ルールは守らなければならない。", reading: "こども[といえども]、ルールはまもらなければならない。", romaji: "Kodomo [to iedomo], ruuru wa mamoranakereba naranai.", fr: "Même un enfant doit respecter les règles." },
+          { ja: "冬[といえども]、この地方は暖かい。", reading: "ふゆ[といえども]、このちほうはあたたかい。", romaji: "Fuyu [to iedomo], kono chihou wa atatakai.", fr: "Même en hiver, cette région est douce." },
         ],
       },
       {
@@ -31,11 +33,13 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "今さら謝った[ところで]、許してもらえないだろう。", reading: "いまさらあやまった[ところで]、ゆるしてもらえないだろう。", romaji: "Imasara ayamatta [tokoro de], yurushite moraenai darou.", fr: "Même si je m'excusais maintenant, il ne me pardonnerait sans doute pas." },
           { ja: "いくら説明した[ところで]、彼は聞かない。", reading: "いくらせつめいした[ところで]、かれはきかない。", romaji: "Ikura setsumei shita [tokoro de], kare wa kikanai.", fr: "J'aurais beau lui expliquer, il n'écoutera pas." },
+          { ja: "今から走った[ところで]、電車には間に合わない。", reading: "いまからはしった[ところで]、でんしゃにはまにあわない。", romaji: "Ima kara hashitta [tokoro de], densha ni wa maniawanai.", fr: "Même en courant maintenant, je n'aurai pas le train." },
         ],
         tip: "たところで (ça ne servirait à rien) n'est pas たところ (juste au moment où).",
       },
       {
         title: "Quel que soit : であれ, であろうと",
+        tip: "Avec un mot interrogatif (何, 誰), [であれ] veut dire « quel que soit » : 理由が何[であれ].",
         formula: "Nom + [であれ] / [であろうと]",
         paragraphs: [
           "[であれ] / [であろうと] : « **quel que soit** », rien ne change : 誰[であれ]、規則は守るべきだ.",
@@ -44,6 +48,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "理由が何[であれ]、暴力は許されない。", reading: "りゆうがなん[であれ]、ぼうりょくはゆるされない。", romaji: "Riyuu ga nan [de are], bouryoku wa yurusarenai.", fr: "Quelle qu'en soit la raison, la violence est inacceptable." },
           { ja: "相手が社長[であろうと]、言うべきことは言う。", reading: "あいてがしゃちょう[であろうと]、いうべきことはいう。", romaji: "Aite ga shachou [de arou to], iu beki koto wa iu.", fr: "Même face au directeur, je dis ce qui doit être dit." },
+          { ja: "雨[であれ]雪[であれ]、配達は休まない。", reading: "あめ[であれ]ゆき[であれ]、はいたつはやすまない。", romaji: "Ame [de are] yuki [de are], haitatsu wa yasumanai.", fr: "Qu'il pleuve ou qu'il neige, la livraison ne s'arrête pas." },
         ],
       },
     ],
@@ -99,6 +104,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Sans tenir compte de : をよそに",
+        tip: "Le nom désigne l'inquiétude, l'avis ou les attentes des autres (心配, 反対, 期待), pas un obstacle physique.",
         formula: "Nom + [をよそに]",
         paragraphs: [
           "[をよそに] : « sans tenir compte de » l'inquiétude ou l'opposition des autres : 親の心配[をよそに]、彼は旅に出た.",
@@ -106,6 +112,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "家族の反対[をよそに]、彼は会社を辞めた。", reading: "かぞくのはんたい[をよそに]、かれはかいしゃをやめた。", romaji: "Kazoku no hantai [o yoso ni], kare wa kaisha o yameta.", fr: "Malgré l'opposition de sa famille, il a quitté son entreprise." },
           { ja: "周囲の期待[をよそに]、彼女は画家になった。", reading: "しゅういのきたい[をよそに]、かのじょはがかになった。", romaji: "Shuui no kitai [o yoso ni], kanojo wa gaka ni natta.", fr: "Sans se soucier des attentes de son entourage, elle est devenue peintre." },
+          { ja: "住民の不安[をよそに]、工事が始まった。", reading: "じゅうみんのふあん[をよそに]、こうじがはじまった。", romaji: "Juumin no fuan [o yoso ni], kouji ga hajimatta.", fr: "Sans tenir compte de l'inquiétude des habitants, les travaux ont commencé." },
         ],
       },
       {
@@ -117,11 +124,13 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼は怪我[をものともせず]、最後まで戦った。", reading: "かれはけが[をものともせず]、さいごまでたたかった。", romaji: "Kare wa kega [o mono to mo sezu], saigo made tatakatta.", fr: "Malgré sa blessure, il s'est battu jusqu'au bout." },
           { ja: "登山隊は嵐[をものともせず]、頂上を目指した。", reading: "とざんたいはあらし[をものともせず]、ちょうじょうをめざした。", romaji: "Tozantai wa arashi [o mono to mo sezu], choujou o mezashita.", fr: "Bravant la tempête, l'expédition a visé le sommet." },
+          { ja: "彼女は周囲の批判[をものともせず]、自分の道を進んだ。", reading: "かのじょはしゅういのひはん[をものともせず]、じぶんのみちをすすんだ。", romaji: "Kanojo wa shuui no hihan [o mono to mo sezu], jibun no michi o susunda.", fr: "Bravant les critiques de son entourage, elle a suivi sa propre voie." },
         ],
         tip: "をよそに : on ignore les autres (souvent critiqué) ; をものともせず : on brave un obstacle (admiré).",
       },
       {
         title: "Sans se gêner : もかまわず",
+        tip: "Avec un verbe, on ajoute の : ぬれるの[もかまわず], jamais ぬれるもかまわず.",
         formula: "Nom / forme familière の + [もかまわず]",
         paragraphs: [
           "[もかまわず] : « sans se soucier de », souvent pour un comportement **sans gêne** : 人目[もかまわず]泣いた.",
@@ -129,6 +138,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼女は人目[もかまわず]、大声で泣いた。", reading: "かのじょはひとめ[もかまわず]、おおごえでないた。", romaji: "Kanojo wa hitome [mo kamawazu], oogoe de naita.", fr: "Elle a pleuré à grands cris, sans se soucier du regard des autres." },
           { ja: "服がぬれるの[もかまわず]、子どもは雨の中で遊んだ。", reading: "ふくがぬれるの[もかまわず]、こどもはあめのなかであそんだ。", romaji: "Fuku ga nureru no [mo kamawazu], kodomo wa ame no naka de asonda.", fr: "Sans se soucier de mouiller ses vêtements, l'enfant a joué sous la pluie." },
+          { ja: "彼は夜中なの[もかまわず]、大きな音で音楽を聞いた。", reading: "かれはよなかなの[もかまわず]、おおきなおとでおんがくをきいた。", romaji: "Kare wa yonaka na no [mo kamawazu], ookina oto de ongaku o kiita.", fr: "Sans se soucier de l'heure tardive, il a écouté de la musique très fort." },
         ],
       },
     ],
@@ -184,6 +194,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Il aurait suffi de : ものを",
+        tip: "[ものを] porte sur ce qui aurait dû se passer : c'est un regret ou un reproche, jamais un simple constat.",
         formula: "Forme familière + [ものを]",
         paragraphs: [
           "[ものを] : un **regret** ou un reproche : « alors que… » : 言ってくれれば手伝った[ものを].",
@@ -191,10 +202,12 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "早く病院に行けばよかった[ものを]。", reading: "はやくびょういんにいけばよかった[ものを]。", romaji: "Hayaku byouin ni ikeba yokatta [mono o].", fr: "Il aurait suffi d'aller plus tôt à l'hôpital…" },
           { ja: "相談してくれれば手伝った[ものを]、なぜ黙っていたのか。", reading: "そうだんしてくれればてつだった[ものを]、なぜだまっていたのか。", romaji: "Soudan shite kurereba tetsudatta [mono o], naze damatte ita no ka.", fr: "Je t'aurais aidé si tu m'en avais parlé : pourquoi t'es-tu tu ?" },
+          { ja: "一言謝れば済んだ[ものを]、彼は意地を張った。", reading: "ひとことあやまればすんだ[ものを]、かれはいじをはった。", romaji: "Hitokoto ayamareba sunda [mono o], kare wa iji o hatta.", fr: "Un simple mot d'excuse aurait suffi, mais il s'est entêté." },
         ],
       },
       {
         title: "Sans aller jusqu'à… au moins : ないまでも",
+        tip: "La seconde partie donne le minimum souhaité, souvent avec は : 週に三回[は].",
         formula: "Verbe en ない + [までも]",
         paragraphs: [
           "[ないまでも] : « sans aller jusqu'à…, au moins… » : 毎日とは言わ[ないまでも]、週に三回は運動したい.",
@@ -202,6 +215,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "毎日とは言わ[ないまでも]、週に三回は運動したい。", reading: "まいにちとはいわ[ないまでも]、しゅうにさんかいはうんどうしたい。", romaji: "Mainichi to wa iwa[nai made mo], shuu ni sankai wa undou shitai.", fr: "Sans aller jusqu'à tous les jours, je voudrais faire du sport au moins trois fois par semaine." },
           { ja: "優勝でき[ないまでも]、決勝には進みたい。", reading: "ゆうしょうでき[ないまでも]、けっしょうにはすすみたい。", romaji: "Yuushou deki[nai made mo], kesshou ni wa susumitai.", fr: "Sans forcément gagner, j'aimerais au moins atteindre la finale." },
+          { ja: "満点は取れ[ないまでも]、合格点は取りたい。", reading: "まんてんはとれ[ないまでも]、ごうかくてんはとりたい。", romaji: "Manten wa tore[nai made mo], goukakuten wa toritai.", fr: "Sans viser la note maximale, je voudrais au moins avoir la moyenne." },
         ],
       },
       {
@@ -213,6 +227,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "言う[までもなく]、健康が一番大切だ。", reading: "いう[までもなく]、けんこうがいちばんたいせつだ。", romaji: "Iu [made mo naku], kenkou ga ichiban taisetsu da.", fr: "Cela va sans dire, la santé passe avant tout." },
           { ja: "簡単な問題だから、先生に聞く[までもない]。", reading: "かんたんなもんだいだから、せんせいにきく[までもない]。", romaji: "Kantan na mondai da kara, sensei ni kiku [made mo nai].", fr: "C'est un problème facile, inutile de demander au professeur." },
+          { ja: "駅は近いので、タクシーを呼ぶ[までもない]。", reading: "えきはちかいので、タクシーをよぶ[までもない]。", romaji: "Eki wa chikai node, takushii o yobu [made mo nai].", fr: "La gare est proche, inutile d'appeler un taxi." },
         ],
         tip: "ないまでも (au moins) n'est pas までもない (inutile de) : la place de ない change tout.",
       },
@@ -268,6 +283,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Une fois que : が最後",
+        tip: "La suite est presque toujours fâcheuse ou irréversible : pas pour un bon résultat.",
         formula: "Verbe en た + [が最後] / [ら最後]",
         paragraphs: [
           "[たが最後] : « une fois que… », la suite est **inévitable** et souvent fâcheuse : 彼は寝た[が最後]、朝まで起きない.",
@@ -275,6 +291,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼は一度寝た[が最後]、朝まで起きない。", reading: "かれはいちどねた[がさいご]、あさまでおきない。", romaji: "Kare wa ichido neta [ga saigo], asa made okinai.", fr: "Une fois endormi, il ne se réveille plus avant le matin." },
           { ja: "このお菓子は食べ始めた[ら最後]、止まらない。", reading: "このおかしはたべはじめた[らさいご]、とまらない。", romaji: "Kono okashi wa tabehajimeta[ra saigo], tomaranai.", fr: "Avec ces gâteaux, une fois qu'on a commencé, impossible de s'arrêter." },
+          { ja: "彼にお金を貸した[が最後]、二度と戻ってこない。", reading: "かれにおかねをかした[がさいご]、にどともどってこない。", romaji: "Kare ni okane o kashita [ga saigo], nido to modotte konai.", fr: "Une fois qu'on lui a prêté de l'argent, on ne le revoit jamais." },
         ],
       },
       {
@@ -286,11 +303,13 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "あの先生の前で居眠りしよう[ものなら]、大変なことになる。", reading: "あのせんせいのまえでいねむりしよう[ものなら]、たいへんなことになる。", romaji: "Ano sensei no mae de inemuri shiyou [mono nara], taihen na koto ni naru.", fr: "Si jamais on s'endormait devant ce professeur, ce serait terrible." },
           { ja: "少しでも遅れよう[ものなら]、置いていかれる。", reading: "すこしでもおくれよう[ものなら]、おいていかれる。", romaji: "Sukoshi demo okureyou [mono nara], oite ikareru.", fr: "Si jamais on est un tant soit peu en retard, on se fait laisser derrière." },
+          { ja: "母に口答えしよう[ものなら]、ひどく叱られる。", reading: "ははにくちごたえしよう[ものなら]、ひどくしかられる。", romaji: "Haha ni kuchigotae shiyou [mono nara], hidoku shikarareru.", fr: "Si jamais je réponds à ma mère, je me fais gronder sévèrement." },
         ],
         tip: "Avec un potentiel, ものなら exprime un souhait (vu au N2) ; avec la forme volitive, une menace.",
       },
       {
         title: "Tout serait perdu : ばそれまでだ",
+        tip: "À ne pas confondre avec それまで (jusque-là) : ～ば[それまでだ] veut dire « et tout est perdu ».",
         formula: "Forme en ば + [それまでだ]",
         paragraphs: [
           "[ばそれまでだ] : « si…, c'en est fini », tout l'effort devient inutile : いくら練習しても、本番で緊張すれ[ばそれまでだ].",
@@ -298,6 +317,7 @@ export const N1_OPPOSER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "いくら練習しても、本番で緊張すれ[ばそれまでだ]。", reading: "いくられんしゅうしても、ほんばんできんちょうすれ[ばそれまでだ]。", romaji: "Ikura renshuu shite mo, honban de kinchou sure[ba sore made da].", fr: "On a beau s'entraîner, si on panique le jour J, tout est perdu." },
           { ja: "高いカメラも、使わなけれ[ばそれまでだ]。", reading: "たかいカメラも、つかわなけれ[ばそれまでだ]。", romaji: "Takai kamera mo, tsukawanakere[ba sore made da].", fr: "Même un appareil photo coûteux ne sert à rien si on ne s'en sert pas." },
+          { ja: "どんなにいい計画でも、実行しなけれ[ばそれまでだ]。", reading: "どんなにいいけいかくでも、じっこうしなけれ[ばそれまでだ]。", romaji: "Donna ni ii keikaku demo, jikkou shinakere[ba sore made da].", fr: "Le meilleur des plans ne sert à rien si on ne le met pas en œuvre." },
         ],
       },
     ],
