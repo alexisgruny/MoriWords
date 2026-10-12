@@ -916,3 +916,22 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       de fin de lecon, « Fiches de grammaire : … » relie aux points dont la
       lecon est la reference (sens inverse du lien qui existait). Masque sur
       telephone comme « Pour aller plus loin », present dans le HTML (SEO).
+146   Amelioration des lecons et de leurs exercices (2026-10-12) [TERMINE] :
+      - Exercices (les 96 lecons) : apres une erreur, la difference entre la
+        reponse donnee et la bonne est surlignee (QCM et ecrit, comparaison
+        avec la reponse acceptee la plus proche, kana ou kanji) ; les
+        questions ratees reviennent en premier a la serie suivante ; quiz de
+        fin de partie : bouton « Revoir mes erreurs » ; 3e choix du QCM pris
+        parmi les reponses de la lecon les plus ressemblantes
+        (src/lib/course/answer-diff.ts, teste).
+      - Parcours debutant : etape ecrite (6 phrases, 4 a reussir) pour les
+        5 lecons de grammaire, comme les cours N5 a N1.
+      - Contenu : un 3e exemple (lecture, romaji, partie en couleur) pour
+        chaque partie qui n'en avait que 2 (170 exemples, N5 a N1) : 616 ->
+        786 exemples, 574 -> 744 questions de quiz de fin de partie.
+        Encadre « Piege » ajoute aux 120 parties qui n'en avaient pas (seuls
+        les bilans de lecture n'en ont pas).
+      [A FAIRE] faire relire les nouveaux exemples et pieges (page
+      /admin/relecture), en priorite N5 et N4.
+      Reste possible : un 3e piege ecrit a la main pour les 852 questions de
+      QCM (2 aujourd'hui), exercice ecrit pour les bilans.
