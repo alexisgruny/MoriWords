@@ -25,6 +25,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "En plein milieu : 最中に",
+        tip: "Avec un verbe, [最中に] demande la forme en ている : 食べている[最中に], jamais 食べる最中に.",
         formula: "ている / nom の + [最中に]",
         paragraphs: [
           "[最中に] : au beau milieu d'une action, souvent quand quelque chose l'**interrompt** : 会議の[最中に]電話が鳴った.",
@@ -32,6 +33,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "食事の[最中に]、地震があった。", reading: "しょくじの[さいちゅうに]、じしんがあった。", romaji: "Shokuji no [saichuu ni], jishin ga atta.", fr: "En plein repas, il y a eu un tremblement de terre." },
           { ja: "話している[最中に]、電話が鳴った。", reading: "はなしている[さいちゅうに]、でんわがなった。", romaji: "Hanashite iru [saichuu ni], denwa ga natta.", fr: "Au beau milieu de la conversation, le téléphone a sonné." },
+          { ja: "試験の[最中に]、お腹が痛くなった。", reading: "しけんの[さいちゅうに]、おなかがいたくなった。", romaji: "Shiken no [saichuu ni], onaka ga itaku natta.", fr: "En plein examen, j'ai eu mal au ventre." },
         ],
       },
       {
@@ -44,6 +46,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "家を出た[とたん]、雨が降り出した。", reading: "いえをでた[とたん]、あめがふりだした。", romaji: "Ie o deta [totan], ame ga furidashita.", fr: "À peine sorti·e de chez moi, il s'est mis à pleuvoir." },
           { ja: "ちょうど出かける[ところに]、母から電話があった。", reading: "ちょうどでかける[ところに]、ははからでんわがあった。", romaji: "Choudo dekakeru [tokoro ni], haha kara denwa ga atta.", fr: "Juste au moment où je sortais, ma mère a téléphoné." },
+          { ja: "窓を開けた[とたん]、虫が入ってきた。", reading: "まどをあけた[とたん]、むしがはいってきた。", romaji: "Mado o aketa [totan], mushi ga haitte kita.", fr: "À peine la fenêtre ouverte, un insecte est entré." },
         ],
         tip: "とたん décrit une surprise : pas de volonté ni de demande après (着いたとたん、電話してください est faux).",
       },
@@ -108,6 +111,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "日本語は少し[だけ]話せます。", reading: "にほんごはすこし[だけ]はなせます。", romaji: "Nihongo wa sukoshi [dake] hanasemasu.", fr: "Je parle juste un peu japonais." },
           { ja: "財布に千円[しか]ありません。", reading: "さいふにせんえん[しか]ありません。", romaji: "Saifu ni sen'en [shika] arimasen.", fr: "Je n'ai que mille yens dans mon portefeuille." },
+          { ja: "昨日は三時間[しか]寝なかった。", reading: "きのうはさんじかん[しか]ねなかった。", romaji: "Kinou wa sanjikan [shika] nenakatta.", fr: "Hier, je n'ai dormi que trois heures." },
         ],
         tip: "しか demande **toujours** un verbe négatif : 千円しかあります est faux.",
       },
@@ -121,11 +125,13 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "弟は遊んで[ばかりいる]。", reading: "おとうとはあそんで[ばかりいる]。", romaji: "Otouto wa asonde [bakari iru].", fr: "Mon petit frère ne fait que s'amuser." },
           { ja: "最近、雨[ばかり]ですね。", reading: "さいきん、あめ[ばかり]ですね。", romaji: "Saikin, ame [bakari] desu ne.", fr: "Ces temps-ci, il ne fait que pleuvoir." },
+          { ja: "日本に来た[ばかり]なので、まだ友達がいない。", reading: "にほんにきた[ばかり]なので、まだともだちがいない。", romaji: "Nihon ni kita [bakari] na node, mada tomodachi ga inai.", fr: "Je viens d'arriver au Japon, alors je n'ai pas encore d'amis." },
         ],
         tip: "Avec un verbe : forme en て + [ばかりいる] (遊んでばかりいる), pas 遊ぶばかり.",
       },
       {
         title: "C'est justement… : こそ",
+        tip: "こそ remplace は ou が : 今年[こそ], jamais 今年はこそ.",
         formula: "Nom + [こそ] (justement, précisément)",
         paragraphs: [
           "[こそ] met en valeur avec force : 今年[こそ]合格したい (cette année, c'est la bonne !).",
@@ -134,6 +140,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "今年[こそ]、日本に行きたい。", reading: "ことし[こそ]、にほんにいきたい。", romaji: "Kotoshi [koso], Nihon ni ikitai.", fr: "Cette année, c'est décidé, je vais au Japon." },
           { ja: "「ありがとう。」「こちら[こそ]。」", reading: "「ありがとう。」「こちら[こそ]。」", romaji: "« Arigatou. » « Kochira [koso]. »", fr: "« Merci. » « C'est moi qui te remercie. »" },
+          { ja: "次[こそ]勝ちたい。", reading: "つぎ[こそ]かちたい。", romaji: "Tsugi [koso] kachitai.", fr: "La prochaine fois, je veux vraiment gagner." },
         ],
       },
     ],
@@ -203,6 +210,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "Petit à petit : ようになる, なくなる",
+        tip: "Pour une capacité, le verbe se met au potentiel : 読める[ようになった]. 読むようになった parle d'une nouvelle habitude.",
         formula: "Dictionnaire / potentiel + [ようになる]　／　verbe en ない sans い + [くなる]",
         paragraphs: [
           "[ようになる] : un **changement progressif** d'habitude ou de capacité : 自分で弁当を作る[ようになった].",
@@ -211,6 +219,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "毎朝、自分で弁当を作る[ようになりました]。", reading: "まいあさ、じぶんでべんとうをつくる[ようになりました]。", romaji: "Maiasa, jibun de bentou o tsukuru [you ni narimashita].", fr: "Je me suis mis·e à préparer mon bento moi-même tous les matins." },
           { ja: "忙しくて、テレビを見[なくなった]。", reading: "いそがしくて、テレビをみ[なくなった]。", romaji: "Isogashikute, terebi o mi[naku natta].", fr: "Je suis trop occupé·e : je ne regarde plus la télé." },
+          { ja: "毎日練習して、漢字が読める[ようになった]。", reading: "まいにちれんしゅうして、かんじがよめる[ようになった]。", romaji: "Mainichi renshuu shite, kanji ga yomeru [you ni natta].", fr: "À force de m'entraîner tous les jours, je sais maintenant lire les kanji." },
         ],
       },
       {
@@ -280,6 +289,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Plus…, plus… : ば～ほど",
+        tip: "C'est le même mot qui revient deux fois : 練習すれ[ば]する[ほど], 安けれ[ば]安い[ほど].",
         formula: "Forme en [ば] + même mot au dictionnaire + [ほど]",
         paragraphs: [
           "On répète le même mot : forme en ば, puis forme du dictionnaire + [ほど] : 練習すれ[ば]する[ほど]、上手になる.",
@@ -315,6 +325,7 @@ export const N3_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "死ぬ[ほど]疲れた。", reading: "しぬ[ほど]つかれた。", romaji: "Shinu [hodo] tsukareta.", fr: "Je suis mort·e de fatigue." },
           { ja: "今年の夏は去年[ほど]暑くない。", reading: "ことしのなつはきょねん[ほど]あつくない。", romaji: "Kotoshi no natsu wa kyonen [hodo] atsukunai.", fr: "Cet été n'est pas aussi chaud que l'an dernier." },
+          { ja: "泣きたい[ほど]うれしかった。", reading: "なきたい[ほど]うれしかった。", romaji: "Nakitai [hodo] ureshikatta.", fr: "J'étais tellement content que j'en aurais pleuré." },
         ],
         tip: "A は B ほど～ない compare toujours avec une **négation** : 去年ほど暑い est faux.",
       },

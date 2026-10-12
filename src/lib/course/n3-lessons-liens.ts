@@ -11,6 +11,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Grâce à : おかげで",
+        tip: "Avec un mauvais résultat, おかげで devient ironique : pour un vrai reproche, on emploie [せいで].",
         formula: "Forme familière / nom の + [おかげで]",
         paragraphs: [
           "[おかげで] : une cause à un **bon** résultat, avec de la gratitude : 先生の[おかげで]、合格できました.",
@@ -19,6 +20,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "先生の[おかげで]、試験に合格できました。", reading: "せんせいの[おかげで]、しけんにごうかくできました。", romaji: "Sensei no [okage de], shiken ni goukaku dekimashita.", fr: "Grâce au professeur, j'ai pu réussir l'examen." },
           { ja: "薬を飲んだ[おかげで]、熱が下がった。", reading: "くすりをのんだ[おかげで]、ねつがさがった。", romaji: "Kusuri o nonda [okage de], netsu ga sagatta.", fr: "Grâce au médicament, ma fièvre a baissé." },
+          { ja: "友達が手伝ってくれた[おかげで]、早く終わった。", reading: "ともだちがてつだってくれた[おかげで]、はやくおわった。", romaji: "Tomodachi ga tetsudatte kureta [okage de], hayaku owatta.", fr: "Grâce à l'aide d'un ami, j'ai fini tôt." },
         ],
       },
       {
@@ -31,6 +33,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "寝坊した[せいで]、電車に乗り遅れた。", reading: "ねぼうした[せいで]、でんしゃにのりおくれた。", romaji: "Nebou shita [sei de], densha ni noriokureta.", fr: "Je ne me suis pas réveillé·e à temps : j'ai raté le train." },
           { ja: "疲れている[せいか]、頭が痛い。", reading: "つかれている[せいか]、あたまがいたい。", romaji: "Tsukarete iru [sei ka], atama ga itai.", fr: "Peut-être à cause de la fatigue, j'ai mal à la tête." },
+          { ja: "雪の[せいで]、飛行機が飛ばなかった。", reading: "ゆきの[せいで]、ひこうきがとばなかった。", romaji: "Yuki no [sei de], hikouki ga tobanakatta.", fr: "À cause de la neige, l'avion n'a pas décollé." },
         ],
         tip: "おかげで pour un bon résultat, せいで pour un mauvais : 雨のおかげで試合が中止になった serait ironique.",
       },
@@ -44,6 +47,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "事故の[ため]、電車が遅れています。", reading: "じこの[ため]、でんしゃがおくれています。", romaji: "Jiko no [tame], densha ga okurete imasu.", fr: "En raison d'un accident, les trains sont en retard." },
           { ja: "大雨[によって]、道が通れなくなった。", reading: "おおあめ[によって]、みちがとおれなくなった。", romaji: "Ooame [ni yotte], michi ga toorenaku natta.", fr: "À cause des fortes pluies, la route est devenue impraticable." },
+          { ja: "工事の[ため]、この道は通れません。", reading: "こうじの[ため]、このみちはとおれません。", romaji: "Kouji no [tame], kono michi wa tooremasen.", fr: "En raison de travaux, cette route est fermée." },
         ],
         tip: "ため a deux sens : après un verbe volontaire, c'est un **but** (pour) ; après un fait, une **cause** (en raison de).",
       },
@@ -113,6 +117,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "Rapporter une demande : ように言う",
+        tip: "Le verbe de la demande reste au dictionnaire ou en ない devant ように : 来る[ように], jamais 来てように.",
         formula: "Dictionnaire / ない + [ように] + 言う・頼む・伝える",
         paragraphs: [
           "Pour rapporter un **ordre ou une demande** : 先生に早く来る[ように言われました] (le professeur m'a dit de venir tôt).",
@@ -121,10 +126,12 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "医者にお酒を飲まない[ように言われました]。", reading: "いしゃにおさけをのまない[ようにいわれました]。", romaji: "Isha ni osake o nomanai [you ni iwaremashita].", fr: "Le médecin m'a dit de ne pas boire d'alcool." },
           { ja: "田中さんに電話する[ように伝えてください]。", reading: "たなかさんにでんわする[ようにつたえてください]。", romaji: "Tanaka-san ni denwa suru [you ni tsutaete kudasai].", fr: "Dites à Tanaka de m'appeler, s'il vous plaît." },
+          { ja: "母に早く帰る[ように言われた]。", reading: "ははにはやくかえる[ようにいわれた]。", romaji: "Haha ni hayaku kaeru [you ni iwareta].", fr: "Ma mère m'a dit de rentrer tôt." },
         ],
       },
       {
         title: "Un souhait : ～ますように",
+        tip: "Seul en fin de phrase, ～ますように est un vœu. Au milieu d'une phrase, ように exprime un but (partie précédente).",
         formula: "Verbe en ます + [ように] (pourvu que…)",
         paragraphs: [
           "En fin de phrase, [～ますように] exprime un **souhait** ou une prière : 合格できます[ように] (pourvu que je réussisse).",
@@ -133,6 +140,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "試験に合格できます[ように]。", reading: "しけんにごうかくできます[ように]。", romaji: "Shiken ni goukaku dekimasu [you ni].", fr: "Pourvu que je réussisse l'examen." },
           { ja: "明日、晴れます[ように]。", reading: "あした、はれます[ように]。", romaji: "Ashita, haremasu [you ni].", fr: "Pourvu qu'il fasse beau demain." },
+          { ja: "家族がみんな元気でいられます[ように]。", reading: "かぞくがみんなげんきでいられます[ように]。", romaji: "Kazoku ga minna genki de iraremasu [you ni].", fr: "Pourvu que toute ma famille reste en bonne santé." },
         ],
       },
     ],
@@ -196,11 +204,13 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "京都に行く[なら]、秋がいいですよ。", reading: "きょうとにいく[なら]、あきがいいですよ。", romaji: "Kyouto ni iku [nara], aki ga ii desu yo.", fr: "Si tu vas à Kyoto, l'automne, c'est bien." },
           { ja: "ラーメン[なら]、駅前の店が一番です。", reading: "ラーメン[なら]、えきまえのみせがいちばんです。", romaji: "Raamen [nara], ekimae no mise ga ichiban desu.", fr: "Pour les ramen, le restaurant devant la gare est le meilleur." },
+          { ja: "日本語を勉強する[なら]、このアプリがいいですよ。", reading: "にほんごをべんきょうする[なら]、このアプリがいいですよ。", romaji: "Nihongo o benkyou suru [nara], kono apuri ga ii desu yo.", fr: "Si tu étudies le japonais, cette application est bien." },
         ],
         tip: "Avec なら, la suite peut se passer **avant** : 行くなら、切符を先に買ってね (si tu y vas, achète d'abord le billet).",
       },
       {
         title: "Supposons que : としたら, とすれば",
+        tip: "Pour une hypothèse imaginaire, la forme en た est fréquente : もし宝くじが当たった[としたら].",
         formula: "Forme familière + [としたら] / [とすれば]　（souvent avec もし）",
         paragraphs: [
           "[としたら] (ou [とすれば]) pose une **hypothèse**, réelle ou imaginaire : もし一億円あった[としたら]、何をしますか.",
@@ -208,6 +218,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "もし一億円あった[としたら]、何をしますか。", reading: "もしいちおくえんあった[としたら]、なにをしますか。", romaji: "Moshi ichiokuen atta [to shitara], nani o shimasu ka.", fr: "Si tu avais cent millions de yens, que ferais-tu ?" },
           { ja: "明日行く[とすれば]、朝早く出なければならない。", reading: "あしたいく[とすれば]、あさはやくでなければならない。", romaji: "Ashita iku [to sureba], asa hayaku denakereba naranai.", fr: "Si on y va demain, il faudra partir tôt le matin." },
+          { ja: "生まれ変わる[としたら]、鳥になりたい。", reading: "うまれかわる[としたら]、とりになりたい。", romaji: "Umarekawaru [to shitara], tori ni naritai.", fr: "Si je devais renaître, je voudrais être un oiseau." },
         ],
       },
       {
@@ -283,6 +294,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "[たとえ]雨が降っ[ても]、試合は行います。", reading: "[たとえ]あめがふっ[ても]、しあいはおこないます。", romaji: "[Tatoe] ame ga fut[te mo], shiai wa okonaimasu.", fr: "Même s'il pleut, le match aura lieu." },
           { ja: "[たとえ]失敗し[ても]、あきらめない。", reading: "[たとえ]しっぱいし[ても]、あきらめない。", romaji: "[Tatoe] shippai shi[te mo], akiramenai.", fr: "Même si j'échoue, je n'abandonnerai pas." },
+          { ja: "[たとえ]親に反対され[ても]、留学したい。", reading: "[たとえ]おやにはんたいされ[ても]、りゅうがくしたい。", romaji: "[Tatoe] oya ni hantai sare[te mo], ryuugaku shitai.", fr: "Même si mes parents s'y opposent, je veux partir étudier à l'étranger." },
         ],
         tip: "Avec un nom : たとえ子ども[でも] (même un enfant).",
       },
@@ -296,11 +308,13 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "自分はしない[くせに]、人には文句を言う。", reading: "じぶんはしない[くせに]、ひとにはもんくをいう。", romaji: "Jibun wa shinai [kuse ni], hito ni wa monku o iu.", fr: "Il ne le fait pas lui-même, mais il critique les autres." },
           { ja: "子ども[のくせに]、生意気だ。", reading: "こども[のくせに]、なまいきだ。", romaji: "Kodomo [no kuse ni], namaiki da.", fr: "Ce n'est qu'un enfant, et il est insolent." },
+          { ja: "知っている[くせに]、知らないふりをする。", reading: "しっている[くせに]、しらないふりをする。", romaji: "Shitte iru [kuse ni], shiranai furi o suru.", fr: "Il le sait très bien, mais il fait semblant de ne pas savoir." },
         ],
         tip: "Avec un supérieur ou en parlant de soi, on reste avec のに.",
       },
       {
         title: "Bien que : ながらも, にもかかわらず",
+        tip: "ながら veut dire « bien que » seulement avec un état (知っている, 狭い). Avec une action, c'est « tout en » : 歩きながら.",
         formula: "Verbe sans ます (état) / adjectif + [ながら(も)]　／　forme familière / nom + [にもかかわらず]",
         paragraphs: [
           "Avec un verbe d'état ou un adjectif, [ながら] veut dire « **bien que** » : 狭い[ながらも]、快適な部屋 (une chambre petite mais confortable).",
@@ -309,6 +323,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "知ってい[ながら]、何も言わなかった。", reading: "しってい[ながら]、なにもいわなかった。", romaji: "Shitte i[nagara], nani mo iwanakatta.", fr: "Bien qu'il le sache, il n'a rien dit." },
           { ja: "雨[にもかかわらず]、大勢の人が集まった。", reading: "あめ[にもかかわらず]、おおぜいのひとがあつまった。", romaji: "Ame [ni mo kakawarazu], oozei no hito ga atsumatta.", fr: "Malgré la pluie, beaucoup de gens se sont rassemblés." },
+          { ja: "狭い[ながらも]、快適な部屋です。", reading: "せまい[ながらも]、かいてきなへやです。", romaji: "Semai [nagara mo], kaiteki na heya desu.", fr: "C'est une chambre petite mais confortable." },
         ],
       },
     ],

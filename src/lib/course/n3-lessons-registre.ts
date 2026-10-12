@@ -33,11 +33,13 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "父に車を使わ[せてもらった]。", reading: "ちちにくるまをつかわ[せてもらった]。", romaji: "Chichi ni kuruma o tsukawa[sete moratta].", fr: "Mon père m'a laissé utiliser la voiture." },
           { ja: "では、説明さ[せていただきます]。", reading: "では、せつめいさ[せていただきます]。", romaji: "Dewa, setsumei sa[sete itadakimasu].", fr: "Permettez-moi maintenant de vous expliquer." },
+          { ja: "先生に写真を撮ら[せてもらいました]。", reading: "せんせいにしゃしんをとら[せてもらいました]。", romaji: "Sensei ni shashin o tora[sete moraimashita].", fr: "Le professeur m'a permis de prendre des photos." },
         ],
         tip: "させられる (forcé, subi) n'est pas させてもらう (autorisé, apprécié) : tout le sens change.",
       },
       {
         title: "Comparer les trois formes",
+        tip: "Pour les verbes du groupe 1, la forme courte [される] remplace souvent させられる : 書か[される] = 書かせられる.",
         formula: "食べ[させる] (faire manger)　食べ[られる] (être mangé)　食べ[させられる] (être forcé de manger)",
         paragraphs: [
           "Trois points de vue : [させる] (je fais faire), [られる] (je subis l'action d'un autre), [させられる] (je fais moi-même, mais forcé·e).",
@@ -45,6 +47,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "先生は学生に作文を書か[せた]。", reading: "せんせいはがくせいにさくぶんをかか[せた]。", romaji: "Sensei wa gakusei ni sakubun o kaka[seta].", fr: "Le professeur a fait écrire une rédaction aux étudiants." },
           { ja: "学生は先生に作文を書か[された]。", reading: "がくせいはせんせいにさくぶんをかか[された]。", romaji: "Gakusei wa sensei ni sakubun o kaka[sareta].", fr: "Les étudiants ont été obligés d'écrire une rédaction." },
+          { ja: "子どもは母親に野菜を食べ[させられた]。", reading: "こどもははおやにやさいをたべ[させられた]。", romaji: "Kodomo wa hahaoya ni yasai o tabe[saserareta].", fr: "L'enfant a été obligé par sa mère de manger des légumes." },
         ],
       },
     ],
@@ -122,11 +125,13 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "本日は一日会社に[おります]。", reading: "ほんじつはいちにちかいしゃに[おります]。", romaji: "Honjitsu wa ichinichi kaisha ni [orimasu].", fr: "Je serai au bureau toute la journée." },
           { ja: "後ほどご連絡[いたします]。", reading: "のちほどごれんらく[いたします]。", romaji: "Nochihodo gorenraku [itashimasu].", fr: "Je vous recontacterai plus tard." },
+          { ja: "田中と[申します]。", reading: "たなかと[もうします]。", romaji: "Tanaka to [moushimasu].", fr: "Je m'appelle Tanaka." },
         ],
         tip: "Devant un client, on ne met pas さん au nom d'un collègue : 山田は…, pas 山田さんは…",
       },
       {
         title: "Le très poli : ございます",
+        tip: "ございます parle des choses. Pour la présence d'une personne, on emploie いらっしゃいます : 社長はいらっしゃいますか.",
         formula: "あります → [ございます]　です → [でございます]",
         paragraphs: [
           "[ございます] remplace あります, et [でございます] remplace です : c'est le langage des magasins, des hôtels et des annonces.",
@@ -135,6 +140,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "お手洗いはあちら[でございます]。", reading: "おてあらいはあちら[でございます]。", romaji: "Otearai wa achira [de gozaimasu].", fr: "Les toilettes se trouvent par là." },
           { ja: "こちらに新しい商品が[ございます]。", reading: "こちらにあたらしいしょうひんが[ございます]。", romaji: "Kochira ni atarashii shouhin ga [gozaimasu].", fr: "Nous avons de nouveaux articles par ici." },
+          { ja: "何かご質問は[ございますか]。", reading: "なにかごしつもんは[ございますか]。", romaji: "Nanika goshitsumon wa [gozaimasu ka].", fr: "Avez-vous des questions ?" },
         ],
       },
     ],
@@ -197,11 +203,13 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "日本の歴史[について]レポートを書いた。", reading: "にほんのれきし[について]レポートをかいた。", romaji: "Nihon no rekishi [ni tsuite] repooto o kaita.", fr: "J'ai écrit un rapport sur l'histoire du Japon." },
           { ja: "私[にとって]、この写真は宝物です。", reading: "わたし[にとって]、このしゃしんはたからものです。", romaji: "Watashi [ni totte], kono shashin wa takaramono desu.", fr: "Pour moi, cette photo est un trésor." },
+          { ja: "環境問題[について]話し合いました。", reading: "かんきょうもんだい[について]はなしあいました。", romaji: "Kankyou mondai [ni tsuite] hanashiaimashita.", fr: "Nous avons discuté des problèmes d'environnement." },
         ],
         tip: "にとって va avec un jugement (大切, 難しい) ; pour une attitude envers quelqu'un, c'est に対して.",
       },
       {
         title: "En tant que, envers : として, に対して",
+        tip: "[として] donne un rôle, pas un moyen : « venir en bus » se dit バスで来る, pas バスとして.",
         formula: "Nom + [として] (en tant que)　／　nom + [に対して] (envers, par contraste)",
         paragraphs: [
           "[として] : le **rôle** ou la qualité : 通訳[として]働く (travailler comme interprète).",
@@ -210,6 +218,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "留学生[として]日本に来ました。", reading: "りゅうがくせい[として]にほんにきました。", romaji: "Ryuugakusei [to shite] Nihon ni kimashita.", fr: "Je suis venu·e au Japon comme étudiant·e étranger·ère." },
           { ja: "お客様[に対して]、丁寧に話してください。", reading: "おきゃくさま[にたいして]、ていねいにはなしてください。", romaji: "Okyakusama [ni taishite], teinei ni hanashite kudasai.", fr: "Parlez poliment aux clients." },
+          { ja: "親[として]、子どもを守りたい。", reading: "おや[として]、こどもをまもりたい。", romaji: "Oya [to shite], kodomo o mamoritai.", fr: "En tant que parent, je veux protéger mon enfant." },
         ],
       },
       {
@@ -221,6 +230,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "人[によって]、考え方が違います。", reading: "ひと[によって]、かんがえかたがちがいます。", romaji: "Hito [ni yotte], kangaekata ga chigaimasu.", fr: "Les façons de penser varient selon les gens." },
           { ja: "この本は有名な作家[によって]書かれた。", reading: "このほんはゆうめいなさっか[によって]かかれた。", romaji: "Kono hon wa yuumei na sakka [ni yotte] kakareta.", fr: "Ce livre a été écrit par un écrivain célèbre." },
+          { ja: "季節[によって]、景色が変わります。", reading: "きせつ[によって]、けしきがかわります。", romaji: "Kisetsu [ni yotte], keshiki ga kawarimasu.", fr: "Le paysage change selon les saisons." },
         ],
         tip: "Devant un nom : について → [についての], によって → [による] : 日本についての本.",
       },
@@ -298,11 +308,13 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "窓を開けた[まま]、寝てしまった。", reading: "まどをあけた[まま]、ねてしまった。", romaji: "Mado o aketa [mama], nete shimatta.", fr: "Je me suis endormi·e en laissant la fenêtre ouverte." },
           { ja: "靴を履いた[まま]、部屋に入らないでください。", reading: "くつをはいた[まま]、へやにはいらないでください。", romaji: "Kutsu o haita [mama], heya ni hairanaide kudasai.", fr: "N'entrez pas dans la pièce avec vos chaussures." },
+          { ja: "電気をつけた[まま]、出かけてしまった。", reading: "でんきをつけた[まま]、でかけてしまった。", romaji: "Denki o tsuketa [mama], dekakete shimatta.", fr: "Je suis sorti en laissant la lumière allumée." },
         ],
         tip: "まま suit la forme en た pour une action déjà faite : 開けた[まま] (pas 開けるまま).",
       },
       {
         title: "Laissé en plan, tout juste fait : っぱなし, たて",
+        tip: "[っぱなし] porte presque toujours un reproche. Pour un état laissé exprès, on emploie ～ておく ou ～たまま.",
         formula: "Verbe sans ます + [っぱなし] (laissé tel quel)　／　verbe sans ます + [たて] (tout juste fait)",
         paragraphs: [
           "[っぱなし] : un état laissé par **négligence** : 水を出し[っぱなし]にしないで (ne laisse pas l'eau couler).",
@@ -311,6 +323,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "テレビをつけ[っぱなし]にしないで。", reading: "テレビをつけ[っぱなし]にしないで。", romaji: "Terebi o tsuke[ppanashi] ni shinaide.", fr: "Ne laisse pas la télé allumée." },
           { ja: "焼き[たて]のパンはおいしい。", reading: "やき[たて]のパンはおいしい。", romaji: "Yaki[tate] no pan wa oishii.", fr: "Le pain tout juste sorti du four est délicieux." },
+          { ja: "ドアを開け[っぱなし]にしないでください。", reading: "ドアをあけ[っぱなし]にしないでください。", romaji: "Doa o ake[ppanashi] ni shinaide kudasai.", fr: "Ne laissez pas la porte ouverte, s'il vous plaît." },
         ],
       },
     ],

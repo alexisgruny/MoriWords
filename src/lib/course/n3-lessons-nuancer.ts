@@ -34,11 +34,13 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "毎日練習しているから、上手な[わけです]。", reading: "まいにちれんしゅうしているから、じょうずな[わけです]。", romaji: "Mainichi renshuu shite iru kara, jouzu na [wake desu].", fr: "Il s'entraîne tous les jours : pas étonnant qu'il soit doué." },
           { ja: "こんな難しい問題、わかる[わけがない]。", reading: "こんなむずかしいもんだい、わかる[わけがない]。", romaji: "Konna muzukashii mondai, wakaru [wake ga nai].", fr: "Un problème aussi difficile, impossible de le comprendre." },
+          { ja: "彼は毎日図書館にいるから、成績がいい[わけです]。", reading: "かれはまいにちとしょかんにいるから、せいせきがいい[わけです]。", romaji: "Kare wa mainichi toshokan ni iru kara, seiseki ga ii [wake desu].", fr: "Il est tous les jours à la bibliothèque : c'est pour ça qu'il a de bonnes notes." },
         ],
         tip: "Avec un nom ou un adjectif en な : [なわけ] (上手なわけ, 休みなわけ).",
       },
       {
         title: "Sans aucun doute : に違いない",
+        tip: "Avec un nom ou un adjectif en な, pas de だ : 先生[に違いない], jamais 先生だに違いない.",
         formula: "Forme familière + [に違いない]　（nom ou な : sans だ）",
         paragraphs: [
           "[に違いない] : une **conviction** forte, plus sûre que でしょう : あの人は先生[に違いない].",
@@ -47,6 +49,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "電気がついているから、家にいる[に違いない]。", reading: "でんきがついているから、いえにいる[にちがいない]。", romaji: "Denki ga tsuite iru kara, ie ni iru [ni chigainai].", fr: "La lumière est allumée : il est sûrement chez lui." },
           { ja: "この絵は有名な画家の作品[に違いない]。", reading: "このえはゆうめいながかのさくひん[にちがいない]。", romaji: "Kono e wa yuumei na gaka no sakuhin [ni chigainai].", fr: "Ce tableau est sans aucun doute l'œuvre d'un peintre célèbre." },
+          { ja: "顔が赤いから、熱がある[に違いない]。", reading: "かおがあかいから、ねつがある[にちがいない]。", romaji: "Kao ga akai kara, netsu ga aru [ni chigainai].", fr: "Il a le visage rouge : il a sûrement de la fièvre." },
         ],
       },
     ],
@@ -116,6 +119,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "Il paraît, ou typique : らしい",
+        tip: "らしい s'appuie sur ce qu'on a entendu dire ; pour ce qu'on constate soi-même, on emploie ようだ ou みたいだ.",
         formula: "Forme familière + [らしい] (il paraît)　／　nom + [らしい] (digne de, typique)",
         paragraphs: [
           "Après une phrase, [らしい] rapporte une **information indirecte** : あの店は来月閉まる[らしい] (il paraît que ce magasin ferme).",
@@ -137,6 +141,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "最近、忘れ[っぽく]なりました。", reading: "さいきん、わすれ[っぽく]なりました。", romaji: "Saikin, wasure[ppoku] narimashita.", fr: "Ces derniers temps, je suis devenu·e tête en l'air." },
           { ja: "彼の考え方は子ども[っぽい]。", reading: "かれのかんがえかたはこども[っぽい]。", romaji: "Kare no kangaekata wa kodomo [ppoi].", fr: "Sa façon de penser est puérile." },
+          { ja: "この料理は少し油[っぽい]。", reading: "このりょうりはすこしあぶら[っぽい]。", romaji: "Kono ryouri wa sukoshi abura[ppoi].", fr: "Ce plat est un peu gras." },
         ],
         tip: "大人らしい (vraiment adulte, un compliment) n'est pas 大人っぽい (qui fait plus adulte qu'il ne l'est).",
       },
@@ -228,6 +233,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "ニュース[によると]、明日は雪になる[そうです]。", reading: "ニュース[によると]、あしたはゆきになる[そうです]。", romaji: "Nyuusu [ni yoru to], ashita wa yuki ni naru [sou desu].", fr: "D'après les informations, il va neiger demain." },
           { ja: "友達の話[によれば]、あの店は安い[らしい]。", reading: "ともだちのはなし[によれば]、あのみせはやすい[らしい]。", romaji: "Tomodachi no hanashi [ni yoreba], ano mise wa yasui [rashii].", fr: "D'après un ami, ce magasin est bon marché." },
+          { ja: "天気予報[によると]、今週は暑い日が続く[そうです]。", reading: "てんきよほう[によると]、こんしゅうはあついひがつづく[そうです]。", romaji: "Tenki yohou [ni yoru to], konshuu wa atsui hi ga tsuzuku [sou desu].", fr: "D'après la météo, la chaleur va continuer cette semaine." },
         ],
         tip: "On ne finit pas par と思います : l'information vient d'**ailleurs**, pas de toi.",
       },
@@ -292,11 +298,13 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "肉が嫌いな[わけではありません]。", reading: "にくがきらいな[わけではありません]。", romaji: "Niku ga kirai na [wake de wa arimasen].", fr: "Ce n'est pas que je n'aime pas la viande." },
           { ja: "日本人がみんな寿司を好きな[わけじゃない]。", reading: "にほんじんがみんなすしをすきな[わけじゃない]。", romaji: "Nihonjin ga minna sushi o suki na [wake ja nai].", fr: "Tous les Japonais n'aiment pas forcément les sushis." },
+          { ja: "忙しい[わけではない]が、今日は行きたくない。", reading: "いそがしい[わけではない]が、きょうはいきたくない。", romaji: "Isogashii [wake de wa nai] ga, kyou wa ikitakunai.", fr: "Ce n'est pas que je sois occupé, mais je n'ai pas envie d'y aller aujourd'hui." },
         ],
         tip: "わけではない adoucit ; わけがない nie complètement (« impossible »).",
       },
       {
         title: "Je ne peux pas me le permettre : わけにはいかない",
+        tip: "C'est une impossibilité morale. Pour une impossibilité matérielle (pas le temps, pas d'argent), on emploie le potentiel : 行けない.",
         formula: "Dictionnaire + [わけにはいかない]　／　ない + [わけにはいかない] (je dois)",
         paragraphs: [
           "[わけにはいかない] : une impossibilité **morale ou sociale**, pas physique : 明日は試験だから、遊ぶ[わけにはいかない].",
@@ -305,6 +313,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "仕事があるから、今帰る[わけにはいきません]。", reading: "しごとがあるから、いまかえる[わけにはいきません]。", romaji: "Shigoto ga aru kara, ima kaeru [wake ni wa ikimasen].", fr: "J'ai du travail, je ne peux pas rentrer maintenant." },
           { ja: "約束したので、行かない[わけにはいかない]。", reading: "やくそくしたので、いかない[わけにはいかない]。", romaji: "Yakusoku shita node, ikanai [wake ni wa ikanai].", fr: "J'ai promis, je ne peux pas ne pas y aller." },
+          { ja: "先生に頼まれたから、断る[わけにはいかない]。", reading: "せんせいにたのまれたから、ことわる[わけにはいかない]。", romaji: "Sensei ni tanomareta kara, kotowaru [wake ni wa ikanai].", fr: "C'est le professeur qui me l'a demandé : je ne peux pas refuser." },
         ],
       },
       {
@@ -317,6 +326,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "高い物がいい物だ[とは限らない]。", reading: "たかいものがいいものだ[とはかぎらない]。", romaji: "Takai mono ga ii mono da [to wa kagiranai].", fr: "Ce qui est cher n'est pas forcément bon." },
           { ja: "[必ずしも]先生が正しい[とは限りません]。", reading: "[かならずしも]せんせいがただしい[とはかぎりません]。", romaji: "[Kanarazushimo] sensei ga tadashii [to wa kagirimasen].", fr: "Le professeur n'a pas forcément raison." },
+          { ja: "有名な店がおいしい[とは限らない]。", reading: "ゆうめいなみせがおいしい[とはかぎらない]。", romaji: "Yuumei na mise ga oishii [to wa kagiranai].", fr: "Un restaurant connu n'est pas forcément bon." },
         ],
         tip: "Avec un nom ou un adjectif en な, on garde だ : 本当だ[とは限らない].",
       },
