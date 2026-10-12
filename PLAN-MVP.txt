@@ -912,3 +912,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       んです, ～方, ようと思う. Relies aux lecons N4 qui les enseignaient deja,
       avec details et trous des paliers. N4 passe de 22 a 32 points (101 en
       tout). [A FAIRE] faire relire ces exemples avec ceux du N3 (etape 143).
+145   Lecons -> fiches de grammaire (2026-10-12) [TERMINE] : sous l'exercice
+      de fin de lecon, « Fiches de grammaire : … » relie aux points dont la
+      lecon est la reference (sens inverse du lien qui existait). Masque sur
+      telephone comme « Pour aller plus loin », present dans le HTML (SEO).

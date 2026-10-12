@@ -11,6 +11,8 @@ import { SpeakButton } from "@/components/speak-button";
 import { type Course, nextCourse } from "@/lib/course/courses";
 import { type Lesson, type LessonExample, type LessonSection, romajiOf, stripMarks } from "@/lib/course/lessons";
 import { sectionQuiz, vocabularyQuiz } from "@/lib/course/module-quiz";
+import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
+import { grammarPoints } from "@/lib/grammar/points";
 import { KANA, type KanaGroup } from "@/lib/kana/kana";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 
@@ -47,6 +49,8 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
     .map((char) => JLPT_KANJI.find((entry) => entry.kanji === char))
     .filter((entry) => entry !== undefined)
     .map((entry) => ({ kanji: entry.kanji, meaning: entry.meaning, onReadings: entry.onReadings, kunReadings: entry.kunReadings, level: entry.level }));
+  // Fiches de grammaire qui renvoient à cette leçon : lien dans l'autre sens.
+  const grammarLinks = grammarPoints.filter((point) => GRAMMAR_POINT_DETAILS[point.id]?.lessonId === lesson.id);
   // Numéros de partie seulement pour les leçons à plusieurs parties.
   const numbered = lesson.sections.length > 1;
 
@@ -105,6 +109,20 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
               <Link href={lesson.morePractice.href} className="link-button text-sm!">
                 {lesson.morePractice.label} →
               </Link>
+            </p>
+          ) : null}
+          {grammarLinks.length > 0 ? (
+            // Masqué sur téléphone comme le lien d'au-dessus : l'écran doit tenir sans défiler.
+            <p className="hidden text-center text-sm text-[var(--muted)] sm:block">
+              Fiches de grammaire :{" "}
+              {grammarLinks.map((point, index) => (
+                <span key={point.id}>
+                  {index > 0 ? " · " : null}
+                  <Link href={`/grammaire/${point.id}`} className="link-button text-sm!">
+                    {point.pattern}
+                  </Link>
+                </span>
+              ))}
             </p>
           ) : null}
         </div>,
