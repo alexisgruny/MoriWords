@@ -4,18 +4,26 @@ import { useState } from "react";
 
 import { AnswerDiff } from "@/components/answer-diff";
 import { SpeakButton } from "@/components/speak-button";
+import { similarity } from "@/lib/course/answer-diff";
 import type { LessonQuestion } from "@/lib/course/lessons";
 import { shuffle } from "@/lib/shuffle";
 
 type Round = { question: LessonQuestion; choices: string[] };
 
 // Choix d'une question : la bonne réponse, ses pièges (erreurs typiques),
-// complétés si besoin par les réponses d'autres questions de la leçon.
+// complétés si besoin par les réponses d'autres questions de la leçon, les
+// plus ressemblantes d'abord (même début ou même fin) : un leurre sans aucun
+// rapport s'élimine sans réfléchir.
 // random = false : ordre fixe (tri des choix), identique côté serveur et
 // navigateur pour le premier affichage (sinon erreur d'hydratation React).
 function buildRound(question: LessonQuestion, all: LessonQuestion[], random: boolean): Round {
-  const others = all.map((other) => other.answer).filter((answer) => answer !== question.answer && !question.wrong.includes(answer));
-  const wrong = [...question.wrong, ...(random ? shuffle(others) : others)].slice(0, 3);
+  const others = all
+    .map((other) => other.answer)
+    .filter((answer) => answer !== question.answer && !question.wrong.includes(answer))
+    .sort((a, b) => similarity(b, question.answer) - similarity(a, question.answer));
+  // Mélange parmi les trois plus proches seulement, pour varier sans perdre en qualité.
+  const closest = random ? [...shuffle(others.slice(0, 3)), ...others.slice(3)] : others;
+  const wrong = [...question.wrong, ...closest].slice(0, 3);
   const choices = [question.answer, ...wrong];
   return { question, choices: random ? shuffle(choices) : choices.sort((a, b) => a.localeCompare(b, "ja")) };
 }
