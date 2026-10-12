@@ -38,6 +38,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "« Même si… » : ～ても",
+        tip: "Avec un nom ou un adjectif en な, on dit [でも] : 雨[でも]行きます (même s'il pleut).",
         formula: "Forme en て + [も]　（adjectif い : [くても]、nom : [でも]）",
         paragraphs: ["Forme en て + [も] : 降って → 降って[も], 高くて → 高く[ても]. La suite se produit **malgré** la condition."],
         examples: [
@@ -129,6 +130,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Pendant : あいだ et あいだに",
+        tip: "Pas de ずっと avec [間に] : l'action se produit une fois, à un moment de la période.",
         formula: "～[間] (pendant tout le temps)　／　～[間に] (à un moment pendant)",
         paragraphs: [
           "[間] (あいだ) : une action qui dure **tout le temps** que dure l'autre : 夏休みの[間]、ずっと国にいました.",
@@ -314,6 +316,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Pour que, afin de pouvoir : ように",
+        tip: "Avec une action qu'on décide (勉強する, 買う), on emploie [ために] et non ように : 車を買う[ために]働きます.",
         formula: "Potentiel / forme en ない / verbe non volontaire + [ように]",
         paragraphs: [
           "[ように] marque un but qui ne dépend **pas directement** de la volonté : un verbe potentiel, un verbe en ない, ou un verbe comme わかる, 見える.",

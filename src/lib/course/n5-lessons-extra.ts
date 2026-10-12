@@ -210,6 +210,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Les mots pour poser une question",
+        tip: "Un mot interrogatif ne prend jamais [は] : on dit だれ[が]来ますか, jamais だれは来ますか.",
         formula: "[何] quoi　[だれ] qui　[どこ] où　[いつ] quand　[どうして] pourquoi　[どう] comment",
         paragraphs: [
           "Le mot interrogatif prend **la place** de la réponse, et la phrase finit par か. Pas d'inversion comme en français : 駅は[どこ]ですか (la gare est où ?).",
@@ -330,6 +331,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "En fin de phrase : か, ね, よ — et が (mais)",
+        tip: "Trop de [よ] sonne insistant, voire agressif : ne l'ajoute pas à chaque phrase.",
         formula: "[か] question　[ね] n'est-ce pas ?　[よ] je t'apprends que…　／　phrase 1 + [が]、phrase 2 = mais",
         paragraphs: [
           "[ね] cherche l'**accord** de l'autre (« hein ? », « n'est-ce pas ? ») : いい天気です[ね]. [よ] donne une **information** que l'autre ne connaît pas : この店はおいしいです[よ].",
@@ -423,6 +425,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Devenir : なる",
+        tip: "いい devient [よくなります], jamais いくなります.",
         formula: "い → [くなる]　／　な ou nom → [になる]",
         paragraphs: ["[なる] veut dire « devenir ». Adjectif en い : い → [くなります] (寒くなります, il commence à faire froid). Adjectif en な ou nom : + [になります] (元気になります, 先生になります)."],
         examples: [
@@ -789,6 +792,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Objets longs, objets plats, et les fois : 本, 枚, 回",
+        tip: "本 change de son après certains nombres : 一本 (いっぽん), 三本 (さんぼん), 六本 (ろっぽん), 八本 (はっぽん).",
         formula: "[本] objet long　[枚] objet plat　[回] nombre de fois",
         paragraphs: [
           "[本] (ほん) compte les objets **longs** : stylos, bouteilles, parapluies. Le son change : 一本 (いっぽん), 三本 (さんぼん), 六本 (ろっぽん).",

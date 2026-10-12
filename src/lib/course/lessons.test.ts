@@ -95,7 +95,7 @@ describe("parcours débutant", () => {
     const texts = LESSONS.flatMap((lesson) => [
       lesson.title,
       lesson.summary,
-      ...lesson.sections.flatMap((section) => [section.title, ...section.paragraphs, ...(section.examples ?? []).map((example) => example.fr)]),
+      ...lesson.sections.flatMap((section) => [section.title, section.tip ?? "", ...section.paragraphs, ...(section.examples ?? []).map((example) => example.fr)]),
       ...(lesson.exercise.kind === "reading"
         ? [
             lesson.exercise.translation,

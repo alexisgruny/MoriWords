@@ -72,6 +72,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Trois écritures",
+        tip: "Les kanji ne remplacent pas les hiragana : une phrase japonaise mélange presque toujours les deux (日本に行きます).",
         paragraphs: [
           "Le japonais mélange trois écritures : les hiragana (pour les mots japonais et la grammaire), les katakana (pour les mots étrangers) et les kanji (des caractères venus de Chine, qui portent le sens).",
           "On commence par les hiragana : avec eux, tu peux déjà écrire n'importe quel mot japonais, même ceux qu'on écrit d'habitude en kanji.",
@@ -79,6 +80,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Un signe, une syllabe",
+        tip: "Certains signes se ressemblent : さ (sa) et ち (chi), ぬ (nu) et め (me), る (ru) et ろ (ro). Regarde le sens du trait et la petite boucle.",
         paragraphs: [
           "Chaque hiragana note une syllabe : une voyelle seule (あ a, い i, う u, え e, お o) ou une consonne suivie d'une voyelle (か ka, き ki, く ku…). Il y en a 46.",
           "Bonne nouvelle : un hiragana se prononce toujours pareil. Pas de lettres muettes, pas d'exceptions comme en français.",
@@ -116,6 +118,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Les sons voisés (ten-ten et maru)",
+        tip: "Seule la ligne は prend le petit rond : ぱ, ぴ, ぷ, ぺ, ぽ. Les autres lignes n'ont que les deux petits traits.",
         paragraphs: [
           "Deux petits traits en haut à droite (appelés ten-ten, ゛) rendent la consonne plus « sonore » : か ka devient が ga, さ sa devient ざ za, た ta devient だ da, は ha devient ば ba.",
           "Un petit rond (maru, ゜) transforme la ligne h en p : は ha devient ぱ pa, ひ hi devient ぴ pi.",
@@ -128,6 +131,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les combinaisons avec ゃ, ゅ, ょ",
+        tip: "La taille compte : きゃく (kyaku, client) avec un petit ゃ n'est pas きやく (kiyaku, règlement) avec un grand や.",
         paragraphs: [
           "Écrits en petit après un signe en « i », や, ゆ et よ forment une seule syllabe : き + ゃ = きゃ (kya), し + ょ = しょ (sho), ち + ゅ = ちゅ (chu).",
           "Un petit っ double la consonne suivante : on marque une courte pause avant elle, comme dans きって (kitte, timbre).",
@@ -156,6 +160,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "À quoi servent les katakana",
+        tip: "Le trait ー change le mot : ビル (biru, immeuble) et ビール (bīru, bière) sont deux mots différents.",
         paragraphs: [
           "Les katakana notent les mêmes sons que les hiragana, avec des traits plus droits. On les utilise surtout pour les mots empruntés à d'autres langues, les noms étrangers et parfois pour faire ressortir un mot, comme on mettrait des italiques.",
           "Dans les katakana, un trait horizontal ー allonge la voyelle d'avant : コーヒー se lit « kōhī ».",
@@ -169,6 +174,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les signes qui se ressemblent",
+        tip: "シ a ses deux petits traits à gauche, l'un sous l'autre ; ツ les a en haut, côte à côte.",
         paragraphs: [
           "Attention aux paires faciles à confondre : シ (shi) et ツ (tsu), ソ (so) et ン (n). Regarde le sens du dernier trait : il monte de bas en haut pour シ et ン, et descend de haut en bas pour ツ et ソ. L'animation de la page Kana le montre bien.",
         ],
@@ -203,6 +209,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "La structure",
+        tip: "は se prononce « wa » quand c'est une particule, mais reste « ha » dans un mot : はな (hana, fleur).",
         paragraphs: [
           "AはBです veut dire « A est B ». は se prononce « wa » quand il sert de particule : il annonce le sujet dont on parle. です termine la phrase de façon polie.",
           "Le japonais n'a ni article (le, un) ni pluriel à marquer : 学生 veut dire « étudiant », « un étudiant » ou « des étudiants » selon le contexte.",
@@ -214,6 +221,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les phrases de présentation",
+        tip: "On évite あなた avec quelqu'un qu'on connaît : on l'appelle par son nom suivi de さん (田中さん).",
         paragraphs: [
           "はじめまして (« enchanté ») ouvre une première rencontre, et よろしくおねがいします la conclut : quelque chose comme « je compte sur vous, ravi de faire votre connaissance ».",
           "Pour poser une question, il suffit d'ajouter か à la fin : 学生ですか。 « Êtes-vous étudiant ? ».",
@@ -285,6 +293,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "J'aime : ～が好きです",
+        tip: "好き n'est pas un verbe mais un adjectif en な : au négatif, on dit 好きじゃないです.",
         paragraphs: [
           "Pour dire que tu aimes quelque chose, on met la chose aimée devant が, puis 好きです (suki desu). Attention, c'est bien が et pas を.",
         ],
@@ -295,6 +304,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Je veux faire : ～たいです",
+        tip: "たいです se conjugue comme un adjectif en い : 食べたくないです (je ne veux pas manger).",
         paragraphs: [
           "On prend le verbe à la forme en ます, on enlève ます et on ajoute たいです : 食べます (manger) devient 食べたいです (je veux manger).",
         ],
@@ -361,12 +371,14 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Le principe",
+        tip: "La particule vient toujours après le mot qu'elle marque : がっこうに (à l'école), jamais に がっこう.",
         paragraphs: [
           "En japonais, le verbe arrive à la fin, et chaque nom est suivi d'une particule qui dit son rôle : ce qu'on fait, où on va, où on le fait. Grâce à elles, l'ordre des mots est assez libre.",
         ],
       },
       {
         title: "を, に et へ, で",
+        tip: "On mange [で] un lieu (レストランで食べます) mais on va [に] un lieu (レストランに行きます) : ne confonds pas les deux.",
         paragraphs: [
           "を (prononcé « o ») marque ce sur quoi porte l'action : l'objet. に et へ (prononcé « e ») marquent la destination. で marque le lieu où l'action se passe, ou le moyen utilisé.",
         ],
@@ -439,6 +451,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Quatre terminaisons à connaître",
+        tip: "Au passé négatif, on ajoute でした à ません : 食べませんでした, et non 食べましたません.",
         paragraphs: [
           "À la forme polie, un verbe se termine par ます au présent (et au futur : le japonais ne les distingue pas), ません au négatif, ました au passé et ませんでした au passé négatif.",
         ],
@@ -451,6 +464,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Pas de sujet obligatoire",
+        tip: "Répéter わたしは à chaque phrase sonne peu naturel : une fois le sujet connu, on le laisse tomber.",
         paragraphs: [
           "Quand on comprend de qui on parle, on ne dit pas le sujet : 行きます peut vouloir dire « je vais », « il va » ou « nous allons ». C'est le contexte qui décide.",
         ],
@@ -512,6 +526,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Les adjectifs en い",
+        tip: "Pas de でした après un adjectif en い : 高かったです, jamais 高いでした.",
         paragraphs: [
           "Ils finissent par い (高い, cher ; おいしい, bon) et se conjuguent eux-mêmes : on remplace le い final par くない pour le négatif et par かった pour le passé.",
           "Exception à retenir : いい (bien) devient よくない et よかった.",
@@ -524,6 +539,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les adjectifs en な",
+        tip: "きれい finit par い mais c'est un adjectif en な : きれいじゃないです, jamais きれくないです.",
         paragraphs: [
           "Ils prennent な devant un nom (静かな町, une ville calme) et se conjuguent comme un nom, avec です : じゃないです au négatif, でした au passé.",
         ],
@@ -578,12 +594,14 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         title: "Un kanji, un sens",
+        tip: "Un même kanji change de lecture selon le mot : 日 se lit に dans 日本 et ひ quand il est seul (le jour, le soleil).",
         paragraphs: [
           "Un kanji porte un sens, et souvent plusieurs lectures : une lecture d'origine chinoise (on'yomi, notée en katakana dans les dictionnaires) et une lecture japonaise (kun'yomi, en hiragana). Pas de panique : on les apprend mot par mot, pas en liste.",
         ],
       },
       {
         title: "Les chiffres",
+        tip: "Pas de « un » devant cent et mille : 百 (hyaku), 千 (sen). Mais dix mille se dit 一万 (ichiman).",
         paragraphs: ["Les chiffres de un à dix, puis cent et mille, se combinent comme en français : 二十 = deux-dix = vingt."],
         examples: [
           { ja: "一 二 三 四 五", reading: "いち に さん よん ご", fr: "1 2 3 4 5" },
@@ -593,6 +611,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "Les jours de la semaine",
+        tip: "曜日 est indispensable : 月 seul veut dire « lune » ou « mois », 月曜日 veut dire « lundi ».",
         paragraphs: [
           "Chaque jour porte le nom d'un élément : 月 lune (lundi), 火 feu (mardi), 水 eau (mercredi), 木 arbre (jeudi), 金 or (vendredi), 土 terre (samedi), 日 soleil (dimanche). On ajoute 曜日 : 月曜日 = lundi.",
           "Et 人 veut dire « personne » : フランス人, un(e) Français(e).",

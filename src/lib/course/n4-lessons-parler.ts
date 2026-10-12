@@ -226,6 +226,7 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Rapporter des paroles : ～と言う",
+        tip: "La personne à qui l'on parle prend [に] : 先生[に]言いました (je l'ai dit au professeur).",
         formula: "「paroles」[と言いました]　／　forme familière + [と言っていました]",
         paragraphs: [
           "Pour citer exactement : 「…」[と言いました]. Pour rapporter le sens : forme familière + [と言っていました] (« il a dit que… »).",
@@ -305,6 +306,7 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "« Je pense faire… » : ～ようと思う",
+        tip: "Pour l'intention de quelqu'un d'autre, on emploie [と思っています] : 兄は留学しよう[と思っています].",
         formula: "Forme volitive + [と思います] (décision)　／　+ [と思っています] (projet)",
         paragraphs: [
           "Forme volitive + [と思います] : une décision qu'on vient de prendre. Avec [と思っています] : un projet qu'on a depuis un moment.",

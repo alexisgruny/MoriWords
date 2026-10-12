@@ -52,6 +52,7 @@ export const FRENCH_ALLOWLIST: string[] = [
   "ka", "ki", "ku", "ke", "ko", "ga", "sa", "shi", "su", "so", "sho", "sha", "shin",
   "za", "da", "de", "t", "te", "tsu", "na", "ne", "n", "wa", "fu", "pa", "k",
   "kō", "kya", "kyō", "kitte", "kōhī", "suki", "desu", "koo",
+  "ro", "nu", "me", "chi", "kyaku", "kiyaku", "biru", "bīru", "hana", "hyaku", "sen", "ichiman",
   // Prénoms japonais des questions de compréhension du bilan.
   "yuki", "sakura",
   // Mots japonais passés en français (cours N4).

@@ -25,6 +25,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "La version longue : ～ことができる",
+        tip: "Avant ことができる, le verbe reste au dictionnaire : 泳ぐことができます, jamais 泳げることができます.",
         formula: "Dictionnaire + [ことができます]　＝　forme potentielle, en plus formel",
         paragraphs: [
           "[～ことができる] a le même sens que la forme potentielle, en plus **formel** et plus long : 話す[ことができます] = 話せます. On le voit surtout à l'écrit, dans les règlements et les annonces.",
@@ -118,6 +119,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "À l'oral : ～ないといけない, ～なきゃ",
+        tip: "[なきゃ] est très familier : à éviter avec un supérieur et à l'écrit.",
         formula: "Verbe en ない + [といけません]　／　familier : verbe en ない sans い + [きゃ]",
         paragraphs: [
           "[～ないといけません] a le même sens, en plus courant à l'oral : 病院に行かない[といけません].",
@@ -318,6 +320,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Dire ce qui a été fait",
+        tip: "Pour l'auteur d'une œuvre ou d'un bâtiment, « par » se dit [によって] et non に : 夏目漱石[によって]書かれました.",
         formula: "Chose + は / が + verbe au passif",
         paragraphs: [
           "Pour des faits généraux, on utilise le passif sans dire qui : このお寺は八百年前に建て[られました].",
@@ -396,6 +399,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Laisser faire",
+        tip: "Forcer ou laisser ? Seul le contexte le dit : 子どもを遊ばせる veut presque toujours dire « laisser jouer ».",
         formula: "Personne + [を] (ou に) + causatif",
         paragraphs: [
           "Le causatif peut aussi vouloir dire **laisser faire** : 子どもを公園で遊ば[せます] (je laisse les enfants jouer au parc).",
@@ -501,6 +505,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Commencer, finir, continuer",
+        tip: "始める et 終わる se collent au radical, sans ます : 読み始める, jamais 読む始める.",
         formula: "Verbe en ます sans ます + [始める] / [終わる] / [続ける]",
         paragraphs: [
           "Verbe sans ます + [始める] : se mettre à… ; + [終わる] : finir de… ; + [続ける] : continuer à… 雨が降り[始めました], 本を読み[終わりました].",

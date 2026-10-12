@@ -206,6 +206,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
     sections: [
       {
         title: "Une action en cours",
+        tip: "～ています n'est pas toujours « en train de » : 結婚しています veut dire « je suis marié », un état.",
         formula: "Verbe en て + [います]",
         paragraphs: [
           "Forme en て + [います] : l'action est **en train de se faire**. 読んでいます = je suis en train de lire.",
@@ -295,6 +296,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
     sections: [
       {
         title: "Demander la permission",
+        tip: "Pour interdire, on ne dit pas ～てもよくない : on emploie ～てはいけません (dernière partie).",
         formula: "Verbe en て + [もいいです] (+ か pour demander)",
         paragraphs: [
           "Forme en て + [もいいです] : « on peut, c'est permis ». Avec か à la fin, c'est la question « est-ce que je peux… ? ».",
@@ -401,6 +403,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Le plus : いちばん",
+        tip: "Pour comparer deux choses seulement, on n'emploie pas いちばん mais [より] : 犬より猫が好きです.",
         formula: "Groupe + の中で + A が [いちばん] + adjectif",
         paragraphs: ["[いちばん] (一番, « numéro un ») veut dire « le plus ». Le groupe dans lequel on compare se dit avec の中で (« parmi ») ou で (« dans »)."],
         examples: [
