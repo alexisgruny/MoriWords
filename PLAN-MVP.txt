@@ -949,3 +949,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Explications : un paragraphe de plus (registre, variante devant un
         nom, equivalent oral, faux-amis) pour les 97 parties les plus courtes.
       [A FAIRE] relecture humaine des pieges, paragraphes et mots ajoutes.
+
+148. Retours d'une testeuse sur mobile (branche retours-amelie) [PARTIEL]
+      - [TERMINE] Espaces insecables (: ; ! ? et guillemets), marques
+        accessibles sur les QCM, tableau des kana aligne par voyelle,
+        ecrans vides du parcours, fenetre "Lecon validee", carte de
+        progression cliquable, glisser pour changer d'ecran, textes plus
+        coupes sur telephone, meilleure voix japonaise.
+      - [A FAIRE] Reproduire le souci du bouton de trace avec la testeuse.
+      - [V2] Choisir ou exclure des animes dans les jeux de repliques.
+      - [NON] Vrais extraits audio d'anime : droits d'auteur.
