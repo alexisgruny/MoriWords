@@ -149,6 +149,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "朝起き[て]、シャワーを浴び[て]、会社に行きます。", reading: "あさおき[て]、シャワーをあび[て]、かいしゃにいきます。", romaji: "Asa oki[te], shawaa o abi[te], kaisha ni ikimasu.", fr: "Le matin, je me lève, je prends une douche et je vais au travail." },
           { ja: "デパートに行[って]、靴を買いました。", reading: "デパートにい[って]、くつをかいました。", romaji: "Depaato ni i[tte], kutsu o kaimashita.", fr: "Je suis allé·e au grand magasin et j'ai acheté des chaussures." },
+          { ja: "晩ご飯を食べ[て]、お風呂に入[って]、寝ました。", reading: "ばんごはんをたべ[て]、おふろにはい[って]、ねました。", romaji: "Bangohan o tabe[te], ofuro ni hai[tte], nemashita.", fr: "J'ai dîné, j'ai pris un bain, puis je me suis couché·e." },
         ],
         tip: "Pas de passé au milieu : 行きました、買いました n'enchaîne pas ; on dit [行って]、買いました.",
       },
@@ -223,6 +224,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "東京に住[んでいます]。", reading: "とうきょうにす[んでいます]。", romaji: "Toukyou ni su[nde imasu].", fr: "J'habite à Tokyo." },
           { ja: "その人を知[っています]。", reading: "そのひとをし[っています]。", romaji: "Sono hito o shi[tte imasu].", fr: "Je connais cette personne." },
+          { ja: "姉は結婚し[ています]。", reading: "あねはけっこんし[ています]。", romaji: "Ane wa kekkon shi[te imasu].", fr: "Ma grande sœur est mariée." },
         ],
         tip: "Le négatif de 知っています est [知りません], pas 知っていません.",
       },
@@ -236,6 +238,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "毎朝、公園を走[っています]。", reading: "まいあさ、こうえんをはし[っています]。", romaji: "Maiasa, kouen o hashi[tte imasu].", fr: "Je cours au parc tous les matins." },
           { ja: "姉は銀行[で]働いています。", reading: "あねはぎんこう[で]はたらいています。", romaji: "Ane wa ginkou [de] hataraite imasu.", fr: "Ma grande sœur travaille dans une banque." },
+          { ja: "毎晩、日本語を勉強し[ています]。", reading: "まいばん、にほんごをべんきょうし[ています]。", romaji: "Maiban, nihongo o benkyou shi[te imasu].", fr: "J'étudie le japonais tous les soirs." },
         ],
         tip: "Le lieu de travail prend [で] (on y fait une action), pas に : 銀行で働いています.",
       },
@@ -300,6 +303,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "ここで写真を撮[ってもいいですか]。", reading: "ここでしゃしんをと[ってもいいですか]。", romaji: "Koko de shashin o to[tte mo ii desu ka].", fr: "Est-ce que je peux prendre des photos ici ?" },
           { ja: "もう帰[ってもいいです]。", reading: "もうかえ[ってもいいです]。", romaji: "Mou kae[tte mo ii desu].", fr: "Tu peux rentrer maintenant." },
+          { ja: "窓を開け[てもいいですか]。", reading: "まどをあけ[てもいいですか]。", romaji: "Mado o ake[te mo ii desu ka].", fr: "Je peux ouvrir la fenêtre ?" },
         ],
       },
       {
@@ -312,6 +316,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "ここで走[らないでください]。", reading: "ここではし[らないでください]。", romaji: "Koko de hashi[ranaide kudasai].", fr: "Ne courez pas ici, s'il vous plaît." },
           { ja: "心配し[ないでください]。", reading: "しんぱいし[ないでください]。", romaji: "Shinpai shi[naide kudasai].", fr: "Ne vous inquiétez pas." },
+          { ja: "部屋に入[らないでください]。", reading: "へやにはい[らないでください]。", romaji: "Heya ni hai[ranaide kudasai].", fr: "N'entrez pas dans la chambre, s'il vous plaît." },
         ],
         tip: "Les verbes en う donnent わない, pas あない : 買う → [買わない].",
       },
@@ -325,6 +330,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "ここでたばこを吸[ってはいけません]。", reading: "ここでたばこをす[ってはいけません]。", romaji: "Koko de tabako o su[tte wa ikemasen].", fr: "Il est interdit de fumer ici." },
           { ja: "美術館で写真を撮[ってはいけません]。", reading: "びじゅつかんでしゃしんをと[ってはいけません]。", romaji: "Bijutsukan de shashin o to[tte wa ikemasen].", fr: "Il est interdit de prendre des photos dans le musée." },
+          { ja: "テスト中に辞書を使[ってはいけません]。", reading: "テストちゅうにじしょをつか[ってはいけません]。", romaji: "Tesuto chuu ni jisho o tsuka[tte wa ikemasen].", fr: "Il est interdit d'utiliser un dictionnaire pendant le test." },
         ],
         tip: "Dans ～てはいけません, le は se prononce « wa ».",
       },
@@ -400,6 +406,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "果物の中で、りんごが[いちばん]好きです。", reading: "くだもののなかで、りんごが[いちばん]すきです。", romaji: "Kudamono no naka de, ringo ga [ichiban] suki desu.", fr: "Parmi les fruits, c'est la pomme que je préfère." },
           { ja: "富士山は日本で[いちばん]高い山です。", reading: "ふじさんはにほんで[いちばん]たかいやまです。", romaji: "Fujisan wa Nihon de [ichiban] takai yama desu.", fr: "Le mont Fuji est la plus haute montagne du Japon." },
+          { ja: "クラスの中で、田中さんが[いちばん]背が高いです。", reading: "クラスのなかで、たなかさんが[いちばん]せがたかいです。", romaji: "Kurasu no naka de, Tanaka-san ga [ichiban] se ga takai desu.", fr: "Dans la classe, c'est Tanaka le plus grand." },
         ],
       },
       {
@@ -481,6 +488,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "忙しいです[から]、行きません。", reading: "いそがしいです[から]、いきません。", romaji: "Isogashii desu [kara], ikimasen.", fr: "Je n'y vais pas parce que je suis occupé·e." },
           { ja: "雨です[から]、タクシーで帰ります。", reading: "あめです[から]、タクシーでかえります。", romaji: "Ame desu [kara], takushii de kaerimasu.", fr: "Comme il pleut, je rentre en taxi." },
+          { ja: "熱があります[から]、学校を休みます。", reading: "ねつがあります[から]、がっこうをやすみます。", romaji: "Netsu ga arimasu [kara], gakkou o yasumimasu.", fr: "J'ai de la fièvre, donc je ne vais pas à l'école." },
         ],
         tip: "L'ordre est inverse du français « parce que » : la raison d'abord, puis から, puis ce qu'on fait.",
       },
@@ -508,6 +516,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "荷物を持ち[ましょうか]。", reading: "にもつをもち[ましょうか]。", romaji: "Nimotsu o mochi[mashou ka].", fr: "Je vous porte vos bagages ?" },
           { ja: "天気がいいですから、散歩し[ましょうか]。", reading: "てんきがいいですから、さんぽし[ましょうか]。", romaji: "Tenki ga ii desu kara, sanpo shi[mashou ka].", fr: "Il fait beau, on va se promener ?" },
+          { ja: "窓を閉め[ましょうか]。", reading: "まどをしめ[ましょうか]。", romaji: "Mado o shime[mashou ka].", fr: "Je ferme la fenêtre ?" },
         ],
         tip: "[ましょうか] (je le fais pour toi ?) n'est pas [ませんか] (et si tu venais avec moi ?).",
       },

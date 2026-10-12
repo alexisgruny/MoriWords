@@ -109,6 +109,7 @@ export const N4_NUANCES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "ホテルを予約し[ておきます]。", reading: "ホテルをよやくし[ておきます]。", romaji: "Hoteru o yoyaku shi[te okimasu].", fr: "Je réserve l'hôtel à l'avance." },
           { ja: "窓を開け[ておいて]ください。", reading: "まどをあけ[ておいて]ください。", romaji: "Mado o ake[te oite] kudasai.", fr: "Laisse la fenêtre ouverte, s'il te plaît." },
+          { ja: "パーティーの前に、飲み物を買[っておきます]。", reading: "パーティーのまえに、のみものをか[っておきます]。", romaji: "Paatii no mae ni, nomimono o ka[tte okimasu].", fr: "Avant la fête, j'achète les boissons à l'avance." },
         ],
         tip: "À l'oral, ～ておく devient souvent ～とく : 予約しとく.",
       },
@@ -121,6 +122,7 @@ export const N4_NUANCES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "毎日運動する[ようにしています]。", reading: "まいにちうんどうする[ようにしています]。", romaji: "Mainichi undou suru [you ni shite imasu].", fr: "Je m'efforce de faire du sport tous les jours." },
           { ja: "夜は甘いものを食べない[ようにしています]。", reading: "よるはあまいものをたべない[ようにしています]。", romaji: "Yoru wa amai mono o tabenai [you ni shite imasu].", fr: "Le soir, j'évite de manger sucré." },
+          { ja: "できるだけ階段を使う[ようにしています]。", reading: "できるだけかいだんをつかう[ようにしています]。", romaji: "Dekiru dake kaidan o tsukau [you ni shite imasu].", fr: "J'essaie de prendre l'escalier le plus souvent possible." },
         ],
         tip: "ようにする (je fais des efforts) n'est pas ようになる (je suis devenu·e capable, ou j'ai changé).",
       },
@@ -133,6 +135,7 @@ export const N4_NUANCES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "食べ[すぎました]。", reading: "たべ[すぎました]。", romaji: "Tabe[sugimashita].", fr: "J'ai trop mangé." },
           { ja: "この問題は難し[すぎます]。", reading: "このもんだいはむずかし[すぎます]。", romaji: "Kono mondai wa muzukashi[sugimasu].", fr: "Ce problème est trop difficile." },
+          { ja: "このかばんは重[すぎます]。", reading: "このかばんはおも[すぎます]。", romaji: "Kono kaban wa omo[sugimasu].", fr: "Ce sac est trop lourd." },
         ],
         tip: "Jamais 難しいすぎる : on retire le い. Et いい → [よすぎる].",
       },
@@ -227,6 +230,7 @@ export const N4_NUANCES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "天気予報[によると]、明日は雪[だそうです]。", reading: "てんきよほう[によると]、あしたはゆき[だそうです]。", romaji: "Tenki yohou [ni yoru to], ashita wa yuki [da sou desu].", fr: "D'après la météo, il neigera demain." },
           { ja: "あの店のラーメンはおいしい[そうです]。", reading: "あのみせのラーメンはおいしい[そうです]。", romaji: "Ano mise no raamen wa oishii [sou desu].", fr: "Il paraît que les ramen de ce restaurant sont bonnes." },
+          { ja: "田中さんは来月結婚する[そうです]。", reading: "たなかさんはらいげつけっこんする[そうです]。", romaji: "Tanaka-san wa raigetsu kekkon suru [sou desu].", fr: "Il paraît que Tanaka se marie le mois prochain." },
         ],
         tip: "おいしい[そうです] (on dit que c'est bon) n'est pas おいし[そうです] (ça a l'air bon) : tout se joue sur le い.",
       },
@@ -306,6 +310,7 @@ export const N4_NUANCES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "先生は何時に[いらっしゃいますか]。", reading: "せんせいはなんじに[いらっしゃいますか]。", romaji: "Sensei wa nanji ni [irasshaimasu ka].", fr: "À quelle heure le professeur viendra-t-il ?" },
           { ja: "明日、私が[参ります]。", reading: "あした、わたしが[まいります]。", romaji: "Ashita, watashi ga [mairimasu].", fr: "C'est moi qui viendrai demain." },
+          { ja: "社長はもう[お帰りになりました]。", reading: "しゃちょうはもう[おかえりになりました]。", romaji: "Shachou wa mou [okaeri ni narimashita].", fr: "Le directeur est déjà rentré." },
         ],
         tip: "On n'emploie jamais le 尊敬語 pour soi-même : 私がいらっしゃいます est faux.",
       },

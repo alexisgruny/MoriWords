@@ -33,6 +33,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "ここでカードを使う[ことができます]。", reading: "ここでカードをつかう[ことができます]。", romaji: "Koko de kaado o tsukau [koto ga dekimasu].", fr: "On peut payer par carte ici." },
           { ja: "このプールでは泳ぐ[ことができません]。", reading: "このプールではおよぐ[ことができません]。", romaji: "Kono puuru de wa oyogu [koto ga dekimasen].", fr: "On ne peut pas nager dans cette piscine." },
+          { ja: "子どもでもこの山に登る[ことができます]。", reading: "こどもでもこのやまにのぼる[ことができます]。", romaji: "Kodomo demo kono yama ni noboru [koto ga dekimasu].", fr: "Même un enfant peut grimper sur cette montagne." },
         ],
       },
       {
@@ -111,6 +112,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "明日までに宿題をしな[ければなりません]。", reading: "あしたまでにしゅくだいをしな[ければなりません]。", romaji: "Ashita made ni shukudai o shina[kereba narimasen].", fr: "Je dois faire mes devoirs pour demain." },
           { ja: "毎日薬を飲まな[ければなりません]。", reading: "まいにちくすりをのまな[ければなりません]。", romaji: "Mainichi kusuri o noma[nakereba narimasen].", fr: "Je dois prendre un médicament tous les jours." },
+          { ja: "八時までに会社に行かな[ければなりません]。", reading: "はちじまでにかいしゃにいかな[ければなりません]。", romaji: "Hachiji made ni kaisha ni ikana[kereba narimasen].", fr: "Je dois aller au bureau avant huit heures." },
         ],
         tip: "On garde la forme en ない entière jusqu'au な : 飲まな + ければ. Jamais 飲みなければ.",
       },
@@ -124,6 +126,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "もう帰らない[といけません]。", reading: "もうかえらない[といけません]。", romaji: "Mou kaeranai [to ikemasen].", fr: "Je dois déjà rentrer." },
           { ja: "急がな[きゃ]！", reading: "いそがな[きゃ]！", romaji: "Isogana[kya]!", fr: "Il faut que je me dépêche ! (familier)" },
+          { ja: "宿題をしない[といけません]。", reading: "しゅくだいをしない[といけません]。", romaji: "Shukudai o shinai [to ikemasen].", fr: "Je dois faire mes devoirs." },
         ],
       },
       {
@@ -136,6 +139,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "明日は来な[くてもいいです]。", reading: "あしたはこな[くてもいいです]。", romaji: "Ashita wa kona[kute mo ii desu].", fr: "Tu n'as pas besoin de venir demain." },
           { ja: "靴を脱がな[くてもいいです]か。", reading: "くつをぬがな[くてもいいです]か。", romaji: "Kutsu o nugana[kute mo ii desu] ka.", fr: "Est-ce que je peux garder mes chaussures ?" },
+          { ja: "全部食べな[くてもいいです]よ。", reading: "ぜんぶたべな[くてもいいです]よ。", romaji: "Zenbu tabena[kute mo ii desu] yo.", fr: "Tu n'es pas obligé de tout manger." },
         ],
         tip: "なくてもいい (pas obligé) n'est pas てはいけない (interdit) : 払わなくてもいい = c'est gratuit.",
       },
@@ -386,6 +390,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "先生は学生に作文を書[かせました]。", reading: "せんせいはがくせいにさくぶんをか[かせました]。", romaji: "Sensei wa gakusei ni sakubun o ka[kasemashita].", fr: "Le professeur a fait écrire une rédaction aux étudiants." },
           { ja: "母は弟に部屋を掃除[させました]。", reading: "はははおとうとにへやをそうじ[させました]。", romaji: "Haha wa otouto ni heya o souji [sasemashita].", fr: "Ma mère a fait ranger sa chambre à mon petit frère." },
+          { ja: "父は私に車を洗[わせました]。", reading: "ちちはわたしにくるまをあら[わせました]。", romaji: "Chichi wa watashi ni kuruma o ara[wasemashita].", fr: "Mon père m'a fait laver la voiture." },
         ],
         tip: "Celui qu'on fait agir prend [に] quand il y a déjà un objet en を : 学生[に]作文を書かせる.",
       },
@@ -399,6 +404,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "子どもを自由に遊ば[せました]。", reading: "こどもをじゆうにあそば[せました]。", romaji: "Kodomo o jiyuu ni asoba[semashita].", fr: "J'ai laissé les enfants jouer librement." },
           { ja: "先生は学生を早く帰ら[せました]。", reading: "せんせいはがくせいをはやくかえら[せました]。", romaji: "Sensei wa gakusei o hayaku kaera[semashita].", fr: "Le professeur a laissé les étudiants rentrer tôt." },
+          { ja: "犬を庭で走ら[せました]。", reading: "いぬをにわではしら[せました]。", romaji: "Inu o niwa de hashira[semashita].", fr: "J'ai laissé le chien courir dans le jardin." },
         ],
       },
       {
@@ -411,6 +417,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "この仕事は私にやら[せてください]。", reading: "このしごとはわたしにやら[せてください]。", romaji: "Kono shigoto wa watashi ni yara[sete kudasai].", fr: "Laissez-moi m'occuper de ce travail." },
           { ja: "少し考え[させてください]。", reading: "すこしかんがえ[させてください]。", romaji: "Sukoshi kangae[sasete kudasai].", fr: "Laissez-moi réfléchir un peu." },
+          { ja: "今日は早く帰ら[せてください]。", reading: "きょうははやくかえら[せてください]。", romaji: "Kyou wa hayaku kaera[sete kudasai].", fr: "Laissez-moi rentrer tôt aujourd'hui, s'il vous plaît." },
         ],
         tip: "Ne confonds pas 休ませてください (laissez-moi me reposer) et 休んでください (reposez-vous).",
       },
@@ -474,6 +481,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "この本は字が大きくて読み[やすい]です。", reading: "このほんはじがおおきくてよみ[やすい]です。", romaji: "Kono hon wa ji ga ookikute yomi[yasui] desu.", fr: "Ce livre a de gros caractères : il est facile à lire." },
           { ja: "この肉は硬くて食べ[にくい]です。", reading: "このにくはかたくてたべ[にくい]です。", romaji: "Kono niku wa katakute tabe[nikui] desu.", fr: "Cette viande est dure : elle est difficile à manger." },
+          { ja: "この靴は軽くて歩き[やすい]です。", reading: "このくつはかるくてあるき[やすい]です。", romaji: "Kono kutsu wa karukute aruki[yasui] desu.", fr: "Ces chaussures sont légères : on marche facilement avec." },
         ],
         tip: "やすい (facile à) n'est pas 安い (bon marché) : 読みやすい n'a rien à voir avec le prix.",
       },
@@ -487,6 +495,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "すしの作り[方]を教えてください。", reading: "すしのつくり[かた]をおしえてください。", romaji: "Sushi no tsukuri[kata] o oshiete kudasai.", fr: "Apprends-moi à faire des sushis." },
           { ja: "この漢字の読み[方]がわかりません。", reading: "このかんじのよみ[かた]がわかりません。", romaji: "Kono kanji no yomi[kata] ga wakarimasen.", fr: "Je ne sais pas comment se lit ce kanji." },
+          { ja: "このカメラの使い[方]を説明します。", reading: "このカメラのつかい[かた]をせつめいします。", romaji: "Kono kamera no tsukai[kata] o setsumei shimasu.", fr: "Je vais expliquer comment se servir de cet appareil photo." },
         ],
         tip: "Avec ～方, l'objet prend の : すし[の]作り方, pas すしを作り方.",
       },

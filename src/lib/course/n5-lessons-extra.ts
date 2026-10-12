@@ -140,6 +140,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "誕生日は[三月]です。", reading: "たんじょうびは[さんがつ]です。", romaji: "Tanjoubi wa [sangatsu] desu.", fr: "Mon anniversaire est en mars." },
           { ja: "[来年]、日本に行きます。", reading: "[らいねん]、にほんにいきます。", romaji: "[Rainen], Nihon ni ikimasu.", fr: "J'irai au Japon l'année prochaine." },
+          { ja: "夏休みは[八月]です。", reading: "なつやすみは[はちがつ]です。", romaji: "Natsuyasumi wa [hachigatsu] desu.", fr: "Les vacances d'été sont en août." },
         ],
         tip: "Ne confonds pas [一月] (いちがつ, janvier) et 一か月 (いっかげつ, une durée d'un mois).",
       },
@@ -491,6 +492,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "毎朝コーヒーを飲[む]。", reading: "まいあさコーヒーをの[む]。", romaji: "Maiasa koohii o no[mu].", fr: "Je bois un café tous les matins (familier)." },
           { ja: "明日、友達が来[る]。", reading: "あした、ともだちがく[る]。", romaji: "Ashita, tomodachi ga ku[ru].", fr: "Demain, un ami vient (familier)." },
+          { ja: "週末に掃除[する]。", reading: "しゅうまつにそうじ[する]。", romaji: "Shuumatsu ni souji [suru].", fr: "Je fais le ménage le week-end (familier)." },
         ],
         tip: "帰る (rentrer) ressemble à un groupe 2 mais c'est un **groupe 1** : 帰ります, 帰らない, 帰って.",
       },
@@ -504,6 +506,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "今日は行[かない]。", reading: "きょうはい[かない]。", romaji: "Kyou wa i[kanai].", fr: "Aujourd'hui, je n'y vais pas (familier)." },
           { ja: "肉を食べ[ない]。", reading: "にくをたべ[ない]。", romaji: "Niku o tabe[nai].", fr: "Je ne mange pas de viande (familier)." },
+          { ja: "明日は学校に[来ない]。", reading: "あしたはがっこうに[こない]。", romaji: "Ashita wa gakkou ni [konai].", fr: "Demain, il ne vient pas à l'école (familier)." },
         ],
         tip: "ある devient [ない] tout court, pas あらない : お金がない (je n'ai pas d'argent).",
       },
@@ -581,6 +584,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "寝る[前に]本を読みます。", reading: "ねる[まえに]ほんをよみます。", romaji: "Neru [mae ni] hon o yomimasu.", fr: "Je lis avant de dormir." },
           { ja: "食事[の前に]手を洗います。", reading: "しょくじ[のまえに]てをあらいます。", romaji: "Shokuji [no mae ni] te o araimasu.", fr: "Je me lave les mains avant le repas." },
+          { ja: "日本に来る[前に]、ひらがなを勉強しました。", reading: "にほんにくる[まえに]、ひらがなをべんきょうしました。", romaji: "Nihon ni kuru [mae ni], hiragana o benkyou shimashita.", fr: "Avant de venir au Japon, j'ai étudié les hiragana." },
         ],
         tip: "Jamais de passé devant まえに : 寝た前に est faux, même pour parler d'hier.",
       },
@@ -608,6 +612,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "日曜日は掃除をし[たり]、買い物をし[たり]します。", reading: "にちようびはそうじをし[たり]、かいものをし[たり]します。", romaji: "Nichiyoubi wa souji o shi[tari], kaimono o shi[tari] shimasu.", fr: "Le dimanche, je fais le ménage, les courses, etc." },
           { ja: "休みの日は寝[たり]、音楽を聞い[たり]しました。", reading: "やすみのひはね[たり]、おんがくをきい[たり]しました。", romaji: "Yasumi no hi wa ne[tari], ongaku o kii[tari] shimashita.", fr: "Pendant mon jour de congé, j'ai dormi, écouté de la musique, etc." },
+          { ja: "週末は映画を見[たり]、本を読ん[だり]します。", reading: "しゅうまつはえいがをみ[たり]、ほんをよん[だり]します。", romaji: "Shuumatsu wa eiga o mi[tari], hon o yon[dari] shimasu.", fr: "Le week-end, je regarde des films, je lis, etc." },
         ],
         tip: "N'oublie pas します à la fin : 読んだり、見たり tout seul ne fait pas une phrase complète.",
       },
@@ -764,6 +769,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "りんごを[三つ]ください。", reading: "りんごを[みっつ]ください。", romaji: "Ringo o [mittsu] kudasai.", fr: "Trois pommes, s'il vous plaît." },
           { ja: "質問が[一つ]あります。", reading: "しつもんが[ひとつ]あります。", romaji: "Shitsumon ga [hitotsu] arimasu.", fr: "J'ai une question." },
+          { ja: "切手を[五枚]ください。", reading: "きってを[ごまい]ください。", romaji: "Kitte o [gomai] kudasai.", fr: "Cinq timbres, s'il vous plaît." },
         ],
         tip: "Pour demander combien : [いくつ] avec つ ; avec les autres compteurs, 何 + compteur ([何人], [何本], [何枚]).",
       },
@@ -777,6 +783,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "家族は[四人]です。", reading: "かぞくは[よにん]です。", romaji: "Kazoku wa [yonin] desu.", fr: "Nous sommes quatre dans la famille." },
           { ja: "[一人]で旅行しました。", reading: "[ひとり]でりょこうしました。", romaji: "[Hitori] de ryokou shimashita.", fr: "J'ai voyagé seul·e." },
+          { ja: "子どもが[二人]います。", reading: "こどもが[ふたり]います。", romaji: "Kodomo ga [futari] imasu.", fr: "J'ai deux enfants." },
         ],
         tip: "Quatre personnes : [よにん], ni よんにん ni しにん.",
       },

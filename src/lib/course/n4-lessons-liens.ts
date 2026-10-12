@@ -18,6 +18,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "家に着いた[ら]、電話します。", reading: "いえについた[ら]、でんわします。", romaji: "Ie ni tsuita[ra], denwa shimasu.", fr: "Je t'appellerai quand je serai arrivé·e chez moi." },
           { ja: "時間があった[ら]、遊びに来てください。", reading: "じかんがあった[ら]、あそびにきてください。", romaji: "Jikan ga atta[ra], asobi ni kite kudasai.", fr: "Si tu as le temps, viens me voir." },
+          { ja: "夏休みになった[ら]、旅行したいです。", reading: "なつやすみになった[ら]、りょこうしたいです。", romaji: "Natsuyasumi ni natta[ra], ryokou shitai desu.", fr: "Quand les vacances d'été arriveront, je veux voyager." },
         ],
         tip: "たら peut vouloir dire « une fois que » : 家に着いたら = « quand je serai arrivé·e », pas forcément « si ».",
       },
@@ -31,6 +32,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "安[ければ]、買います。", reading: "やす[ければ]、かいます。", romaji: "Yasu[kereba], kaimasu.", fr: "Si c'est bon marché, je l'achète." },
           { ja: "急げ[ば]、間に合います。", reading: "いそげ[ば]、まにあいます。", romaji: "Isoge[ba], maniaimasu.", fr: "Si tu te dépêches, tu seras à l'heure." },
+          { ja: "薬を飲め[ば]、すぐ治ります。", reading: "くすりをのめ[ば]、すぐなおります。", romaji: "Kusuri o nome[ba], sugu naorimasu.", fr: "Si tu prends ce médicament, tu guériras vite." },
         ],
         tip: "Pas de い devant ければ : 安[ければ], jamais 安いければ.",
       },
@@ -41,6 +43,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "雨が降って[も]、行きます。", reading: "あめがふって[も]、いきます。", romaji: "Ame ga futte [mo], ikimasu.", fr: "Même s'il pleut, j'y vais." },
           { ja: "高く[ても]、買いたいです。", reading: "たかく[ても]、かいたいです。", romaji: "Takaku[te mo], kaitai desu.", fr: "Même si c'est cher, je veux l'acheter." },
+          { ja: "疲れて[も]、毎日走ります。", reading: "つかれて[も]、まいにちはしります。", romaji: "Tsukarete [mo], mainichi hashirimasu.", fr: "Même fatigué, je cours tous les jours." },
         ],
       },
       {
@@ -134,6 +137,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "夏休みの[間]、ずっと国にいました。", reading: "なつやすみの[あいだ]、ずっとくににいました。", romaji: "Natsuyasumi no [aida], zutto kuni ni imashita.", fr: "Pendant toutes les vacances d'été, je suis resté·e dans mon pays." },
           { ja: "母が寝ている[間に]、ケーキを作りました。", reading: "はははねている[あいだに]、ケーキをつくりました。", romaji: "Haha ga nete iru [aida ni], keeki o tsukurimashita.", fr: "Pendant que ma mère dormait, j'ai fait un gâteau." },
+          { ja: "日本にいる[間に]、富士山に登りたいです。", reading: "にほんにいる[あいだに]、ふじさんにのぼりたいです。", romaji: "Nihon ni iru [aida ni], Fujisan ni noboritai desu.", fr: "Pendant que je suis au Japon, je veux grimper sur le mont Fuji." },
         ],
       },
       {
@@ -211,6 +215,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "頭が痛い[ので]、早く帰ってもいいですか。", reading: "あたまがいたい[ので]、はやくかえってもいいですか。", romaji: "Atama ga itai [node], hayaku kaette mo ii desu ka.", fr: "J'ai mal à la tête : puis-je rentrer tôt ?" },
           { ja: "明日は休み[なので]、ゆっくり寝ます。", reading: "あしたはやすみ[なので]、ゆっくりねます。", romaji: "Ashita wa yasumi [na node], yukkuri nemasu.", fr: "Comme demain c'est congé, je vais faire la grasse matinée." },
+          { ja: "道が込んでいる[ので]、少し遅れます。", reading: "みちがこんでいる[ので]、すこしおくれます。", romaji: "Michi ga konde iru [node], sukoshi okuremasu.", fr: "Comme la route est encombrée, j'aurai un peu de retard." },
         ],
         tip: "Pour donner un ordre ou un avis tranché, から va mieux ; pour s'excuser, [ので] est plus poli.",
       },
@@ -223,6 +228,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "約束した[のに]、彼は来ませんでした。", reading: "やくそくした[のに]、かれはきませんでした。", romaji: "Yakusoku shita [noni], kare wa kimasen deshita.", fr: "Alors qu'il avait promis, il n'est pas venu." },
           { ja: "日曜日[なのに]、仕事に行きます。", reading: "にちようび[なのに]、しごとにいきます。", romaji: "Nichiyoubi [na noni], shigoto ni ikimasu.", fr: "Bien que ce soit dimanche, je vais au travail." },
+          { ja: "たくさん寝た[のに]、まだ眠いです。", reading: "たくさんねた[のに]、まだねむいです。", romaji: "Takusan neta [noni], mada nemui desu.", fr: "Alors que j'ai beaucoup dormi, j'ai encore sommeil." },
         ],
         tip: "Pas de demande après のに : pour « alors que…, fais ceci », on emploie ても ou けど.",
       },
@@ -236,6 +242,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "この町は静かだ[し]、駅も近い[し]、住みやすいです。", reading: "このまちはしずかだ[し]、えきもちかい[し]、すみやすいです。", romaji: "Kono machi wa shizuka da [shi], eki mo chikai [shi], sumiyasui desu.", fr: "Cette ville est calme, la gare est proche… il fait bon y vivre." },
           { ja: "高い[けど]、おいしいです。", reading: "たかい[けど]、おいしいです。", romaji: "Takai [kedo], oishii desu.", fr: "C'est cher, mais c'est bon." },
+          { ja: "日本語は難しい[けど]、楽しいです。", reading: "にほんごはむずかしい[けど]、たのしいです。", romaji: "Nihongo wa muzukashii [kedo], tanoshii desu.", fr: "Le japonais est difficile, mais c'est amusant." },
         ],
         tip: "Avec し, on met souvent [も] : 駅[も]近いし (la gare aussi est proche).",
       },
@@ -301,6 +308,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "車を買う[ために]、お金をためています。", reading: "くるまをかう[ために]、おかねをためています。", romaji: "Kuruma o kau [tame ni], okane o tamete imasu.", fr: "J'économise pour acheter une voiture." },
           { ja: "家族[のために]働いています。", reading: "かぞく[のために]はたらいています。", romaji: "Kazoku [no tame ni] hataraite imasu.", fr: "Je travaille pour ma famille." },
+          { ja: "日本の大学に入る[ために]、日本語を勉強しています。", reading: "にほんのだいがくにはいる[ために]、にほんごをべんきょうしています。", romaji: "Nihon no daigaku ni hairu [tame ni], nihongo o benkyou shite imasu.", fr: "J'étudie le japonais pour entrer dans une université japonaise." },
         ],
         tip: "ために demande un verbe **volontaire** (買う, 行く) ; pour « afin de pouvoir », on emploie ように.",
       },
@@ -314,6 +322,7 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "忘れない[ように]、手帳に書きます。", reading: "わすれない[ように]、てちょうにかきます。", romaji: "Wasurenai [you ni], techou ni kakimasu.", fr: "Je l'écris dans mon agenda pour ne pas oublier." },
           { ja: "日本語が話せる[ように]、毎日練習しています。", reading: "にほんごがはなせる[ように]、まいにちれんしゅうしています。", romaji: "Nihongo ga hanaseru [you ni], mainichi renshuu shite imasu.", fr: "Je m'entraîne tous les jours pour pouvoir parler japonais." },
+          { ja: "風邪をひかない[ように]、暖かい服を着ます。", reading: "かぜをひかない[ように]、あたたかいふくをきます。", romaji: "Kaze o hikanai [you ni], atatakai fuku o kimasu.", fr: "Je mets des vêtements chauds pour ne pas attraper froid." },
         ],
       },
       {

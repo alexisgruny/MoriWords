@@ -126,6 +126,7 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "音楽を聞き[ながら]勉強します。", reading: "おんがくをきき[ながら]べんきょうします。", romaji: "Ongaku o kiki[nagara] benkyou shimasu.", fr: "J'étudie en écoutant de la musique." },
           { ja: "歩き[ながら]話しましょう。", reading: "あるき[ながら]はなしましょう。", romaji: "Aruki[nagara] hanashimashou.", fr: "Parlons en marchant." },
+          { ja: "テレビを見[ながら]ご飯を食べます。", reading: "テレビをみ[ながら]ごはんをたべます。", romaji: "Terebi o mi[nagara] gohan o tabemasu.", fr: "Je mange en regardant la télévision." },
         ],
         tip: "Les deux actions sont faites par **la même personne**, et c'est la dernière qui compte le plus.",
       },
@@ -298,6 +299,7 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "一緒に帰[ろう]。", reading: "いっしょにかえ[ろう]。", romaji: "Issho ni kae[rou].", fr: "Rentrons ensemble (familier)." },
           { ja: "そろそろ始め[よう]か。", reading: "そろそろはじめ[よう]か。", romaji: "Sorosoro hajime[you] ka.", fr: "On commence ? (familier)" },
+          { ja: "少し休[もう]。", reading: "すこしやす[もう]。", romaji: "Sukoshi yasu[mou].", fr: "Faisons une petite pause (familier)." },
         ],
         tip: "Groupe 1 : on garde la consonne, seule la voyelle change : 待つ → [待とう], 話す → [話そう].",
       },
@@ -310,6 +312,7 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
         examples: [
           { ja: "今年の夏、海に行[こうと思っています]。", reading: "ことしのなつ、うみにい[こうとおもっています]。", romaji: "Kotoshi no natsu, umi ni i[kou to omotte imasu].", fr: "Cet été, je compte aller à la mer." },
           { ja: "明日は早く起き[ようと思います]。", reading: "あしたははやくおき[ようとおもいます]。", romaji: "Ashita wa hayaku oki[you to omoimasu].", fr: "Demain, je pense me lever tôt." },
+          { ja: "来年、日本語の試験を受け[ようと思っています]。", reading: "らいねん、にほんごのしけんをうけ[ようとおもっています]。", romaji: "Rainen, nihongo no shiken o uke[you to omotte imasu].", fr: "L'an prochain, je compte passer un examen de japonais." },
         ],
       },
       {
