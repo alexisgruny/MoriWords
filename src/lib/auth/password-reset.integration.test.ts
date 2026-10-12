@@ -33,7 +33,8 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-describe("mot de passe oublié", () => {
+// Hachage scrypt des mots de passe : lent sous la charge de toute la suite.
+describe("mot de passe oublié", { timeout: 120_000 }, () => {
   it("envoie un lien, puis le lien permet de choisir un nouveau mot de passe", async () => {
     await auth.api.requestPasswordReset({ body: { email, redirectTo: "/nouveau-mot-de-passe" } });
 

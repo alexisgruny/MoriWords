@@ -140,18 +140,16 @@ Decisions et contraintes a connaitre
 - Tests d'integration sur la vraie base locale : n'injecter que DATABASE_URL
   dans Vitest (jamais les cles API), utiliser des decks jetables
   "safe to delete" et des lemmes que chaque fichier est seul a utiliser
-  pour les caches partages. 3 tests d'integration peuvent expirer sous
-  charge parallele ; ils passent seuls.
+  pour les caches partages. Tests qui hachent un mot de passe (scrypt) :
+  delai de 120 s. Pas de date fixe dans le passe pour RateLimitCounter (le
+  nettoyage des fenetres > 2 jours l'effacerait en plein test).
 
 
 Points ouverts
 --------------
-- [A FAIRE par l'utilisateur] Creer son compte en production avec l'email
-  OWNER_EMAIL (recupere les donnees existantes). BETTER_AUTH_SECRET,
-  BETTER_AUTH_URL et OWNER_EMAIL sont definis sur Vercel (2026-09-29).
-  Optionnel : GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (Google Cloud, URI de
-  redirection https://moriwords.vercel.app/api/auth/callback/google).
-  OWNER_SECRET peut etre supprime des variables Vercel (plus utilise).
+- [TERMINE] Compte proprietaire en production (OWNER_EMAIL, /admin) et
+  connexion Google sur moriwords.com (2026-10-09). OWNER_SECRET peut etre
+  supprime des variables Vercel (plus utilise).
 - [A FAIRE par l'utilisateur] Definir CRON_SECRET dans les settings Vercel
   pour activer l'import quotidien nippon.com (vercel.json pret ; le bouton
   manuel fonctionne sans).
@@ -894,5 +892,27 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       exercice dans les 24 h), revenus un autre jour, revenus apres 7 jours
       (seulement les comptes assez anciens ; visites notees depuis le
       2026-10-08). src/lib/admin/signup-stats.ts, teste.
-      A surveiller : email-verification.integration.test.ts depasse parfois
-      30 s quand toute la suite tourne en parallele (passe seul).
+142   Maintenance (2026-10-12) [TERMINE] :
+      - Vitest 2 -> 4 (vite 8) : corrige les alertes Dependabot des outils de
+        test (tinypool, vite, esbuild, vitest). vitest.config.ts -> .mts.
+      - mysql2 force en ^3.23.1 (overrides) : dependance de better-auth et
+        de prisma, jamais utilisee (base Postgres). Reste deepmerge-ts < 8
+        (outils CLI de Prisma), attendre une mise a jour de Prisma.
+      - Tests instables corriges (scrypt sous charge, rate-limit a date fixe).
+      - Audit des routes API : session et appartenance verifiees partout.
+      - Lien « Admin » du menu : verifie par compte (restait affiche apres un
+        changement de compte sans rechargement).
+143   Grammaire N3 : 12 points de plus (2026-10-12) [TERMINE] : おかげで,
+      せいで, ように (but), ますように, わけだ, っぽい, という, って,
+      とは限らない, くせに, たとえ～ても, ばよかった. Chacun relie a sa lecon
+      N3, avec details (lecture, romaji, piege) et trous des paliers. N3 passe
+      de 12 a 24 points (91 en tout). [A FAIRE] faire relire ces exemples.
+144   Grammaire N4 : 10 points de plus (2026-10-12) [TERMINE] : と (a chaque
+      fois que), とき, ので, たほうがいい, なくてもいい, てある, てもらう,
+      んです, ～方, ようと思う. Relies aux lecons N4 qui les enseignaient deja,
+      avec details et trous des paliers. N4 passe de 22 a 32 points (101 en
+      tout). [A FAIRE] faire relire ces exemples avec ceux du N3 (etape 143).
+145   Lecons -> fiches de grammaire (2026-10-12) [TERMINE] : sous l'exercice
+      de fin de lecon, « Fiches de grammaire : … » relie aux points dont la
+      lecon est la reference (sens inverse du lien qui existait). Masque sur
+      telephone comme « Pour aller plus loin », present dans le HTML (SEO).

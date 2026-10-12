@@ -31,7 +31,9 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-describe("confirmation de l'adresse e-mail", () => {
+// Inscription et connexion hachent le mot de passe (scrypt, gourmand en
+// processeur) : sous la charge de toute la suite, 30 s ne suffisaient pas.
+describe("confirmation de l'adresse e-mail", { timeout: 120_000 }, () => {
   it("envoie un lien à l'inscription ; le code testeur n'ouvre l'IA qu'après le clic", async () => {
     const { user } = await auth.api.signUpEmail({ body: { email, password: "mot-de-passe-jetable", name: "Confirmation jetable" } });
 

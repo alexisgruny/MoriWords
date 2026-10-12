@@ -14,19 +14,23 @@ export function AccountButton() {
   const { data: session, isPending } = authClient.useSession();
   const [isOpen, setIsOpen] = useState(false);
   // Lien « Admin » pour le compte propriétaire : niveau lu à la première
-  // ouverture du menu (la page /admin reste protégée côté serveur).
-  const [isOwner, setIsOwner] = useState<boolean | null>(null);
+  // ouverture du menu (la page /admin reste protégée côté serveur). Retenu
+  // par compte : la barre reste montée quand on change de compte sans
+  // recharger, l'ancien résultat ne doit pas servir au nouveau compte.
+  const [ownerCheck, setOwnerCheck] = useState<{ userId: string; isOwner: boolean } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const userId = session?.user.id ?? null;
+  const isOwner = ownerCheck !== null && ownerCheck.userId === userId && ownerCheck.isOwner;
 
   useEffect(() => {
-    if (!isOpen || isOwner !== null) {
+    if (!isOpen || !userId || ownerCheck?.userId === userId) {
       return;
     }
     fetch("/api/access")
       .then((response) => (response.ok ? response.json() : null))
-      .then((data: { level?: string } | null) => setIsOwner(data?.level === "owner"))
-      .catch(() => setIsOwner(false));
-  }, [isOpen, isOwner]);
+      .then((data: { level?: string } | null) => setOwnerCheck({ userId, isOwner: data?.level === "owner" }))
+      .catch(() => setOwnerCheck({ userId, isOwner: false }));
+  }, [isOpen, userId, ownerCheck]);
 
   // Referme le menu au clic ailleurs ou avec Échap.
   useEffect(() => {
