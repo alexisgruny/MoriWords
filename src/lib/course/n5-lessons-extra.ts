@@ -62,6 +62,8 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
       { ja: "お金", reading: "おかね", fr: "argent" },
       { ja: "いくら", reading: "いくら", fr: "combien (prix)" },
       { ja: "店", reading: "みせ", fr: "magasin" },
+      { ja: "銀行", reading: "ぎんこう", fr: "banque" },
+      { ja: "財布", reading: "さいふ", fr: "portefeuille" },
     ],
     kanji: ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千", "万", "円"],
     keyPoints: [
@@ -246,6 +248,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
       { ja: "国", reading: "くに", fr: "pays" },
       { ja: "外国", reading: "がいこく", fr: "pays étranger" },
       { ja: "外国人", reading: "がいこくじん", fr: "étranger (personne)" },
+      { ja: "どれ", reading: "どれ", fr: "lequel (parmi plusieurs)" },
     ],
     kanji: ["何", "国", "語", "外"],
     keyPoints: [
@@ -536,6 +539,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
       { ja: "来る", reading: "くる", fr: "venir" },
       { ja: "行く", reading: "いく", fr: "aller" },
       { ja: "肉", reading: "にく", fr: "viande" },
+      { ja: "買う", reading: "かう", fr: "acheter" },
     ],
     kanji: ["行", "来", "食", "見", "聞"],
     keyPoints: [

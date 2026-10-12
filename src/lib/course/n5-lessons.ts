@@ -161,6 +161,8 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
       { ja: "閉める", reading: "しめる", fr: "fermer" },
       { ja: "待つ", reading: "まつ", fr: "attendre" },
       { ja: "教える", reading: "おしえる", fr: "enseigner, indiquer" },
+      { ja: "書く", reading: "かく", fr: "écrire" },
+      { ja: "話す", reading: "はなす", fr: "parler" },
     ],
     kanji: ["名", "書", "話", "読"],
     keyPoints: [
@@ -251,6 +253,8 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
       { ja: "働く", reading: "はたらく", fr: "travailler" },
       { ja: "電話", reading: "でんわ", fr: "téléphone" },
       { ja: "結婚", reading: "けっこん", fr: "mariage" },
+      { ja: "雨", reading: "あめ", fr: "pluie" },
+      { ja: "降る", reading: "ふる", fr: "tomber (pluie, neige)" },
     ],
     kanji: ["今", "雨", "電", "車"],
     keyPoints: [
@@ -344,6 +348,8 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
       { ja: "入る", reading: "はいる", fr: "entrer" },
       { ja: "休む", reading: "やすむ", fr: "se reposer" },
       { ja: "座る", reading: "すわる", fr: "s'asseoir" },
+      { ja: "たばこ", reading: "たばこ", fr: "cigarette, tabac" },
+      { ja: "吸う", reading: "すう", fr: "fumer, aspirer" },
     ],
     kanji: ["休", "入", "出", "先", "生"],
     keyPoints: [
