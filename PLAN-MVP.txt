@@ -935,3 +935,17 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       /admin/relecture), en priorite N5 et N4.
       Reste possible : un 3e piege ecrit a la main pour les 852 questions de
       QCM (2 aujourd'hui), exercice ecrit pour les bilans.
+147   Lecons, deuxieme passe (2026-10-12) [TERMINE] :
+      - QCM : un 3e piege ecrit a la main pour les 852 questions (erreur
+        typique : particule, temps, forme voisine, sens inverse), exige par
+        les tests (lessons.test.ts, courses.test.ts).
+      - Kanji : jusqu'a 3 mots d'exemple par kanji (carte et fenetre du
+        kanji dans les lecons, fiches /kanji). Mots ecrits a la main d'abord,
+        puis vocabulaire JLPT N5-N3 avec lecture kuromoji d'un seul tenant,
+        relue (table READING_FIXES de scripts/generate-kanji-words.mts,
+        donnees src/lib/kanji/data/kanji-words.json). Couverture des kanji
+        des lecons : N5 100 %, N4 99 %, N3 97 %, N2 75 %, N1 26 %.
+      - Vocabulaire : 8 mots pour toutes les lecons N5 (10 mots ajoutes).
+      - Explications : un paragraphe de plus (registre, variante devant un
+        nom, equivalent oral, faux-amis) pour les 97 parties les plus courtes.
+      [A FAIRE] relecture humaine des pieges, paragraphes et mots ajoutes.
