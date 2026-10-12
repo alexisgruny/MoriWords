@@ -3,6 +3,7 @@ import { stripMarks } from "@/lib/course/lessons";
 import { GAME_WORDS, GAME_WORDS_N4 } from "@/lib/games/words";
 import { KANJI_PAGE_LEVELS, kanjiPagePath } from "./kanji-page-path";
 
+import KANJI_WORDS from "./data/kanji-words.json";
 import { JLPT_KANJI, type KanjiEntry } from "./kanji";
 
 // Fiches kanji publiques (/kanji/[kanji]) pour le référencement : seulement les
@@ -22,7 +23,7 @@ export function findKanjiPage(kanji: string): KanjiEntry | undefined {
   return hasKanjiPage(kanji) ? KANJI_WITH_PAGE.find((entry) => entry.kanji === kanji) : undefined;
 }
 
-type KanjiWord = { word: string; reading: string | null; meaning: string };
+export type KanjiWord = { word: string; reading: string | null; meaning: string };
 type KanjiExample = { ja: string; reading: string | null; fr: string; lesson: { title: string; href: string } };
 
 export type KanjiPageContent = {
@@ -45,24 +46,41 @@ export function indexableKanjiPaths(): string[] {
 const MAX_WORDS = 12;
 const MAX_EXAMPLES = 5;
 
+// Mots qui contiennent le kanji : d'abord ceux écrits à la main (vocabulaire
+// des cours, mini-jeux), puis le vocabulaire JLPT dont la lecture a été
+// calculée et relue une fois (scripts/generate-kanji-words.mts).
+let wordIndex: Map<string, KanjiWord[]> | null = null;
+
+function buildWordIndex(): Map<string, KanjiWord[]> {
+  const handWritten: KanjiWord[] = [];
+  for (const lesson of COURSES.flatMap((course) => course.lessons)) {
+    for (const word of lesson.vocabulary ?? []) {
+      handWritten.push({ word: stripMarks(word.ja), reading: word.reading ? stripMarks(word.reading) : null, meaning: stripMarks(word.fr) });
+    }
+  }
+  for (const word of [...GAME_WORDS, ...GAME_WORDS_N4]) handWritten.push({ word: word.written, reading: word.kana, meaning: word.fr });
+
+  const index = new Map<string, KanjiWord[]>();
+  const add = (kanji: string, word: KanjiWord) => {
+    const list = index.get(kanji) ?? [];
+    if (!list.some((known) => known.word === word.word)) index.set(kanji, [...list, word]);
+  };
+  for (const word of handWritten) for (const char of new Set(word.word)) if (/[一-龯]/.test(char)) add(char, word);
+  // [mot, lecture, sens] pour chaque kanji.
+  for (const [kanji, words] of Object.entries(KANJI_WORDS as Record<string, string[][]>)) {
+    for (const [word, reading, meaning] of words) add(kanji, { word, reading, meaning });
+  }
+  return index;
+}
+
+export function kanjiWords(kanji: string, limit = MAX_WORDS): KanjiWord[] {
+  wordIndex ??= buildWordIndex();
+  return (wordIndex.get(kanji) ?? []).slice(0, limit);
+}
+
 export function kanjiPageContent(entry: KanjiEntry): KanjiPageContent {
   const lessons = COURSES.flatMap((course) => course.lessons.map((lesson) => ({ course, lesson })));
 
-  // Mots des cours puis des mini-jeux qui contiennent le kanji, sans doublon.
-  const words = new Map<string, KanjiWord>();
-  for (const { lesson } of lessons) {
-    for (const word of lesson.vocabulary ?? []) {
-      const written = stripMarks(word.ja);
-      if (written.includes(entry.kanji) && !words.has(written)) {
-        words.set(written, { word: written, reading: word.reading ? stripMarks(word.reading) : null, meaning: stripMarks(word.fr) });
-      }
-    }
-  }
-  for (const word of [...GAME_WORDS, ...GAME_WORDS_N4]) {
-    if (word.written.includes(entry.kanji) && !words.has(word.written)) {
-      words.set(word.written, { word: word.written, reading: word.kana, meaning: word.fr });
-    }
-  }
 
   // Phrases d'exemple des leçons qui contiennent le kanji (courtes d'abord).
   const examples: KanjiExample[] = [];
@@ -94,7 +112,7 @@ export function kanjiPageContent(entry: KanjiEntry): KanjiPageContent {
 
   return {
     entry,
-    words: [...words.values()].slice(0, MAX_WORDS),
+    words: kanjiWords(entry.kanji),
     examples: examples.slice(0, MAX_EXAMPLES),
     lessons: teaching,
     previous: index > 0 ? sameLevel[index - 1] : null,

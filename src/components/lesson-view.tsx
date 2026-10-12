@@ -15,6 +15,7 @@ import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
 import { grammarPoints } from "@/lib/grammar/points";
 import { KANA, type KanaGroup } from "@/lib/kana/kana";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
+import { kanjiWords } from "@/lib/kanji/kanji-pages";
 
 // Tailles des écrans de téléphone (tout doit tenir sans défiler).
 const EXAMPLES_PER_SCREEN = 3;
@@ -48,7 +49,15 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
   const lessonKanji = (lesson.kanji ?? [])
     .map((char) => JLPT_KANJI.find((entry) => entry.kanji === char))
     .filter((entry) => entry !== undefined)
-    .map((entry) => ({ kanji: entry.kanji, meaning: entry.meaning, onReadings: entry.onReadings, kunReadings: entry.kunReadings, level: entry.level }));
+    .map((entry) => ({
+      kanji: entry.kanji,
+      meaning: entry.meaning,
+      onReadings: entry.onReadings,
+      kunReadings: entry.kunReadings,
+      level: entry.level,
+      // Le kanji dans de vrais mots : on le retient mieux qu'isolé.
+      words: kanjiWords(entry.kanji, 3),
+    }));
   // Fiches de grammaire qui renvoient à cette leçon : lien dans l'autre sens.
   const grammarLinks = grammarPoints.filter((point) => GRAMMAR_POINT_DETAILS[point.id]?.lessonId === lesson.id);
   // Numéros de partie seulement pour les leçons à plusieurs parties.

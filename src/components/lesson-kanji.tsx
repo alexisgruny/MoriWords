@@ -7,7 +7,8 @@ import { CharacterDialog } from "@/components/character-dialog";
 import { kanjiPageHref } from "@/lib/kanji/kanji-page-path";
 import { readingsToSpeak } from "@/lib/speech";
 
-type LessonKanjiEntry = { kanji: string; meaning: string; onReadings: string[]; kunReadings: string[]; level?: string };
+type KanjiWord = { word: string; reading: string | null; meaning: string };
+type LessonKanjiEntry = { kanji: string; meaning: string; onReadings: string[]; kunReadings: string[]; level?: string; words?: KanjiWord[] };
 
 // Lectures lisibles : sans le tiret (préfixe/suffixe) ni le point (okurigana)
 // du dictionnaire (-あ.がり → あがり), sans doublon.
@@ -43,6 +44,12 @@ export function LessonKanji({ kanji, part }: { kanji: LessonKanjiEntry[]; part?:
                 <span className="truncate text-xs text-[var(--muted)]" lang="ja">
                   {readingsOf(entry).slice(0, 3).join("・")}
                 </span>
+                {/* Un mot d'exemple ; masqué sur téléphone, où l'écran doit tenir sans défiler. */}
+                {entry.words?.[0] ? (
+                  <span className="hidden truncate text-xs text-[var(--ink)] sm:block">
+                    <span lang="ja">{entry.words[0].word}</span> · {entry.words[0].meaning}
+                  </span>
+                ) : null}
               </span>
             </button>
           </li>
@@ -59,6 +66,24 @@ export function LessonKanji({ kanji, part }: { kanji: LessonKanjiEntry[]; part?:
               <span className="block text-sm text-[var(--muted)]" lang="ja">
                 {readingsOf(opened).join("・")}
               </span>
+              {opened.words && opened.words.length > 0 ? (
+                <ul className="mt-2 flex flex-col gap-0.5 text-sm" aria-label="Mots avec ce kanji">
+                  {opened.words.map((word) => (
+                    <li key={word.word} className="text-[var(--ink)]">
+                      <span className="font-semibold" lang="ja">
+                        {word.word}
+                      </span>
+                      {word.reading && word.reading !== word.word ? (
+                        <span className="text-[var(--muted)]" lang="ja">
+                          {" "}
+                          ({word.reading})
+                        </span>
+                      ) : null}{" "}
+                      · {word.meaning}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {kanjiPageHref(opened) ? (
                 <Link href={kanjiPageHref(opened) ?? ""} className="link-button mt-2 block text-sm!">
                   Fiche complète : mots et exemples →
