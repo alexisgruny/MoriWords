@@ -12,6 +12,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Certes…, mais : ものの",
+        tip: "Après ものの, pas de demande ni de volonté : on n'y met pas ～てください ou ～たい.",
         formula: "Forme familière + [ものの]",
         paragraphs: [
           "[ものの] : on admet un fait, mais la suite **ne suit pas** : 買った[ものの]、一度も使っていない.",
@@ -20,10 +21,12 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "免許は取った[ものの]、ほとんど運転していない。", reading: "めんきょはとった[ものの]、ほとんどうんてんしていない。", romaji: "Menkyo wa totta [monono], hotondo unten shite inai.", fr: "J'ai certes eu mon permis, mais je ne conduis presque jamais." },
           { ja: "頭ではわかっている[ものの]、なかなか実行できない。", reading: "あたまではわかっている[ものの]、なかなかじっこうできない。", romaji: "Atama de wa wakatte iru [monono], nakanaka jikkou dekinai.", fr: "Je le comprends dans ma tête, mais j'ai du mal à passer à l'acte." },
+          { ja: "ギターを買った[ものの]、一度も弾いていない。", reading: "ギターをかった[ものの]、いちどもひいていない。", romaji: "Gitaa o katta [monono], ichido mo hiite inai.", fr: "J'ai bien acheté une guitare, mais je n'en ai jamais joué." },
         ],
       },
       {
         title: "Même si c'est vrai : とはいえ",
+        tip: "[とはいえ] peut aussi ouvrir une phrase, comme « cela dit » : とはいえ、まだ時間はある.",
         formula: "Forme familière / nom + [とはいえ]",
         paragraphs: [
           "[とはいえ] : « même si c'est vrai… », on **nuance** une affirmation : 春[とはいえ]、まだ寒い.",
@@ -31,6 +34,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "春[とはいえ]、朝晩はまだ寒い。", reading: "はる[とはいえ]、あさばんはまださむい。", romaji: "Haru [to wa ie], asaban wa mada samui.", fr: "C'est le printemps, certes, mais matin et soir il fait encore froid." },
           { ja: "安い[とはいえ]、品質が悪いわけではない。", reading: "やすい[とはいえ]、ひんしつがわるいわけではない。", romaji: "Yasui [to wa ie], hinshitsu ga warui wake de wa nai.", fr: "C'est bon marché, mais ce n'est pas pour autant de mauvaise qualité." },
+          { ja: "日本に十年住んでいる[とはいえ]、敬語はまだ難しい。", reading: "にほんにじゅうねんすんでいる[とはいえ]、けいごはまだむずかしい。", romaji: "Nihon ni juunen sunde iru [to wa ie], keigo wa mada muzukashii.", fr: "J'ai beau vivre au Japon depuis dix ans, le langage honorifique reste difficile." },
         ],
       },
       {
@@ -43,6 +47,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "この仕事は楽しい[反面]、責任も重い。", reading: "このしごとはたのしい[はんめん]、せきにんもおもい。", romaji: "Kono shigoto wa tanoshii [hanmen], sekinin mo omoi.", fr: "Ce travail est agréable, mais il comporte aussi de lourdes responsabilités." },
           { ja: "都会は便利な[一方で]、自然が少ない。", reading: "とかいはべんりな[いっぽうで]、しぜんがすくない。", romaji: "Tokai wa benri na [ippou de], shizen ga sukunai.", fr: "La ville est pratique ; en revanche, la nature y est rare." },
+          { ja: "インターネットは便利な[反面]、危険も多い。", reading: "インターネットはべんりな[はんめん]、きけんもおおい。", romaji: "Intaanetto wa benri na [hanmen], kiken mo ooi.", fr: "Internet est pratique, mais présente aussi beaucoup de dangers." },
         ],
         tip: "Avec un adjectif en な : 便利[な]反面, 便利[な]一方で.",
       },
@@ -99,6 +104,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "À commencer par : をはじめ",
+        tip: "On cite d'abord l'élément le plus représentatif du groupe, jamais un exemple secondaire.",
         formula: "Nom + [をはじめ(として)]",
         paragraphs: [
           "[をはじめ] cite le premier exemple, le plus **représentatif** d'un ensemble : 社長[をはじめ]、社員全員が参加した.",
@@ -106,10 +112,12 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "京都[をはじめ]、日本には古い町が多い。", reading: "きょうと[をはじめ]、にほんにはふるいまちがおおい。", romaji: "Kyouto [o hajime], Nihon ni wa furui machi ga ooi.", fr: "À commencer par Kyoto, le Japon compte beaucoup de villes anciennes." },
           { ja: "校長先生[をはじめ]、多くの先生が出席した。", reading: "こうちょうせんせい[をはじめ]、おおくのせんせいがしゅっせきした。", romaji: "Kouchou sensei [o hajime], ooku no sensei ga shusseki shita.", fr: "Le directeur de l'école en tête, de nombreux professeurs étaient présents." },
+          { ja: "すし[をはじめとして]、日本料理は海外でも人気がある。", reading: "すし[をはじめとして]、にほんりょうりはかいがいでもにんきがある。", romaji: "Sushi [o hajime to shite], nihon ryouri wa kaigai demo ninki ga aru.", fr: "À commencer par les sushis, la cuisine japonaise est populaire à l'étranger." },
         ],
       },
       {
         title: "En plus de : に加えて",
+        tip: "Les deux éléments vont dans le même sens (deux problèmes, deux qualités) ; pour une opposition, on emploie 反面.",
         formula: "Nom + [に加えて]",
         paragraphs: [
           "[に加えて] ajoute un élément de même nature, souvent pour **renforcer** : 雨[に加えて]、風も強くなった.",
@@ -117,6 +125,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "雨[に加えて]、風も強くなってきた。", reading: "あめ[にくわえて]、かぜもつよくなってきた。", romaji: "Ame [ni kuwaete], kaze mo tsuyoku natte kita.", fr: "En plus de la pluie, le vent s'est mis à souffler fort." },
           { ja: "英語[に加えて]、中国語も話せる。", reading: "えいご[にくわえて]、ちゅうごくごもはなせる。", romaji: "Eigo [ni kuwaete], chuugokugo mo hanaseru.", fr: "En plus de l'anglais, il parle aussi chinois." },
+          { ja: "給料が安いこと[に加えて]、残業も多い。", reading: "きゅうりょうがやすいこと[にくわえて]、ざんぎょうもおおい。", romaji: "Kyuuryou ga yasui koto [ni kuwaete], zangyou mo ooi.", fr: "En plus d'un salaire bas, il y a beaucoup d'heures supplémentaires." },
         ],
       },
       {
@@ -129,6 +138,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼は約束を忘れた[ばかりか]、謝りもしなかった。", reading: "かれはやくそくをわすれた[ばかりか]、あやまりもしなかった。", romaji: "Kare wa yakusoku o wasureta [bakari ka], ayamari mo shinakatta.", fr: "Non seulement il a oublié sa promesse, mais il ne s'est même pas excusé." },
           { ja: "この公園は子ども[はもとより]、大人も楽しめる。", reading: "このこうえんはこども[はもとより]、おとなもたのしめる。", romaji: "Kono kouen wa kodomo [wa moto yori], otona mo tanoshimeru.", fr: "Ce parc plaît aux enfants, bien sûr, mais aussi aux adultes." },
+          { ja: "彼は漢字が読めない[ばかりか]、ひらがなも書けない。", reading: "かれはかんじがよめない[ばかりか]、ひらがなもかけない。", romaji: "Kare wa kanji ga yomenai [bakari ka], hiragana mo kakenai.", fr: "Non seulement il ne sait pas lire les kanji, mais il ne sait même pas écrire les hiragana." },
         ],
         tip: "Après ばかりか et はもとより, la seconde partie prend souvent も.",
       },
@@ -185,6 +195,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Du point de vue de : からすると",
+        tip: "D'après un indice (un visage, des traces), la conclusion reste une supposition : on la finit souvent par ようだ ou らしい.",
         formula: "Nom + [からすると] / [から見ると]",
         paragraphs: [
           "[からすると] : on juge **depuis** un point de vue, ou d'après un indice : 親の立場[からすると]、心配だ ; あの顔[から見ると]、うまくいったようだ.",
@@ -192,10 +203,12 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "親の立場[からすると]、子どもの一人旅は心配だ。", reading: "おやのたちば[からすると]、こどものひとりたびはしんぱいだ。", romaji: "Oya no tachiba [kara suru to], kodomo no hitoritabi wa shinpai da.", fr: "Du point de vue des parents, un enfant qui voyage seul, c'est inquiétant." },
           { ja: "あの顔[から見ると]、試験はうまくいったようだ。", reading: "あのかお[からみると]、しけんはうまくいったようだ。", romaji: "Ano kao [kara miru to], shiken wa umaku itta you da.", fr: "À en juger par sa tête, l'examen s'est bien passé." },
+          { ja: "専門家[からすると]、この計画には問題が多い。", reading: "せんもんか[からすると]、このけいかくにはもんだいがおおい。", romaji: "Senmonka [kara suru to], kono keikaku ni wa mondai ga ooi.", fr: "Du point de vue d'un spécialiste, ce projet pose beaucoup de problèmes." },
         ],
       },
       {
         title: "Pour un… : にしては",
+        tip: "にしては marque la surprise. Si le résultat est logique, on emploie だけあって : プロ[だけあって]上手だ.",
         formula: "Nom / forme familière + [にしては]",
         paragraphs: [
           "[にしては] : le résultat est **différent** de ce qu'on attendrait de ce point de départ : 初めて[にしては]、上手だ (pour une première fois, c'est bien).",
@@ -203,6 +216,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "初めて作った[にしては]、おいしい。", reading: "はじめてつくった[にしては]、おいしい。", romaji: "Hajimete tsukutta [ni shite wa], oishii.", fr: "Pour une première fois, c'est délicieux." },
           { ja: "十月[にしては]、暑い日だ。", reading: "じゅうがつ[にしては]、あついひだ。", romaji: "Juugatsu [ni shite wa], atsui hi da.", fr: "Pour un mois d'octobre, il fait chaud." },
+          { ja: "子ども[にしては]、難しい言葉をよく知っている。", reading: "こども[にしては]、むずかしいことばをよくしっている。", romaji: "Kodomo [ni shite wa], muzukashii kotoba o yoku shitte iru.", fr: "Pour un enfant, il connaît bien des mots difficiles." },
         ],
       },
       {
@@ -214,6 +228,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "この店は値段の[わりに]、量が多い。", reading: "このみせはねだんの[わりに]、りょうがおおい。", romaji: "Kono mise wa nedan no [wari ni], ryou ga ooi.", fr: "Dans ce restaurant, les portions sont copieuses pour le prix." },
           { ja: "彼はよく食べる[わりに]、太らない。", reading: "かれはよくたべる[わりに]、ふとらない。", romaji: "Kare wa yoku taberu [wari ni], futoranai.", fr: "Il mange beaucoup, et pourtant il ne grossit pas." },
+          { ja: "この映画は評判の[わりに]、つまらなかった。", reading: "このえいがはひょうばんの[わりに]、つまらなかった。", romaji: "Kono eiga wa hyouban no [wari ni], tsumaranakatta.", fr: "Pour un film aussi réputé, il était ennuyeux." },
         ],
         tip: "にしては demande un élément précis (初めて, 十月) ; わりに s'emploie aussi avec un adjectif (若いわりに).",
       },
@@ -269,6 +284,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Du fait que : ことから",
+        tip: "[ことから] explique souvent l'origine d'un nom : ～ことから、～と呼ばれている.",
         formula: "Forme familière + [ことから]",
         paragraphs: [
           "[ことから] : on part d'un **constat** pour expliquer un nom ou tirer une conclusion : 道がぬれている[ことから]、雨が降ったとわかる.",
@@ -276,10 +292,12 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "形が富士山に似ている[ことから]、この山は「小富士」と呼ばれる。", reading: "かたちがふじさんににている[ことから]、このやまは「こふじ」とよばれる。", romaji: "Katachi ga Fujisan ni nite iru [koto kara], kono yama wa « Kofuji » to yobareru.", fr: "Comme sa forme ressemble au mont Fuji, cette montagne est appelée « petit Fuji »." },
           { ja: "道がぬれている[ことから]、夜中に雨が降ったとわかる。", reading: "みちがぬれている[ことから]、よなかにあめがふったとわかる。", romaji: "Michi ga nurete iru [koto kara], yonaka ni ame ga futta to wakaru.", fr: "La route est mouillée : on comprend qu'il a plu dans la nuit." },
+          { ja: "電気が消えている[ことから]、留守だと思われる。", reading: "でんきがきえている[ことから]、るすだとおもわれる。", romaji: "Denki ga kiete iru [koto kara], rusu da to omowareru.", fr: "La lumière est éteinte : on peut supposer qu'il n'y a personne." },
         ],
       },
       {
         title: "D'autant plus que : だけに",
+        tip: "だけに (d'autant plus) n'a rien à voir avec だけ (seulement) : 期待していた[だけに] ne veut pas dire « j'avais seulement espéré ».",
         formula: "Forme familière / nom + [だけに]",
         paragraphs: [
           "[だけに] : « justement parce que », la conséquence est **à la mesure** de la cause : 期待していた[だけに]、残念だ (j'y croyais tant que c'est d'autant plus décevant).",
@@ -287,6 +305,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "期待していた[だけに]、負けて本当に悔しい。", reading: "きたいしていた[だけに]、まけてほんとうにくやしい。", romaji: "Kitai shite ita [dake ni], makete hontou ni kuyashii.", fr: "J'y croyais tellement que cette défaite est d'autant plus rageante." },
           { ja: "有名な店[だけに]、いつも混んでいる。", reading: "ゆうめいなみせ[だけに]、いつもこんでいる。", romaji: "Yuumei na mise [dake ni], itsumo konde iru.", fr: "C'est un restaurant célèbre, alors forcément il y a toujours du monde." },
+          { ja: "子どもの頃から住んでいる町[だけに]、愛着がある。", reading: "こどものころからすんでいるまち[だけに]、あいちゃくがある。", romaji: "Kodomo no koro kara sunde iru machi [dake ni], aichaku ga aru.", fr: "C'est la ville où je vis depuis l'enfance, alors j'y suis d'autant plus attaché." },
         ],
       },
       {
@@ -299,6 +318,7 @@ export const N2_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "緊張の[あまり]、何も言えなかった。", reading: "きんちょうの[あまり]、なにもいえなかった。", romaji: "Kinchou no [amari], nani mo ienakatta.", fr: "J'étais si nerveux·se que je n'ai rien pu dire." },
           { ja: "パスワードを忘れた[ばかりに]、一日中仕事ができなかった。", reading: "パスワードをわすれた[ばかりに]、いちにちじゅうしごとができなかった。", romaji: "Pasuwaado o wasureta [bakari ni], ichinichijuu shigoto ga dekinakatta.", fr: "Juste parce que j'avais oublié mon mot de passe, je n'ai pas pu travailler de la journée." },
+          { ja: "心配の[あまり]、夜も眠れなかった。", reading: "しんぱいの[あまり]、よるもねむれなかった。", romaji: "Shinpai no [amari], yoru mo nemurenakatta.", fr: "J'étais si inquiet que je n'ai pas pu dormir de la nuit." },
         ],
         tip: "ばかりに exprime le regret : la cause semble petite à côté du résultat.",
       },

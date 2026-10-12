@@ -20,11 +20,13 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "台風が来るので、旅行は中止せ[ざるを得ない]。", reading: "たいふうがくるので、りょこうはちゅうしせ[ざるをえない]。", romaji: "Taifuu ga kuru node, ryokou wa chuushi se[zaru o enai].", fr: "Un typhon arrive : je suis bien obligé·e d'annuler le voyage." },
           { ja: "社長の命令なので、従わ[ざるを得ない]。", reading: "しゃちょうのめいれいなので、したがわ[ざるをえない]。", romaji: "Shachou no meirei na node, shitagawa[zaru o enai].", fr: "C'est un ordre du directeur, je ne peux qu'obéir." },
+          { ja: "体調が悪いので、今日の試合は休ま[ざるを得ない]。", reading: "たいちょうがわるいので、きょうのしあいはやすま[ざるをえない]。", romaji: "Taichou ga warui node, kyou no shiai wa yasuma[zaru o enai].", fr: "Je ne me sens pas bien : je suis obligé de renoncer au match d'aujourd'hui." },
         ],
         tip: "する devient [せざるを得ない], jamais しざるを得ない.",
       },
       {
         title: "Il ne reste qu'à : しかない, ほかない",
+        tip: "Ce しかない suit un verbe au dictionnaire : 帰る[しかない]. Ne le confonds pas avec しか + verbe négatif (三人しか来なかった).",
         formula: "Dictionnaire + [しかない] / [ほかない]",
         paragraphs: [
           "[しかない] : « il n'y a plus qu'à » : 歩いて帰る[しかない] (il ne reste qu'à rentrer à pied).",
@@ -33,6 +35,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "終電がないから、タクシーで帰る[しかない]。", reading: "しゅうでんがないから、タクシーでかえる[しかない]。", romaji: "Shuuden ga nai kara, takushii de kaeru [shika nai].", fr: "Il n'y a plus de train : il ne reste qu'à rentrer en taxi." },
           { ja: "自分で決めた道だから、頑張る[ほかない]。", reading: "じぶんできめたみちだから、がんばる[ほかない]。", romaji: "Jibun de kimeta michi da kara, ganbaru [hoka nai].", fr: "C'est la voie que j'ai choisie : je n'ai plus qu'à persévérer." },
+          { ja: "誰も手伝ってくれないので、一人でやる[しかない]。", reading: "だれもてつだってくれないので、ひとりでやる[しかない]。", romaji: "Dare mo tetsudatte kurenai node, hitori de yaru [shika nai].", fr: "Personne ne veut m'aider : il ne me reste qu'à le faire seul." },
         ],
       },
       {
@@ -45,6 +48,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "約束は守る[べきだ]。", reading: "やくそくはまもる[べきだ]。", romaji: "Yakusoku wa mamoru [beki da].", fr: "On doit tenir ses promesses." },
           { ja: "人の悪口を言う[べきではない]。", reading: "ひとのわるぐちをいう[べきではない]。", romaji: "Hito no warukuchi o iu [beki de wa nai].", fr: "On ne devrait pas dire du mal des autres." },
+          { ja: "若いうちに、いろいろな国を旅行する[べきだ]。", reading: "わかいうちに、いろいろなくにをりょこうする[べきだ]。", romaji: "Wakai uchi ni, iroiro na kuni o ryokou suru [beki da].", fr: "Quand on est jeune, on devrait voyager dans beaucoup de pays." },
         ],
         tip: "べきだ est un jugement fort : pour un simple conseil, ～たほうがいい est plus doux.",
       },
@@ -109,11 +113,13 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "そんな運転をしたら、事故を起こし[かねない]。", reading: "そんなうんてんをしたら、じこをおこし[かねない]。", romaji: "Sonna unten o shitara, jiko o okoshi[kanenai].", fr: "Conduire comme ça, c'est risquer de provoquer un accident." },
           { ja: "その件については、お答えし[かねます]。", reading: "そのけんについては、おこたえし[かねます]。", romaji: "Sono ken ni tsuite wa, okotae shi[kanemasu].", fr: "Je ne suis pas en mesure de répondre à ce sujet." },
+          { ja: "このままでは、会社がつぶれ[かねない]。", reading: "このままでは、かいしゃがつぶれ[かねない]。", romaji: "Kono mama de wa, kaisha ga tsubure[kanenai].", fr: "Si ça continue comme ça, l'entreprise risque de faire faillite." },
         ],
         tip: "かねない = un risque (ça peut arriver) ; かねる = un refus poli (je ne peux pas). Le ない inverse le sens.",
       },
       {
         title: "Risque objectif : おそれがある",
+        tip: "おそれがある annonce un risque objectif, dans le style des annonces ; pour un risque lié au comportement de quelqu'un, on emploie かねない.",
         formula: "Dictionnaire / nom の + [おそれがある]",
         paragraphs: [
           "[おそれがある] : un risque objectif, le style des **informations** et des avertissements : 大雨になる[おそれがあります].",
@@ -121,6 +127,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "明日は大雨になる[おそれがあります]。", reading: "あしたはおおあめになる[おそれがあります]。", romaji: "Ashita wa ooame ni naru [osore ga arimasu].", fr: "Il risque d'y avoir de fortes pluies demain." },
           { ja: "この薬は眠くなる[おそれがある]。", reading: "このくすりはねむくなる[おそれがある]。", romaji: "Kono kusuri wa nemuku naru [osore ga aru].", fr: "Ce médicament peut provoquer de la somnolence." },
+          { ja: "この地域では、地震で津波が来る[おそれがある]。", reading: "このちいきでは、じしんでつなみがくる[おそれがある]。", romaji: "Kono chiiki de wa, jishin de tsunami ga kuru [osore ga aru].", fr: "Dans cette région, un séisme risque de provoquer un tsunami." },
         ],
       },
       {
@@ -133,6 +140,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "冬は運動不足になり[がち]だ。", reading: "ふゆはうんどうぶそくになり[がち]だ。", romaji: "Fuyu wa undou busoku ni nari[gachi] da.", fr: "En hiver, on a tendance à manquer d'exercice." },
           { ja: "今日は少し風邪[ぎみ]です。", reading: "きょうはすこしかぜ[ぎみ]です。", romaji: "Kyou wa sukoshi kaze [gimi] desu.", fr: "Aujourd'hui, je suis un peu enrhumé·e." },
+          { ja: "彼は会議に遅れ[がち]だ。", reading: "かれはかいぎにおくれ[がち]だ。", romaji: "Kare wa kaigi ni okure[gachi] da.", fr: "Il a tendance à arriver en retard aux réunions." },
         ],
         tip: "がち parle de fréquence (souvent), ぎみ de degré (un peu).",
       },
@@ -196,11 +204,13 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "そんな話、嘘[に決まっている]。", reading: "そんなはなし、うそ[にきまっている]。", romaji: "Sonna hanashi, uso [ni kimatte iru].", fr: "Une histoire pareille, c'est forcément un mensonge." },
           { ja: "毎日練習すれば、上手になる[に決まっています]。", reading: "まいにちれんしゅうすれば、じょうずになる[にきまっています]。", romaji: "Mainichi renshuu sureba, jouzu ni naru [ni kimatte imasu].", fr: "En t'entraînant tous les jours, tu vas forcément progresser." },
+          { ja: "こんなに高い店、おいしい[に決まっている]。", reading: "こんなにたかいみせ、おいしい[にきまっている]。", romaji: "Konna ni takai mise, oishii [ni kimatte iru].", fr: "Un restaurant aussi cher, c'est forcément bon." },
         ],
         tip: "に違いない (écrit, déduction) ; に決まっている (oral, évidence presque agacée).",
       },
       {
         title: "Ce n'est que : にすぎない",
+        tip: "Après un nom, pas de だ : 言い訳[にすぎない], jamais 言い訳だにすぎない.",
         formula: "Forme familière / nom + [にすぎない]",
         paragraphs: [
           "[にすぎない] : « ce n'est que », on **minimise** : それは言い訳[にすぎない] (ce n'est qu'une excuse).",
@@ -208,6 +218,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "私は一社員[にすぎません]。", reading: "わたしはいちしゃいん[にすぎません]。", romaji: "Watashi wa ichi shain [ni sugimasen].", fr: "Je ne suis qu'un simple employé." },
           { ja: "それは言い訳[にすぎない]。", reading: "それはいいわけ[にすぎない]。", romaji: "Sore wa iiwake [ni suginai].", fr: "Ce n'est qu'une excuse." },
+          { ja: "今の話は私の想像[にすぎません]。", reading: "いまのはなしはわたしのそうぞう[にすぎません]。", romaji: "Ima no hanashi wa watashi no souzou [ni sugimasen].", fr: "Ce que je viens de dire n'est qu'une supposition de ma part." },
         ],
       },
       {
@@ -220,6 +231,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "彼の成功は努力の結果[にほかならない]。", reading: "かれのせいこうはどりょくのけっか[にほかならない]。", romaji: "Kare no seikou wa doryoku no kekka [ni hoka naranai].", fr: "Son succès n'est rien d'autre que le fruit de ses efforts." },
           { ja: "厳しく言うのは、君のためだから[にほかならない]。", reading: "きびしくいうのは、きみのためだから[にほかならない]。", romaji: "Kibishiku iu no wa, kimi no tame da kara [ni hoka naranai].", fr: "Si je suis sévère, c'est précisément pour ton bien." },
+          { ja: "この賞は、皆さんの協力のおかげ[にほかなりません]。", reading: "このしょうは、みなさんのきょうりょくのおかげ[にほかなりません]。", romaji: "Kono shou wa, minasan no kyouryoku no okage [ni hoka narimasen].", fr: "Ce prix, je le dois entièrement à votre aide à tous." },
         ],
         tip: "にすぎない rabaisse (ce n'est que…) ; にほかならない souligne (c'est exactement…).",
       },
@@ -276,6 +288,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Rien de tel que : に限る",
+        tip: "Au sens de « rien de tel », [に限る] donne un avis personnel : on ne l'emploie pas pour un fait objectif.",
         formula: "Nom / dictionnaire + [に限る]",
         paragraphs: [
           "[に限る] : « rien de tel que », un avis personnel : 夏は冷たいビール[に限る].",
@@ -284,10 +297,12 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "疲れたときは、寝る[に限る]。", reading: "つかれたときは、ねる[にかぎる]。", romaji: "Tsukareta toki wa, neru [ni kagiru].", fr: "Quand on est fatigué, rien de tel que dormir." },
           { ja: "参加者は二十歳以上の方[に限ります]。", reading: "さんかしゃははたちいじょうのかた[にかぎります]。", romaji: "Sankasha wa hatachi ijou no kata [ni kagirimasu].", fr: "La participation est réservée aux personnes de vingt ans et plus." },
+          { ja: "暑い日は、冷たいビール[に限る]。", reading: "あついひは、つめたいビール[にかぎる]。", romaji: "Atsui hi wa, tsumetai biiru [ni kagiru].", fr: "Par temps chaud, rien de tel qu'une bière fraîche." },
         ],
       },
       {
         title: "Justement, pas seulement : に限って, に限らず",
+        tip: "Seule la fin change : [に限って] (justement, souvent par malchance) et [に限らず] (pas seulement) ont des sens très différents.",
         formula: "Nom + [に限って] (justement…)　／　nom + [に限らず] (pas seulement)",
         paragraphs: [
           "[に限って] : « justement ce jour-là » (malchance) : 急いでいる日[に限って]、電車が遅れる. Ou une confiance totale : うちの子[に限って]、嘘はつかない.",
@@ -296,6 +311,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "傘を忘れた日[に限って]、雨が降る。", reading: "かさをわすれたひ[にかぎって]、あめがふる。", romaji: "Kasa o wasureta hi [ni kagitte], ame ga furu.", fr: "C'est justement le jour où j'oublie mon parapluie qu'il pleut." },
           { ja: "この歌は若者[に限らず]、大人にも人気がある。", reading: "このうたはわかもの[にかぎらず]、おとなにもにんきがある。", romaji: "Kono uta wa wakamono [ni kagirazu], otona ni mo ninki ga aru.", fr: "Cette chanson plaît non seulement aux jeunes, mais aussi aux adultes." },
+          { ja: "大事な試験の日[に限って]、熱が出た。", reading: "だいじなしけんのひ[にかぎって]、ねつがでた。", romaji: "Daiji na shiken no hi [ni kagitte], netsu ga deta.", fr: "C'est justement le jour d'un examen important que j'ai eu de la fièvre." },
         ],
       },
       {
@@ -307,6 +323,7 @@ export const N2_JUGER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "さすがプロ[だけあって]、料理がおいしい。", reading: "さすがプロ[だけあって]、りょうりがおいしい。", romaji: "Sasuga puro [dake atte], ryouri ga oishii.", fr: "C'est un pro, et ça se voit : sa cuisine est délicieuse." },
           { ja: "十年住んでいた[だけあって]、町に詳しい。", reading: "じゅうねんすんでいた[だけあって]、まちにくわしい。", romaji: "Juunen sunde ita [dake atte], machi ni kuwashii.", fr: "Il y a vécu dix ans, ça se sent : il connaît bien la ville." },
+          { ja: "高い[だけあって]、このかばんは丈夫だ。", reading: "たかい[だけあって]、このかばんはじょうぶだ。", romaji: "Takai [dake atte], kono kaban wa joubu da.", fr: "Ce sac est cher, et ça se voit : il est solide." },
         ],
         tip: "Souvent avec さすが au début : さすが…だけあって.",
       },

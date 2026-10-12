@@ -12,6 +12,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Tant qu'on n'a pas : ないことには",
+        tip: "La suite est toujours négative : ～ない[ことには]、わからない ou できない.",
         formula: "Verbe en ない + [ことには] + négatif",
         paragraphs: [
           "[ないことには] : « tant qu'on n'a pas… », la suite est **impossible** : 実際に見ない[ことには]、わからない.",
@@ -19,10 +20,12 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "実際に使ってみない[ことには]、良さはわからない。", reading: "じっさいにつかってみない[ことには]、よさはわからない。", romaji: "Jissai ni tsukatte minai [koto ni wa], yosa wa wakaranai.", fr: "Tant qu'on ne l'a pas vraiment essayé, on ne peut pas en juger les qualités." },
           { ja: "社長が来ない[ことには]、会議が始められない。", reading: "しゃちょうがこない[ことには]、かいぎがはじめられない。", romaji: "Shachou ga konai [koto ni wa], kaigi ga hajimerarenai.", fr: "Tant que le directeur n'est pas là, on ne peut pas commencer la réunion." },
+          { ja: "先生に聞かない[ことには]、正しい答えはわからない。", reading: "せんせいにきかない[ことには]、ただしいこたえはわからない。", romaji: "Sensei ni kikanai [koto ni wa], tadashii kotae wa wakaranai.", fr: "Tant qu'on n'a pas demandé au professeur, on ne peut pas connaître la bonne réponse." },
         ],
       },
       {
         title: "Même à supposer que : としても, にしても",
+        tip: "[としても] pose une hypothèse. Pour un fait certain, on emploie plutôt ても : 今から行っても間に合わない.",
         formula: "Forme familière + [としても]　／　nom + [にしても]",
         paragraphs: [
           "[としても] : « même **à supposer** que » : 今から急いだ[としても]、間に合わないだろう.",
@@ -31,10 +34,12 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "今からタクシーに乗った[としても]、間に合わないだろう。", reading: "いまからタクシーにのった[としても]、まにあわないだろう。", romaji: "Ima kara takushii ni notta [to shite mo], maniawanai darou.", fr: "Même en prenant un taxi maintenant, on n'arrivera sans doute pas à temps." },
           { ja: "冗談[にしても]、言いすぎだ。", reading: "じょうだん[にしても]、いいすぎだ。", romaji: "Joudan [ni shite mo], iisugi da.", fr: "Même pour une plaisanterie, c'est aller trop loin." },
+          { ja: "雨が降った[としても]、試合は中止しない。", reading: "あめがふった[としても]、しあいはちゅうししない。", romaji: "Ame ga futta [to shite mo], shiai wa chuushi shinai.", fr: "Même s'il pleut, le match ne sera pas annulé." },
         ],
       },
       {
         title: "Si seulement, tant que : ものなら, 限り",
+        tip: "Au sens de « si seulement », [ものなら] suit un potentiel : 戻れる[ものなら], et non 戻るものなら.",
         formula: "Potentiel + [ものなら] (si seulement)　／　forme familière + [限り] (tant que)",
         paragraphs: [
           "[ものなら] après un potentiel : un souhait **difficile** à réaliser : 戻れる[ものなら]、学生時代に戻りたい.",
@@ -43,6 +48,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "できる[ものなら]、もう一度やり直したい。", reading: "できる[ものなら]、もういちどやりなおしたい。", romaji: "Dekiru [mono nara], mou ichido yarinaoshitai.", fr: "Si seulement c'était possible, j'aimerais tout recommencer." },
           { ja: "体が元気な[限り]、働き続けたい。", reading: "からだがげんきな[かぎり]、はたらきつづけたい。", romaji: "Karada ga genki na [kagiri], hatarakitsuzuketai.", fr: "Tant que je suis en bonne santé, je veux continuer à travailler." },
+          { ja: "戻れる[ものなら]、子どもの頃に戻りたい。", reading: "もどれる[ものなら]、こどものころにもどりたい。", romaji: "Modoreru [mono nara], kodomo no koro ni modoritai.", fr: "Si seulement c'était possible, je retournerais en enfance." },
         ],
       },
     ],
@@ -97,6 +103,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "C'est ainsi, et les souvenirs : ものだ",
+        tip: "La forme du verbe change tout : 遊ぶ[ものだ] (c'est ce qu'on fait) et 遊んだ[ものだ] (je jouais souvent, autrefois).",
         formula: "Dictionnaire + [ものだ] (en général)　／　verbe en た + [ものだ] (souvenir)　／　+ [ものではない] (ça ne se fait pas)",
         paragraphs: [
           "[ものだ] énonce une **vérité générale** ou ce qui se fait : 時間がたつのは早い[ものだ]. Au négatif, un interdit social : そんな言い方をする[ものではない].",
@@ -117,6 +124,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "合格したければ、毎日勉強する[ことだ]。", reading: "ごうかくしたければ、まいにちべんきょうする[ことだ]。", romaji: "Goukaku shitakereba, mainichi benkyou suru [koto da].", fr: "Si tu veux réussir, le mieux est d'étudier tous les jours." },
           { ja: "風邪のときは、無理をしない[ことだ]。", reading: "かぜのときは、むりをしない[ことだ]。", romaji: "Kaze no toki wa, muri o shinai [koto da].", fr: "Quand on est enrhumé, le mieux est de ne pas forcer." },
+          { ja: "上手になりたいなら、たくさん話す[ことだ]。", reading: "じょうずになりたいなら、たくさんはなす[ことだ]。", romaji: "Jouzu ni naritai nara, takusan hanasu [koto da].", fr: "Si tu veux progresser, le mieux est de parler beaucoup." },
         ],
         tip: "ことだ s'adresse à quelqu'un de même rang ou plus jeune : à un supérieur, il serait trop direct.",
       },
@@ -129,6 +137,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "簡単な試験だから、心配する[ことはない]。", reading: "かんたんなしけんだから、しんぱいする[ことはない]。", romaji: "Kantan na shiken da kara, shinpai suru [koto wa nai].", fr: "C'est un examen facile : pas la peine de t'inquiéter." },
           { ja: "君が謝る[ことはない]よ。", reading: "きみがあやまる[ことはない]よ。", romaji: "Kimi ga ayamaru [koto wa nai] yo.", fr: "Tu n'as pas à t'excuser." },
+          { ja: "まだ時間があるから、急ぐ[ことはない]。", reading: "まだじかんがあるから、いそぐ[ことはない]。", romaji: "Mada jikan ga aru kara, isogu [koto wa nai].", fr: "Il reste du temps, pas la peine de se presser." },
         ],
         tip: "Avec la forme en た, le sens change : 行った[ことはない] = je n'y suis jamais allé·e.",
       },
@@ -184,6 +193,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
     sections: [
       {
         title: "Concernant : に関して",
+        tip: "Devant un nom, on emploie [に関する] : 環境[に関する]本.",
         formula: "Nom + [に関して]　／　devant un nom : [に関する]",
         paragraphs: [
           "[に関して] = について en plus **formel**, le style des rapports et des annonces. Devant un nom : [に関する].",
@@ -191,6 +201,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "この件[に関して]、ご意見をお聞かせください。", reading: "このけん[にかんして]、ごいけんをおきかせください。", romaji: "Kono ken [ni kanshite], goiken o okikase kudasai.", fr: "Merci de nous faire part de votre avis sur ce point." },
           { ja: "環境問題[に関する]本を読んだ。", reading: "かんきょうもんだい[にかんする]ほんをよんだ。", romaji: "Kankyou mondai [ni kansuru] hon o yonda.", fr: "J'ai lu un livre sur les problèmes d'environnement." },
+          { ja: "新しい制度[に関して]、説明会を開きます。", reading: "あたらしいせいど[にかんして]、せつめいかいをひらきます。", romaji: "Atarashii seido [ni kanshite], setsumeikai o hirakimasu.", fr: "Nous organisons une réunion d'information concernant le nouveau système." },
         ],
       },
       {
@@ -203,11 +214,13 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "法律[に基づいて]判断します。", reading: "ほうりつ[にもとづいて]はんだんします。", romaji: "Houritsu [ni motozuite] handan shimasu.", fr: "Nous jugerons conformément à la loi." },
           { ja: "この映画は実話[をもとに]作られた。", reading: "このえいがはじつわ[をもとに]つくられた。", romaji: "Kono eiga wa jitsuwa [o moto ni] tsukurareta.", fr: "Ce film a été tiré d'une histoire vraie." },
+          { ja: "アンケートの結果[に基づいて]、商品を改良した。", reading: "アンケートのけっか[にもとづいて]、しょうひんをかいりょうした。", romaji: "Ankeeto no kekka [ni motozuite], shouhin o kairyou shita.", fr: "Nous avons amélioré le produit d'après les résultats du questionnaire." },
         ],
         tip: "に基づいて = suivre fidèlement ; をもとに = partir de, puis créer.",
       },
       {
         title: "Le long de, en suivant : に沿って",
+        tip: "Devant un nom, on dit [に沿った] : 希望[に沿った]プラン (un plan qui répond à vos souhaits).",
         formula: "Nom + [に沿って]",
         paragraphs: [
           "[に沿って] : « **le long de** » (川[に沿って]歩く), ou « en suivant » un plan, une demande : 計画[に沿って]進める.",
@@ -215,6 +228,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "川[に沿って]、桜の木が並んでいる。", reading: "かわ[にそって]、さくらのきがならんでいる。", romaji: "Kawa [ni sotte], sakura no ki ga narande iru.", fr: "Des cerisiers sont alignés le long de la rivière." },
           { ja: "計画[に沿って]、作業を進めてください。", reading: "けいかく[にそって]、さぎょうをすすめてください。", romaji: "Keikaku [ni sotte], sagyou o susumete kudasai.", fr: "Avancez dans le travail en suivant le plan." },
+          { ja: "海岸[に沿って]、道が続いている。", reading: "かいがん[にそって]、みちがつづいている。", romaji: "Kaigan [ni sotte], michi ga tsuzuite iru.", fr: "La route longe la côte." },
         ],
       },
     ],
@@ -277,11 +291,13 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "合格して、うれしく[てたまらない]。", reading: "ごうかくして、うれしく[てたまらない]。", romaji: "Goukaku shite, ureshiku[te tamaranai].", fr: "J'ai réussi, je suis fou·folle de joie." },
           { ja: "昨日あまり寝ていないので、眠く[てしょうがない]。", reading: "きのうあまりねていないので、ねむく[てしょうがない]。", romaji: "Kinou amari nete inai node, nemuku[te shou ga nai].", fr: "Je n'ai presque pas dormi hier, je tombe de sommeil." },
+          { ja: "一人暮らしで、寂しく[てたまらない]。", reading: "ひとりぐらしで、さびしく[てたまらない]。", romaji: "Hitorigurashi de, sabishiku[te tamaranai].", fr: "Je vis seul et la solitude me pèse terriblement." },
         ],
         tip: "Ces formes parlent de **tes** sentiments ; pour quelqu'un d'autre, ajoute ようだ ou らしい.",
       },
       {
         title: "Ne pas pouvoir s'empêcher : ずにはいられない",
+        tip: "する devient [せずにはいられない], jamais しずにはいられない.",
         formula: "Verbe en ない sans ない + [ずにはいられない]　（する → [せずにはいられない]）",
         paragraphs: [
           "[ずにはいられない] : « je ne peux pas **m'empêcher** de » : その映画を見て、泣か[ずにはいられなかった].",
@@ -290,10 +306,12 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "あまりにおかしくて、笑わ[ずにはいられなかった]。", reading: "あまりにおかしくて、わらわ[ずにはいられなかった]。", romaji: "Amari ni okashikute, warawa[zu ni wa irarenakatta].", fr: "C'était si drôle que je n'ai pas pu m'empêcher de rire." },
           { ja: "困っている人を見ると、助け[ずにはいられない]。", reading: "こまっているひとをみると、たすけ[ずにはいられない]。", romaji: "Komatte iru hito o miru to, tasuke[zu ni wa irarenai].", fr: "Quand je vois quelqu'un en difficulté, je ne peux pas m'empêcher de l'aider." },
+          { ja: "その話を聞いて、泣か[ずにはいられなかった]。", reading: "そのはなしをきいて、なか[ずにはいられなかった]。", romaji: "Sono hanashi o kiite, naka[zu ni wa irarenakatta].", fr: "En entendant cette histoire, je n'ai pas pu retenir mes larmes." },
         ],
       },
       {
         title: "Malgré soi : てならない",
+        tip: "[てならない] décrit un sentiment ou une sensation, jamais une action volontaire.",
         formula: "Verbe ou adjectif en て + [ならない]",
         paragraphs: [
           "[てならない] : un sentiment qui **s'impose** malgré soi, plutôt écrit : 将来が心配で[ならない], あの日のことが思い出されて[ならない].",
@@ -301,6 +319,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         examples: [
           { ja: "息子の将来が心配で[ならない]。", reading: "むすこのしょうらいがしんぱいで[ならない]。", romaji: "Musuko no shourai ga shinpai de [naranai].", fr: "L'avenir de mon fils m'inquiète énormément." },
           { ja: "あの日のことが思い出されて[ならない]。", reading: "あのひのことがおもいだされて[ならない]。", romaji: "Ano hi no koto ga omoidasarete [naranai].", fr: "Je ne peux m'empêcher de repenser à ce jour-là." },
+          { ja: "試験の結果が気になって[ならない]。", reading: "しけんのけっかがきになって[ならない]。", romaji: "Shiken no kekka ga ki ni natte [naranai].", fr: "Les résultats de l'examen me préoccupent énormément." },
         ],
       },
     ],
