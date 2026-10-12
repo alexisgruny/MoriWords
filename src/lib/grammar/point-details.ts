@@ -250,6 +250,96 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
     tip: "Pas de demande ni d'ordre après のに : on emploie alors ても ou けど.",
     lessonId: "n4-raisons",
   },
+  "n4-to-conditional": {
+    formula: "Verbe (forme dictionnaire / ない) + [と]",
+    examples: [
+      { ja: "春になる[と]、桜が咲きます。", reading: "はるになる[と]、さくらがさきます。", romaji: "Haru ni naru [to], sakura ga sakimasu.", fr: "Quand vient le printemps, les cerisiers fleurissent." },
+      { ja: "このボタンを押す[と]、水が出ます。", reading: "このボタンをおす[と]、みずがでます。", romaji: "Kono botan o osu [to], mizu ga demasu.", fr: "Quand on appuie sur ce bouton, l'eau coule." },
+    ],
+    tip: "Après と, pas de souhait ni de demande : pour « quand ce sera le printemps, partons », on emploie たら.",
+    lessonId: "n4-conditions",
+  },
+  "n4-toki": {
+    formula: "Forme neutre (な-adjectif + な, nom + の) + [とき]",
+    examples: [
+      { ja: "子どもの[とき]、犬を飼っていました。", reading: "こどもの[とき]、いぬをかっていました。", romaji: "Kodomo no [toki], inu o katte imashita.", fr: "Quand j'étais enfant, j'avais un chien." },
+      { ja: "日本に行った[とき]、富士山に登りました。", reading: "にほんにいった[とき]、ふじさんにのぼりました。", romaji: "Nihon ni itta [toki], Fujisan ni noborimashita.", fr: "Quand je suis allé au Japon, j'ai fait l'ascension du mont Fuji." },
+    ],
+    tip: "日本に行くとき : avant d'arriver, en chemin. 日本に行ったとき : une fois sur place.",
+    lessonId: "n4-temps",
+  },
+  "n4-node": {
+    formula: "Forme neutre (な-adjectif / nom + な) + [ので]",
+    examples: [
+      { ja: "熱がある[ので]、今日は休みます。", reading: "ねつがある[ので]、きょうはやすみます。", romaji: "Netsu ga aru [node], kyou wa yasumimasu.", fr: "Comme j'ai de la fièvre, je ne viens pas aujourd'hui." },
+      { ja: "明日は日曜日な[ので]、学校はありません。", reading: "あしたはにちようびな[ので]、がっこうはありません。", romaji: "Ashita wa nichiyoubi na [node], gakkou wa arimasen.", fr: "Demain, c'est dimanche, donc il n'y a pas d'école." },
+    ],
+    tip: "Avec un nom ou un な-adjectif, on dit なので : 雨なので (comme il pleut).",
+    lessonId: "n4-raisons",
+  },
+  "n4-ta-hou-ga-ii": {
+    formula: "Verbe (forme た / ない) + [ほうがいい]",
+    examples: [
+      { ja: "早く寝た[ほうがいい]ですよ。", reading: "はやくねた[ほうがいい]ですよ。", romaji: "Hayaku neta [hou ga ii] desu yo.", fr: "Tu ferais mieux de te coucher tôt." },
+      { ja: "夜は一人で出かけない[ほうがいい]。", reading: "よるはひとりででかけない[ほうがいい]。", romaji: "Yoru wa hitori de dekakenai [hou ga ii].", fr: "Mieux vaut ne pas sortir seul le soir." },
+    ],
+    tip: "Au positif, la forme た (休んだほうがいい). Au négatif, la forme ない sans た (出かけないほうがいい).",
+    lessonId: "n4-experiences",
+  },
+  "n4-nakute-mo-ii": {
+    formula: "Verbe (forme ない sans い) + [なくてもいい]",
+    examples: [
+      { ja: "明日は来[なくてもいい]です。", reading: "あしたはこ[なくてもいい]です。", romaji: "Ashita wa ko[nakute mo ii] desu.", fr: "Tu n'as pas besoin de venir demain." },
+      { ja: "靴を脱が[なくてもいい]ですよ。", reading: "くつをぬが[なくてもいい]ですよ。", romaji: "Kutsu o nuga[nakute mo ii] desu yo.", fr: "Pas besoin d'enlever vos chaussures." },
+    ],
+    tip: "C'est le contraire de なければならない (« je dois »).",
+    lessonId: "n4-devoir-pouvoir",
+  },
+  "n4-te-aru": {
+    formula: "Verbe transitif (forme て) + [ある]",
+    examples: [
+      { ja: "窓が開けて[あります]。", reading: "まどがあけて[あります]。", romaji: "Mado ga akete [arimasu].", fr: "La fenêtre a été laissée ouverte exprès." },
+      { ja: "机の上にメモが置いて[ある]。", reading: "つくえのうえにメモがおいて[ある]。", romaji: "Tsukue no ue ni memo ga oite [aru].", fr: "Quelqu'un a laissé une note sur le bureau." },
+    ],
+    tip: "窓が開いている : la fenêtre est ouverte (simple constat). 窓が開けてある : quelqu'un l'a ouverte exprès.",
+    lessonId: "n4-transitifs",
+  },
+  "n4-te-morau": {
+    formula: "Personne + [に] + Verbe (forme て) + [もらう]",
+    examples: [
+      { ja: "友達[に]日本語を教えて[もらいました]。", reading: "ともだち[に]にほんごをおしえて[もらいました]。", romaji: "Tomodachi [ni] nihongo o oshiete [moraimashita].", fr: "Un ami m'a appris le japonais." },
+      { ja: "母[に]駅まで送って[もらった]。", reading: "はは[に]えきまでおくって[もらった]。", romaji: "Haha [ni] eki made okutte [moratta].", fr: "Ma mère m'a déposé à la gare." },
+    ],
+    tip: "友達が教えてくれた et 友達に教えてもらった disent la même chose, vue depuis celui qui donne ou celui qui reçoit.",
+    lessonId: "n4-donner-recevoir",
+  },
+  "n4-n-desu": {
+    formula: "Forme neutre (な-adjectif / nom + な) + [んです]",
+    examples: [
+      { ja: "頭が痛い[んです]。", reading: "あたまがいたい[んです]。", romaji: "Atama ga itai [n desu].", fr: "C'est que j'ai mal à la tête." },
+      { ja: "どうして遅れた[んですか]。", reading: "どうしておくれた[んですか]。", romaji: "Doushite okureta [n desu ka].", fr: "Pourquoi est-ce que tu es en retard ?" },
+    ],
+    tip: "どうしたんですか demande une explication (« que se passe-t-il ? ») ; どうしましたか est plus neutre.",
+    lessonId: "n4-style-familier",
+  },
+  "n4-kata": {
+    formula: "Verbe (radical en ます) + [方]",
+    examples: [
+      { ja: "この漢字の読み[方]を教えてください。", reading: "このかんじのよみ[かた]をおしえてください。", romaji: "Kono kanji no yomi[kata] o oshiete kudasai.", fr: "Dites-moi comment se lit ce kanji." },
+      { ja: "駅への行き[方]が分かりません。", reading: "えきへのいき[かた]がわかりません。", romaji: "Eki e no iki[kata] ga wakarimasen.", fr: "Je ne sais pas comment aller à la gare." },
+    ],
+    tip: "漢字を書く devient 漢字の書き方 : を devient の devant ～方.",
+    lessonId: "n4-composes",
+  },
+  "n4-you-to-omou": {
+    formula: "Verbe (forme volitive) + [と思う]",
+    examples: [
+      { ja: "夏休みに日本へ行こう[と思います]。", reading: "なつやすみににほんへいこう[とおもいます]。", romaji: "Natsuyasumi ni Nihon e ikou [to omoimasu].", fr: "Je pense aller au Japon pendant les vacances d'été." },
+      { ja: "今日は早く寝よう[と思う]。", reading: "きょうははやくねよう[とおもう]。", romaji: "Kyou wa hayaku neyou [to omou].", fr: "Aujourd'hui, je compte me coucher tôt." },
+    ],
+    tip: "つもり marque une intention plus ferme ; ようと思う reste plus ouvert.",
+    lessonId: "n4-intentions",
+  },
   "n3-bakari": {
     formula: "Verbe (forme て) + [ばかり]いる / Verbe (forme た) + ばかりだ",
     examples: [

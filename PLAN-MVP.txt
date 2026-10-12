@@ -147,12 +147,9 @@ Decisions et contraintes a connaitre
 
 Points ouverts
 --------------
-- [A FAIRE par l'utilisateur] Creer son compte en production avec l'email
-  OWNER_EMAIL (recupere les donnees existantes). BETTER_AUTH_SECRET,
-  BETTER_AUTH_URL et OWNER_EMAIL sont definis sur Vercel (2026-09-29).
-  Optionnel : GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (Google Cloud, URI de
-  redirection https://moriwords.vercel.app/api/auth/callback/google).
-  OWNER_SECRET peut etre supprime des variables Vercel (plus utilise).
+- [TERMINE] Compte proprietaire en production (OWNER_EMAIL, /admin) et
+  connexion Google sur moriwords.com (2026-10-09). OWNER_SECRET peut etre
+  supprime des variables Vercel (plus utilise).
 - [A FAIRE par l'utilisateur] Definir CRON_SECRET dans les settings Vercel
   pour activer l'import quotidien nippon.com (vercel.json pret ; le bouton
   manuel fonctionne sans).
@@ -910,3 +907,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       とは限らない, くせに, たとえ～ても, ばよかった. Chacun relie a sa lecon
       N3, avec details (lecture, romaji, piege) et trous des paliers. N3 passe
       de 12 a 24 points (91 en tout). [A FAIRE] faire relire ces exemples.
+144   Grammaire N4 : 10 points de plus (2026-10-12) [TERMINE] : と (a chaque
+      fois que), とき, ので, たほうがいい, なくてもいい, てある, てもらう,
+      んです, ～方, ようと思う. Relies aux lecons N4 qui les enseignaient deja,
+      avec details et trous des paliers. N4 passe de 22 a 32 points (101 en
+      tout). [A FAIRE] faire relire ces exemples avec ceux du N3 (etape 143).

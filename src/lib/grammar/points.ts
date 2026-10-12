@@ -601,6 +601,137 @@ export const grammarPoints: GrammarPoint[] = [
       { ja: "この漢字は覚えにくい。", fr: "Ce kanji est difficile à retenir." },
     ],
   },
+  {
+    id: "n4-to-conditional",
+    level: "N4",
+    pattern: "～と",
+    meaning: "quand ～, à chaque fois que ～",
+    formation: "Verbe (forme dictionnaire / ない) + と",
+    explanation:
+      "Conséquence naturelle ou automatique : chaque fois que A arrive, B suit. Sert aussi à décrire un mode d'emploi ou un chemin.",
+    examples: [
+      { ja: "春になると、桜が咲きます。", fr: "Quand vient le printemps, les cerisiers fleurissent." },
+      { ja: "このボタンを押すと、水が出ます。", fr: "Quand on appuie sur ce bouton, l'eau coule." },
+    ],
+  },
+  {
+    id: "n4-toki",
+    level: "N4",
+    pattern: "～とき",
+    meaning: "quand ～, au moment où ～",
+    formation: "Verbe (forme neutre) / い-adjectif / な-adjectif + な / Nom + の + とき",
+    explanation:
+      "Situe une action dans le temps. Le temps du verbe devant とき compte : 行くとき (en y allant), 行ったとき (une fois arrivé).",
+    examples: [
+      { ja: "子どものとき、犬を飼っていました。", fr: "Quand j'étais enfant, j'avais un chien." },
+      { ja: "日本に行ったとき、富士山に登りました。", fr: "Quand je suis allé au Japon, j'ai fait l'ascension du mont Fuji." },
+    ],
+  },
+  {
+    id: "n4-node",
+    level: "N4",
+    pattern: "～ので",
+    meaning: "comme ～, parce que ～ (en douceur)",
+    formation: "Forme neutre (な-adjectif / nom + な) + ので",
+    explanation:
+      "Donne une raison de façon plus douce et plus polie que から : idéal pour s'excuser ou expliquer un refus.",
+    examples: [
+      { ja: "熱があるので、今日は休みます。", fr: "Comme j'ai de la fièvre, je ne viens pas aujourd'hui." },
+      { ja: "明日は日曜日なので、学校はありません。", fr: "Demain, c'est dimanche, donc il n'y a pas d'école." },
+    ],
+  },
+  {
+    id: "n4-ta-hou-ga-ii",
+    level: "N4",
+    pattern: "～たほうがいい",
+    meaning: "tu ferais mieux de ～",
+    formation: "Verbe (forme た) + ほうがいい / Verbe (forme ない) + ほうがいい",
+    explanation:
+      "Conseil assez direct. Au négatif, on garde la forme ない : 行かないほうがいい (mieux vaut ne pas y aller).",
+    examples: [
+      { ja: "早く寝たほうがいいですよ。", fr: "Tu ferais mieux de te coucher tôt." },
+      { ja: "夜は一人で出かけないほうがいい。", fr: "Mieux vaut ne pas sortir seul le soir." },
+    ],
+  },
+  {
+    id: "n4-nakute-mo-ii",
+    level: "N4",
+    pattern: "～なくてもいい",
+    meaning: "pas besoin de ～",
+    formation: "Verbe (forme ない sans い) + くてもいい",
+    explanation:
+      "Absence d'obligation : on peut ne pas le faire. C'est la réponse naturelle à « est-ce que je dois… ? ».",
+    examples: [
+      { ja: "明日は来なくてもいいです。", fr: "Tu n'as pas besoin de venir demain." },
+      { ja: "靴を脱がなくてもいいですよ。", fr: "Pas besoin d'enlever vos chaussures." },
+    ],
+  },
+  {
+    id: "n4-te-aru",
+    level: "N4",
+    pattern: "～てある",
+    meaning: "c'est fait (exprès, et ça reste)",
+    formation: "Verbe transitif (forme て) + ある",
+    explanation:
+      "État qui résulte d'une action faite volontairement par quelqu'un, souvent pour préparer quelque chose. L'objet prend alors が.",
+    examples: [
+      { ja: "窓が開けてあります。", fr: "La fenêtre a été laissée ouverte exprès." },
+      { ja: "机の上にメモが置いてある。", fr: "Quelqu'un a laissé une note sur le bureau." },
+    ],
+  },
+  {
+    id: "n4-te-morau",
+    level: "N4",
+    pattern: "～てもらう",
+    meaning: "se faire aider par quelqu'un pour ～",
+    formation: "Personne + に + Verbe (forme て) + もらう",
+    explanation:
+      "On reçoit un service : le sujet est celui qui en profite, et la personne qui rend le service prend に.",
+    examples: [
+      { ja: "友達に日本語を教えてもらいました。", fr: "Un ami m'a appris le japonais." },
+      { ja: "母に駅まで送ってもらった。", fr: "Ma mère m'a déposé à la gare." },
+    ],
+  },
+  {
+    id: "n4-n-desu",
+    level: "N4",
+    pattern: "～んです",
+    meaning: "c'est que ～ (explication)",
+    formation: "Forme neutre (な-adjectif / nom + な) + んです",
+    explanation:
+      "Donne ou demande une explication, avec une nuance d'implication personnelle. Entre amis, on dit ～んだ ou ～の.",
+    examples: [
+      { ja: "頭が痛いんです。", fr: "C'est que j'ai mal à la tête." },
+      { ja: "どうして遅れたんですか。", fr: "Pourquoi est-ce que tu es en retard ?" },
+    ],
+  },
+  {
+    id: "n4-kata",
+    level: "N4",
+    pattern: "～方",
+    meaning: "la façon de ～",
+    formation: "Verbe (radical en ます) + 方",
+    explanation:
+      "Transforme un verbe en nom : 書く devient 書き方 (la façon d'écrire). L'objet prend alors の au lieu de を.",
+    examples: [
+      { ja: "この漢字の読み方を教えてください。", fr: "Dites-moi comment se lit ce kanji." },
+      { ja: "駅への行き方が分かりません。", fr: "Je ne sais pas comment aller à la gare." },
+    ],
+  },
+  {
+    id: "n4-you-to-omou",
+    level: "N4",
+    pattern: "～ようと思う",
+    meaning: "je pense faire ～",
+    formation: "Verbe (forme volitive) + と思う",
+    explanation:
+      "Intention qu'on vient de prendre ou qu'on envisage. ～ようと思っています : intention qui dure depuis un moment.",
+    examples: [
+      { ja: "夏休みに日本へ行こうと思います。", fr: "Je pense aller au Japon pendant les vacances d'été." },
+      { ja: "今日は早く寝ようと思う。", fr: "Aujourd'hui, je compte me coucher tôt." },
+    ],
+  },
+
   // ---------------------------------------------------------------- N3
   {
     id: "n3-bakari",
