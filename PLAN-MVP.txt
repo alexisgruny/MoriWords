@@ -896,3 +896,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       2026-10-08). src/lib/admin/signup-stats.ts, teste.
       A surveiller : email-verification.integration.test.ts depasse parfois
       30 s quand toute la suite tourne en parallele (passe seul).
+142   Maintenance (2026-10-12) [TERMINE] :
+      - Vitest 2 -> 4 (vite 8) : corrige les alertes Dependabot des outils de
+        test (tinypool, vite, esbuild, vitest). vitest.config.ts -> .mts.
+      - mysql2 force en ^3.23.1 (overrides) : dependance de better-auth et
+        de prisma, jamais utilisee (base Postgres). Reste deepmerge-ts < 8
+        (outils CLI de Prisma), attendre une mise a jour de Prisma.
+      - Tests instables corriges (scrypt sous charge, rate-limit a date fixe).
+      - Audit des routes API : session et appartenance verifiees partout.
+      - Lien « Admin » du menu : verifie par compte (restait affiche apres un
+        changement de compte sans rechargement).

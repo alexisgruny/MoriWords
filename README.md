@@ -103,7 +103,7 @@ Les fichiers `.env*` sont ignorés par Git : aucun secret ne doit se trouver dan
 | `npm run db:migrate` | Crée et applique une migration à partir de `prisma/schema.prisma` |
 | `npm run db:studio` | Explorateur de la base (Prisma Studio) |
 
-Les tests n'appellent jamais l'API Claude : `vitest.config.ts` ne transmet que `DATABASE_URL` à l'environnement de test.
+Les tests n'appellent jamais l'API Claude : `vitest.config.mts` ne transmet que `DATABASE_URL` à l'environnement de test.
 
 ## Organisation du code
 

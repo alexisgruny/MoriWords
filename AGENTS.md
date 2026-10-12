@@ -42,7 +42,7 @@ Application d'apprentissage du japonais pour francophones : texte japonais → t
 - Passe par `generateJsonFromClaude` (réponse validée par un schéma Zod) plutôt que d'instancier un nouveau client.
 - Avant tout nouvel appel, vérifie si un cache existant peut servir, ou crée-en un. Le but du projet est de réutiliser au maximum ce qui a déjà été généré.
 - Limite la taille des entrées envoyées à Claude et garde des `maxTokens` serrés.
-- Les tests ne doivent jamais faire de vrai appel à l'API. `vitest.config.ts` n'expose que `DATABASE_URL`, garde les autres clés absentes.
+- Les tests ne doivent jamais faire de vrai appel à l'API. `vitest.config.mts` n'expose que `DATABASE_URL`, garde les autres clés absentes.
 
 ## Sécurité
 

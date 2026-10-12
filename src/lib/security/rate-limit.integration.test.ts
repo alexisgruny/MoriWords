@@ -8,6 +8,11 @@ import { getClientIp, hitRateLimit, limitByIp } from "./rate-limit";
 
 const RUN_ID = `test-${Date.now()}`;
 const TEST_IP = `203.0.113.${Date.now() % 250}`;
+// Début de la minute en cours : une date fixe dans le passé pouvait être
+// effacée en plein test par le nettoyage des vieilles fenêtres (> 2 jours)
+// que déclenchent au hasard les autres fichiers de test.
+const MINUTE = Math.floor(Date.now() / 60_000) * 60_000;
+const at = (seconds: number) => new Date(MINUTE + seconds * 1000);
 
 afterAll(async () => {
   await prisma.rateLimitCounter.deleteMany({
@@ -19,7 +24,7 @@ afterAll(async () => {
 describe("hitRateLimit", () => {
   it("counts hits in the window and refuses past the limit", async () => {
     const key = `${RUN_ID}:counter`;
-    const now = new Date("2026-09-28T10:00:05Z");
+    const now = at(5);
 
     const results = [];
     for (let i = 0; i < 4; i += 1) {
@@ -33,9 +38,9 @@ describe("hitRateLimit", () => {
 
   it("starts a fresh count in the next window", async () => {
     const key = `${RUN_ID}:windows`;
-    await hitRateLimit(key, 1, 60, new Date("2026-09-28T10:00:10Z"));
-    const blocked = await hitRateLimit(key, 1, 60, new Date("2026-09-28T10:00:20Z"));
-    const nextWindow = await hitRateLimit(key, 1, 60, new Date("2026-09-28T10:01:10Z"));
+    await hitRateLimit(key, 1, 60, at(10));
+    const blocked = await hitRateLimit(key, 1, 60, at(20));
+    const nextWindow = await hitRateLimit(key, 1, 60, at(70));
 
     expect(blocked.allowed).toBe(false);
     expect(nextWindow.allowed).toBe(true);
