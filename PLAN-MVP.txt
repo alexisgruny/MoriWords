@@ -140,8 +140,9 @@ Decisions et contraintes a connaitre
 - Tests d'integration sur la vraie base locale : n'injecter que DATABASE_URL
   dans Vitest (jamais les cles API), utiliser des decks jetables
   "safe to delete" et des lemmes que chaque fichier est seul a utiliser
-  pour les caches partages. 3 tests d'integration peuvent expirer sous
-  charge parallele ; ils passent seuls.
+  pour les caches partages. Tests qui hachent un mot de passe (scrypt) :
+  delai de 120 s. Pas de date fixe dans le passe pour RateLimitCounter (le
+  nettoyage des fenetres > 2 jours l'effacerait en plein test).
 
 
 Points ouverts
@@ -894,8 +895,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       exercice dans les 24 h), revenus un autre jour, revenus apres 7 jours
       (seulement les comptes assez anciens ; visites notees depuis le
       2026-10-08). src/lib/admin/signup-stats.ts, teste.
-      A surveiller : email-verification.integration.test.ts depasse parfois
-      30 s quand toute la suite tourne en parallele (passe seul).
 142   Maintenance (2026-10-12) [TERMINE] :
       - Vitest 2 -> 4 (vite 8) : corrige les alertes Dependabot des outils de
         test (tinypool, vite, esbuild, vitest). vitest.config.ts -> .mts.
