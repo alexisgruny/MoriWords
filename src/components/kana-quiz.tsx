@@ -4,6 +4,7 @@ import { FormEvent, useRef, useState } from "react";
 
 import { SessionSummary, useReportRunning } from "@/components/exercise-session";
 
+import { ChoiceMark } from "@/components/choice-mark";
 import { ProgressBar } from "@/components/progress-bar";
 import { SpeakButton } from "@/components/speak-button";
 import { authClient } from "@/lib/auth/auth-client";
@@ -258,9 +259,11 @@ export function KanaQuiz({
 
           <div
             key={current.kana + position}
-            className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--tint)] py-4 text-center sm:py-8"
+            className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--tint)] py-[1.5dvh] text-center sm:py-8"
           >
-            <span className="text-6xl font-bold text-[var(--ink)] sm:text-7xl" lang="ja">
+            {/* Taille liée à la hauteur de l'écran : la carte, les 4 choix et la
+                barre du bas tiennent ensemble même sur un petit téléphone. */}
+            <span className="text-[clamp(2.75rem,9dvh,4.5rem)] leading-tight font-bold text-[var(--ink)]" lang="ja">
               {current.kana}
             </span>
           </div>
@@ -289,6 +292,7 @@ export function KanaQuiz({
                       }`}
                     >
                       {choice}
+                      <ChoiceMark right={isRight} wrong={isWrongPick} />
                     </button>
                   );
                 })}
@@ -331,7 +335,8 @@ export function KanaQuiz({
               {lastResult.correct ? "✓ Bonne réponse : " : "✗ C'était : "}
               <span lang="ja">{lastResult.entry.kana}</span> = {lastResult.entry.romaji}
               <span className="ml-2 font-normal opacity-80">
-                (<span lang="ja">{lastResult.entry.counterpart}</span> dans l&apos;autre écriture)
+                (<span lang="ja">{lastResult.entry.counterpart}</span> en{" "}
+                {lastResult.entry.script === "hiragana" ? "katakana" : "hiragana"})
               </span>
               <SpeakButton text={lastResult.entry.kana} label="Écouter" size="sm" className="ml-2 align-middle" />
             </p>

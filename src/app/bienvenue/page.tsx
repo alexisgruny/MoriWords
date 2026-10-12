@@ -137,7 +137,7 @@ export default function WelcomePage() {
               content: (
                 <section className="panel text-center">
                   <h2 className="text-[var(--ink)]">Prête ou prêt à essayer ?</h2>
-                  <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">Colle ta première réplique dans une minute.</p>
+                  <p className="mt-2 text-[var(--muted)] max-md:text-sm">Colle ta première réplique dans une minute.</p>
                   <AccountCtas variant="cta" />
                 </section>
               ),

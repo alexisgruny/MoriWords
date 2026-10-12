@@ -193,7 +193,7 @@ export default function DecksPage() {
                 <>
                   <header className="mb-3 sm:mb-8">
                     <h1 className="text-[var(--ink)]">Decks</h1>
-                    <p className="mt-2 max-w-2xl text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">
+                    <p className="mt-2 max-w-2xl text-[var(--muted)] max-md:text-sm">
                       Tes listes de vocabulaire. Ouvre un deck pour t&apos;entraîner, ou crée-en un nouveau.
                     </p>
                   </header>

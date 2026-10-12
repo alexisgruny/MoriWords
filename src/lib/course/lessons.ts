@@ -84,7 +84,7 @@ export const LESSONS: Lesson[] = [
         paragraphs: [
           "Chaque hiragana note une syllabe : une voyelle seule (あ a, い i, う u, え e, お o) ou une consonne suivie d'une voyelle (か ka, き ki, く ku…). Il y en a 46.",
           "Bonne nouvelle : un hiragana se prononce toujours pareil. Pas de lettres muettes, pas d'exceptions comme en français.",
-          "Quelques pièges de lecture : し se lit « shi », ち « chi », つ « tsu », ふ « fu », et ん, le seul signe qui est une consonne seule, se lit « n ».",
+          "Quelques signes ne suivent pas tout à fait le son de leur ligne. Dans la ligne さ (sa, **shi**, su, se, so), し se lit « shi » et pas « si ». Dans la ligne た (ta, **chi**, **tsu**, te, to), ち se lit « chi » et つ « tsu ». Dans la ligne は (ha, hi, **fu**, he, ho), ふ se lit « fu ». ん, le seul signe sans voyelle, se lit « n ». Tu les retrouveras dans le tableau juste après.",
         ],
         examples: [
           { ja: "あい", fr: "l'amour (a-i)" },
@@ -96,7 +96,7 @@ export const LESSONS: Lesson[] = [
       {
         title: "Comment les apprendre",
         paragraphs: [
-          "Ligne par ligne (a, ka, sa, ta…), 5 signes à la fois. Lis-les à voix haute, puis écris-les dans le bon ordre des traits : la page Kana montre l'animation de chaque signe.",
+          "Une ligne du tableau à la fois, soit 5 signes : あいうえお (a i u e o), puis かきくけこ (ka ki ku ke ko), puis さしすせそ… Lis-les à voix haute, puis écris-les dans le bon ordre des traits : dans le tableau qui suit, touche un signe pour voir son tracé animé.",
           "Pas besoin de tout savoir aujourd'hui : fais l'exercice ci-dessous, puis refais-le demain.",
         ],
       },
@@ -105,7 +105,7 @@ export const LESSONS: Lesson[] = [
     keyPoints: [
       "46 hiragana de base, chacun se lit toujours de la même façon.",
       "Pièges : し = shi, ち = chi, つ = tsu, ふ = fu, ん = n.",
-      "Apprends-les par ligne (あいうえお, かきくけこ…), pas tous d'un coup.",
+      "Apprends-les une ligne à la fois (あいうえお, puis かきくけこ…), pas tous d'un coup.",
     ],
     goal: 15,
   },
@@ -176,7 +176,7 @@ export const LESSONS: Lesson[] = [
         title: "Les signes qui se ressemblent",
         tip: "シ a ses deux petits traits à gauche, l'un sous l'autre ; ツ les a en haut, côte à côte.",
         paragraphs: [
-          "Attention aux paires faciles à confondre : シ (shi) et ツ (tsu), ソ (so) et ン (n). Regarde le sens du dernier trait : il monte de bas en haut pour シ et ン, et descend de haut en bas pour ツ et ソ. L'animation de la page Kana le montre bien.",
+          "Attention aux paires faciles à confondre : シ (shi) et ツ (tsu), ソ (so) et ン (n). Regarde le sens du dernier trait : il monte de bas en haut pour シ et ン, et descend de haut en bas pour ツ et ソ. Touche-les dans le tableau qui suit, l'animation le montre bien.",
         ],
       },
     ],

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, type TouchEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { PagerBar, spaceBelow, useFillScreen, useIsPhone } from "@/components/paged-list";
 
@@ -119,10 +119,32 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
     else if (position.module > 0) go({ module: position.module - 1, screen: groups[position.module - 1].length - 1 });
   }
 
-  // Le libellé du bouton ne change pas (sa place non plus) : la suite est
-  // annoncée au milieu de la barre.
+  // Glisser le doigt vers la gauche ou la droite change d'écran (les boutons
+  // restent). Ignoré sur le tracé des kana, les champs et les listes qui
+  // défilent, et quand le geste est surtout vertical.
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  function onTouchStart(event: TouchEvent) {
+    const target = event.target as HTMLElement;
+    if (event.touches.length !== 1 || target.closest("canvas, input, textarea, [data-no-swipe], [data-scroll-list]")) {
+      touchStart.current = null;
+      return;
+    }
+    touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }
+  function onTouchEnd(event: TouchEvent) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || !isPhone) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0 && !(isLastModule && isLastScreen)) forward();
+    else if (dx > 0 && !isFirst) back();
+  }
+
+  // Sur ordinateur, la suite est annoncée au milieu de la barre. Sur
+  // téléphone, la barre ne garde que les boutons : l'avancée est déjà en haut.
   const nextModuleName = isLastModule ? "fin de la leçon" : position.module + 1 === modules.length - 1 ? "exercices" : modules[position.module + 1].title;
-  const upcoming = isLastScreen ? nextModuleName : "";
 
   return (
     <div className="relative flex flex-col gap-3 sm:gap-5">
@@ -168,7 +190,7 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
           état si l'on revient en arrière. Sur ordinateur, tous les écrans du
           module s'affichent ; sur téléphone, un seul (CSS, dès le rendu
           serveur), centré dans une zone qui va jusqu'à la barre du bas. */}
-      <div ref={fillRef} className="flex flex-col">
+      <div ref={fillRef} className="flex flex-col" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {modules.map((module, moduleIndex) => (
           <div
             key={module.id}
@@ -204,7 +226,7 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
       {/* Téléphone : barre fixe, écran par écran. */}
       <PagerBar
         label="Écrans de la leçon"
-        status={upcoming ? `ensuite : ${upcoming}` : `${screen + 1}/${screenCount}`}
+        status=""
         canPrevious={!isFirst}
         canNext={!(isLastModule && isLastScreen)}
         onPrevious={back}

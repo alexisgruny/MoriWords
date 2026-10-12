@@ -161,7 +161,7 @@ export default function ReviewAllDuePage() {
             ← Decks
           </Link>
           <h1 className="mt-1 text-[var(--ink)]">Réviser tout</h1>
-          <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">
+          <p className="mt-2 text-[var(--muted)] max-md:text-sm">
             Toutes les cartes dues, tous decks confondus, dans l&apos;ordre des plus en retard.
           </p>
         </header>

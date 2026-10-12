@@ -53,7 +53,7 @@ export default function ExercisesPage() {
           <div>
             <p className="eyebrow mb-1 max-md:hidden">S&apos;entraîner</p>
             <h1 className="text-[var(--ink)]">Exercices</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
               Choisis un exercice. Pour commencer en douceur, prends le mode QCM ; ensuite, écris
               tes réponses toi-même.
             </p>
@@ -85,7 +85,7 @@ export default function ExercisesPage() {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-lg font-semibold text-[var(--ink)]">{type.title}</span>
-                        <span className="mt-1 block text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1">{type.description}</span>
+                        <span className="mt-1 block text-sm leading-6 text-[var(--muted)]">{type.description}</span>
                       </span>
                       <span
                         className="shrink-0 text-xl text-[var(--muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent-dark)]"

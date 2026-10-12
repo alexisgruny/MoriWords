@@ -21,7 +21,7 @@ export default async function ConjugationExercisePage({ searchParams }: PageProp
           <h1 className="mt-1 text-[var(--ink)] sm:mt-3">{form ? "S'entraîner sur une forme" : "Exercice de conjugaison"}</h1>
           {form ? <p className="mt-2 text-lg font-semibold text-[var(--ink)]">{form.name}</p> : null}
           <ExerciseOptions>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Retrouve les formes de conjugaison par niveau sur la{" "}
             <Link href="/conjugaison" className="link-button text-sm!">
               page Conjugaison

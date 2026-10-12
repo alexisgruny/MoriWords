@@ -57,7 +57,7 @@ export default async function KanjiLevelPage({ params }: PageProps<"/kanji/nivea
           <h1 className="mt-2 text-[var(--ink)]">
             Les {entries.length} kanji du JLPT {level}
           </h1>
-          <p className="mt-2 text-sm text-[var(--muted)] max-md:line-clamp-2">
+          <p className="mt-2 text-sm text-[var(--muted)]">
             Sens en français, lectures on&apos;yomi (d&apos;origine chinoise) et kun&apos;yomi (japonaises) de chaque kanji du niveau{" "}
             {level}. Touche un kanji pour sa fiche : ordre des traits, mots et phrases d&apos;exemple.
           </p>

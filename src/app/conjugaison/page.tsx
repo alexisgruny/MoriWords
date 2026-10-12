@@ -34,7 +34,7 @@ export default function ConjugationPage() {
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)]">Conjugaison par niveau JLPT</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-1 sm:mt-3">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
               Les formes verbales et adjectivales à connaître de N5 à N1, avec leur
               règle de formation et des exemples traduits. Choisis un niveau ou
               cherche un mot-clé (en japonais ou en français).
@@ -94,7 +94,7 @@ export default function ConjugationPage() {
                     <p className="mt-1 inline-block rounded-lg bg-[var(--tint)] px-3 py-1.5 text-sm text-[var(--ink)]">
                       {form.formation}
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">{form.explanation}</p>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">{form.explanation}</p>
 
                     <span className="mt-4 flex flex-wrap items-center gap-3">
                       <Link

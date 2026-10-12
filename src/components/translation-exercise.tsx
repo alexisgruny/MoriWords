@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
+import { ChoiceMark } from "@/components/choice-mark";
 import { SessionSummary, useReportRunning } from "@/components/exercise-session";
 import { JapaneseText } from "@/components/japanese-text";
 import { FilterChips } from "@/components/reference-toolbar";
@@ -326,7 +327,8 @@ export function TranslationExercise({
                       }`}
                     >
                       <span className="kbd shrink-0">{index + 1}</span>
-                      <span>{isKanji ? choice : <JapaneseText text={choice} />}</span>
+                      <span className="flex-1">{isKanji ? choice : <JapaneseText text={choice} />}</span>
+                      <ChoiceMark right={isRight} wrong={isWrongPick} />
                     </button>
                   );
                 })}

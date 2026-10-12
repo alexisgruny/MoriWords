@@ -18,7 +18,7 @@ export default function CoursesPage() {
         <header className="fade-in-up">
           <p className="eyebrow mb-1 max-md:hidden">Apprendre</p>
           <h1 className="text-[var(--ink)]">Leçons par niveau</h1>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Des cours courts en français, de plus en plus avancés : à chaque leçon, une règle de grammaire expliquée,
             du vocabulaire, des exemples à écouter et un exercice pour la valider. Lisibles sans compte.
           </p>

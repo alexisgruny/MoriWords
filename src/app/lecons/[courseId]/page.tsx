@@ -46,7 +46,7 @@ export default async function CoursePage({ params }: PageProps<"/lecons/[courseI
                   {course.level} · {course.lessons.length} leçons
                 </p>
                 <h1 className="mt-1 text-2xl! text-[var(--ink)] sm:text-[2.1rem]!">{course.title}</h1>
-                <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">{course.summary}</p>
+                <p className="mt-2 text-[var(--muted)] max-md:text-sm">{course.summary}</p>
               </header>
               {course.goal ? <CourseProgram course={course} /> : null}
             </>

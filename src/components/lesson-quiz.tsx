@@ -3,8 +3,10 @@
 import { useState } from "react";
 
 import { AnswerDiff } from "@/components/answer-diff";
+import { ChoiceMark } from "@/components/choice-mark";
 import { SpeakButton } from "@/components/speak-button";
 import { similarity } from "@/lib/course/answer-diff";
+import { frenchSpacing } from "@/lib/french-typography";
 import type { LessonQuestion } from "@/lib/course/lessons";
 import { shuffle } from "@/lib/shuffle";
 
@@ -108,8 +110,8 @@ export function LessonQuiz({
         Question {position + 1} / {series.length}
       </p>
       <div className="rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-3 sm:p-4">
-        <p className="eyebrow">{prompt}</p>
-        <p className="mt-1 text-lg font-semibold text-[var(--ink)] sm:text-xl">{round.question.fr}</p>
+        <p className="eyebrow">{frenchSpacing(prompt)}</p>
+        <p className="mt-1 text-lg font-semibold text-[var(--ink)] sm:text-xl">{frenchSpacing(round.question.fr)}</p>
       </div>
 
       <div className="mt-3 grid gap-2 sm:mt-4">
@@ -123,7 +125,7 @@ export function LessonQuiz({
               onClick={() => choose(choice)}
               disabled={isAnswered}
               lang={choicesLang}
-              className={`min-h-11 cursor-pointer rounded-xl border px-4 py-2 text-left sm:min-h-12 sm:py-2.5 ${choicesLang === "ja" ? "text-lg" : ""} text-[var(--ink)] transition disabled:cursor-default ${
+              className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl border px-4 py-2 text-left sm:min-h-12 sm:py-2.5 ${choicesLang === "ja" ? "text-lg" : ""} text-[var(--ink)] transition disabled:cursor-default ${
                 isRight
                   ? "border-[var(--success)] bg-[var(--success-soft)]"
                   : isWrongPick
@@ -131,7 +133,8 @@ export function LessonQuiz({
                     : "border-[var(--line-strong)] bg-[var(--paper)] hover:border-[var(--ink)]"
               }`}
             >
-              {choice}
+              <span>{choice}</span>
+              <ChoiceMark right={isRight} wrong={isWrongPick} />
             </button>
           );
         })}

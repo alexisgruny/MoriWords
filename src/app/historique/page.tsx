@@ -141,7 +141,7 @@ export default function HistoriquePage() {
         <header className="fade-in-up mb-8">
           <p className="eyebrow mb-1">Historique</p>
           <h1 className="text-[var(--ink)]">Tous tes textes analysés</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:line-clamp-2 sm:mt-3">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Rouvre un texte pour retrouver ses mots et continuer à en ajouter à tes decks.
           </p>
         </header>

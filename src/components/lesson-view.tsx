@@ -13,7 +13,7 @@ import { type Lesson, type LessonExample, type LessonSection, romajiOf, stripMar
 import { sectionQuiz, vocabularyQuiz } from "@/lib/course/module-quiz";
 import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
 import { grammarPoints } from "@/lib/grammar/points";
-import { KANA, type KanaGroup } from "@/lib/kana/kana";
+import { KANA, type KanaGroup, kanaRowLengths } from "@/lib/kana/kana";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 import { kanjiWords } from "@/lib/kanji/kanji-pages";
 
@@ -28,6 +28,32 @@ function chunk<T>(items: T[], size: number): T[][] {
   const chunks: T[][] = [];
   for (let index = 0; index < items.length; index += size) chunks.push(items.slice(index, index + size));
   return chunks;
+}
+
+// Comme chunk, mais à parts égales : 4 exemples font 2 + 2, pas 3 + 1.
+function balancedChunk<T>(items: T[], size: number): T[][] {
+  const count = Math.ceil(items.length / size);
+  return Array.from({ length: count }, (_, index) =>
+    items.slice(Math.round((index * items.length) / count), Math.round(((index + 1) * items.length) / count)),
+  );
+}
+
+// Les kana d'une leçon, par écrans de lignes entières (あいうえお, やゆよ…) :
+// une ligne coupée entre deux écrans casserait l'alignement par voyelle.
+function kanaRanges(script: "hiragana" | "katakana", groups: KanaGroup[]): [number, number][] {
+  const ranges: [number, number][] = [];
+  let start = 0;
+  let end = 0;
+  for (const row of groups.flatMap((group) => kanaRowLengths(group))) {
+    if (end > start && end + row - start > KANA_PER_SCREEN) {
+      ranges.push([start, end]);
+      start = end;
+    }
+    end += row;
+  }
+  if (end > start) ranges.push([start, end]);
+  // Même nombre de kana que le tableau (sécurité si les données changent).
+  return end === countKana(script, groups) ? ranges : [[0, countKana(script, groups)]];
 }
 
 // Une leçon d'un cours (parcours débutant, cours N5, N4…), module par module :
@@ -64,11 +90,21 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
   const numbered = lesson.sections.length > 1;
 
   const modules: LessonModule[] = [
-    ...lesson.sections.map((section, index) => ({
-      id: `partie-${index + 1}`,
-      title: stripMarks(section.title),
-      ...sectionScreens(section, numbered ? index + 1 : null, showRomaji, <ModuleQuiz title="Vérifie ce que tu as retenu" items={sectionQuiz(lesson, index)} />),
-    })),
+    ...lesson.sections.map((section, index) => {
+      // Partie sans exemples (présentation, conseils) : pas de quiz, donc pas
+      // d'écran de quiz vide sur téléphone.
+      const quizItems = sectionQuiz(lesson, index);
+      return {
+        id: `partie-${index + 1}`,
+        title: stripMarks(section.title),
+        ...sectionScreens(
+          section,
+          numbered ? index + 1 : null,
+          showRomaji,
+          quizItems.length > 0 ? <ModuleQuiz title="Vérifie ce que tu as retenu" items={quizItems} /> : null,
+        ),
+      };
+    }),
     ...(lessonKanji.length > 0
       ? [
           {
@@ -100,7 +136,9 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
               ...chunk(lesson.vocabulary, WORDS_PER_SCREEN).map((words, index, all) => (
                 <VocabularyPanel key={index} words={words} part={all.length > 1 ? `${index + 1}/${all.length}` : undefined} isBeginner={courseInfo.isBeginner} />
               )),
-              <ModuleQuiz key="quiz" title="Vérifie le vocabulaire" items={vocabularyQuiz(lesson)} />,
+              ...(vocabularyQuiz(lesson).length > 0
+                ? [<ModuleQuiz key="quiz" title="Vérifie le vocabulaire" items={vocabularyQuiz(lesson)} />]
+                : []),
             ],
           },
         ]
@@ -163,19 +201,17 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
   );
 }
 
-// Les écrans d'une partie : la règle, les exemples (par trois), le piège,
-// puis l'exercice de fin de module. Le piège, souvent court, ne doit pas
-// rester seul : le dernier exemple est mis à part et les deux peuvent
-// rejoindre l'écran d'avant (joinable). LessonPager regroupe ce qui tient.
+// Les écrans d'une partie : la règle, les exemples (par trois au plus,
+// répartis à parts égales : jamais un exemple seul sur son écran), le piège,
+// puis l'exercice de fin de module. Le piège, souvent court, rejoint l'écran
+// d'avant quand ils tiennent ensemble (joinable). LessonPager regroupe ce qui tient.
 function sectionScreens(
   section: LessonSection,
   number: number | null,
   showRomaji: boolean,
   quiz: ReactNode,
 ): { screens: ReactNode[]; joinable: number[]; phoneOnly: number[] } {
-  const examples = chunk(section.examples ?? [], EXAMPLES_PER_SCREEN);
-  const last = examples.at(-1);
-  if (section.tip && last && last.length > 1) examples.splice(-1, 1, last.slice(0, -1), last.slice(-1));
+  const examples = balancedChunk(section.examples ?? [], EXAMPLES_PER_SCREEN);
   // Règle de plusieurs paragraphes : entière sur ordinateur ; sur téléphone,
   // un paragraphe par écran, regroupés ensuite par LessonPager tant qu'ils
   // tiennent (seule une règle trop longue reste coupée).
@@ -203,18 +239,10 @@ function sectionScreens(
   const phoneOnly = ruleParts.map((_, index) => index + 1);
   const joinable: number[] = [...phoneOnly];
   if (section.tip) {
-    // L'exemple mis à part (s'il y en a un) peut rejoindre les précédents.
-    if (last && last.length > 1) joinable.push(screens.length - 1);
     joinable.push(screens.length);
     screens.push(<SectionTip key="tip" tip={section.tip} />);
   }
-  return { screens: [...screens, <div key="quiz">{quiz}</div>], joinable, phoneOnly };
-}
-
-function kanaRanges(script: "hiragana" | "katakana", groups: KanaGroup[]): [number, number][] {
-  // Le nombre de kana vient du tableau lui-même : on découpe par tranches.
-  const total = countKana(script, groups);
-  return chunk(Array.from({ length: total }, (_, index) => index), KANA_PER_SCREEN).map((part) => [part[0], part[part.length - 1] + 1]);
+  return { screens: quiz ? [...screens, <div key="quiz">{quiz}</div>] : screens, joinable, phoneOnly };
 }
 
 // Compté côté serveur, avec les mêmes données que le tableau.

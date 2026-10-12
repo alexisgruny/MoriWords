@@ -21,7 +21,7 @@ export default function AnimeQuotesPage() {
       <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:gap-6">
         <header className="fade-in-up">
           <h1 className="text-[var(--ink)]">Répliques cultes d&apos;animes</h1>
-          <p className="mt-2 text-[var(--muted)] max-md:line-clamp-2 max-md:text-sm">
+          <p className="mt-2 text-[var(--muted)] max-md:text-sm">
             Ce que veulent vraiment dire les phrases qu&apos;on entend dans les animes : la lecture, la traduction et chaque mot
             expliqué.
           </p>

@@ -14,10 +14,19 @@ export function findJapaneseVoice(): SpeechSynthesisVoice | undefined {
   if (!isSpeechSupported()) {
     return undefined;
   }
-  const voices = window.speechSynthesis.getVoices();
+  return pickJapaneseVoice(window.speechSynthesis.getVoices());
+}
+
+// Voix neuronales ou « améliorées » (Edge, Chrome, iOS, macOS) : nettement
+// plus naturelles que les voix de base, surtout sur un son isolé comme あ.
+const GOOD_VOICE = /natural|neural|online|google|premium|enhanced|nanami|kyoko|o-ren/i;
+
+type VoiceLike = Pick<SpeechSynthesisVoice, "lang" | "name" | "localService">;
+
+export function pickJapaneseVoice<T extends VoiceLike>(voices: T[]): T | undefined {
   const japanese = voices.filter((voice) => voice.lang.replace("_", "-").toLowerCase().startsWith("ja"));
-  // Les voix locales démarrent sans délai réseau ; sinon la première venue.
-  return japanese.find((voice) => voice.localService) ?? japanese[0];
+  // D'abord une bonne voix, puis une voix locale (sans délai réseau), puis la première venue.
+  return japanese.find((voice) => GOOD_VOICE.test(voice.name)) ?? japanese.find((voice) => voice.localService) ?? japanese[0];
 }
 
 export function speakJapanese(text: string, rate = LEARNER_RATE) {
@@ -27,7 +36,9 @@ export function speakJapanese(text: string, rate = LEARNER_RATE) {
   const synthesis = window.speechSynthesis;
   // Un nouveau clic coupe la lecture en cours au lieu de s'y ajouter.
   synthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
+  // Un kana seul est souvent avalé ou mal prononcé : le point final donne à
+  // la voix une vraie fin de phrase.
+  const utterance = new SpeechSynthesisUtterance([...text.trim()].length <= 2 ? `${text.trim()}。` : text);
   utterance.lang = "ja-JP";
   const voice = findJapaneseVoice();
   if (voice) {

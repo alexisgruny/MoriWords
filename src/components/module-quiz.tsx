@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { ChoiceMark } from "@/components/choice-mark";
 import { SpeakButton } from "@/components/speak-button";
 import type { ModuleQuizItem } from "@/lib/course/module-quiz";
 import { shuffle } from "@/lib/shuffle";
@@ -97,7 +98,7 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
                   onClick={() => choose(choice)}
                   disabled={isAnswered}
                   lang={item.choicesLang}
-                  className={`min-h-11 cursor-pointer rounded-xl border px-3 py-2 text-left text-[var(--ink)] transition disabled:cursor-default ${
+                  className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl border px-3 py-2 text-left text-[var(--ink)] transition disabled:cursor-default ${
                     isRight
                       ? "border-[var(--success)] bg-[var(--success-soft)]"
                       : isWrongPick
@@ -105,7 +106,8 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
                         : "border-[var(--line-strong)] bg-[var(--paper)] hover:border-[var(--ink)]"
                   }`}
                 >
-                  {choice}
+                  <span>{choice}</span>
+                  <ChoiceMark right={isRight} wrong={isWrongPick} />
                 </button>
               );
             })}
