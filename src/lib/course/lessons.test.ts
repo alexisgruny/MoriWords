@@ -80,6 +80,17 @@ describe("parcours débutant", () => {
     }
   });
 
+  it("adds a writing step, typable in kana, to every QCM lesson", () => {
+    for (const lesson of LESSONS.filter((candidate) => candidate.exercise.kind === "lesson-qcm")) {
+      expect(lesson.writing, lesson.id).toBeDefined();
+      expect(lesson.writing!.questions.length, lesson.id).toBeGreaterThanOrEqual(lesson.writing!.goal);
+      for (const question of lesson.writing!.questions) {
+        expect(question.answers.some((answer) => !/[一-龯]/.test(answer)), question.fr).toBe(true);
+        expect(new Set(question.answers).size, question.fr).toBe(question.answers.length);
+      }
+    }
+  });
+
   it("is written in correct French", () => {
     const texts = LESSONS.flatMap((lesson) => [
       lesson.title,
@@ -93,6 +104,7 @@ describe("parcours débutant", () => {
         : []),
       ...(lesson.keyPoints ?? []),
       ...(lesson.exercise.kind === "lesson-qcm" ? lesson.exercise.questions.map((question) => question.fr) : []),
+      ...(lesson.writing?.questions ?? []).map((question) => question.fr),
       ...(lesson.vocabulary ?? []).map((word) => word.fr),
       ...(lesson.morePractice ? [lesson.morePractice.label] : []),
     ]);

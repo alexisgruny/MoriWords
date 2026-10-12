@@ -184,6 +184,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "se-presenter",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "Je suis japonais(e).", answers: ["わたしは日本人です。", "わたしはにほんじんです。"] },
+        { fr: "Mon ami est professeur.", answers: ["ともだちはせんせいです。"] },
+        { fr: "C'est un chat ?", answers: ["これはねこですか。"] },
+        { fr: "Ça, c'est un livre.", answers: ["それはほんです。"] },
+        { fr: "Tu es étudiant(e) ?", answers: ["あなたはがくせいですか。"] },
+        { fr: "Oui, c'est un chien.", answers: ["はい、いぬです。", "はい、これはいぬです。", "はい、それはいぬです。"] },
+      ],
+    },
     number: 4,
     title: "Se présenter : AはBです",
     minutes: 8,
@@ -254,6 +266,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "gouts-envies",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "J'aime les sushis.", answers: ["すしがすきです。"] },
+        { fr: "J'aime les films.", answers: ["えいががすきです。"] },
+        { fr: "Je veux boire du thé.", answers: ["おちゃをのみたいです。"] },
+        { fr: "Je veux regarder un anime.", answers: ["アニメをみたいです。"] },
+        { fr: "Tu aimes le Japon ?", answers: ["日本がすきですか。", "にほんがすきですか。"] },
+        { fr: "Tu veux boire de l'eau ?", answers: ["みずをのみたいですか。"] },
+      ],
+    },
     number: 5,
     title: "Ce que tu aimes, ce que tu veux faire",
     minutes: 8,
@@ -318,6 +342,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "particules",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "Je bois de l'eau.", answers: ["みずをのみます。"] },
+        { fr: "Je vais à la bibliothèque.", answers: ["としょかんにいきます。", "としょかんへいきます。"] },
+        { fr: "Je rentre à la maison en bus.", answers: ["バスでいえにかえります。", "バスでいえへかえります。", "いえにバスでかえります。"] },
+        { fr: "Je mange du pain au parc.", answers: ["こうえんでパンをたべます。", "パンをこうえんでたべます。"] },
+        { fr: "Je lis un livre à la maison.", answers: ["いえでほんをよみます。", "ほんをいえでよみます。"] },
+        { fr: "Je vais au restaurant en train.", answers: ["でんしゃでレストランにいきます。", "でんしゃでレストランへいきます。", "レストランにでんしゃでいきます。"] },
+      ],
+    },
     number: 6,
     title: "Les particules essentielles : を, に, へ, で",
     minutes: 10,
@@ -384,6 +420,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "verbes-masu",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "Je lis.", answers: ["よみます。"] },
+        { fr: "Je n'écris pas.", answers: ["かきません。"] },
+        { fr: "Je me suis levé(e).", answers: ["おきました。"] },
+        { fr: "Je n'ai pas dormi.", answers: ["ねませんでした。"] },
+        { fr: "Hier, j'ai lu un livre.", answers: ["きのうほんをよみました。", "きのう、ほんをよみました。"] },
+        { fr: "Demain, je ne vais pas à l'école.", answers: ["あしたはがっこうにいきません。", "あしたがっこうにいきません。", "あした、がっこうにいきません。"] },
+      ],
+    },
     number: 7,
     title: "Les verbes en ます : présent, négatif, passé",
     minutes: 10,
@@ -445,6 +493,18 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: "adjectifs",
+    // Deuxième étape : écrire soi-même des phrases proches de celles du QCM.
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "C'est bon marché.", answers: ["やすいです。"] },
+        { fr: "Ce n'est pas petit.", answers: ["ちいさくないです。"] },
+        { fr: "C'était cher.", answers: ["たかかったです。"] },
+        { fr: "Ce n'est pas bien.", answers: ["よくないです。"] },
+        { fr: "C'était calme.", answers: ["しずかでした。"] },
+        { fr: "Ce livre est joli.", answers: ["このほんはきれいです。"] },
+      ],
+    },
     number: 8,
     title: "Les adjectifs en い et en な",
     minutes: 8,
