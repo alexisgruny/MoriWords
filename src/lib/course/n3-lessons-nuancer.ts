@@ -299,7 +299,7 @@ export const N3_NUANCER_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         ],
         examples: [
           { ja: "肉が嫌いな[わけではありません]。", reading: "にくがきらいな[わけではありません]。", romaji: "Niku ga kirai na [wake de wa arimasen].", fr: "Ce n'est pas que je n'aime pas la viande." },
-          { ja: "日本人がみんな寿司を好きな[わけじゃない]。", reading: "にほんじんがみんなすしをすきな[わけじゃない]。", romaji: "Nihonjin ga minna sushi o suki na [wake ja nai].", fr: "Tous les Japonais n'aiment pas forcément les sushis." },
+          { ja: "日本人がみんな寿司が好きな[わけじゃない]。", reading: "にほんじんがみんなすしがすきな[わけじゃない]。", romaji: "Nihonjin ga minna sushi o suki na [wake ja nai].", fr: "Tous les Japonais n'aiment pas forcément les sushis." },
           { ja: "忙しい[わけではない]が、今日は行きたくない。", reading: "いそがしい[わけではない]が、きょうはいきたくない。", romaji: "Isogashii [wake de wa nai] ga, kyou wa ikitakunai.", fr: "Ce n'est pas que je sois occupé, mais je n'ai pas envie d'y aller aujourd'hui." },
         ],
         tip: "わけではない adoucit ; わけがない nie complètement (« impossible »).",

@@ -26,7 +26,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "À peine… que : かと思うと",
-        tip: "かと思うと décrit ce qu'on voit chez les autres : on ne l'emploie pas pour ses propres actions.",
+        tip: "La suite décrit un fait déjà observé : pas d'ordre ni d'intention après かと思うと (帰ったかと思うと、電話してください est faux).",
         formula: "Verbe en た + [かと思うと] / [かと思ったら]",
         paragraphs: [
           "[かと思うと] : « à peine… que », deux faits **contrastés** se succèdent très vite : 晴れた[かと思うと]、また雨が降り出した.",
@@ -40,7 +40,7 @@ export const N2_TEMPS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "Pas avant d'avoir : てからでないと",
-        tip: "La suite est toujours négative ou impossible : 確認して[からでないと]、返事できません.",
+        tip: "À l'oral, でないと devient souvent じゃないと : 確認してからじゃないと、わからない.",
         formula: "Verbe en て + [からでないと] / [からでなければ] + négatif",
         paragraphs: [
           "[てからでないと] : « pas avant d'avoir… » : 確認して[からでないと]、返事できません.",

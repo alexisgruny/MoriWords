@@ -137,7 +137,7 @@ const CORE_LESSONS: Omit<Lesson, "number">[] = [
           { ja: "ゆっくり話[してください]。", reading: "ゆっくりはな[してください]。", romaji: "Yukkuri hana[shite kudasai].", fr: "Parlez lentement, s'il vous plaît." },
           { ja: "ちょっと待[ってください]。", reading: "ちょっとま[ってください]。", romaji: "Chotto ma[tte kudasai].", fr: "Attendez un instant, s'il vous plaît." },
         ],
-        tip: "Ne confonds pas 待って (attendre) et 持って (tenir, porter) : seul le premier kanji change.",
+        tip: "Ne confonds pas 待って (attendre) et 持って (tenir, porter) : seule la partie gauche du kanji change (彳 ou 扌).",
       },
       {
         title: "Enchaîner des actions : ～て、～て",

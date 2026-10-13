@@ -111,7 +111,7 @@ export const N4_NUANCES_LESSONS: Omit<Lesson, "number">[] = [
           { ja: "窓を開け[ておいて]ください。", reading: "まどをあけ[ておいて]ください。", romaji: "Mado o ake[te oite] kudasai.", fr: "Laisse la fenêtre ouverte, s'il te plaît." },
           { ja: "パーティーの前に、飲み物を買[っておきます]。", reading: "パーティーのまえに、のみものをか[っておきます]。", romaji: "Paatii no mae ni, nomimono o ka[tte okimasu].", fr: "Avant la fête, j'achète les boissons à l'avance." },
         ],
-        tip: "À l'oral, ～ておく devient souvent ～とく : 予約しとく.",
+        tip: "～ておく sert aussi à laisser une chose en l'état exprès : 窓を開けておいてください (laisse-la ouverte). Avec ～てある, on constate seulement le résultat : 窓が開けてあります.",
       },
       {
         title: "« Faire en sorte de… » : ～ようにしています",

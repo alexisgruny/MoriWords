@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { AnswerDiff } from "@/components/answer-diff";
 import { ChoiceMark } from "@/components/choice-mark";
+import { ComboBadge, useCombo } from "@/components/combo";
 import { SpeakButton } from "@/components/speak-button";
 import { similarity } from "@/lib/course/answer-diff";
 import { frenchSpacing } from "@/lib/french-typography";
@@ -68,6 +69,8 @@ export function LessonQuiz({
   const [mistakes, setMistakes] = useState(0);
   const [missed, setMissed] = useState<string[]>([]);
 
+  const { combo, register } = useCombo();
+
   const round = series[position];
   const isAnswered = chosen !== null;
 
@@ -76,6 +79,7 @@ export function LessonQuiz({
       return;
     }
     setChosen(choice);
+    register(choice === round.question.answer);
     if (choice !== round.question.answer) {
       setMistakes(mistakes + 1);
       setMissed([...missed, round.question.answer]);
@@ -106,8 +110,11 @@ export function LessonQuiz({
 
   return (
     <div className="panel">
-      <p className="mb-1 text-xs text-[var(--muted)]">
-        Question {position + 1} / {series.length}
+      <p className="mb-1 flex min-h-6 items-center justify-between gap-2 text-xs text-[var(--muted)]">
+        <span>
+          Question {position + 1} / {series.length}
+        </span>
+        <ComboBadge combo={combo} />
       </p>
       <div className="rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-3 sm:p-4">
         <p className="eyebrow">{frenchSpacing(prompt)}</p>

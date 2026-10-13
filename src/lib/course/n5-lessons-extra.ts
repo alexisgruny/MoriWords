@@ -23,7 +23,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
           { ja: "四[十]五", reading: "よん[じゅう]ご", romaji: "yon[juu]go", fr: "45" },
           { ja: "九[十]九", reading: "きゅう[じゅう]きゅう", romaji: "kyuu[juu]kyuu", fr: "99" },
         ],
-        tip: "4, 7 et 9 ont deux lectures. Pour compter, on préfère [よん], [なな] et [きゅう] : し rappelle le mot « mort » (死).",
+        tip: "4, 7 et 9 ont deux lectures. Pour compter, on préfère [よん], [なな] et [きゅう] : し se prononce comme 死 (la mort) et く comme 苦 (la souffrance).",
       },
       {
         title: "Cent, mille, dix mille",
@@ -796,7 +796,7 @@ export const N5_EXTRA_LESSONS: Omit<Lesson, "number">[] = [
       },
       {
         title: "Objets longs, objets plats, et les fois : 本, 枚, 回",
-        tip: "本 change de son après certains nombres : 一本 (いっぽん), 三本 (さんぼん), 六本 (ろっぽん), 八本 (はっぽん).",
+        tip: "Si tu ne connais pas le bon compteur, つ se comprend presque toujours : ペンを二つ passe, même si 二本 est plus juste.",
         formula: "[本] objet long　[枚] objet plat　[回] nombre de fois",
         paragraphs: [
           "[本] (ほん) compte les objets **longs** : stylos, bouteilles, parapluies. Le son change : 一本 (いっぽん), 三本 (さんぼん), 六本 (ろっぽん).",

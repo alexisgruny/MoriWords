@@ -259,7 +259,7 @@ export const N3_LIENS_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
         { fr: "Pour les ramen, ce restaurant est le meilleur.", answer: "ラーメンなら、この店が一番です。", wrong: ["ラーメンだら、この店が一番です。", "ラーメンのなら、この店が一番です。", "ラーメンなら、この店が一番まずいです。"] },
         { fr: "Si tu avais un million de yens, que ferais-tu ?", answer: "もし百万円あったとしたら、何をしますか。", wrong: ["もし百万円あったとしたら、何をしましたか。", "もし百万円あるとしたなら、何をしますか。", "もし百万円あったとしたら、何をしませんか。"] },
         { fr: "J'aurais dû étudier plus.", answer: "もっと勉強すればよかった。", wrong: ["もっと勉強したらいい。", "もっと勉強すればいい。", "もっと勉強しなければよかった。"] },
-        { fr: "Je n'aurais pas dû le dire.", answer: "言わなければよかった。", wrong: ["言えばよかった。", "言わないばよかった。", "言わなくてもよかった。"] },
+        { fr: "Je n'aurais pas dû le dire.", answer: "言わなければよかった。", wrong: ["言えばよかった。", "言わないばよかった。", "言わなかったらいい。"] },
         { fr: "Que dois-je faire ?", answer: "どうしたらいいですか。", wrong: ["どうしたらよかったです。", "どうするといいでした。", "どうしたらよくないですか。"] },
         { fr: "Tu n'as qu'à appuyer ici.", answer: "ここを押せばいい。", wrong: ["ここを押すばいい。", "ここを押せばよかった。", "ここを押さなければいい。"] },
         { fr: "J'aurais dû venir plus tôt.", answer: "もっと早く来ればよかった。", wrong: ["もっと早く来るばよかった。", "もっと早く来たらいい。", "もっと遅く来ればよかった。"] },
