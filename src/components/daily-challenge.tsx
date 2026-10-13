@@ -7,7 +7,7 @@ import { ComboBadge, useCombo } from "@/components/combo";
 import { SpeakButton } from "@/components/speak-button";
 import { celebrate, reportAchievement, useAchievementState } from "@/lib/achievements/achievement-store";
 import { type ChallengeItem, FIRST_CHALLENGE_DAY, challengeStreak, shareText } from "@/lib/daily-challenge/challenge-share";
-import { dayNumber } from "@/lib/daily/daily-sentence";
+import { dayNumber } from "@/lib/daily/day-number";
 
 // Partie du jour gardée dans le navigateur : on la reprend après un
 // rechargement, et on ne rejoue pas un défi déjà fini (comme Wordle).

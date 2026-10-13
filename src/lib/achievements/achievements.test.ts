@@ -29,6 +29,13 @@ describe("applyEvent", () => {
     expect(Object.keys(state.unlocked).sort()).toEqual(["premier-jeu", "premiere-lecon", "record"]);
   });
 
+  it("counts review sessions once per day and adds the reviewed cards", () => {
+    let { state } = applyEvent(EMPTY_STATE, { type: "review-session", day: 100, cards: 60 });
+    state = applyEvent(state, { type: "review-session", day: 100, cards: 50 }).state;
+    expect(state.stats).toMatchObject({ reviewDays: [100], cardsReviewed: 110 });
+    expect(Object.keys(state.unlocked).sort()).toEqual(["cent-cartes", "premiere-revision"]);
+  });
+
   it("has unique ids and reachable goals", () => {
     expect(new Set(ids(ACHIEVEMENTS)).size).toBe(ACHIEVEMENTS.length);
     for (const achievement of ACHIEVEMENTS) expect(achievement.goal).toBeGreaterThan(0);

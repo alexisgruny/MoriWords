@@ -17,7 +17,7 @@ const SCREENS = [
     icon: "🌱",
     title: "Bienvenue sur MoriWords",
     text: "Ici, tu apprends le japonais en français, sans passer par l'anglais. Il y a des leçons du tout débutant au N1, une analyse de phrases et des mini-jeux.",
-    hint: "Le N5 est le premier niveau de l'examen officiel de japonais, le N1 le plus avancé.",
+    hint: "Le N1 est le niveau le plus avancé du JLPT, l'examen officiel de japonais, qui en compte cinq.",
   },
   {
     icon: "👆",
@@ -29,7 +29,7 @@ const SCREENS = [
     icon: "🏆",
     title: "Joue et progresse",
     text: "Enchaîne les bonnes réponses pour faire monter ton combo 🔥, débloque des succès et relève le défi du jour.",
-    hint: "Pas besoin de compte pour commencer. Crée-le quand tu veux garder ta progression.",
+    hint: "Tu n'as besoin d'aucun compte pour jouer. Crée-le quand tu veux retrouver ta progression sur tous tes appareils.",
   },
 ];
 

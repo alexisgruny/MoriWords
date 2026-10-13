@@ -24,6 +24,8 @@ export function mergeAchievements(a: AchievementState, b: AchievementState, now:
     records: Math.max(a.stats.records, b.stats.records),
     challengeDays: union(a.stats.challengeDays, b.stats.challengeDays).sort((x, y) => x - y),
     perfectChallenges: Math.max(a.stats.perfectChallenges, b.stats.perfectChallenges),
+    reviewDays: union(a.stats.reviewDays, b.stats.reviewDays).sort((x, y) => x - y),
+    cardsReviewed: Math.max(a.stats.cardsReviewed, b.stats.cardsReviewed),
   };
   const unlocked: Record<string, string> = {};
   for (const id of union(Object.keys(a.unlocked), Object.keys(b.unlocked))) {
@@ -63,6 +65,9 @@ export const progressSchema = z.object({
       records: count,
       challengeDays: z.array(z.number().int().min(0).max(100_000)).max(5_000),
       perfectChallenges: count,
+      // Champs ajoutés après coup : absents des copies plus anciennes.
+      reviewDays: z.array(z.number().int().min(0).max(100_000)).max(5_000).default([]),
+      cardsReviewed: count.default(0),
     }),
     unlocked: z
       .record(z.string().max(40), z.string().max(40))

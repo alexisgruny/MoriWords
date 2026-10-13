@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { ComboBadge, useCombo } from "@/components/combo";
 import { GameWordLabel, RecordLine } from "@/components/games/game-word";
 import { useWordSource } from "@/components/games/word-source";
 import { meaningChoices, pickWords, useRecord } from "@/lib/games/records";
@@ -29,6 +30,7 @@ export function ChronoGame() {
   const [flash, setFlash] = useState<{ wrong: string; right: string } | null>(null);
   const [isRecord, setIsRecord] = useState(false);
   const { record, submit } = useRecord("chrono");
+  const { combo, register } = useCombo();
   const { words, picker } = useWordSource();
 
   const isRunning = round !== null && secondsLeft > 0;
@@ -62,6 +64,7 @@ export function ChronoGame() {
     if (!round || !isRunning) {
       return;
     }
+    register(choice === round.word.fr);
     if (choice === round.word.fr) {
       setScore(score + 1);
       setFlash(null);
@@ -121,6 +124,7 @@ export function ChronoGame() {
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between text-sm">
         <span className="font-semibold text-[var(--ink)]">Score&nbsp;: {score}</span>
+        <ComboBadge combo={combo} />
         <span className={`font-bold tabular-nums ${secondsLeft <= 10 ? "text-[var(--accent)]" : "text-[var(--ink)]"}`}>
           ⏱ {secondsLeft} s
         </span>

@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 
 import { ProgressBar } from "@/components/progress-bar";
+import { celebrate, reportAchievement } from "@/lib/achievements/achievement-store";
+import { dayNumber } from "@/lib/daily/day-number";
 
 // Quatre choix, comme Anki : six notes (0 à 5) étaient trop pour décider
 // vite sur un téléphone, et « Difficile » y valait un échec. Chaque bouton
@@ -75,6 +79,14 @@ export function SessionProgress({ reviewed, remaining }: { reviewed: number; rem
 // révisée pendant la session) de "il n'y avait rien à faire en arrivant".
 // emptyActions : boutons proposés quand il n'y avait rien à réviser.
 export function ReviewDone({ reviewed, emptyHint, emptyActions }: { reviewed: number; emptyHint: string; emptyActions?: ReactNode }) {
+  // Séance finie pendant cette visite : on la fête et elle compte pour les succès.
+  useEffect(() => {
+    if (reviewed > 0) {
+      celebrate();
+      reportAchievement({ type: "review-session", day: dayNumber(new Date()), cards: reviewed });
+    }
+  }, [reviewed]);
+
   if (reviewed > 0) {
     return (
       <div className="empty-state fade-in-up min-h-48 items-center! text-center!">
@@ -88,6 +100,9 @@ export function ReviewDone({ reviewed, emptyHint, emptyActions }: { reviewed: nu
           {reviewed} carte{reviewed > 1 ? "s" : ""} révisée{reviewed > 1 ? "s" : ""}. Les prochaines reviendront au bon moment.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">
+          <Link href="/defi" className="primary-button">
+            📅 Défi du jour
+          </Link>
           <Link href="/exercices" className="secondary-button">
             Faire un exercice
           </Link>
