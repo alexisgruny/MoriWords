@@ -30,11 +30,11 @@ export default function ConjugationPage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-3 flex sm:mb-8 flex-wrap items-end justify-between gap-4 max-md:justify-center max-md:text-center">
+        <header className="fade-in-up mb-3 flex items-center justify-between gap-3 sm:mb-6 md:flex-wrap md:items-end md:gap-4">
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
-            <h1 className="text-[var(--ink)]">Conjugaison par niveau JLPT</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
+            <h1 className="text-[var(--ink)] max-md:text-xl!">Conjugaison par niveau JLPT</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
               Les formes verbales et adjectivales à connaître de N5 à N1, avec leur
               règle de formation et des exemples traduits. Choisis un niveau ou
               cherche un mot-clé (en japonais ou en français).
@@ -53,7 +53,7 @@ export default function ConjugationPage() {
             total={conjugationForms.length}
             query={query}
             onQueryChange={setQuery}
-            placeholder="Rechercher une forme ou un sens (ex. たい, potentielle)"
+            placeholder="Forme ou sens (ex. たい)"
             searchLabel="Rechercher une forme de conjugaison"
           />
 
