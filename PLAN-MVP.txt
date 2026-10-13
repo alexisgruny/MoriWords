@@ -996,3 +996,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         sur une ligne (menu deroulant sur telephone).
       - [A FAIRE, humain] Faire retester la testeuse sur telephone ;
         relecture par un niveau N3+ ; reparer les apercus Vercel.
+
+152. Session autonome du 13/10 [TERMINE]
+      - Les 900 pages du plan du site testees en local (toutes en 200,
+        aucun echappement   affiche en clair).
+      - Bug corrige : aucune page n'annoncait d'image d'apercu (og:image),
+        pageMetadata ecrasait celle du site. Image commune partout, image
+        propre au defi du jour (carres verts et rouges).
+      - Jeux d'anime : choix des animes connus (la partie personnalisee ne
+        compte pas pour le record), 3e indice « le personnage ».
+      - 66 pieges N3 de sens inverse remplaces par des erreurs de forme.
+      - Brouillon du post LinkedIn 5 (defi du jour) dans docs/POSTS-LINKEDIN.txt.

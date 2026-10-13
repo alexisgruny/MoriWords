@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { RecordLine } from "@/components/games/game-word";
 import { SpeakButton } from "@/components/speak-button";
@@ -48,16 +48,67 @@ const TEXTS: Record<AnimeGameMode, { intro: string; item: string; next: string; 
   },
 };
 
-function newGame(mode: AnimeGameMode): Round[] {
+// Animes du mode, dans l'ordre alphabétique (liste à cocher).
+const ANIMES: Record<AnimeGameMode, string[]> = {
+  titres: [...new Set(RIDDLES.titres.map((riddle) => riddle.answer))].sort((a, b) => a.localeCompare(b, "fr")),
+  repliques: [...new Set(RIDDLES.repliques.map((riddle) => riddle.answer))].sort((a, b) => a.localeCompare(b, "fr")),
+};
+// Assez d'animes connus pour que les 4 choix en viennent tous.
+const MIN_ANIMES = 4;
+
+// Animes décochés : on ne les connaît pas, inutile de deviner (gardés sur cet appareil).
+const excludedKey = (mode: AnimeGameMode) => `moriwords-animes-exclus-${mode}`;
+
+const EXCLUDED_EVENT = "moriwords-animes-exclus";
+// Copie en mémoire, si le stockage du navigateur est bloqué.
+const memoryExcluded = new Map<AnimeGameMode, string>();
+
+function readExcludedRaw(mode: AnimeGameMode): string {
+  try {
+    return window.localStorage.getItem(excludedKey(mode)) ?? memoryExcluded.get(mode) ?? "[]";
+  } catch {
+    return memoryExcluded.get(mode) ?? "[]";
+  }
+}
+
+function writeExcluded(mode: AnimeGameMode, excluded: Set<string>) {
+  const raw = JSON.stringify([...excluded]);
+  memoryExcluded.set(mode, raw);
+  try {
+    window.localStorage.setItem(excludedKey(mode), raw);
+  } catch {
+    // Stockage indisponible : le choix vaut pour cette visite.
+  }
+  window.dispatchEvent(new Event(EXCLUDED_EVENT));
+}
+
+function subscribeExcluded(onChange: () => void) {
+  window.addEventListener(EXCLUDED_EVENT, onChange);
+  return () => window.removeEventListener(EXCLUDED_EVENT, onChange);
+}
+
+function parseExcluded(mode: AnimeGameMode, raw: string): Set<string> {
+  try {
+    const saved: unknown = JSON.parse(raw);
+    return new Set(Array.isArray(saved) ? saved.filter((title): title is string => ANIMES[mode].includes(title)) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function newGame(mode: AnimeGameMode, excluded: Set<string>): Round[] {
   // Une seule devinette par anime dans une partie, pour varier.
   const seen = new Set<string>();
   const riddles = shuffle(RIDDLES[mode]).filter((riddle) => {
-    if (seen.has(riddle.answer)) return false;
+    if (excluded.has(riddle.answer) || seen.has(riddle.answer)) return false;
     seen.add(riddle.answer);
     return true;
   });
+  // Les mauvais choix viennent d'abord des animes connus, sinon on devine au hasard.
+  const known = ANIME_TITLES.filter((title) => !excluded.has(title.fr));
   return riddles.slice(0, ROUNDS).map((riddle) => {
-    const others = shuffle(ANIME_TITLES.filter((other) => other.fr !== riddle.answer)).slice(0, 3);
+    const pool = known.filter((other) => other.fr !== riddle.answer);
+    const others = shuffle(pool.length >= 3 ? pool : ANIME_TITLES.filter((other) => other.fr !== riddle.answer)).slice(0, 3);
     return { riddle, choices: shuffle([riddle.answer, ...others.map((other) => other.fr)]) };
   });
 }
@@ -74,9 +125,26 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
   const [score, setScore] = useState(0);
   const [isRecord, setIsRecord] = useState(false);
   const { record, submit } = useRecord(mode === "titres" ? "anime" : "repliques");
+  // Rien côté serveur : le choix n'apparaît qu'une fois dans le navigateur.
+  const excludedRaw = useSyncExternalStore(subscribeExcluded, () => readExcludedRaw(mode), () => "[]");
+  const excluded = parseExcluded(mode, excludedRaw);
+  // Partie personnalisée : moins d'animes, donc pas de record (il ne serait pas comparable).
+  const isCustom = excluded.size > 0;
+  const selectedCount = ANIMES[mode].length - excluded.size;
+
+  function toggleAnime(title: string) {
+    const next = new Set(excluded);
+    if (next.has(title)) next.delete(title);
+    else next.add(title);
+    saveExcluded(next);
+  }
+
+  function saveExcluded(next: Set<string>) {
+    writeExcluded(mode, next);
+  }
 
   function start() {
-    setRounds(newGame(mode));
+    setRounds(newGame(mode, excluded));
     setPosition(0);
     setHints(0);
     setChosen(null);
@@ -91,20 +159,59 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
           {ROUNDS} {texts.intro} 3 points sans indice, un de moins par indice (la lecture, puis {texts.meaningHint}).
         </p>
         <RecordLine record={record} unit={`/ ${MAX_SCORE}`} />
-        <button type="button" onClick={start} className="primary-button">
+        <details className="w-full rounded-xl border border-[var(--line)] p-3">
+          <summary className="cursor-pointer text-sm font-semibold text-[var(--ink)]">
+            Choisir mes animes ({selectedCount} / {ANIMES[mode].length})
+          </summary>
+          <p className="mt-2 text-sm text-[var(--muted)]">
+            Décoche ceux que tu ne connais pas : ils ne seront ni à deviner ni proposés comme réponse.
+          </p>
+          <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Animes de la partie">
+            {ANIMES[mode].map((title) => {
+              const isOn = !excluded.has(title);
+              return (
+                <button
+                  key={title}
+                  type="button"
+                  onClick={() => toggleAnime(title)}
+                  aria-pressed={isOn}
+                  className={`chip ${isOn ? "border-[var(--accent)]! bg-[var(--accent-soft)]!" : "opacity-60"}`}
+                >
+                  {isOn ? "✓ " : ""}
+                  {title}
+                </button>
+              );
+            })}
+          </div>
+          <div className="mt-2 flex gap-3">
+            <button type="button" onClick={() => saveExcluded(new Set())} className="link-button text-sm!">
+              Tout cocher
+            </button>
+            <button type="button" onClick={() => saveExcluded(new Set(ANIMES[mode]))} className="link-button text-sm!">
+              Tout décocher
+            </button>
+          </div>
+        </details>
+        {isCustom ? <p className="text-sm text-[var(--muted)]">Partie personnalisée : elle ne compte pas pour le record.</p> : null}
+        <button type="button" onClick={start} disabled={selectedCount < MIN_ANIMES} className="primary-button">
           Commencer
         </button>
+        {selectedCount < MIN_ANIMES ? (
+          <p className="text-sm text-[var(--accent-dark)]">Garde au moins {MIN_ANIMES} animes pour jouer.</p>
+        ) : null}
       </div>
     );
   }
+
+  const maxScore = rounds.length * ANIME_MAX_POINTS;
 
   if (position >= rounds.length) {
     return (
       <div className="fade-in-up panel flex flex-col items-start gap-3" role="status">
         <p className="text-xl font-bold text-[var(--ink)]">
-          {score} / {MAX_SCORE} points.{isRecord ? " Nouveau record 🎉" : ""}
+          {score} / {maxScore} points.{isRecord ? " Nouveau record 🎉" : ""}
         </p>
-        <RecordLine record={record} unit={`/ ${MAX_SCORE}`} />
+        {isCustom ? null : <RecordLine record={record} unit={`/ ${MAX_SCORE}`} />}
         <button type="button" onClick={start} className="primary-button">
           Rejouer
         </button>
@@ -115,6 +222,8 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
   const { riddle, choices } = rounds[position];
   const isAnswered = chosen !== null;
   const isRight = chosen === riddle.answer;
+  // Répliques : un troisième indice, le personnage qui parle.
+  const maxHints = riddle.speaker ? 3 : 2;
 
   function choose(choice: string) {
     if (isAnswered) {
@@ -126,7 +235,7 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
 
   function next() {
     const nextPosition = position + 1;
-    if (nextPosition >= ROUNDS) {
+    if (nextPosition >= rounds!.length && !isCustom) {
       setIsRecord(submit(score));
     }
     setChosen(null);
@@ -137,7 +246,7 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
   return (
     <div className="flex flex-col gap-3 sm:gap-4">
       <p className="text-sm text-[var(--muted)]">
-        {texts.item} {position + 1} / {ROUNDS} · Score&nbsp;: {score}
+        {texts.item} {position + 1} / {rounds.length} · Score&nbsp;: {score}
       </p>
       <div className="panel text-center">
         {/* Texte long (plus de 12 signes) : plus petit sur téléphone, pour tenir sur un écran. */}
@@ -150,9 +259,10 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
           </p>
         ) : null}
         {hints >= 2 || isAnswered ? <p className="fade-in-up mt-1 text-sm text-[var(--muted)]">« {riddle.meaning} »</p> : null}
-        {!isAnswered && hints < 2 ? (
+        {hints >= 3 && !isAnswered && riddle.speaker ? <p className="fade-in-up mt-1 text-sm text-[var(--muted)]">Dit par {riddle.speaker}.</p> : null}
+        {!isAnswered && hints < maxHints ? (
           <button type="button" onClick={() => setHints(hints + 1)} className="link-button mt-2 text-sm!">
-            {hints === 0 ? "Indice\u00A0: la lecture (−1 point)" : `Indice\u00A0: ${texts.meaningHint} (−1 point)`}
+            {hints === 0 ? "Indice\u00A0: la lecture (−1 point)" : hints === 1 ? `Indice\u00A0: ${texts.meaningHint} (−1 point)` : "Dernier indice : le personnage (−1 point)"}
           </button>
         ) : null}
       </div>
@@ -179,7 +289,7 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
             ))}
           </ul>
           <button type="button" onClick={next} className="primary-button self-end">
-            {position + 1 >= ROUNDS ? "Voir le score" : texts.next}
+            {position + 1 >= rounds.length ? "Voir le score" : texts.next}
           </button>
         </div>
       ) : (

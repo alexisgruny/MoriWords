@@ -89,6 +89,22 @@ Résultat, plus l'appli a d'utilisateurs, moins chaque utilisateur coûte cher.
 
 Les devs qui travaillent avec des API d'IA, comment gérez-vous vos coûts ? Ça m'intéresse de connaître vos astuces.
 
+POST 5 · Le défi du jour
+------------------------
+Objectif : faire jouer et partager un score. Lien dans le post.
+À publier après avoir fait le défi soi-même, avec son propre score en commentaire.
+
+Chaque jour, des millions de personnes partagent une petite grille de carrés verts et jaunes. C'est Wordle.
+
+J'ai eu envie de faire la même chose pour le japonais.
+
+Le défi du jour de MoriWords propose 10 questions de japonais expliquées en français. Elles sont les mêmes pour tout le monde et vont du tout débutant jusqu'au niveau intermédiaire. On n'a droit qu'à une tentative par question. À la fin, on obtient une ligne de carrés verts et rouges à partager.
+
+Vous n'avez besoin ni d'un compte ni de parler japonais. Les premières questions sont pensées pour celles et ceux qui n'ont jamais étudié la langue.
+
+Je suis curieux de voir vos scores. Relevez le défi d'aujourd'hui et collez votre résultat en commentaire 👇
+https://moriwords.com/defi
+
 
 COMMENTAIRE À PUBLIER SOUS LES POSTS 2 ET 4
 -------------------------------------------

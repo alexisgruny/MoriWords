@@ -9,6 +9,8 @@ import { SITE_URL } from "@/lib/site";
 // (JSON-LD) lues par Google pour comprendre et mettre en avant les pages.
 
 const SITE_NAME = "MoriWords";
+// Image d'aperçu commune (src/app/opengraph-image.tsx).
+const SITE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "MoriWords, comprends chaque mot de japonais, en français" };
 
 // path : chemin de la page (« /kana »), rendu absolu grâce à metadataBase.
 export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
@@ -16,8 +18,11 @@ export function pageMetadata({ title, description, path }: { title: string; desc
     title,
     description,
     alternates: { canonical: path },
-    // Remplace l'aperçu du layout racine : on y remet le nom du site et la langue.
-    openGraph: { type: "website", locale: "fr_FR", siteName: SITE_NAME, title, description, url: path },
+    // Remplace l'aperçu du layout racine : on y remet le nom du site, la langue
+    // et l'image (sans elle, un lien partagé s'affichait sans visuel). Une
+    // page qui a sa propre image (opengraph-image.tsx, ex. /defi) garde la sienne.
+    openGraph: { type: "website", locale: "fr_FR", siteName: SITE_NAME, title, description, url: path, images: [SITE_IMAGE] },
+    twitter: { card: "summary_large_image", title, description, images: [SITE_IMAGE.url] },
   };
 }
 
