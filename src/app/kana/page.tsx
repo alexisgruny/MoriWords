@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
 import { ScrollList } from "@/components/paged-list";
-import { FilterChips, SearchField } from "@/components/reference-toolbar";
+import { CompactSelect, FilterChips, SearchField } from "@/components/reference-toolbar";
 import { CharacterDialog } from "@/components/character-dialog";
 import {
   KANA,
@@ -40,15 +40,21 @@ export default function KanaPage() {
   const asTable = group !== "all" && !query.trim();
   const cells = asTable ? kanaTable(results, group) : results;
   const mastery = useMastery("kana");
+  const scriptOptions = (["hiragana", "katakana"] as const).map((candidate) => ({ value: candidate, label: SCRIPT_LABELS[candidate] }));
+  // Libellés courts : ils tiennent sur la même ligne que l'écriture.
+  const groupOptions = [
+    { value: "all" as const, label: "Tous", count: countFor(script, "all") },
+    ...GROUPS.map((candidate) => ({ value: candidate, label: KANA_GROUP_LABELS[candidate], count: countFor(script, candidate) })),
+  ];
 
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-3 flex sm:mb-8 flex-wrap items-end justify-between gap-4 max-md:justify-center max-md:text-center">
+        <header className="fade-in-up mb-3 flex items-center justify-between gap-3 sm:mb-6 md:flex-wrap md:items-end md:gap-4">
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
-            <h1 className="text-[var(--ink)]">Hiragana et katakana</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
+            <h1 className="text-[var(--ink)] max-md:text-xl!">Hiragana et katakana</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
               <span className="max-md:hidden">Les deux alphabets syllabiques du japonais, avec leur prononciation en romaji. </span>
               Commence par les hiragana de base, ce sont eux qu&apos;on lit le plus.
             </p>
@@ -59,38 +65,20 @@ export default function KanaPage() {
         </header>
 
         <section className="panel">
-          <div className="mb-3 flex flex-col gap-2.5">
-            <FilterChips
-              options={(["hiragana", "katakana"] as const).map((candidate) => ({
-                value: candidate,
-                label: SCRIPT_LABELS[candidate],
-              }))}
-              value={script}
-              onChange={setScript}
-              label="Écriture"
-            />
-            <FilterChips
-              options={[
-                { value: "all" as const, label: "Tous", count: countFor(script, "all") },
-                ...GROUPS.map((candidate) => ({
-                  value: candidate,
-                  label: KANA_GROUP_LABELS[candidate],
-                  count: countFor(script, candidate),
-                })),
-              ]}
-              value={group}
-              onChange={setGroup}
-              label="Groupe"
-            />
-          </div>
-          {/* Sur téléphone, la grille passe avant la recherche (46 kana se parcourent d'un coup d'œil). */}
-          <div className="mb-3 max-md:hidden sm:mb-4">
-            <SearchField
-              value={query}
-              onChange={setQuery}
-              placeholder="Rechercher un son (ex. ka, shi) ou un kana"
-              label="Rechercher un kana"
-            />
+          {/* Une seule ligne : l'écriture (2 pastilles), le groupe (menu sur
+              téléphone, pastilles sur ordinateur) et la recherche (ordinateur
+              seulement : 46 kana se parcourent d'un coup d'œil). */}
+          <div className="mb-3 flex flex-wrap items-center gap-2 max-md:flex-nowrap max-md:justify-between sm:mb-4 md:gap-3">
+            <FilterChips options={scriptOptions} value={script} onChange={setScript} label="Écriture" />
+            <div className="md:hidden">
+              <CompactSelect options={groupOptions} value={group} onChange={setGroup} label="Groupe" />
+            </div>
+            <div className="max-md:hidden">
+              <FilterChips options={groupOptions} value={group} onChange={setGroup} label="Groupe" />
+            </div>
+            <div className="min-w-56 flex-1 max-md:hidden">
+              <SearchField value={query} onChange={setQuery} placeholder="Un son (ex. ka, shi) ou un kana" label="Rechercher un kana" />
+            </div>
           </div>
 
           <p className="mb-4 text-sm text-[var(--muted)] max-md:hidden">{results.length} kana</p>

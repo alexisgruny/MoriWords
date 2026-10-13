@@ -39,22 +39,52 @@ export function ReferenceToolbar({
   ];
 
   return (
-    // Pas collée sur téléphone : avec deux lignes de niveaux et la recherche,
-    // elle prendrait un quart de l'écran en permanence.
-    <div className="-mx-1 mb-2 bg-[var(--paper)] px-1 pt-1 pb-2 sm:mb-5 sm:pb-4 sm:sticky sm:top-0 sm:z-10">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 max-md:justify-center">
-        <FilterChips options={options} value={level} onChange={onLevelChange} label="Niveau JLPT" />
-        {extra}
+    // Une seule ligne : la recherche, puis le niveau (menu déroulant sur
+    // téléphone, pastilles sur ordinateur). La place gagnée va à la liste.
+    <div className="-mx-1 mb-2 bg-[var(--paper)] px-1 pt-1 pb-2 sm:mb-4 sm:pb-3 md:sticky md:top-0 md:z-10">
+      <div className="flex items-center gap-2 md:gap-3">
+        <div className="min-w-0 flex-1">
+          <SearchField value={query} onChange={onQueryChange} placeholder={placeholder} label={searchLabel} lang={searchLang} />
+        </div>
+        <div className="md:hidden">
+          <CompactSelect options={options} value={level} onChange={onLevelChange} label="Niveau JLPT" />
+        </div>
+        <div className="shrink-0 max-md:hidden">
+          <FilterChips options={options} value={level} onChange={onLevelChange} label="Niveau JLPT" />
+        </div>
       </div>
-
-      <SearchField
-        value={query}
-        onChange={onQueryChange}
-        placeholder={placeholder}
-        label={searchLabel}
-        lang={searchLang}
-      />
+      {extra ? <div className="mt-2 flex justify-end max-md:hidden">{extra}</div> : null}
     </div>
+  );
+}
+
+// Choix unique en menu déroulant natif : une seule case au lieu d'une ou deux
+// lignes de pastilles (le téléphone ouvre son propre sélecteur).
+export function CompactSelect<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: Array<{ value: T; label: string; count?: number }>;
+  value: T;
+  onChange: (value: T) => void;
+  label: string;
+}) {
+  return (
+    <select
+      value={value}
+      onChange={(event) => onChange(event.target.value as T)}
+      aria-label={label}
+      className="min-h-11 max-w-36 cursor-pointer rounded-none border border-[var(--line-strong)] bg-[var(--paper)] px-2.5 py-2 text-sm font-semibold text-[var(--ink)]"
+    >
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+          {option.count !== undefined ? ` (${option.count})` : ""}
+        </option>
+      ))}
+    </select>
   );
 }
 

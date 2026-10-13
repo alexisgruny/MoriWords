@@ -31,11 +31,11 @@ export default function GrammarPage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="fade-in-up mb-3 flex flex-wrap items-end justify-between gap-4 sm:mb-8 max-md:justify-center max-md:text-center">
+        <header className="fade-in-up mb-3 flex items-center justify-between gap-3 sm:mb-6 md:flex-wrap md:items-end md:gap-4">
           <div>
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
-            <h1 className="text-[var(--ink)]">Grammaire par niveau JLPT</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
+            <h1 className="text-[var(--ink)] max-md:text-xl!">Grammaire par niveau JLPT</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
               Les structures à connaître de N5 à N1. Ouvre un point pour sa règle, ses exemples
               (lecture, romaji, audio) et le piège à éviter. Choisis un niveau ou cherche un motif.
             </p>
@@ -53,7 +53,7 @@ export default function GrammarPage() {
             total={grammarPoints.length}
             query={query}
             onQueryChange={setQuery}
-            placeholder="Rechercher un motif ou un sens (ex. ながら, parce que)"
+            placeholder="Motif ou sens (ex. ながら)"
             searchLabel="Rechercher un point de grammaire"
           />
 
