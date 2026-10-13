@@ -11,7 +11,8 @@ export type AchievementEvent =
   | { type: "lesson-completed"; lessonId: string }
   | { type: "game-finished"; game: string; record: boolean }
   | { type: "daily-challenge"; day: number; perfect: boolean }
-  | { type: "review-session"; day: number; cards: number };
+  | { type: "review-session"; day: number; cards: number }
+  | { type: "exam-passed"; level: string };
 
 export type AchievementStats = {
   correct: number;
@@ -24,6 +25,7 @@ export type AchievementStats = {
   perfectChallenges: number;
   reviewDays: number[];
   cardsReviewed: number;
+  examsPassed: string[];
 };
 
 export type AchievementState = { stats: AchievementStats; unlocked: Record<string, string> };
@@ -64,11 +66,14 @@ export const ACHIEVEMENTS: Achievement[] = [
   count(1, (s) => s.reviewDays.length, { id: "premiere-revision", icon: "🗂️", title: "Mémoire en marche", description: "Terminer une séance de révision de tes cartes." }),
   count(100, (s) => s.cardsReviewed, { id: "cent-cartes", icon: "🃏", title: "Cent cartes", description: "Réviser 100 cartes au total." }),
   count(7, (s) => longestRun(s.reviewDays), { id: "revision-semaine", icon: "🧠", title: "Régularité", description: "Réviser tes cartes 7 jours de suite." }),
+  count(1, (s) => s.examsPassed.length, { id: "premier-palier", icon: "🏅", title: "Premier palier", description: "Réussir un examen blanc (un palier)." }),
+  count(1, (s) => (s.examsPassed.some((level) => ["N3", "N2", "N1"].includes(level)) ? 1 : 0), { id: "palier-n3", icon: "🎌", title: "Cap du N3", description: "Réussir le palier N3, N2 ou N1." }),
+  count(5, (s) => s.examsPassed.length, { id: "tous-paliers", icon: "👑", title: "Du N5 au N1", description: "Réussir les cinq paliers." }),
   count(1, (s) => s.records, { id: "record", icon: "🥇", title: "Record battu", description: "Battre ton propre record dans un mini-jeu." }),
 ];
 
 export const EMPTY_STATE: AchievementState = {
-  stats: { correct: 0, bestCombo: 0, perfectQuizzes: 0, lessons: [], games: [], records: 0, challengeDays: [], perfectChallenges: 0, reviewDays: [], cardsReviewed: 0 },
+  stats: { correct: 0, bestCombo: 0, perfectQuizzes: 0, lessons: [], games: [], records: 0, challengeDays: [], perfectChallenges: 0, reviewDays: [], cardsReviewed: 0, examsPassed: [] },
   unlocked: {},
 };
 
@@ -88,6 +93,8 @@ function updateStats(stats: AchievementStats, event: AchievementEvent): Achievem
         games: stats.games.includes(event.game) ? stats.games : [...stats.games, event.game],
         records: stats.records + (event.record ? 1 : 0),
       };
+    case "exam-passed":
+      return stats.examsPassed.includes(event.level) ? stats : { ...stats, examsPassed: [...stats.examsPassed, event.level] };
     case "review-session":
       return {
         ...stats,
@@ -121,7 +128,7 @@ export function parseState(raw: string | null): AchievementState {
     if (!parsed || typeof parsed !== "object") return EMPTY_STATE;
     const candidate = parsed as Partial<AchievementState>;
     const stats = { ...EMPTY_STATE.stats, ...(candidate.stats ?? {}) };
-    if (!Array.isArray(stats.lessons) || !Array.isArray(stats.games) || !Array.isArray(stats.challengeDays) || !Array.isArray(stats.reviewDays)) return EMPTY_STATE;
+    if (!Array.isArray(stats.lessons) || !Array.isArray(stats.games) || !Array.isArray(stats.challengeDays) || !Array.isArray(stats.reviewDays) || !Array.isArray(stats.examsPassed)) return EMPTY_STATE;
     return { stats, unlocked: candidate.unlocked && typeof candidate.unlocked === "object" ? candidate.unlocked : {} };
   } catch {
     return EMPTY_STATE;

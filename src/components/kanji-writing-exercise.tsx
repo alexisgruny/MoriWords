@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { SessionSummary, useReportRunning } from "@/components/exercise-session";
 import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
-import { FilterChips } from "@/components/reference-toolbar";
+import { ResponsiveChoice } from "@/components/reference-toolbar";
 import { WritingCanvas } from "@/components/writing-canvas";
 import { authClient } from "@/lib/auth/auth-client";
 import { GRAMMAR_LEVELS, type GrammarLevel } from "@/lib/grammar/points";
@@ -67,8 +67,9 @@ export function KanjiWritingExercise() {
       {running ? (
         <SessionSummary summary={level === "all" ? "Tous niveaux" : `Niveau ${level}`} onChangeOptions={handleChangeOptions} />
       ) : (
-        <div className="mb-4">
-          <FilterChips
+        <div className="mb-4 max-md:flex max-md:justify-center">
+          {/* Menu déroulant sur téléphone : une ligne au lieu de deux de pastilles. */}
+          <ResponsiveChoice
             options={[
               { value: "all" as const, label: "Tous niveaux" },
               ...GRAMMAR_LEVELS.map((candidate) => ({ value: candidate, label: candidate })),

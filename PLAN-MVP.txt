@@ -1007,3 +1007,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         compte pas pour le record), 3e indice « le personnage ».
       - 66 pieges N3 de sens inverse remplaces par des erreurs de forme.
       - Brouillon du post LinkedIn 5 (defi du jour) dans docs/POSTS-LINKEDIN.txt.
+
+153. Suite de la session autonome du 13/10 [TERMINE]
+      - Lecon 9 du parcours (« Les 20 premiers kanji ») : QCM ecrit a la
+        main et exercice ecrit, au lieu de l'exercice corrige par Claude qui
+        demandait un compte. Les 20 kanji affiches avec lectures et traces.
+      - Fin de revision fetee + 3 succes ; palier reussi fete + 3 succes ;
+        carte « Defi du jour » sur /decks ; onglet Defi pour les visiteurs.
+      - Combo dans Particules et Contre la montre ; focus garde dans les
+        fenetres (accueil, lecon validee) ; exercice d'ecriture des kanji
+        compacte sur telephone.
+      - Test des fichiers de trace stabilise (delai de 30 s sous charge).
