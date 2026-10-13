@@ -35,6 +35,22 @@ export function reportAchievement(event: AchievementEvent) {
   }
 }
 
+// Copie complète, pour la synchronisation avec le compte (ProgressSync).
+export function readAchievementState(): AchievementState {
+  return parseState(readRaw());
+}
+
+export function writeAchievementState(state: AchievementState) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  } catch {
+    // Stockage indisponible : la copie du compte reste la référence.
+  }
+}
+
+export const ACHIEVEMENTS_CHANGE_EVENT = CHANGE_EVENT;
+
 export function celebrate() {
   if (typeof window !== "undefined") window.dispatchEvent(new Event(CELEBRATE_EVENT));
 }

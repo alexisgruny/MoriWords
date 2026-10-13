@@ -58,6 +58,26 @@ export function ReferenceToolbar({
   );
 }
 
+// Pastilles sur ordinateur, menu déroulant sur téléphone : une seule ligne
+// au lieu d'une ou deux de pastilles sur un petit écran.
+export function ResponsiveChoice<T extends string>(props: {
+  options: Array<{ value: T; label: string; count?: number }>;
+  value: T;
+  onChange: (value: T) => void;
+  label: string;
+}) {
+  return (
+    <>
+      <div className="md:hidden">
+        <CompactSelect {...props} />
+      </div>
+      <div className="max-md:hidden">
+        <FilterChips {...props} />
+      </div>
+    </>
+  );
+}
+
 // Choix unique en menu déroulant natif : une seule case au lieu d'une ou deux
 // lignes de pastilles (le téléphone ouvre son propre sélecteur).
 export function CompactSelect<T extends string>({

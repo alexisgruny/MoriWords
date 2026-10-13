@@ -54,7 +54,7 @@ export default function ExercisesPage() {
             <p className="eyebrow mb-1 max-md:hidden">S&apos;entraîner</p>
             <h1 className="text-[var(--ink)]">Exercices</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
-              Choisis un exercice. Pour commencer en douceur, prends le mode QCM ; ensuite, écris
+              Choisis un exercice. Pour commencer en douceur, prends le mode QCM&#8239;; ensuite, écris
               tes réponses toi-même.
             </p>
           </div>

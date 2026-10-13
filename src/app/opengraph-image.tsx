@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // Aperçu affiché quand un lien MoriWords est partagé (Discord, réseaux…).
-export const alt = "MoriWords : comprends chaque mot de japonais, en français";
+export const alt = "MoriWords\u00A0: comprends chaque mot de japonais, en français";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -102,7 +102,7 @@ export function LessonWriting({
             Vérifier
           </button>
         </div>
-        <p className="text-xs text-[var(--muted)]">Tape en romaji (« watashi » devient わたし) ou avec le clavier japonais.</p>
+        <p className="text-xs text-[var(--muted)]">Tape en romaji («&nbsp;watashi&nbsp;» devient わたし) ou avec le clavier japonais.</p>
       </form>
 
       {result !== null ? (
@@ -114,7 +114,7 @@ export function LessonWriting({
         >
           {result ? (
             <>
-              <p className="font-bold text-[var(--ink)]">Bonne réponse !</p>
+              <p className="font-bold text-[var(--ink)]">Bonne réponse&#8239;!</p>
               <p className="mt-1 flex items-center gap-2 text-lg text-[var(--ink)]" lang="ja">
                 {expected}
                 <SpeakButton text={kanaVersion ?? expected} label="Écouter la réponse" size="sm" />
@@ -122,7 +122,7 @@ export function LessonWriting({
             </>
           ) : (
             <>
-              <p className="font-bold text-[var(--ink)]">Pas tout à fait, regarde la différence :</p>
+              <p className="font-bold text-[var(--ink)]">Pas tout à fait, regarde la différence&nbsp;:</p>
               <AnswerDiff given={input.trim()} expected={closest} speakText={kanaVersion ?? expected} />
             </>
           )}

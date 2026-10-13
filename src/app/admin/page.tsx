@@ -151,7 +151,7 @@ function AccountList({ accounts, usage }: { accounts: AccountRow[]; usage: Recor
                 {account.name} · {new Date(account.createdAt).toLocaleDateString("fr-FR")}
               </span>
               <span className="block text-xs text-[var(--muted)]">
-                Aujourd&apos;hui : {account.callsToday} / {account.dailyLimit} appel(s) · 30 jours : {formatUsd(usage[account.id]?.costUsd ?? 0)},{" "}
+                Aujourd&apos;hui&nbsp;: {account.callsToday} / {account.dailyLimit} appel(s) · 30 jours&nbsp;: {formatUsd(usage[account.id]?.costUsd ?? 0)},{" "}
                 {usage[account.id]?.calls ?? 0} appel(s)
               </span>
             </span>

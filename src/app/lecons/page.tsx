@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cours de japonais en français, du débutant au JLPT N1 · MoriWords",
-  description: "Des cours de japonais gratuits en français, du débutant au JLPT N1 : grammaire, vocabulaire, kanji et exercices corrigés, leçon par leçon.",
+  description: "Des cours de japonais gratuits en français, du débutant au JLPT N1\u00A0: grammaire, vocabulaire, kanji et exercices corrigés, leçon par leçon.",
   path: "/lecons",
 });
 
@@ -19,7 +19,7 @@ export default function CoursesPage() {
           <p className="eyebrow mb-1 max-md:hidden">Apprendre</p>
           <h1 className="text-[var(--ink)]">Leçons par niveau</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
-            Des cours courts en français, de plus en plus avancés : à chaque leçon, une règle de grammaire expliquée,
+            Des cours courts en français, de plus en plus avancés&nbsp;: à chaque leçon, une règle de grammaire expliquée,
             du vocabulaire, des exemples à écouter et un exercice pour la valider. Lisibles sans compte.
           </p>
         </header>

@@ -152,7 +152,7 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
           <LessonExercise lesson={lesson} nextLesson={next ? { id: next.id, title: next.title } : null} course={courseInfo} />
           {lesson.morePractice ? (
             <p className="hidden text-center text-sm text-[var(--muted)] sm:block">
-              Pour aller plus loin :{" "}
+              Pour aller plus loin&nbsp;:{" "}
               <Link href={lesson.morePractice.href} className="link-button text-sm!">
                 {lesson.morePractice.label} →
               </Link>
@@ -161,7 +161,7 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
           {grammarLinks.length > 0 ? (
             // Masqué sur téléphone comme le lien d'au-dessus : l'écran doit tenir sans défiler.
             <p className="hidden text-center text-sm text-[var(--muted)] sm:block">
-              Fiches de grammaire :{" "}
+              Fiches de grammaire&nbsp;:{" "}
               {grammarLinks.map((point, index) => (
                 <span key={point.id}>
                   {index > 0 ? " · " : null}
@@ -355,7 +355,7 @@ export function SectionTip({ tip }: { tip: string }) {
 function TipBox({ tip }: { tip: string }) {
   return (
     <p className="lesson-tip mt-4 text-sm leading-6 text-[var(--ink)] first:mt-0">
-      <span className="mr-1 font-bold">⚠️ Piège :</span>
+      <span className="mr-1 font-bold">⚠️ Piège&nbsp;:</span>
       <MarkedText text={tip} />
     </p>
   );
@@ -368,7 +368,7 @@ function VocabularyPanel({ words, part, isBeginner }: { words: LessonExample[]; 
         Le vocabulaire de la leçon{part ? <span className="ml-1 text-sm font-normal text-[var(--muted)]">({part})</span> : null}
       </h2>
       <p className="mt-1 hidden text-sm text-[var(--muted)] sm:block">
-        {isBeginner ? "L'exercice n'utilise que ces mots : lis-les et écoute-les d'abord." : "Les nouveaux mots de la leçon : lis-les et écoute-les d'abord."}
+        {isBeginner ? "L'exercice n'utilise que ces mots\u00A0: lis-les et écoute-les d'abord." : "Les nouveaux mots de la leçon\u00A0: lis-les et écoute-les d'abord."}
       </p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
         {words.map((word) => (

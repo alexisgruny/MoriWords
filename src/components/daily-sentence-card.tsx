@@ -80,7 +80,7 @@ export function DailySentenceCard() {
       {isRevealed ? (
         <p className="fade-in-up mt-2 text-[var(--ink)]">
           {sentence.fr}
-          <span className="mt-0.5 block text-sm text-[var(--muted)]">Grammaire : {sentence.pattern}</span>
+          <span className="mt-0.5 block text-sm text-[var(--muted)]">Grammaire&nbsp;: {sentence.pattern}</span>
         </p>
       ) : (
         <button type="button" onClick={() => setIsRevealed(true)} className="link-button mt-2 text-sm!">

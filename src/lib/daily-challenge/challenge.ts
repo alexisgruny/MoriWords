@@ -1,0 +1,70 @@
+import { COURSES } from "@/lib/course/courses";
+import type { ChallengeItem } from "@/lib/daily-challenge/challenge-share";
+
+// Défi du jour : 10 questions, les mêmes pour tout le monde ce jour-là, tirées
+// des QCM écrits à la main des cours (débutant à N3). Aucun appel à Claude.
+// Le tirage dépend seulement du numéro du jour : le serveur peut le refaire
+// à l'identique à chaque requête, sans rien stocker. Côté serveur seulement
+// (toutes les leçons) ; le navigateur utilise challenge-share.ts.
+
+// Combien de questions par cours, de la plus facile à la plus difficile.
+const MIX: Array<[courseId: string, label: string, count: number]> = [
+  ["debutant", "Débutant", 2],
+  ["n5", "N5", 3],
+  ["n4", "N4", 3],
+  ["n3", "N3", 2],
+];
+
+type PoolQuestion = { fr: string; answer: string; wrong: string[]; level: string };
+
+let pools: Map<string, PoolQuestion[]> | null = null;
+
+function poolFor(courseId: string, label: string): PoolQuestion[] {
+  pools ??= new Map();
+  const cached = pools.get(courseId);
+  if (cached) return cached;
+  const course = COURSES.find((candidate) => candidate.id === courseId);
+  const pool = (course?.lessons ?? []).flatMap((lesson) =>
+    lesson.exercise.kind === "lesson-qcm"
+      ? lesson.exercise.questions.filter((question) => question.wrong.length >= 3).map((question) => ({ ...question, level: label }))
+      : [],
+  );
+  pools.set(courseId, pool);
+  return pool;
+}
+
+// Générateur pseudo-aléatoire à graine (mulberry32) : même graine, même suite.
+export function seededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let value = Math.imul(state ^ (state >>> 15), 1 | state);
+    value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function seededShuffle<T>(items: T[], random: () => number): T[] {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1));
+    [copy[index], copy[other]] = [copy[other], copy[index]];
+  }
+  return copy;
+}
+
+export function buildChallenge(day: number): ChallengeItem[] {
+  const random = seededRandom(Math.imul(day, 2654435761));
+  const seen = new Set<string>();
+  return MIX.flatMap(([courseId, label, count]) =>
+    seededShuffle(poolFor(courseId, label), random)
+      .filter((question) => (seen.has(question.fr) ? false : (seen.add(question.fr), true)))
+      .slice(0, count)
+      .map((question) => ({
+        fr: question.fr,
+        answer: question.answer,
+        level: question.level,
+        choices: seededShuffle([question.answer, ...question.wrong.slice(0, 3)], random),
+      })),
+  );
+}

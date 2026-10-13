@@ -104,7 +104,7 @@ export default function KanaPage() {
                   key={entry.kana}
                   onClick={() => setOpened(entry)}
                   title={masteryLabel(mastery[entry.kana]) ?? "Voir l'ordre des traits"}
-                  aria-label={`${entry.kana} (${entry.romaji}) : voir l'ordre des traits`}
+                  aria-label={`${entry.kana} (${entry.romaji})\u00A0: voir l'ordre des traits`}
                   className={`token-card mb-0! flex cursor-pointer flex-col items-center gap-1 px-1! py-1.5! text-center sm:py-3! transition hover:border-[var(--accent)] ${masteryClass(mastery[entry.kana])}`}
                 >
                   <span className="text-2xl font-bold leading-tight sm:text-4xl text-[var(--ink)]" lang="ja">

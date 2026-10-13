@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/repliques-anime/[
   const quote = findQuote((await params).slug);
   if (!quote) return { title: "Répliques d'animes · MoriWords" };
   return pageMetadata({
-    title: `« ${capitalize(quote.romaji)} » (${quote.anime}) : signification · MoriWords`,
-    description: `${quote.ja} (${quote.romaji}) veut dire « ${quote.fr.replace(/[.!…]$/, "")} ». ${quote.context}`.slice(0, 300),
+    title: `« ${capitalize(quote.romaji)} » (${quote.anime})\u00A0: signification · MoriWords`,
+    description: `${quote.ja} (${quote.romaji}) veut dire «\u00A0${quote.fr.replace(/[.!…]$/, "")} ». ${quote.context}`.slice(0, 300),
     path: `/repliques-anime/${quote.slug}`,
   });
 }
@@ -49,7 +49,7 @@ export default async function AnimeQuotePage({ params }: PageProps<"/repliques-a
           {
             "@context": "https://schema.org",
             "@type": "Article",
-            headline: `${quote.ja} (${quote.romaji}) : signification`,
+            headline: `${quote.ja} (${quote.romaji})\u00A0: signification`,
             description: quote.context,
             inLanguage: "fr",
             url: `${SITE_URL}${path}`,
@@ -70,7 +70,7 @@ export default async function AnimeQuotePage({ params }: PageProps<"/repliques-a
             </Link>
           </p>
           <h1 className="mt-1 text-xl! text-[var(--ink)] sm:mt-2 sm:text-[2rem]!">
-            « {capitalize(quote.romaji)} » : que veut dire cette réplique de {quote.anime} ?
+            « {capitalize(quote.romaji)} »&nbsp;: que veut dire cette réplique de {quote.anime} ?
           </h1>
         </header>
 
@@ -103,7 +103,7 @@ export default async function AnimeQuotePage({ params }: PageProps<"/repliques-a
               title: "Contexte et mot à mot",
               content: (
                 <section className="panel">
-                  <h2 className="text-lg font-bold text-[var(--ink)]">Quand est-ce dit ?</h2>
+                  <h2 className="text-lg font-bold text-[var(--ink)]">Quand est-ce dit&#8239;?</h2>
                   <p className="mt-2 leading-[1.6] text-[var(--ink)] max-md:text-[0.95rem] max-md:leading-[1.5]">{quote.context}</p>
                   <h2 className="mt-4 text-lg font-bold text-[var(--ink)]">Mot à mot</h2>
                   <ul className="mt-2 flex flex-col gap-1.5">
@@ -127,7 +127,7 @@ export default async function AnimeQuotePage({ params }: PageProps<"/repliques-a
                   <h2 className="text-lg font-bold text-[var(--ink)]">Pour aller plus loin</h2>
                   {title ? (
                     <p className="text-sm text-[var(--ink)]">
-                      Le titre au Japon :{" "}
+                      Le titre au Japon&nbsp;:{" "}
                       <span className="font-semibold" lang="ja">
                         {title.ja}
                       </span>{" "}
@@ -138,7 +138,7 @@ export default async function AnimeQuotePage({ params }: PageProps<"/repliques-a
                   ) : null}
                   {form ? (
                     <Link href={conjugationFormPath(form.id)} className="secondary-button text-center">
-                      📖 La grammaire : {form.name}
+                      📖 La grammaire&nbsp;: {form.name}
                     </Link>
                   ) : null}
                   <Link href="/jeux/repliques" className="primary-button text-center">
@@ -146,7 +146,7 @@ export default async function AnimeQuotePage({ params }: PageProps<"/repliques-a
                   </Link>
                   {[...sameAnime, ...others].length ? (
                     <p className="text-sm text-[var(--muted)]">
-                      Autres répliques :{" "}
+                      Autres répliques&nbsp;:{" "}
                       {[...sameAnime, ...others].slice(0, 4).map((other, position) => (
                         <span key={other.slug}>
                           {position > 0 ? " · " : ""}

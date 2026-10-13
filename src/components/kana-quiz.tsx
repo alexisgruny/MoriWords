@@ -177,7 +177,7 @@ export function KanaQuiz({
         <SessionSummary summary={summary} onChangeOptions={resetSession} />
       ) : (
       <>
-      <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Écriture">
+      <div className="mr-3 mb-2 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Écriture">
         {SCRIPT_CHOICES.map((choice) => (
           <button
             key={choice.value}
@@ -193,7 +193,7 @@ export function KanaQuiz({
           </button>
         ))}
       </div>
-      <div className="mb-5 flex flex-wrap gap-1.5" role="group" aria-label="Groupes de kana">
+      <div className="mb-4 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Groupes de kana">
         {GROUPS.map((group) => (
           <button
             key={group}
@@ -215,7 +215,7 @@ export function KanaQuiz({
         </button>
       ) : isFinished ? (
         <div className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-5 text-center">
-          <p className="text-lg font-semibold text-[var(--ink)]">Série terminée !</p>
+          <p className="text-lg font-semibold text-[var(--ink)]">Série terminée&#8239;!</p>
           <p className="mono mt-1 text-3xl font-bold text-[var(--ink)]">
             {correctCount} / {queue.length}
           </p>
@@ -336,7 +336,7 @@ export function KanaQuiz({
                   : "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-dark)]"
               }`}
             >
-              {lastResult.correct ? "✓ Bonne réponse : " : "✗ C'était : "}
+              {lastResult.correct ? "✓ Bonne réponse\u00A0: " : "✗ C'était\u00A0: "}
               <span lang="ja">{lastResult.entry.kana}</span> = {lastResult.entry.romaji}
               <span className="ml-2 font-normal opacity-80">
                 (<span lang="ja">{lastResult.entry.counterpart}</span> en{" "}

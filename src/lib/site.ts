@@ -28,6 +28,7 @@ export const INDEXABLE_PATHS: string[] = [
   ...grammarPoints.map((point) => `/grammaire/${point.id}`),
   "/conjugaison",
   ...conjugationForms.map((form) => `/conjugaison/${form.id}`),
+  "/defi",
   "/jeux",
   ...GAMES.map((game) => `/jeux/${game.id}`),
   "/repliques-anime",

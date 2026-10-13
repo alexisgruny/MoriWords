@@ -60,7 +60,7 @@ export function KanjiWritingExercise() {
     <section className="panel">
       {/* Pendant une série, la consigne laisse la place au dessin sur téléphone. */}
       <p className={`mb-4 text-sm text-[var(--muted)] ${running ? "max-md:hidden" : ""}`}>
-        Lis le sens et les lectures, puis dessine le kanji trait par trait. Bloqué ? Affiche l&apos;ordre des traits
+        Lis le sens et les lectures, puis dessine le kanji trait par trait. Bloqué&#8239;? Affiche l&apos;ordre des traits
         ou le modèle (l&apos;essai ne compte alors pas).
       </p>
 
@@ -124,10 +124,10 @@ export function KanjiWritingExercise() {
                 {result.assisted
                   ? "Entraînement avec le modèle (non compté)"
                   : result.mistakes === 0
-                    ? "Parfait !"
+                    ? "Parfait\u202F!"
                     : isWritingSuccess(result)
                       ? "Réussi, avec une petite erreur"
-                      : `${result.mistakes} erreurs : à retravailler`}
+                      : `${result.mistakes} erreurs\u00A0: à retravailler`}
               </p>
               <div className="flex flex-wrap items-center gap-2 sm:mt-3 sm:justify-center">
                 <AddKanjiToDeck key={current.kanji} kanji={current.kanji} inline />

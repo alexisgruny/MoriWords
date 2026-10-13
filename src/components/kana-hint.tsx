@@ -51,8 +51,8 @@ export function KanaHint() {
     // Téléphone : une seule ligne (texte court, croix pour masquer).
     <p className="fade-in-up mt-2 flex items-center gap-x-3 gap-y-1 text-sm text-[var(--muted)] sm:flex-wrap">
       <span className="min-w-0">
-        <span className="max-md:hidden">Tu débutes complètement ? </span>
-        <span className="md:hidden">Débutant ? </span>
+        <span className="max-md:hidden">Tu débutes complètement&#8239;? </span>
+        <span className="md:hidden">Débutant&#8239;? </span>
         <Link href="/parcours" className="link-button text-sm!">
           <span className="max-md:hidden">Commence par le parcours débutant →</span>
           <span className="md:hidden">Le parcours débutant →</span>
@@ -69,7 +69,7 @@ export function KanaHint() {
           }
         }}
         className="cursor-pointer text-xs underline hover:text-[var(--ink)] max-md:ml-auto max-md:no-underline"
-        aria-label="Je sais déjà les lire : masquer ce conseil"
+        aria-label={"Je sais déjà les lire\u00A0: masquer ce conseil"}
       >
         <span className="max-md:hidden">Je sais déjà les lire</span>
         <span className="md:hidden" aria-hidden="true">

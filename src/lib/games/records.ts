@@ -41,6 +41,23 @@ function subscribe(onChange: () => void) {
   };
 }
 
+// Tous les records, pour la synchronisation avec le compte (ProgressSync).
+export const RECORDS_CHANGE_EVENT = CHANGE_EVENT;
+
+export function readAllRecords(): Record<string, number> {
+  const all = parse(readRaw());
+  return Object.fromEntries(Object.entries(all).filter((entry): entry is [string, number] => typeof entry[1] === "number"));
+}
+
+export function writeAllRecords(records: Record<string, number>) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  } catch {
+    // Stockage indisponible : la copie du compte reste la référence.
+  }
+}
+
 // lowerIsBetter : pour le memory, moins de coups = meilleur.
 export function useRecord(game: GameId, lowerIsBetter = false) {
   // Rien côté serveur : le record n'apparaît qu'une fois dans le navigateur.

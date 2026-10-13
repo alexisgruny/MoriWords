@@ -102,7 +102,7 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
                     <p className="font-semibold text-[var(--ink)]">Pour aller plus loin</p>
                     {course && lesson ? (
                       <Link href={`${course.basePath}/${lesson.id}`} className="primary-button text-center">
-                        📖 La leçon complète : {course.title}, leçon {lesson.number} →
+                        📖 La leçon complète&nbsp;: {course.title}, leçon {lesson.number} →
                       </Link>
                     ) : null}
                     <Link href={`/exercices/grammaire?point=${encodeURIComponent(point.id)}`} className="secondary-button text-center">

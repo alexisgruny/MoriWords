@@ -59,7 +59,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
         </header>
 
         <ScreenPager
-          label={`Sections du guide « ${guide.title} »`}
+          label={`Sections du guide «\u00A0${guide.title} »`}
           desktopClassName="flex flex-col gap-5"
           screens={[
             {
@@ -120,7 +120,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                   ))}
                   {others.length ? (
                     <p className="text-sm text-[var(--muted)]">
-                      Autres guides :{" "}
+                      Autres guides&nbsp;:{" "}
                       {others.map((other, index) => (
                         <span key={other.slug}>
                           {index > 0 ? " · " : ""}

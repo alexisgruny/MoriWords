@@ -982,3 +982,17 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         bandeau a chaque deblocage, page /jeux/succes et apercu sur /jeux.
       - [IDEE] Les synchroniser avec le compte (table dediee) si les gens
         changent souvent d'appareil.
+
+151. Avant la demo : defi du jour, accueil, synchro, pieges, filtres [TERMINE]
+      - Defi du jour (/defi) : 10 QCM des cours debutant a N3, identiques
+        pour tous, score a partager facon Wordle, serie de jours, 3 succes.
+      - Accueil du premier passage (3 ecrans) sur /, /bienvenue, /parcours
+        et /lecons.
+      - Succes et records synchronises avec le compte : table game_progress
+        (migration additive) et /api/progression, fusion sans perte.
+      - 172 pieges N2/N1 de sens inverse remplaces par des erreurs de forme,
+        dont 2 pieges qui etaient du japonais correct (が余儀なくされる).
+      - Espaces insecables dans toute l'interface ; reglages des exercices
+        sur une ligne (menu deroulant sur telephone).
+      - [A FAIRE, humain] Faire retester la testeuse sur telephone ;
+        relecture par un niveau N3+ ; reparer les apercus Vercel.

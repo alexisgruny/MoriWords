@@ -30,7 +30,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/connexion
         </header>
         {justReset ? (
           <p className="mb-4 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] p-3 text-center text-sm text-[var(--ink)]" role="status">
-            Mot de passe changé : connecte-toi avec le nouveau.
+            Mot de passe changé&nbsp;: connecte-toi avec le nouveau.
           </p>
         ) : null}
         <AuthForm mode="signin" googleEnabled={isGoogleConfigured} redirectTo={redirectTo} />
@@ -38,7 +38,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/connexion
         {isEmailConfigured ? (
           <p className="mt-4 text-center text-sm">
             <Link href="/mot-de-passe-oublie" className="link-button text-sm!">
-              Mot de passe oublié ?
+              Mot de passe oublié&#8239;?
             </Link>
           </p>
         ) : null}

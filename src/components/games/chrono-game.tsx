@@ -76,7 +76,7 @@ export function ChronoGame() {
     return (
       <div className="panel flex flex-col items-start gap-3">
         <p className="text-[var(--ink)]">
-          Un mot japonais s&apos;affiche : touche son sens en français. Tu as {DURATION} secondes pour en trouver le plus
+          Un mot japonais s&apos;affiche&nbsp;: touche son sens en français. Tu as {DURATION} secondes pour en trouver le plus
           possible.
         </p>
         {picker}
@@ -92,13 +92,13 @@ export function ChronoGame() {
     return (
       <div className="fade-in-up panel flex flex-col gap-3" role="status">
         <p className="text-xl font-bold text-[var(--ink)]">
-          Temps écoulé : {score} bonne{score > 1 ? "s" : ""} réponse{score > 1 ? "s" : ""}.
+          Temps écoulé&nbsp;: {score} bonne{score > 1 ? "s" : ""} réponse{score > 1 ? "s" : ""}.
           {isRecord ? " Nouveau record 🎉" : ""}
         </p>
         <RecordLine record={record} unit="bonnes réponses" />
         {mistakes.length > 0 ? (
           <div>
-            <p className="text-sm font-semibold text-[var(--ink)]">À revoir :</p>
+            <p className="text-sm font-semibold text-[var(--ink)]">À revoir&nbsp;:</p>
             <ul className="mt-1 grid gap-1 text-sm sm:grid-cols-2">
               {mistakes.map((word) => (
                 <li key={word.kana} className="text-[var(--ink)]">
@@ -120,7 +120,7 @@ export function ChronoGame() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between text-sm">
-        <span className="font-semibold text-[var(--ink)]">Score : {score}</span>
+        <span className="font-semibold text-[var(--ink)]">Score&nbsp;: {score}</span>
         <span className={`font-bold tabular-nums ${secondsLeft <= 10 ? "text-[var(--accent)]" : "text-[var(--ink)]"}`}>
           ⏱ {secondsLeft} s
         </span>
@@ -144,7 +144,7 @@ export function ChronoGame() {
         ))}
       </div>
       <p className="min-h-5 text-sm text-[var(--accent)]" role="status">
-        {flash ? `Raté : ${flash.right}` : ""}
+        {flash ? `Raté\u00A0: ${flash.right}` : ""}
       </p>
     </div>
   );

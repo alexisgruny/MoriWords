@@ -216,7 +216,7 @@ export function AuthForm({
       ) : null}
 
       <p className="mt-3 text-center text-sm text-[var(--muted)] sm:mt-5">
-        {isSignup ? "Déjà un compte ? " : "Pas encore de compte ? "}
+        {isSignup ? "Déjà un compte\u202F? " : "Pas encore de compte\u202F? "}
         <Link
           href={`${isSignup ? "/connexion" : "/inscription"}${redirectTo === "/" ? "" : `?suivant=${encodeURIComponent(redirectTo)}`}`}
           className="link-button text-sm!"

@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { KanaQuiz } from "@/components/kana-quiz";
 import { KanaWritingQuiz } from "@/components/kana-writing-quiz";
-import { FilterChips } from "@/components/reference-toolbar";
+import { ResponsiveChoice } from "@/components/reference-toolbar";
 import { ExerciseOptions, ExerciseSessionProvider } from "@/components/exercise-session";
 
 type Mode = "read" | "choice" | "write";
@@ -31,15 +31,15 @@ export default function KanaExercisePage() {
           </p>
           <h1 className="mt-1 text-[var(--ink)] sm:mt-3">Exercice de hiragana et katakana</h1>
           <ExerciseOptions>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
             Retrouve tous les kana et ceux que tu maîtrises déjà sur la{" "}
             <Link href="/kana" className="link-button text-sm!">
               page Kana
             </Link>
             .
           </p>
-          <div className="mt-4">
-            <FilterChips options={MODES} value={mode} onChange={setMode} label="Type d'exercice" />
+          <div className="mt-2 sm:mt-4">
+            <ResponsiveChoice options={MODES} value={mode} onChange={setMode} label="Type d'exercice" />
           </div>
           </ExerciseOptions>
         </header>

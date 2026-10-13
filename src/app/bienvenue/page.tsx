@@ -8,7 +8,7 @@ import { JsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "MoriWords · Apprendre le japonais en français, mot par mot",
-  description: "Colle une phrase en japonais : MoriWords t'explique chaque mot en français et en fait des fiches de révision. Cours gratuits du débutant au N1.",
+  description: "Colle une phrase en japonais\u00A0: MoriWords t'explique chaque mot en français et en fait des fiches de révision. Cours gratuits du débutant au N1.",
   path: "/bienvenue",
 });
 
@@ -33,7 +33,7 @@ const SERIOUS_FEATURES = [
   "Un entraînement ciblé sur tes points faibles",
   "Grammaire, conjugaison et plus de 2 000 kanji du JLPT",
   "Un examen blanc par niveau, du N5 au N1, pour mesurer tes progrès",
-  "Des cours par niveau, du N5 au N1 : grammaire, exercices écrits et kanji",
+  "Des cours par niveau, du N5 au N1\u00A0: grammaire, exercices écrits et kanji",
   "Export Anki si tu veux garder tes habitudes",
 ];
 
@@ -57,7 +57,7 @@ export default function WelcomePage() {
                     <p className="eyebrow mb-2">Du débutant au JLPT N1</p>
                     <h1 className="text-[var(--ink)]">Comprends chaque mot de japonais, en français.</h1>
                     <p className="mt-4 text-lg text-[var(--muted)] max-md:mt-2 max-md:text-base">
-                      Colle une phrase, MoriWords t&apos;explique chaque mot en français et en fait des fiches de révision. Aucun réglage : ta première fiche
+                      Colle une phrase, MoriWords t&apos;explique chaque mot en français et en fait des fiches de révision. Aucun réglage&nbsp;: ta première fiche
                       est prête en moins d&apos;une minute.
                     </p>
                     <AccountCtas variant="hero" />
@@ -97,7 +97,7 @@ export default function WelcomePage() {
               content: (
                 <section className="grid gap-3 sm:gap-6 lg:grid-cols-2">
                   <div className="panel">
-                    <h2 className="text-[var(--ink)]">Tu prépares le JLPT ?</h2>
+                    <h2 className="text-[var(--ink)]">Tu prépares le JLPT&#8239;?</h2>
                     <ul className="mt-3 flex flex-col gap-2">
                       {SERIOUS_FEATURES.map((feature) => (
                         <li key={feature} className="flex gap-2 text-[var(--ink)]">
@@ -115,19 +115,24 @@ export default function WelcomePage() {
                 </section>
               ),
             },
-            { key: "zero", title: "Tu pars de zéro ?", phoneOnly: true, content: <ZeroPanel /> },
+            { key: "zero", title: "Tu pars de zéro\u202F?", phoneOnly: true, content: <ZeroPanel /> },
             {
               key: "jeux",
               title: "Les mini-jeux",
               content: (
                 <section className="panel flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h2 className="text-[var(--ink)]">Envie de jouer d&apos;abord ?</h2>
+                    <h2 className="text-[var(--ink)]">Envie de jouer d&apos;abord&#8239;?</h2>
                     <p className="mt-1 text-[var(--muted)]">Memory, shiritori, mots croisés en kana… Des mini-jeux sur le vocabulaire N5, sans compte.</p>
                   </div>
-                  <Link href="/jeux" className="secondary-button shrink-0">
-                    🎮 Voir les mini-jeux
-                  </Link>
+                  <div className="flex shrink-0 flex-wrap gap-2">
+                    <Link href="/defi" className="primary-button">
+                      📅 Défi du jour
+                    </Link>
+                    <Link href="/jeux" className="secondary-button">
+                      🎮 Mini-jeux
+                    </Link>
+                  </div>
                 </section>
               ),
             },
@@ -136,7 +141,7 @@ export default function WelcomePage() {
               title: "Essayer",
               content: (
                 <section className="panel text-center">
-                  <h2 className="text-[var(--ink)]">Prête ou prêt à essayer ?</h2>
+                  <h2 className="text-[var(--ink)]">Prête ou prêt à essayer&#8239;?</h2>
                   <p className="mt-2 text-[var(--muted)] max-md:text-sm">Colle ta première réplique dans une minute.</p>
                   <AccountCtas variant="cta" />
                 </section>
@@ -154,7 +159,7 @@ export default function WelcomePage() {
 function ZeroPanel() {
   return (
     <div className="panel">
-      <h2 className="text-[var(--ink)]">Tu pars de zéro ?</h2>
+      <h2 className="text-[var(--ink)]">Tu pars de zéro&#8239;?</h2>
       <p className="mt-3 text-[var(--muted)]">
         Le parcours débutant gratuit t&apos;emmène des hiragana à ton premier texte en 10 leçons de 5 à 10 minutes. Les leçons se lisent sans compte.
       </p>

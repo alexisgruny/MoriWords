@@ -10,7 +10,7 @@ export function TryQuotes() {
   const quotes = ANIME_QUOTES.filter((quote) => SUGGESTED.includes(quote.slug));
   return (
     <div className="mt-3 flex flex-col items-center gap-1.5 sm:mt-4 sm:gap-2">
-      <p className="text-sm text-[var(--muted)]">Essaie avec une réplique culte :</p>
+      <p className="text-sm text-[var(--muted)]">Essaie avec une réplique culte&nbsp;:</p>
       <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
         {quotes.map((quote) => (
           <Link key={quote.slug} href={`/?texte=${encodeURIComponent(quote.ja)}`} className="secondary-button text-sm!" lang="ja">

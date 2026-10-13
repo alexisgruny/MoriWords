@@ -317,7 +317,7 @@ export default function Home() {
       setSelectedDeckId(createdDeck.id);
       setIsCreatingNewDeck(false);
       setNewDeckName("");
-      showToast(`Deck « ${createdDeck.name} » créé.`);
+      showToast(`Deck «\u00A0${createdDeck.name}\u00A0» créé.`);
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -418,8 +418,8 @@ export default function Home() {
       }
       setText(parsed.text);
       setImportNotice(
-        `${parsed.lineCount} répliques importées de « ${file.name} »${
-          parsed.truncated ? " (le début seulement : 10 000 caractères au plus)" : ""
+        `${parsed.lineCount} répliques importées de «\u00A0${file.name} »${
+          parsed.truncated ? " (le début seulement\u00A0: 10 000 caractères au plus)" : ""
         }. Lance l'analyse pour voir les mots.`,
       );
     } catch {
@@ -696,7 +696,7 @@ export default function Home() {
       await fetchDecks();
       setError(null);
       setLastAddedDeckId(currentDeckId);
-      showToast(`« ${selectedToken.baseForm || selectedToken.surface} » ajouté au deck.`);
+      showToast(`« ${selectedToken.baseForm || selectedToken.surface}\u00A0» ajouté au deck.`);
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -1056,7 +1056,7 @@ export default function Home() {
       </button>
     </div>
   ) : decks.length === 0 ? (
-    <p className="text-sm text-[var(--muted)]">Ton premier deck, « Mon deck japonais », sera créé automatiquement.</p>
+    <p className="text-sm text-[var(--muted)]">Ton premier deck, «&nbsp;Mon deck japonais&nbsp;», sera créé automatiquement.</p>
   ) : (
     <label className="flex items-center gap-2 text-sm text-[var(--muted)]">
       Ajouter dans
@@ -1089,7 +1089,7 @@ export default function Home() {
           <h1 className="text-2xl! text-[var(--ink)] sm:text-[2.1rem]!">Colle une réplique, comprends chaque mot</h1>
           <KanaHint />
           <p className="mt-2 hidden max-w-2xl text-[var(--muted)] sm:block">
-            Une réplique d&apos;anime, une bulle de manga, une chanson : touche un mot pour le comprendre en
+            Une réplique d&apos;anime, une bulle de manga, une chanson&nbsp;: touche un mot pour le comprendre en
             français.
           </p>
           <ol className="mt-5 hidden flex-wrap items-center gap-x-5 gap-y-2 sm:flex" aria-label="Étapes">
@@ -1162,7 +1162,7 @@ export default function Home() {
             ) : null}
 
             <div className="mt-5 border-t border-dashed border-[var(--line-strong)] pt-4">
-              <p className="mb-2.5 text-sm text-[var(--muted)]">Pas de texte sous la main ? Essaie :</p>
+              <p className="mb-2.5 text-sm text-[var(--muted)]">Pas de texte sous la main&#8239;? Essaie&nbsp;:</p>
               <div className="flex flex-wrap gap-2">
                 {GENERATED_SOURCES.slice(0, showMoreSources ? GENERATED_SOURCES.length : FEATURED_SOURCE_COUNT).map((source) => (
                   <button
@@ -1254,7 +1254,7 @@ export default function Home() {
 
             {lastAddedDeckId ? (
               <p className="mb-4 text-sm text-[var(--muted)]">
-                Mots ajoutés à « {decks.find((deck) => deck.id === lastAddedDeckId)?.name ?? "ton deck"} ».{" "}
+                Mots ajoutés à «&nbsp;{decks.find((deck) => deck.id === lastAddedDeckId)?.name ?? "ton deck"} ».{" "}
                 <Link href={`/decks/${lastAddedDeckId}`} className="link-button text-sm!">
                   Réviser maintenant →
                 </Link>
@@ -1450,7 +1450,7 @@ export default function Home() {
                       <p className="text-xl font-semibold text-[var(--ink)]">{translation.translation}</p>
                       {/* Explication repliée : dépliée, le panneau couvrait tout l'écran du téléphone. */}
                       <details className="mt-1 text-sm text-[var(--muted)]">
-                        <summary className="cursor-pointer hover:text-[var(--ink)]">Pourquoi ce sens ?</summary>
+                        <summary className="cursor-pointer hover:text-[var(--ink)]">Pourquoi ce sens&#8239;?</summary>
                         <p className="mt-1 leading-6">{translation.explanation}</p>
                       </details>
                     </div>

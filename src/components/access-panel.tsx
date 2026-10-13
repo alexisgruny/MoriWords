@@ -58,7 +58,7 @@ export function AccessPanel() {
       setStatus(next);
       setCode("");
       showToast(
-        next.awaitingEmailVerification ? "Code accepté ! Confirme ton adresse e-mail pour activer l'IA." : "Bienvenue parmi les testeurs !",
+        next.awaitingEmailVerification ? "Code accepté\u202F! Confirme ton adresse e-mail pour activer l'IA." : "Bienvenue parmi les testeurs\u202F!",
         "success",
       );
     } catch {
@@ -105,7 +105,7 @@ export function AccessPanel() {
         <>
           <p className="text-sm text-[var(--ink)]">
             <span className="mr-2 rounded-full bg-[var(--tint)] px-2 py-0.5 text-xs font-semibold">Compte démo</span>
-            Tout le contenu est à toi : cours, références, jeux, paliers, révisions. Les fonctions qui génèrent avec l&apos;IA
+            Tout le contenu est à toi&nbsp;: cours, références, jeux, paliers, révisions. Les fonctions qui génèrent avec l&apos;IA
             (traduire un mot jamais vu, exemples, corrections libres) sont réservées aux testeurs pendant la démo.
           </p>
           <form onSubmit={redeem} className="flex flex-wrap items-end gap-2">
@@ -133,7 +133,7 @@ export function AccessPanel() {
           </span>
           {status.used} / {status.limit} générations IA utilisées aujourd&apos;hui. Ce qui est déjà en cache (mots déjà traduits,
           exemples déjà générés) ne compte pas.
-          {status.level === "tester" ? " Merci de tester MoriWords !" : null}
+          {status.level === "tester" ? " Merci de tester MoriWords\u202F!" : null}
         </p>
       )}
     </section>

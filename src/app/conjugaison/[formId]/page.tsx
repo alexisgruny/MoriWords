@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/conjugaison/[form
   const form = findConjugationForm((await params).formId);
   if (!form) return { title: "Conjugaison · MoriWords" };
   return pageMetadata({
-    title: `${form.name} : conjugaison japonaise ${form.level} · MoriWords`,
-    description: `${form.explanation} Formation : ${form.formation}`.slice(0, 300),
+    title: `${form.name}\u00A0: conjugaison japonaise ${form.level} · MoriWords`,
+    description: `${form.explanation} Formation\u00A0: ${form.formation}`.slice(0, 300),
     path: conjugationFormPath(form.id),
   });
 }

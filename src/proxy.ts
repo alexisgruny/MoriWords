@@ -18,6 +18,7 @@ const PUBLIC_PATHS = [
   "/conjugaison",
   "/exercices/kana",
   "/jeux",
+  "/defi",
   "/guides",
   "/repliques-anime",
   "/confidentialite",

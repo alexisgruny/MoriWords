@@ -6,7 +6,7 @@ import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
 import { ChoiceMark } from "@/components/choice-mark";
 import { SessionSummary, useReportRunning } from "@/components/exercise-session";
 import { JapaneseText } from "@/components/japanese-text";
-import { FilterChips } from "@/components/reference-toolbar";
+import { FilterChips, ResponsiveChoice } from "@/components/reference-toolbar";
 import { SpeakButton } from "@/components/speak-button";
 import { useToast } from "@/components/toast-provider";
 import { GRAMMAR_LEVELS, type GrammarLevel } from "@/lib/grammar/points";
@@ -252,9 +252,10 @@ export function TranslationExercise({
         <SessionSummary summary={summary} onChangeOptions={handleChangeOptions} />
       ) : (
         <>
-          <div className="mb-4">
+          {/* Niveau et format sur une ligne (menu déroulant pour le niveau sur téléphone). */}
+          <div className="mb-4 flex flex-wrap items-center gap-2.5 max-md:justify-center">
             {focusIn ? null : (
-              <FilterChips
+              <ResponsiveChoice
                 options={[
                   { value: "all" as const, label: "Tous niveaux" },
                   ...GRAMMAR_LEVELS.map((candidate) => ({ value: candidate, label: candidate })),
@@ -264,9 +265,7 @@ export function TranslationExercise({
                 label="Niveau JLPT de l'exercice"
               />
             )}
-            <div className={focusIn ? "" : "mt-2.5"}>
-              <FilterChips options={FORMATS} value={format} onChange={setFormat} label="Format de l'exercice" />
-            </div>
+            <FilterChips options={FORMATS} value={format} onChange={setFormat} label="Format de l'exercice" />
           </div>
 
           <button type="button" onClick={handleStart} className="primary-button">
@@ -288,7 +287,7 @@ export function TranslationExercise({
           >
             <div className={`flex flex-wrap items-center gap-2 ${isKanji ? "justify-center" : ""}`}>
               <span className="eyebrow">
-                {isReading ? "Comment se lit ce kanji ?" : isKanji ? "Que veut dire ce kanji ?" : "À traduire en japonais"}
+                {isReading ? "Comment se lit ce kanji\u202F?" : isKanji ? "Que veut dire ce kanji\u202F?" : "À traduire en japonais"}
               </span>
               {exercise.level ? <span className={jlptBadgeClass(exercise.level)}>{exercise.level}</span> : null}
             </div>
@@ -301,7 +300,7 @@ export function TranslationExercise({
               {exercise.french}
             </p>
             <p className="mt-2 text-sm text-[var(--muted)]" lang={isKanji && !isReading ? "ja" : undefined}>
-              {exercise.hint ?? `Point travaillé : ${exercise.focus}`}
+              {exercise.hint ?? `Point travaillé\u00A0: ${exercise.focus}`}
             </p>
           </div>
 
@@ -354,7 +353,7 @@ export function TranslationExercise({
             // Corrigé : la saisie laisse la place à la réponse donnée (et à la
             // correction en dessous), pour tenir sur un écran de téléphone.
             <p className="mt-3 text-sm text-[var(--muted)]">
-              Ta réponse :{" "}
+              Ta réponse&nbsp;:{" "}
               <span className="font-semibold text-[var(--ink)]" lang={isKanji && !isReading ? "fr" : "ja"}>
                 {answer}
               </span>
@@ -404,7 +403,7 @@ export function TranslationExercise({
           {correction && format === "choice" ? (
             <p className={`fade-in-up mt-4 rounded-2xl border p-4 text-sm ${VERDICT_STYLES[correction.correction.verdict]}`} role="status">
               <span className="font-bold">{VERDICT_LABELS[correction.correction.verdict]}.</span>{" "}
-              {correction.correction.verdict === "correct" ? "Bien joué !" : "La bonne réponse est en vert."}
+              {correction.correction.verdict === "correct" ? "Bien joué\u202F!" : "La bonne réponse est en vert."}
               {isKanji && !isReading ? null : (
                 <SpeakButton
                   text={isReading ? correction.reference.replace(/[.-]/g, "") : correction.reference}
@@ -416,7 +415,7 @@ export function TranslationExercise({
               {isReading ? (
                 <>
                   {" "}
-                  Lectures : <span lang="ja">{correction.reference}</span>
+                  Lectures&nbsp;: <span lang="ja">{correction.reference}</span>
                 </>
               ) : null}
             </p>
@@ -457,7 +456,7 @@ export function TranslationExercise({
                 // sens attendu ; sur une bonne, on rappelle tous les synonymes.
                 correction.correction.verdict === "correct" ? (
                   <p className="mt-3 text-sm text-[var(--ink)]">
-                    <span className="font-semibold">{isReading ? "Lectures : " : "Sens attendu : "}</span>
+                    <span className="font-semibold">{isReading ? "Lectures\u00A0: " : "Sens attendu\u00A0: "}</span>
                     <span lang={isReading ? "ja" : undefined}>{correction.reference}</span>
                     {isReading ? (
                       <SpeakButton text={correction.reference.replace(/[.-]/g, "")} label="Écouter" size="sm" className="ml-2 align-middle" />
@@ -467,11 +466,11 @@ export function TranslationExercise({
               ) : (
                 <>
                   <p className="mt-3 text-sm text-[var(--ink)]">
-                    <span className="font-semibold">Ta traduction corrigée : </span>
+                    <span className="font-semibold">Ta traduction corrigée&nbsp;: </span>
                     <JapaneseText text={correction.correction.corrected} interactive />
                   </p>
                   <p className="mt-1 text-sm text-[var(--muted)]">
-                    <span className="font-semibold">Référence : </span>
+                    <span className="font-semibold">Référence&nbsp;: </span>
                     <JapaneseText text={correction.reference} interactive />
                     <SpeakButton text={correction.reference} label="Écouter la référence" size="sm" className="ml-2 align-middle" />
                   </p>

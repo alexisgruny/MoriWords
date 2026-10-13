@@ -124,7 +124,7 @@ export default function AccountPage() {
                 <section className="panel border-[color-mix(in_srgb,var(--danger)_45%,var(--line))]">
                   <h2 className="text-[var(--ink)]">Supprimer mon compte</h2>
                   <p className="mt-2 text-sm text-[var(--muted)]">
-                    Supprime définitivement ton compte et toutes ses données : decks, cartes, historique de révision, textes, vocabulaire et exercices.
+                    Supprime définitivement ton compte et toutes ses données&nbsp;: decks, cartes, historique de révision, textes, vocabulaire et exercices.
                     Impossible à annuler.
                   </p>
                   <form onSubmit={(event) => void handleDelete(event)} className="mt-4 flex flex-col gap-3">
@@ -201,8 +201,8 @@ function CoursePreference() {
       }
       forgetCourseStatus();
       const message = next
-        ? "C'est noté : le parcours débutant n'apparaît plus dans le menu."
-        : "C'est noté : le parcours débutant est de retour dans le menu.";
+        ? "C'est noté\u00A0: le parcours débutant n'apparaît plus dans le menu."
+        : "C'est noté\u00A0: le parcours débutant est de retour dans le menu.";
       setSaved(message);
       showToast(message);
     } catch {

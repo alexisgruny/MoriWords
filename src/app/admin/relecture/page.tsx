@@ -35,9 +35,9 @@ export default async function ReviewPage({ searchParams }: PageProps<"/admin/rel
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto flex max-w-3xl flex-col gap-4 text-sm leading-6 text-[var(--ink)]">
         <header className="print:hidden">
-          <h1 className="text-[var(--ink)]">Relecture : {course.title}</h1>
+          <h1 className="text-[var(--ink)]">Relecture&nbsp;: {course.title}</h1>
           <p className="mt-2 text-[var(--muted)]">
-            Pour une personne de niveau N3 ou plus : vérifier japonais, lectures, traductions et réponses des QCM. Ctrl + P pour
+            Pour une personne de niveau N3 ou plus&nbsp;: vérifier japonais, lectures, traductions et réponses des QCM. Ctrl + P pour
             enregistrer en PDF.
           </p>
           <p className="mt-2 flex flex-wrap gap-2">
@@ -58,7 +58,7 @@ export default async function ReviewPage({ searchParams }: PageProps<"/admin/rel
             {lesson.sections.map((section) => (
               <section key={section.title} className="mt-2">
                 <h3 className="font-semibold">{stripMarks(section.title)}</h3>
-                {section.formula ? <p lang="ja">Règle : {stripMarks(section.formula)}</p> : null}
+                {section.formula ? <p lang="ja">Règle&nbsp;: {stripMarks(section.formula)}</p> : null}
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{stripMarks(paragraph)}</p>
                 ))}
@@ -69,7 +69,7 @@ export default async function ReviewPage({ searchParams }: PageProps<"/admin/rel
                     ))}
                   </ul>
                 ) : null}
-                {section.tip ? <p>Piège : {stripMarks(section.tip)}</p> : null}
+                {section.tip ? <p>Piège&nbsp;: {stripMarks(section.tip)}</p> : null}
               </section>
             ))}
             {lesson.vocabulary?.length ? (
@@ -96,7 +96,7 @@ export default async function ReviewPage({ searchParams }: PageProps<"/admin/rel
               <section className="mt-2">
                 <h3 className="font-semibold">Texte de lecture</h3>
                 <p lang="ja">{lesson.exercise.text}</p>
-                <p>Traduction : {lesson.exercise.translation}</p>
+                <p>Traduction&nbsp;: {lesson.exercise.translation}</p>
               </section>
             ) : null}
             {lesson.exercise.kind === "lesson-qcm" || (lesson.exercise.kind === "reading" && lesson.exercise.questions) ? (
@@ -106,7 +106,7 @@ export default async function ReviewPage({ searchParams }: PageProps<"/admin/rel
                   {(lesson.exercise.questions ?? []).map((question) => (
                     <li key={question.fr}>
                       {question.fr} — <strong lang="ja">{question.answer}</strong>
-                      <span className="text-[var(--muted)]"> · pièges : {question.wrong.join(" / ")}</span>
+                      <span className="text-[var(--muted)]"> · pièges&nbsp;: {question.wrong.join(" / ")}</span>
                     </li>
                   ))}
                 </ol>

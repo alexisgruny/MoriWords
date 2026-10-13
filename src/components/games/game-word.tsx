@@ -15,7 +15,7 @@ export function GameWordLabel({ word, size = "lg" }: { word: GameWord; size?: "l
 export function RecordLine({ record, unit }: { record: number | null; unit: string }) {
   return (
     <p className="text-sm text-[var(--muted)]">
-      Record : {record === null ? "pas encore de partie" : `${record} ${unit}`}
+      Record&nbsp;: {record === null ? "pas encore de partie" : `${record} ${unit}`}
     </p>
   );
 }

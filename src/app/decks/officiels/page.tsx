@@ -8,7 +8,7 @@ import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Vocabulaire et kanji du JLPT N5 à N1 : decks de révision · MoriWords",
+  title: "Vocabulaire et kanji du JLPT N5 à N1\u00A0: decks de révision · MoriWords",
   path: "/decks/officiels",
   description: "Le vocabulaire et les kanji des leçons, du JLPT N5 au N1, prêts à réviser en répétition espacée.",
 });
@@ -33,7 +33,7 @@ export default function OfficialDecksPage() {
           <h1 className="mt-1 text-[var(--ink)] sm:mt-3">Decks officiels JLPT</h1>
           <p className="mt-2 text-[var(--muted)] max-md:text-sm">
             Le vocabulaire et les kanji des leçons de chaque niveau, prêts à réviser en répétition espacée. Leur contenu suit les cours et ne se
-            modifie pas ; ta progression, elle, t&apos;appartient.
+            modifie pas&#8239;; ta progression, elle, t&apos;appartient.
           </p>
         </header>
 

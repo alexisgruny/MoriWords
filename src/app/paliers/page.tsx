@@ -202,7 +202,7 @@ export default function LevelsPage() {
             ) : null}
           </div>
           {answeredCount < running.questions.length && isLast ? (
-            <p className="text-sm text-[var(--muted)]">{running.questions.length - answeredCount} question(s) sans réponse : elles compteront comme fausses.</p>
+            <p className="text-sm text-[var(--muted)]">{running.questions.length - answeredCount} question(s) sans réponse&nbsp;: elles compteront comme fausses.</p>
           ) : null}
           {errorBox}
         </div>
@@ -217,7 +217,7 @@ export default function LevelsPage() {
           <p className="eyebrow mb-1">Suivi</p>
           <h1 className="text-[var(--ink)]">Paliers MoriWords</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
-            Un examen blanc par niveau : 40 questions à choix (kanji, vocabulaire, grammaire, conjugaison), réussi à partir de 75 %. Chaque examen est tiré au
+            Un examen blanc par niveau&nbsp;: 40 questions à choix (kanji, vocabulaire, grammaire, conjugaison), réussi à partir de 75 %. Chaque examen est tiré au
             hasard. Si tu le rates, tu pourras le repasser 24 h plus tard. C&apos;est un repère pour progresser, pas le JLPT officiel ni un certificat.
           </p>
         </header>
@@ -241,7 +241,7 @@ export default function LevelsPage() {
                     {status.passed ? <span className="rounded-full bg-[var(--success)] px-3 py-1 text-xs font-bold text-white">🏅 Réussi</span> : null}
                   </div>
                   <p className="text-sm text-[var(--muted)]">
-                    {status.bestScore === null ? "Pas encore tenté." : `Meilleur score : ${status.bestScore} / ${status.total}`}
+                    {status.bestScore === null ? "Pas encore tenté." : `Meilleur score\u00A0: ${status.bestScore} / ${status.total}`}
                   </p>
                   {status.retryAt ? <p className="text-sm text-[var(--muted)]">Tu pourras le repasser {formatDate(status.retryAt)}.</p> : null}
                 </div>
@@ -275,11 +275,11 @@ function ExamResult({ result, onClose }: { result: Result; onClose: () => void }
     <section className="fade-in-up panel flex flex-col gap-4" role="status" aria-labelledby="exam-result-title">
       <div>
         <h2 id="exam-result-title" className="text-xl font-bold text-[var(--ink)]">
-          {result.passed ? `🏅 Palier ${result.level} réussi !` : `Palier ${result.level} pas encore validé`}
+          {result.passed ? `🏅 Palier ${result.level} réussi\u202F!` : `Palier ${result.level} pas encore validé`}
         </h2>
         <p className="mt-1 text-[var(--ink)]">
           {result.score} / {result.total} ({percent} %).{" "}
-          {result.passed ? "Bravo, ton badge est sur cette page." : "Il faut 75 % : regarde tes points faibles ci-dessous."}
+          {result.passed ? "Bravo, ton badge est sur cette page." : "Il faut 75 %\u00A0: regarde tes points faibles ci-dessous."}
         </p>
       </div>
 

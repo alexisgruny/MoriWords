@@ -28,7 +28,7 @@ export default async function GrammarExercisePage({ searchParams }: PageProps<"/
             </p>
           ) : null}
           <ExerciseOptions>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
             Retrouve les points de grammaire par niveau sur la{" "}
             <Link href="/grammaire" className="link-button text-sm!">
               page Grammaire

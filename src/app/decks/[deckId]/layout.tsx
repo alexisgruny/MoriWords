@@ -220,7 +220,7 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
             {deck ? (
               <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden sm:mt-2">
                 {deck.cardCount} carte(s)
-                {deck.officialId ? <span className="max-md:hidden"> · deck officiel : son contenu suit les leçons et ne se modifie pas</span> : null}
+                {deck.officialId ? <span className="max-md:hidden"> · deck officiel&nbsp;: son contenu suit les leçons et ne se modifie pas</span> : null}
               </p>
             ) : null}
           </div>
@@ -283,11 +283,11 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
 
       <ConfirmDialog
         open={isDeletionPending}
-        title="Supprimer ce deck ?"
+        title={"Supprimer ce deck\u202F?"}
         description={
           deck?.officialId
-            ? `Tu ne suivras plus « ${deck.name} » et ta progression sera perdue. Tu pourras le suivre à nouveau depuis les decks officiels.`
-            : `« ${deck?.name ?? "Ce deck"} » et ses ${deck?.cardCount ?? 0} carte(s) seront supprimés définitivement.`
+            ? `Tu ne suivras plus «\u00A0${deck.name}\u00A0» et ta progression sera perdue. Tu pourras le suivre à nouveau depuis les decks officiels.`
+            : `« ${deck?.name ?? "Ce deck"}\u00A0» et ses ${deck?.cardCount ?? 0} carte(s) seront supprimés définitivement.`
         }
         confirmLabel={isDeleting ? "Suppression..." : "Supprimer"}
         danger

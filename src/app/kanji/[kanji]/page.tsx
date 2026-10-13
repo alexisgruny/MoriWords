@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/kanji/[kanji]">):
   const readings = [...entry.onReadings, ...entry.kunReadings.map(cleanReading)].slice(0, 3).join(", ");
   const metadata = pageMetadata({
     title: `Kanji ${entry.kanji} : ${entry.meaning.split(",")[0]} (JLPT ${entry.level}) · MoriWords`,
-    description: `${entry.kanji} (${readings}) veut dire « ${entry.meaning} ». Lectures on'yomi et kun'yomi, ordre des traits${content.words.length ? ", mots" : ""}${content.examples.length ? " et phrases d'exemple" : ""} en français.`,
+    description: `${entry.kanji} (${readings}) veut dire «\u00A0${entry.meaning}\u00A0». Lectures on'yomi et kun'yomi, ordre des traits${content.words.length ? ", mots" : ""}${content.examples.length ? " et phrases d'exemple" : ""} en français.`,
     path: kanjiPagePath(entry.kanji),
   });
   // Sans mot ni phrase d'exemple, la fiche reste utile mais trop mince pour Google.
@@ -56,7 +56,7 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
             "@context": "https://schema.org",
             "@type": "DefinedTerm",
             name: entry.kanji,
-            description: `${entry.meaning} · lectures : ${[...entry.onReadings, ...kunReadings].join(", ")}`,
+            description: `${entry.meaning} · lectures\u00A0: ${[...entry.onReadings, ...kunReadings].join(", ")}`,
             inDefinedTermSet: { "@type": "DefinedTermSet", name: "Kanji du JLPT", url: `${SITE_URL}/kanji` },
             url: `${SITE_URL}${kanjiPagePath(entry.kanji)}`,
           },
@@ -177,7 +177,7 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
                               ) : null}
                               <p className="text-sm text-[var(--ink)]">{example.fr}</p>
                               <Link href={example.lesson.href} className="link-button text-xs!">
-                                Leçon : {example.lesson.title}
+                                Leçon&nbsp;: {example.lesson.title}
                               </Link>
                             </div>
                           ))}

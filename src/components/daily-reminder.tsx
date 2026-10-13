@@ -32,7 +32,7 @@ export function DailyReminder() {
       </summary>
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-[var(--ink)]">
-          À quelle heure ?
+          À quelle heure&#8239;?
           <input
             type="time"
             value={time}
@@ -46,7 +46,7 @@ export function DailyReminder() {
       </div>
       <p className="mt-2 text-[var(--muted)]" role={isDownloaded ? "status" : undefined}>
         {isDownloaded
-          ? "Fichier téléchargé : ouvre-le pour ajouter le rappel à ton agenda (Google Agenda, Calendrier, Outlook)."
+          ? "Fichier téléchargé\u00A0: ouvre-le pour ajouter le rappel à ton agenda (Google Agenda, Calendrier, Outlook)."
           : "Un rappel de 15 minutes chaque jour dans ton agenda, avec le lien vers tes révisions."}
       </p>
     </details>

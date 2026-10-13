@@ -486,7 +486,7 @@ export default function DeckWordsPage() {
                             type="checkbox"
                             checked={selectedIds.has(card.id)}
                             onChange={() => toggleSelected(card.id)}
-                            aria-label={`Sélectionner « ${card.lemma} »`}
+                            aria-label={`Sélectionner «\u00A0${card.lemma} »`}
                             className="h-5 w-5 shrink-0"
                           />
                         </label>
@@ -533,7 +533,7 @@ export default function DeckWordsPage() {
                             }
                           }}
                           placeholder="Lecture (hiragana)"
-                          aria-label={`Lecture de « ${card.lemma} »`}
+                          aria-label={`Lecture de «\u00A0${card.lemma} »`}
                           lang="ja"
                           autoFocus
                           className="min-h-9 min-w-0 flex-1 border border-[var(--line-strong)] bg-[var(--paper)] px-3 py-1.5 text-sm text-[var(--ink)] outline-none"
@@ -547,7 +547,7 @@ export default function DeckWordsPage() {
                             }
                           }}
                           placeholder="Sens en français"
-                          aria-label={`Sens de « ${card.lemma} »`}
+                          aria-label={`Sens de «\u00A0${card.lemma} »`}
                           className="min-h-9 min-w-0 flex-1 border border-[var(--line-strong)] bg-[var(--paper)] px-3 py-1.5 text-sm text-[var(--ink)] outline-none"
                         />
                       </div>
@@ -579,7 +579,7 @@ export default function DeckWordsPage() {
                     type="button"
                     onClick={() => setExpandedCardId(isExpanded ? null : card.id)}
                     aria-expanded={isExpanded}
-                    aria-label={`Actions pour « ${card.lemma} »`}
+                    aria-label={`Actions pour «\u00A0${card.lemma} »`}
                     className="chip shrink-0 px-2.5! py-1! text-xs! md:hidden"
                   >
                     {isExpanded ? "▲" : "⋯"}
@@ -720,10 +720,10 @@ export default function DeckWordsPage() {
 
       <ConfirmDialog
         open={cardPendingDeletion !== null}
-        title="Supprimer cette carte ?"
+        title={"Supprimer cette carte\u202F?"}
         description={
           cardPendingDeletion
-            ? `« ${cardPendingDeletion.lemma} » sera définitivement supprimée de ce deck, avec son historique de révision.`
+            ? `« ${cardPendingDeletion.lemma}\u00A0» sera définitivement supprimée de ce deck, avec son historique de révision.`
             : undefined
         }
         confirmLabel="Supprimer"
@@ -739,7 +739,7 @@ export default function DeckWordsPage() {
 
       <ConfirmDialog
         open={bulkDeletionPending}
-        title="Supprimer ces mots ?"
+        title={"Supprimer ces mots\u202F?"}
         description={`${selectedIds.size} mot(s) seront définitivement supprimés de ce deck, avec leur historique de révision.`}
         confirmLabel="Supprimer"
         danger

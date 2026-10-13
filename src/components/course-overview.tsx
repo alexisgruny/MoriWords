@@ -101,7 +101,7 @@ export function CourseOverview({
       </div>
       {kanjiTotal > 0 ? (
         <p className="mt-2 text-sm text-[var(--muted)]">
-          Kanji appris : <strong className="text-[var(--ink)]">{kanjiSeen}</strong> / {kanjiTotal}
+          Kanji appris&nbsp;: <strong className="text-[var(--ink)]">{kanjiSeen}</strong> / {kanjiTotal}
         </p>
       ) : null}
       {cta}

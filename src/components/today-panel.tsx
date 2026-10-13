@@ -60,10 +60,10 @@ export function TodayPanel() {
   const minutes = Math.max(1, Math.ceil((dueCount * SECONDS_PER_CARD) / 60));
   const streakText =
     streak.currentStreak > 0
-      ? `🔥 ${plural(streak.currentStreak, "jour")} d'affilée${streak.reviewedToday ? "" : " : révise aujourd'hui pour la garder"}`
+      ? `🔥 ${plural(streak.currentStreak, "jour")} d'affilée${streak.reviewedToday ? "" : "\u00A0: révise aujourd'hui pour la garder"}`
       : streak.longestStreak > 0
-        ? `Série interrompue (record : ${plural(streak.longestStreak, "jour")}). Reprends-la aujourd'hui !`
-        : "Première révision aujourd'hui ? C'est le début de ta série.";
+        ? `Série interrompue (record\u00A0: ${plural(streak.longestStreak, "jour")}). Reprends-la aujourd'hui\u202F!`
+        : "Première révision aujourd'hui\u202F? C'est le début de ta série.";
 
   return (
     <section className="panel fade-in-up mb-3 sm:mb-8" aria-labelledby="today-title">
@@ -153,7 +153,7 @@ function StartPanel() {
   return (
     <section className="panel fade-in-up mb-3 sm:mb-8" aria-labelledby="start-title">
       <h2 id="start-title" className="text-lg font-bold text-[var(--ink)]">
-        Bienvenue ! Par où commencer ?
+        Bienvenue&#8239;! Par où commencer&#8239;?
       </h2>
       <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden">Ta première révision se lance en un clic.</p>
       <ul className="mt-3 flex flex-col gap-2 sm:mt-4 sm:gap-3">
@@ -175,7 +175,7 @@ function StartPanel() {
         </li>
         <li className="flex flex-col gap-2 rounded-xl border border-[var(--line)] p-2.5 sm:flex-row sm:p-3 sm:items-center sm:justify-between">
           <span>
-            <span className="block font-semibold text-[var(--ink)]">🌱 Tu ne lis pas encore les kana ?</span>
+            <span className="block font-semibold text-[var(--ink)]">🌱 Tu ne lis pas encore les kana&#8239;?</span>
             <span className="block text-sm text-[var(--muted)]">Le parcours débutant part de zéro, en 10 leçons.</span>
           </span>
           <Link href="/parcours" className="secondary-button shrink-0 text-center">
