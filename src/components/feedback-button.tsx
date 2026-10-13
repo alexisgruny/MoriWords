@@ -13,16 +13,16 @@ const COPY = {
   avis: {
     label: "💬 Donner mon avis",
     title: "Donner mon avis",
-    intro: "Un bug, une idée, quelque chose de pas clair ? Tout m'aide à améliorer MoriWords. La page où tu es est jointe automatiquement.",
-    placeholder: "Ex. : sur la leçon 3, le bouton Suivant ne répond pas…",
-    thanks: "Merci ! Ton avis est bien arrivé.",
+    intro: "Un bug, une idée, quelque chose de pas clair\u202F? Tout m'aide à améliorer MoriWords. La page où tu es est jointe automatiquement.",
+    placeholder: "Ex.\u00A0: sur la leçon 3, le bouton Suivant ne répond pas…",
+    thanks: "Merci\u202F! Ton avis est bien arrivé.",
   },
   testeur: {
     label: "🧪 Demander l'accès testeur",
     title: "Devenir testeur",
     intro: "Les testeurs ont accès aux fonctions qui utilisent l'IA (traduction de nouveaux mots, exemples, corrections) et m'aident à améliorer MoriWords. Dis-moi en deux mots ton niveau et ce que tu aimerais tester.",
-    placeholder: "Ex. : niveau N4, je regarde des animes en VO et j'aimerais analyser des répliques…",
-    thanks: "Demande envoyée ! Je te réponds vite.",
+    placeholder: "Ex.\u00A0: niveau N4, je regarde des animes en VO et j'aimerais analyser des répliques…",
+    thanks: "Demande envoyée\u202F! Je te réponds vite.",
   },
 } as const;
 
@@ -72,7 +72,7 @@ export function FeedbackButton({ className, kind = "avis" }: { className?: strin
       setOpen(false);
       showToast(copy.thanks, "success");
     } catch {
-      setError("Envoi impossible : vérifie ta connexion.");
+      setError("Envoi impossible\u00A0: vérifie ta connexion.");
     } finally {
       setSending(false);
     }

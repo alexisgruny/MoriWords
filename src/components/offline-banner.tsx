@@ -25,7 +25,7 @@ export function OfflineBanner() {
       className="border-b border-[var(--line)] bg-[var(--accent-soft)] px-5 py-2 text-center text-sm text-[var(--ink)]"
       role="status"
     >
-      📶 Hors ligne : les kana, les mini-jeux et les pages déjà ouvertes marchent encore. Révisions et traductions
+      📶 Hors ligne&nbsp;: les kana, les mini-jeux et les pages déjà ouvertes marchent encore. Révisions et traductions
       reprendront avec le réseau.
     </p>
   );

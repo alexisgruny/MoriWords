@@ -40,7 +40,7 @@ export function ParticlesGame() {
     return (
       <div className="panel flex flex-col items-start gap-3">
         <p className="text-[var(--ink)]">
-          {ROUNDS} phrases simples avec un trou : choisis la bonne particule (は, を, に, で, が, と, の…). La traduction
+          {ROUNDS} phrases simples avec un trou&nbsp;: choisis la bonne particule (は, を, に, で, が, と, の…). La traduction
           t&apos;aide à comprendre le sens.
         </p>
         <RecordLine record={record} unit={`/ ${ROUNDS}`} />
@@ -91,7 +91,7 @@ export function ParticlesGame() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-[var(--muted)]">
-        Phrase {position + 1} / {ROUNDS} · Score : {score}
+        Phrase {position + 1} / {ROUNDS} · Score&nbsp;: {score}
       </p>
       <div className="panel">
         <p className="text-2xl leading-relaxed text-[var(--ink)]" lang="ja">
@@ -139,7 +139,7 @@ export function ParticlesGame() {
       {isAnswered ? (
         <div className="fade-in-up flex flex-wrap items-center gap-3" role="status">
           <p className="font-bold text-[var(--ink)]">
-            {chosen === sentence.answer ? "Bonne réponse !" : `Non : c'était ${sentence.answer}.`}
+            {chosen === sentence.answer ? "Bonne réponse\u202F!" : `Non\u00A0: c'était ${sentence.answer}.`}
           </p>
           <SpeakButton text={full} label="Écouter la phrase" size="sm" />
           <button type="button" onClick={next} className="primary-button ml-auto">

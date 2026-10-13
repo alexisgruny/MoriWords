@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/kanji/niveau/[lev
   if (!level) return { title: "Kanji · MoriWords" };
   const count = JLPT_KANJI.filter((entry) => entry.level === level).length;
   return pageMetadata({
-    title: `Liste des ${count} kanji du JLPT ${level} : sens et lectures · MoriWords`,
+    title: `Liste des ${count} kanji du JLPT ${level}\u00A0: sens et lectures · MoriWords`,
     description: `Les ${count} kanji à connaître pour le JLPT ${level}, avec leur sens en français, leurs lectures on'yomi et kun'yomi et leur nombre de traits.`,
     path: `/kanji/niveau/${level.toLowerCase()}`,
   });
@@ -59,7 +59,7 @@ export default async function KanjiLevelPage({ params }: PageProps<"/kanji/nivea
           </h1>
           <p className="mt-2 text-sm text-[var(--muted)]">
             Sens en français, lectures on&apos;yomi (d&apos;origine chinoise) et kun&apos;yomi (japonaises) de chaque kanji du niveau{" "}
-            {level}. Touche un kanji pour sa fiche : ordre des traits, mots et phrases d&apos;exemple.
+            {level}. Touche un kanji pour sa fiche&nbsp;: ordre des traits, mots et phrases d&apos;exemple.
           </p>
           <nav className="mt-3 flex flex-wrap gap-1.5" aria-label="Autres niveaux">
             {GRAMMAR_LEVELS.map((candidate) => (

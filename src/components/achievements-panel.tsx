@@ -30,8 +30,8 @@ export function AchievementsPanel({ compact = false }: { compact?: boolean }) {
       </div>
       {!compact ? (
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Meilleur combo : <strong className="text-[var(--ink)]">{stats.bestCombo}</strong> · Bonnes réponses :{" "}
-          <strong className="text-[var(--ink)]">{stats.correct}</strong> · Leçons validées :{" "}
+          Meilleur combo&nbsp;: <strong className="text-[var(--ink)]">{stats.bestCombo}</strong> · Bonnes réponses&nbsp;:{" "}
+          <strong className="text-[var(--ink)]">{stats.correct}</strong> · Leçons validées&nbsp;:{" "}
           <strong className="text-[var(--ink)]">{stats.lessons.length}</strong>
         </p>
       ) : null}

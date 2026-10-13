@@ -152,14 +152,14 @@ export function WritingCanvas({
           ref={containerRef}
           className="relative touch-none"
           role="img"
-          aria-label="Case d'écriture : dessine le caractère trait par trait"
+          aria-label={"Case d'écriture\u00A0: dessine le caractère trait par trait"}
         />
       </div>
 
       {/* Tracé terminé (exercice) : compteur et aides cèdent la place au résultat sur téléphone. */}
       <p className={`text-sm text-[var(--muted)] ${isDone && !trace ? "max-md:hidden" : ""}`} aria-live="polite">
         {isDone && trace
-          ? "Bien tracé ! Recommence pour le mémoriser."
+          ? "Bien tracé\u202F! Recommence pour le mémoriser."
           : status
             ? `${status.done} / ${status.total} traits · ${status.mistakes} erreur${status.mistakes > 1 ? "s" : ""}`
             : "Dessine le premier trait."}

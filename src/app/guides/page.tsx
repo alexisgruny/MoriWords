@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Guides pour apprendre le japonais en français · MoriWords",
-  description: "Par où commencer le japonais, comment apprendre les hiragana, comment préparer le JLPT N5 : des guides simples pour les débutants francophones.",
+  description: "Par où commencer le japonais, comment apprendre les hiragana, comment préparer le JLPT N5\u00A0: des guides simples pour les débutants francophones.",
   path: "/guides",
 });
 

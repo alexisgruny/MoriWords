@@ -94,7 +94,7 @@ export default function DecksPage() {
       const nextDeck = data.deck as DeckSummary;
       setDecks((current) => [nextDeck, ...current.filter((deck) => deck.id !== nextDeck.id)]);
       setError(null);
-      showToast(`Deck « ${nextDeck.name} » créé.`);
+      showToast(`Deck «\u00A0${nextDeck.name}\u00A0» créé.`);
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la création du deck.");
     } finally {
@@ -334,7 +334,7 @@ export default function DecksPage() {
                                   event.stopPropagation();
                                   setDeckPendingDeletion(deck);
                                 }}
-                                aria-label={`Supprimer le deck « ${deck.name} »`}
+                                aria-label={`Supprimer le deck «\u00A0${deck.name} »`}
                                 className="shrink-0 cursor-pointer rounded-full px-1.5 text-[var(--muted)] hover:text-[var(--accent-dark)]"
                               >
                                 ✕
@@ -356,7 +356,7 @@ export default function DecksPage() {
                                 <ProgressBar rate={upToDate / deck.cards.length} />
                               </div>
                             ) : (
-                              <p className="text-xs text-[var(--muted)]">Encore vide : ajoute des mots depuis Analyser.</p>
+                              <p className="text-xs text-[var(--muted)]">Encore vide&nbsp;: ajoute des mots depuis Analyser.</p>
                             )}
                           </div>
                         );
@@ -380,7 +380,7 @@ export default function DecksPage() {
                         </svg>
                       </span>
                       <p className="font-medium text-[var(--ink)]">Pas encore de deck.</p>
-                      <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">Analyse une réplique et ajoute un mot : ton premier deck se crée tout seul.</p>
+                      <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">Analyse une réplique et ajoute un mot&nbsp;: ton premier deck se crée tout seul.</p>
                       <Link href="/" className="primary-button mt-4">
                         Analyser une réplique
                       </Link>
@@ -395,12 +395,12 @@ export default function DecksPage() {
 
       <ConfirmDialog
         open={deckPendingDeletion !== null}
-        title="Supprimer ce deck ?"
+        title={"Supprimer ce deck\u202F?"}
         description={
           deckPendingDeletion
             ? deckPendingDeletion.officialId
-              ? `Tu ne suivras plus « ${deckPendingDeletion.name} » et ta progression sera perdue. Tu pourras le suivre à nouveau depuis les decks officiels.`
-              : `« ${deckPendingDeletion.name} » et ses ${deckPendingDeletion.cards.length} carte(s) seront supprimés définitivement.`
+              ? `Tu ne suivras plus «\u00A0${deckPendingDeletion.name}\u00A0» et ta progression sera perdue. Tu pourras le suivre à nouveau depuis les decks officiels.`
+              : `« ${deckPendingDeletion.name}\u00A0» et ses ${deckPendingDeletion.cards.length} carte(s) seront supprimés définitivement.`
             : undefined
         }
         confirmLabel="Supprimer"

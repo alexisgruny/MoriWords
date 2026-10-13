@@ -32,7 +32,7 @@ export default function ForgotPasswordPage() {
       <div className="mx-auto max-w-md">
         <header className="fade-in-up mb-6 text-center">
           <h1 className="text-[var(--ink)]">Mot de passe oublié</h1>
-          <p className="mt-2 text-sm text-[var(--muted)]">Indique ton email : tu recevras un lien pour en choisir un nouveau.</p>
+          <p className="mt-2 text-sm text-[var(--muted)]">Indique ton email&nbsp;: tu recevras un lien pour en choisir un nouveau.</p>
         </header>
         <section className="panel">
           {sent ? (

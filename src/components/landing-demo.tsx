@@ -12,13 +12,13 @@ type DemoToken = { surface: string; reading: string | null; meaning: string | nu
 // Exemple affiché d'emblée (aucune requête), pour montrer le principe en un clic.
 const EXAMPLE_TOKENS: DemoToken[] = [
   { surface: "明日", reading: "あした", meaning: "demain", note: "Nom", level: "N5" },
-  { surface: "も", reading: "も", meaning: "aussi", note: "Particule qui ajoute « aussi », « même »", level: "N5" },
+  { surface: "も", reading: "も", meaning: "aussi", note: "Particule qui ajoute «\u00A0aussi\u00A0», «\u00A0même\u00A0»", level: "N5" },
   { surface: "一緒に", reading: "いっしょに", meaning: "ensemble", note: "Adverbe", level: "N5" },
   {
     surface: "頑張ろう",
     reading: "がんばろう",
-    meaning: "donnons-nous à fond !",
-    note: "Verbe 頑張る (faire de son mieux) à la forme volitive : « faisons… ! »",
+    meaning: "donnons-nous à fond\u202F!",
+    note: "Verbe 頑張る (faire de son mieux) à la forme volitive\u00A0: «\u00A0faisons…\u202F!\u00A0»",
     level: "N4",
   },
   { surface: "！", reading: null, meaning: null, note: "", level: "" },
@@ -61,7 +61,7 @@ export function LandingDemo() {
         reading: entry.reading && entry.reading !== entry.surface ? entry.reading : null,
         meaning: entry.meaning,
         // Sans note, le mot s'affiche en texte simple (particules, terminaisons).
-        note: entry.grammatical ? "" : entry.lemma !== entry.surface ? `${entry.kind} · forme de base : ${entry.lemma}` : entry.kind,
+        note: entry.grammatical ? "" : entry.lemma !== entry.surface ? `${entry.kind} · forme de base\u00A0: ${entry.lemma}` : entry.kind,
         level: entry.level === "unknown" ? "" : entry.level,
       }));
       setTokens(next);
@@ -70,7 +70,7 @@ export function LandingDemo() {
       const firstWithMeaning = next.findIndex((entry) => entry.note && entry.meaning);
       setSelected(firstWithMeaning >= 0 ? firstWithMeaning : Math.max(0, next.findIndex((entry) => entry.note)));
     } catch {
-      setError("L'analyse a échoué : vérifie ta connexion.");
+      setError("L'analyse a échoué\u00A0: vérifie ta connexion.");
     } finally {
       setIsLoading(false);
     }
@@ -78,7 +78,7 @@ export function LandingDemo() {
 
   return (
     <div className="panel">
-      <p className="eyebrow mb-3">{isExample ? "Essaie : touche un mot" : "Ta phrase : touche un mot"}</p>
+      <p className="eyebrow mb-3">{isExample ? "Essaie\u00A0: touche un mot" : "Ta phrase\u00A0: touche un mot"}</p>
       {/* Téléphone : une longue phrase défile dans son cadre, l'écran reste fixe. */}
       <p className="flex flex-wrap items-end gap-1.5 max-md:max-h-[24dvh] max-md:overflow-y-auto" lang="ja">
         {tokens.map((entry, index) =>
@@ -136,7 +136,7 @@ export function LandingDemo() {
             <p className="mt-2 text-sm text-[var(--muted)]">
               {session ? (
                 <Link href={fullAnalysisHref} className="link-button text-sm!">
-                  Ajoute ces mots à tes decks : analyse complète →
+                  Ajoute ces mots à tes decks&nbsp;: analyse complète →
                 </Link>
               ) : (
                 <>
@@ -153,14 +153,14 @@ export function LandingDemo() {
 
       {isExample ? (
         <p className="mt-3 text-sm text-[var(--muted)] sm:mt-4">
-          Toute la phrase : <span className="font-semibold text-[var(--ink)]">« Demain aussi, on se donne à fond ensemble ! »</span>
+          Toute la phrase&nbsp;: <span className="font-semibold text-[var(--ink)]">«&nbsp;Demain aussi, on se donne à fond ensemble&#8239;!&nbsp;»</span>
         </p>
       ) : null}
 
       {/* Essai sur sa propre réplique, sans compte. */}
       <form onSubmit={analyze} className="mt-3 flex flex-col gap-2 border-t border-[var(--line)] pt-3 sm:mt-4 sm:pt-4">
         <label className="text-sm font-semibold text-[var(--ink)]" htmlFor="landing-trial">
-          À toi : colle une réplique en japonais
+          À toi&nbsp;: colle une réplique en japonais
         </label>
         <div className="flex gap-2">
           <input

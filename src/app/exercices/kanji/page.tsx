@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { KanjiWritingExercise } from "@/components/kanji-writing-exercise";
-import { FilterChips } from "@/components/reference-toolbar";
+import { ResponsiveChoice } from "@/components/reference-toolbar";
 import { TranslationExercise } from "@/components/translation-exercise";
 import { ExerciseOptions, ExerciseSessionProvider } from "@/components/exercise-session";
 
@@ -31,15 +31,15 @@ export default function KanjiExercisePage() {
           </p>
           <h1 className="mt-1 text-[var(--ink)] sm:mt-3">Exercice de kanji</h1>
           <ExerciseOptions>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
             Retrouve les kanji par niveau, et ceux que tu maîtrises déjà, sur la{" "}
             <Link href="/kanji" className="link-button text-sm!">
               page Kanji
             </Link>
             .
           </p>
-          <div className="mt-4">
-            <FilterChips options={MODES} value={mode} onChange={setMode} label="Sens de l'exercice" />
+          <div className="mt-2 sm:mt-4">
+            <ResponsiveChoice options={MODES} value={mode} onChange={setMode} label="Sens de l'exercice" />
           </div>
           </ExerciseOptions>
         </header>

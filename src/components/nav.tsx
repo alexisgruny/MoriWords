@@ -22,7 +22,7 @@ const allGroups: NavGroup[] = [
     title: "Apprendre",
     links: [
       { href: "/parcours", label: "Parcours débutant", description: "10 leçons pour bien commencer", icon: "🧭", isPublic: true },
-      { href: "/lecons", label: "Leçons par niveau", description: "Cours du N5 au N1 : grammaire, écrit, kanji", icon: "📖", isPublic: true },
+      { href: "/lecons", label: "Leçons par niveau", description: "Cours du N5 au N1\u00A0: grammaire, écrit, kanji", icon: "📖", isPublic: true },
       { href: "/", label: "Analyser un texte", description: "Colle du japonais, découvre ses mots", icon: "🔍" },
       { href: "/historique", label: "Mes textes", description: "Les textes déjà analysés", icon: "📄" },
       { href: "/decks", label: "Mes decks", description: "Tes cartes à réviser chaque jour", icon: "🗂️" },

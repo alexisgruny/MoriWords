@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/decks/officiels/[
   const words = cards.filter((card) => card.kind === "mot").length;
   const kanji = cards.length - words;
   return pageMetadata({
-    title: `Vocabulaire JLPT ${deck.level} en français : ${words} mots et ${kanji} kanji · MoriWords`,
+    title: `Vocabulaire JLPT ${deck.level} en français\u00A0: ${words} mots et ${kanji} kanji · MoriWords`,
     description: `Les ${words} mots et ${kanji} kanji du JLPT ${deck.level} avec leur lecture et leur traduction en français, à réviser gratuitement en répétition espacée.`,
     path: `/decks/officiels/${deck.id}`,
   });
@@ -49,7 +49,7 @@ export default async function OfficialDeckPage({ params }: PageProps<"/decks/off
             {deck.name}
           </h1>
           <p className="mt-2 text-[var(--muted)] max-md:text-sm">
-            {deck.description} {cards.length} cartes, qui suivent les leçons : elles ne se modifient pas.
+            {deck.description} {cards.length} cartes, qui suivent les leçons&nbsp;: elles ne se modifient pas.
           </p>
           <div className="mt-3 sm:mt-4">
             <FollowOfficialDeck officialId={deck.id} />

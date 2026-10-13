@@ -42,7 +42,7 @@ export function GradeButtons({
         ))}
       </div>
       <p className="keyboard-hint mt-2 text-xs text-[var(--muted)]">
-        Raccourci clavier : <span className="kbd">1</span> à <span className="kbd">4</span>.
+        Raccourci clavier&nbsp;: <span className="kbd">1</span> à <span className="kbd">4</span>.
       </p>
     </div>
   );
@@ -83,7 +83,7 @@ export function ReviewDone({ reviewed, emptyHint, emptyActions }: { reviewed: nu
             <path d="M20 6 9 17l-5-5" />
           </svg>
         </span>
-        <p className="text-lg font-semibold text-[var(--ink)]">Session terminée !</p>
+        <p className="text-lg font-semibold text-[var(--ink)]">Session terminée&#8239;!</p>
         <p className="mt-1 text-sm text-[var(--muted)]">
           {reviewed} carte{reviewed > 1 ? "s" : ""} révisée{reviewed > 1 ? "s" : ""}. Les prochaines reviendront au bon moment.
         </p>

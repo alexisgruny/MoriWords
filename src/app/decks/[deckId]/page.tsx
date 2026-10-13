@@ -18,9 +18,9 @@ type ReviewMode = "standard" | "kanji" | "context" | "quiz";
 // Les modes du sélecteur : un libellé qui dit ce qu'on voit (« Standard »
 // ou « Kanji » ne l'expliquaient pas) et une phrase sur ce qu'on doit trouver.
 const reviewModes: Array<{ id: ReviewMode; label: string; description: string }> = [
-  { id: "standard", label: "Mot + lecture", description: "Tu vois le mot et sa lecture : retrouve son sens." },
-  { id: "kanji", label: "Kanji seul", description: "Tu vois le mot sans sa lecture : retrouve comment il se lit et ce qu'il veut dire." },
-  { id: "context", label: "Dans la phrase", description: "Tu vois le mot dans une phrase où tu l'as rencontré : comprends-le en contexte." },
+  { id: "standard", label: "Mot + lecture", description: "Tu vois le mot et sa lecture\u00A0: retrouve son sens." },
+  { id: "kanji", label: "Kanji seul", description: "Tu vois le mot sans sa lecture\u00A0: retrouve comment il se lit et ce qu'il veut dire." },
+  { id: "context", label: "Dans la phrase", description: "Tu vois le mot dans une phrase où tu l'as rencontré\u00A0: comprends-le en contexte." },
   { id: "quiz", label: "QCM", description: "Choisis le bon sens parmi 4 propositions." },
 ];
 
@@ -515,8 +515,8 @@ export default function DeckTrainingPage() {
                         aria-live="polite"
                       >
                         {selectedQuizChoice === activeCard.meaning
-                          ? "✓ Bonne réponse !"
-                          : `✗ Pas tout à fait — la bonne réponse était : ${activeCard.meaning}`}
+                          ? "✓ Bonne réponse\u202F!"
+                          : `✗ Pas tout à fait — la bonne réponse était\u00A0: ${activeCard.meaning}`}
                       </div>
                     ) : null}
 
@@ -555,7 +555,7 @@ export default function DeckTrainingPage() {
                       })}
                     </div>
                     <p className="keyboard-hint w-full text-xs text-[var(--muted)]">
-                      Raccourci clavier : <span className="kbd">1</span> à <span className="kbd">4</span>.
+                      Raccourci clavier&nbsp;: <span className="kbd">1</span> à <span className="kbd">4</span>.
                     </p>
                   </>
                 )

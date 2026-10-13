@@ -161,7 +161,7 @@ export default function DeckStatsPage() {
                         </li>
                       ) : null}
                     </ul>
-                    <p className="mt-2 text-xs text-[var(--muted)] max-md:hidden">« Maîtrisé » = prochaine révision dans 21 jours ou plus.</p>
+                    <p className="mt-2 text-xs text-[var(--muted)] max-md:hidden">«&nbsp;Maîtrisé&nbsp;» = prochaine révision dans 21 jours ou plus.</p>
                   </div>
                 ) : null}
               </section>

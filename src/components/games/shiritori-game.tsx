@@ -71,20 +71,20 @@ export function ShiritoriGame() {
     setHint(null);
     if (endsWithN(result.word.kana)) {
       setTurns(afterPlayer);
-      finish({ winner: "ordi", reason: `« ${result.word.kana} » finit par ん : perdu !` }, playerCount);
+      finish({ winner: "ordi", reason: `« ${result.word.kana}\u00A0» finit par ん\u00A0: perdu\u202F!` }, playerCount);
       return;
     }
     const nowUsed = new Set([...used, toHiragana(result.word.kana)]);
     const answer = computerMove(result.word.kana, nowUsed, randomPick);
     if (!answer) {
       setTurns(afterPlayer);
-      finish({ winner: "moi", reason: `L'ordinateur ne connaît plus de mot en « ${lastKana(result.word.kana)} ». Gagné !` }, count);
+      finish({ winner: "moi", reason: `L'ordinateur ne connaît plus de mot en «\u00A0${lastKana(result.word.kana)}\u00A0». Gagné\u202F!` }, count);
       return;
     }
     speakJapanese(answer.kana);
     setTurns([...afterPlayer, { word: answer, by: "ordi" }]);
     if (endsWithN(answer.kana)) {
-      finish({ winner: "moi", reason: `L'ordinateur a joué « ${answer.kana} », qui finit par ん. Gagné !` }, count);
+      finish({ winner: "moi", reason: `L'ordinateur a joué «\u00A0${answer.kana}\u00A0», qui finit par ん. Gagné\u202F!` }, count);
     }
   }
 
@@ -101,7 +101,7 @@ export function ShiritoriGame() {
     const options = playableWords(previous.kana, used);
     setHint(options.length > 0 ? randomPick(options) : null);
     if (options.length === 0) {
-      finish({ winner: "ordi", reason: `Aucun mot de la liste ne commence par « ${lastKana(previous.kana)} ».` }, playerCount);
+      finish({ winner: "ordi", reason: `Aucun mot de la liste ne commence par «\u00A0${lastKana(previous.kana)} ».` }, playerCount);
     }
   }
 
@@ -109,8 +109,8 @@ export function ShiritoriGame() {
     return (
       <div className="panel flex flex-col items-start gap-3">
         <p className="text-[var(--ink)]">
-          L&apos;ordinateur dit un mot. Réponds par un mot qui commence par son dernier kana : ねこ → こども → もも… Un mot
-          qui finit par ん fait perdre. Seuls les mots N5 et N4 du jeu comptent ; si tu bloques, demande un indice.
+          L&apos;ordinateur dit un mot. Réponds par un mot qui commence par son dernier kana&nbsp;: ねこ → こども → もも… Un mot
+          qui finit par ん fait perdre. Seuls les mots N5 et N4 du jeu comptent&#8239;; si tu bloques, demande un indice.
         </p>
         <RecordLine record={record} unit="mots enchaînés" />
         <button type="button" onClick={start} className="primary-button">
@@ -174,7 +174,7 @@ export function ShiritoriGame() {
           ) : null}
           {hint ? (
             <p className="text-sm text-[var(--muted)]" role="status">
-              Indice : un mot qui veut dire « {hint.fr} » ({[...hint.kana].length} kana).
+              Indice&nbsp;: un mot qui veut dire «&nbsp;{hint.fr} » ({[...hint.kana].length} kana).
             </p>
           ) : null}
           <div className="flex flex-wrap gap-2">

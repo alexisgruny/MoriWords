@@ -86,7 +86,7 @@ export function LessonKanji({ kanji, part }: { kanji: LessonKanjiEntry[]; part?:
               ) : null}
               {kanjiPageHref(opened) ? (
                 <Link href={kanjiPageHref(opened) ?? ""} className="link-button mt-2 block text-sm!">
-                  Fiche complète : mots et exemples →
+                  Fiche complète&nbsp;: mots et exemples →
                 </Link>
               ) : null}
             </>

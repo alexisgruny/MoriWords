@@ -6,7 +6,7 @@ import { LESSONS } from "@/lib/course/lessons";
 import { JsonLd, courseJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Apprendre le japonais pour débutant : 10 leçons gratuites · MoriWords",
+  title: "Apprendre le japonais pour débutant\u00A0: 10 leçons gratuites · MoriWords",
   description: "10 leçons gratuites de 5 à 10 minutes pour apprendre à lire le japonais, des hiragana à ton premier texte.",
   path: "/parcours",
 });
@@ -24,7 +24,7 @@ export default function CoursePage() {
               <p className="eyebrow">Gratuit · 10 leçons</p>
               <h1 className="mt-1 text-2xl! text-[var(--ink)] sm:text-[2.1rem]!">Parcours débutant</h1>
               <p className="mt-2 text-[var(--muted)] max-md:text-sm">
-                De zéro à ton premier texte en japonais : les kana, les phrases de base, les verbes, les premiers kanji. 5 à 10 minutes par leçon, chacune
+                De zéro à ton premier texte en japonais&nbsp;: les kana, les phrases de base, les verbes, les premiers kanji. 5 à 10 minutes par leçon, chacune
                 validée par un petit exercice.
               </p>
             </header>

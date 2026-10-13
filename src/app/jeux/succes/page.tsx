@@ -16,7 +16,7 @@ export default function AchievementsPage() {
           <p className="eyebrow mb-1 max-md:hidden">Pour s&apos;amuser</p>
           <h1 className="text-[var(--ink)]">Mes succès</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
-            Des badges à débloquer en apprenant : bonnes réponses, combos, leçons validées, mini-jeux. Ils restent sur cet appareil,
+            Des badges à débloquer en apprenant&nbsp;: bonnes réponses, combos, leçons validées, mini-jeux. Ils restent sur cet appareil,
             comme les records des jeux.
           </p>
         </header>

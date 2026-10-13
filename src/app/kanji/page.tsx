@@ -120,7 +120,7 @@ export default function KanjiPage() {
       }
 
       setExistingLemmas((current) => new Set(current).add(kanji));
-      showToast(`« ${kanji} » ajouté au deck.`);
+      showToast(`« ${kanji}\u00A0» ajouté au deck.`);
     } catch {
       showToast("L'ajout au deck a échoué.", "error");
     } finally {
@@ -172,7 +172,7 @@ export default function KanjiPage() {
             </p>
             {/* Listes complètes par niveau (pages statiques, lues par Google). */}
             <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden">
-              Listes par niveau :{" "}
+              Listes par niveau&nbsp;:{" "}
               {["N5", "N4", "N3", "N2", "N1"].map((candidate, index) => (
                 <span key={candidate}>
                   {index > 0 ? " · " : ""}
@@ -249,7 +249,7 @@ export default function KanjiPage() {
                       <button
                         type="button"
                         onClick={() => setOpened(entry)}
-                        aria-label={`${entry.kanji} : voir l'ordre des traits`}
+                        aria-label={`${entry.kanji}\u00A0: voir l'ordre des traits`}
                         title="Voir l'ordre des traits"
                         className="grid h-20 w-20 shrink-0 cursor-pointer place-items-center rounded-xl border border-[var(--line)] bg-[var(--tint)] text-5xl font-bold text-[var(--ink)] transition hover:border-[var(--accent)]"
                         lang="ja"
@@ -348,7 +348,7 @@ export default function KanjiPage() {
               </span>
               {kanjiPageHref(opened) ? (
                 <Link href={kanjiPageHref(opened) ?? ""} className="link-button mt-2 block text-sm!">
-                  Fiche complète : mots et exemples →
+                  Fiche complète&nbsp;: mots et exemples →
                 </Link>
               ) : null}
               {decks.length > 0 ? (

@@ -237,7 +237,7 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
       <div className="max-md:hidden">
         <PagerBar
           label="Modules de la leçon"
-          status={`ensuite : ${nextModuleName}`}
+          status={`ensuite\u00A0: ${nextModuleName}`}
           canPrevious={position.module > 0}
           canNext={!isLastModule}
           onPrevious={() => go({ module: position.module - 1, screen: 0 })}

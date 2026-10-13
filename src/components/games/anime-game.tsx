@@ -35,13 +35,13 @@ const RIDDLES: Record<AnimeGameMode, Riddle[]> = {
 
 const TEXTS: Record<AnimeGameMode, { intro: string; item: string; next: string; meaningHint: string }> = {
   titres: {
-    intro: "titres d'animes tels qu'on les écrit au Japon : retrouve le titre français.",
+    intro: "titres d'animes tels qu'on les écrit au Japon\u00A0: retrouve le titre français.",
     item: "Titre",
     next: "Titre suivant →",
     meaningHint: "le sens mot à mot",
   },
   repliques: {
-    intro: "répliques cultes en japonais : retrouve de quel anime elles viennent.",
+    intro: "répliques cultes en japonais\u00A0: retrouve de quel anime elles viennent.",
     item: "Réplique",
     next: "Réplique suivante →",
     meaningHint: "la traduction",
@@ -137,7 +137,7 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
   return (
     <div className="flex flex-col gap-3 sm:gap-4">
       <p className="text-sm text-[var(--muted)]">
-        {texts.item} {position + 1} / {ROUNDS} · Score : {score}
+        {texts.item} {position + 1} / {ROUNDS} · Score&nbsp;: {score}
       </p>
       <div className="panel text-center">
         {/* Texte long (plus de 12 signes) : plus petit sur téléphone, pour tenir sur un écran. */}
@@ -152,7 +152,7 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
         {hints >= 2 || isAnswered ? <p className="fade-in-up mt-1 text-sm text-[var(--muted)]">« {riddle.meaning} »</p> : null}
         {!isAnswered && hints < 2 ? (
           <button type="button" onClick={() => setHints(hints + 1)} className="link-button mt-2 text-sm!">
-            {hints === 0 ? "Indice : la lecture (−1 point)" : `Indice : ${texts.meaningHint} (−1 point)`}
+            {hints === 0 ? "Indice\u00A0: la lecture (−1 point)" : `Indice\u00A0: ${texts.meaningHint} (−1 point)`}
           </button>
         ) : null}
       </div>
@@ -162,8 +162,8 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
           <div className="flex items-center gap-2">
             <p className="font-bold text-[var(--ink)]">
               {isRight
-                ? `Bravo ! +${animePoints(hints, true)}`
-                : `Non : c'était ${riddle.answer}${/[!?.]$/.test(riddle.answer) ? "" : "."}`}
+                ? `Bravo\u202F! +${animePoints(hints, true)}`
+                : `Non\u00A0: c'était ${riddle.answer}${/[!?.]$/.test(riddle.answer) ? "" : "."}`}
             </p>
             <SpeakButton text={riddle.kana} label="Écouter" size="sm" />
           </div>

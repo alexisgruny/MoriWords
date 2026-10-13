@@ -43,7 +43,7 @@ export function LessonKanaTable({
                   key={entry.kana}
                   type="button"
                   onClick={() => setOpened(entry)}
-                  aria-label={`${entry.kana} (${entry.romaji}) : voir l'ordre des traits`}
+                  aria-label={`${entry.kana} (${entry.romaji})\u00A0: voir l'ordre des traits`}
                   className="flex cursor-pointer flex-col items-center rounded-xl border border-[var(--line)] bg-[var(--paper)] py-2 transition hover:border-[var(--accent)]"
                 >
                   <span className="text-2xl font-bold leading-tight text-[var(--ink)]" lang="ja">

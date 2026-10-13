@@ -143,7 +143,7 @@ export function ExerciseStatsPanel() {
 
         {stats.weakPoints.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">
-            Rien à signaler pour l&apos;instant : un point apparaît ici à partir de 2 tentatives
+            Rien à signaler pour l&apos;instant&nbsp;: un point apparaît ici à partir de 2 tentatives
             et sous 80 % de bonnes réponses.
           </p>
         ) : (

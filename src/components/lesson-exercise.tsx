@@ -173,7 +173,7 @@ export function LessonExercise({
             </Link>
           ) : (
             <button type="button" onClick={() => setIsDialogOpen(true)} className="link-button text-sm!">
-              Et maintenant ?
+              Et maintenant&#8239;?
             </button>
           )}
         </p>
@@ -181,14 +181,14 @@ export function LessonExercise({
 
       {isCompleted && isDialogOpen ? (
         <CompletedDialog onClose={() => setIsDialogOpen(false)}>
-          <p className="text-lg font-bold text-[var(--ink)]">{nextLesson ? "Leçon validée ✓" : `🎉 ${course.title} terminé !`}</p>
+          <p className="text-lg font-bold text-[var(--ink)]">{nextLesson ? "Leçon validée ✓" : `🎉 ${course.title} terminé\u202F!`}</p>
           <p className="mt-1 text-sm text-[var(--muted)]">
             {isLoggedIn ? "Elle est cochée dans ton parcours." : "Crée un compte pour garder ta progression d'une fois sur l'autre."}
           </p>
           {nextLesson ? (
             <div className="mt-4 flex flex-col gap-2">
               <Link href={`${course.basePath}/${nextLesson.id}`} className="primary-button text-center">
-                Leçon suivante : {nextLesson.title} →
+                Leçon suivante&nbsp;: {nextLesson.title} →
               </Link>
               <button type="button" onClick={() => setIsDialogOpen(false)} className="secondary-button">
                 Continuer l&apos;exercice
@@ -198,10 +198,10 @@ export function LessonExercise({
             // Fin du parcours : les trois suites naturelles, de la plus utile à
             // la plus ludique.
             <div className="mt-3 flex flex-col gap-2">
-              <p className="text-sm text-[var(--ink)]">Et maintenant ?</p>
+              <p className="text-sm text-[var(--ink)]">Et maintenant&#8239;?</p>
               {course.next ? (
                 <Link href={course.next.href} className="primary-button text-center">
-                  Continuer : {course.next.title} →
+                  Continuer&nbsp;: {course.next.title} →
                 </Link>
               ) : (
                 <Link href="/" className="primary-button text-center">

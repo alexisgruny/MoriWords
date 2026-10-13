@@ -22,7 +22,7 @@ export default function Footer({ inMenu = false }: { inMenu?: boolean }) {
           <details className={inMenu ? "text-xs" : "mt-1 text-xs"}>
             <summary className="cursor-pointer transition hover:text-[var(--ink)]">Sources et licences</summary>
           <p className="mt-1 text-xs">
-            Niveaux JLPT : listes de{" "}
+            Niveaux JLPT&nbsp;: listes de{" "}
             <a
               href="https://www.tanos.co.uk/jlpt/"
               target="_blank"
@@ -31,10 +31,10 @@ export default function Footer({ inMenu = false }: { inMenu?: boolean }) {
             >
               Jonathan Waller (CC BY)
             </a>{" "}
-            et « egg rolls JLPT 10k ».
+            et «&nbsp;egg rolls JLPT 10k&nbsp;».
           </p>
           <p className="mt-1 text-xs">
-            Kanji : lectures et sens dérivés de KANJIDIC (
+            Kanji&nbsp;: lectures et sens dérivés de KANJIDIC (
             <a
               href="https://www.edrdg.org/edrdg/licence.html"
               target="_blank"
@@ -55,7 +55,7 @@ export default function Footer({ inMenu = false }: { inMenu?: boolean }) {
             (MIT), sens traduits en français par Claude.
           </p>
           <p className="mt-1 text-xs">
-            Tracés d&apos;écriture :{" "}
+            Tracés d&apos;écriture&nbsp;:{" "}
             <a
               href="/strokes/README.txt"
               className="underline transition hover:text-[var(--ink)]"

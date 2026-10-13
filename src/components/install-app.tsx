@@ -17,7 +17,7 @@ function IosSteps() {
         haut).
       </li>
       <li>
-        Choisis <span className="font-semibold">« Sur l&apos;écran d&apos;accueil »</span>.
+        Choisis <span className="font-semibold">«&nbsp;Sur l&apos;écran d&apos;accueil&nbsp;»</span>.
       </li>
     </ol>
   );
@@ -37,7 +37,7 @@ export function InstallAppSection() {
     <section className="panel">
       <h2 className="text-[var(--ink)]">L&apos;app sur ton téléphone</h2>
       <p className="mt-2 text-sm text-[var(--muted)]">
-        Ajoute MoriWords à ton écran d&apos;accueil : elle s&apos;ouvre en plein écran, comme une app, pour réviser en
+        Ajoute MoriWords à ton écran d&apos;accueil&nbsp;: elle s&apos;ouvre en plein écran, comme une app, pour réviser en
         deux secondes.
       </p>
       {mode === "prompt" ? (

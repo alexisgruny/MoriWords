@@ -100,7 +100,7 @@ export function KanaWritingQuiz() {
         <SessionSummary summary={summary} onChangeOptions={reset} />
       ) : (
       <>
-      <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Écriture">
+      <div className="mr-3 mb-2 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Écriture">
         {SCRIPT_CHOICES.map((choice) => (
           <button
             key={choice.value}
@@ -116,7 +116,7 @@ export function KanaWritingQuiz() {
           </button>
         ))}
       </div>
-      <div className="mb-5 flex flex-wrap gap-1.5" role="group" aria-label="Groupe de kana">
+      <div className="mb-4 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Groupe de kana">
         {GROUPS.map((candidate) => (
           <button
             key={candidate}
@@ -141,7 +141,7 @@ export function KanaWritingQuiz() {
         </button>
       ) : isFinished ? (
         <div className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-5 text-center">
-          <p className="text-lg font-semibold text-[var(--ink)]">Série terminée !</p>
+          <p className="text-lg font-semibold text-[var(--ink)]">Série terminée&#8239;!</p>
           <p className="mono mt-1 text-3xl font-bold text-[var(--ink)]">
             {successCount} / {queue.length}
           </p>
@@ -193,10 +193,10 @@ export function KanaWritingQuiz() {
                 {result.assisted
                   ? "Entraînement avec le modèle (non compté)"
                   : result.mistakes === 0
-                    ? "Parfait !"
+                    ? "Parfait\u202F!"
                     : isWritingSuccess(result)
                       ? "Réussi, avec une petite erreur"
-                      : `${result.mistakes} erreurs : à retravailler`}
+                      : `${result.mistakes} erreurs\u00A0: à retravailler`}
               </p>
               <button type="button" onClick={handleNext} className="primary-button shrink-0 sm:mt-3">
                 Suivant →

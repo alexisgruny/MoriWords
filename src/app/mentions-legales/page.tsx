@@ -20,16 +20,16 @@ export default function LegalNoticePage() {
             <h2>Éditeur</h2>
             <p className="mt-2">MoriWords est un projet personnel édité par Alexis Gruny.</p>
             <p className="mt-2">
-              Contact : par le formulaire ci-dessous, en laissant ton adresse email pour recevoir une réponse.
+              Contact&nbsp;: par le formulaire ci-dessous, en laissant ton adresse email pour recevoir une réponse.
             </p>
             <FeedbackButton className="secondary-button mt-3 text-sm!" />
           </section>
           <section>
             <h2>Hébergement</h2>
             <p className="mt-2">
-              Site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).
+              Site&nbsp;: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).
             </p>
-            <p className="mt-2">Base de données : Neon (neon.tech).</p>
+            <p className="mt-2">Base de données&nbsp;: Neon (neon.tech).</p>
           </section>
           <section>
             <h2>Contenus</h2>
@@ -40,7 +40,7 @@ export default function LegalNoticePage() {
             </p>
           </section>
           <p className="text-sm text-[var(--muted)]">
-            Données personnelles : voir la{" "}
+            Données personnelles&nbsp;: voir la{" "}
             <Link href="/confidentialite" className="underline hover:text-[var(--ink)]">
               politique de confidentialité
             </Link>

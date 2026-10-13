@@ -33,7 +33,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/jeux/[gameId]">): Promise<Metadata> {
   const game = findGame((await params).gameId);
   return game
-    ? pageMetadata({ title: `${game.title} : jeu pour apprendre le japonais · MoriWords`, description: game.summary, path: `/jeux/${game.id}` })
+    ? pageMetadata({ title: `${game.title}\u00A0: jeu pour apprendre le japonais · MoriWords`, description: game.summary, path: `/jeux/${game.id}` })
     : { title: "Mini-jeux · MoriWords" };
 }
 

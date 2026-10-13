@@ -75,10 +75,10 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
         <div className="fade-in-up mt-3" role="status">
           <p className="text-[var(--ink)]">
             {score === series.length
-              ? "Parfait, tu as tout retenu !"
+              ? "Parfait, tu as tout retenu\u202F!"
               : score >= series.length / 2
-                ? "Pas mal ! Relis les points manqués, puis recommence."
-                : "Relis le module, puis recommence : ça viendra."}
+                ? "Pas mal\u202F! Relis les points manqués, puis recommence."
+                : "Relis le module, puis recommence\u00A0: ça viendra."}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {missed.length > 0 ? (
@@ -128,7 +128,7 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
             <div className="fade-in-up mt-3 flex flex-wrap items-center gap-3" role="status">
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-[var(--ink)]">
-                  {chosen === item.answer ? "Bonne réponse !" : "Pas tout à fait : la bonne réponse est en vert."}
+                  {chosen === item.answer ? "Bonne réponse\u202F!" : "Pas tout à fait\u00A0: la bonne réponse est en vert."}
                 </p>
                 {item.solution ? (
                   <>

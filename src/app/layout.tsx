@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     siteName: "MoriWords",
     title: "MoriWords · Comprends chaque mot de japonais, en français",
-    description: "Colle une phrase en japonais : chaque mot expliqué en français, et des fiches de révision créées toutes seules.",
+    description: "Colle une phrase en japonais\u00A0: chaque mot expliqué en français, et des fiches de révision créées toutes seules.",
   },
   // Installée sur l'écran d'accueil d'un iPhone : plein écran, avec ce nom
   // sous l'icône (src/app/apple-icon.png).

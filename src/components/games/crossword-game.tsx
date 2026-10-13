@@ -170,7 +170,7 @@ export function CrosswordGame() {
 
       {isSolved ? (
         <div className="fade-in-up panel flex flex-wrap items-center gap-3" role="status">
-          <p className="font-bold text-[var(--ink)]">Grille terminée, bravo ! 🎉</p>
+          <p className="font-bold text-[var(--ink)]">Grille terminée, bravo&#8239;! 🎉</p>
           <RecordLine record={record} unit="grilles terminées" />
           <button type="button" onClick={start} className="primary-button ml-auto">
             Nouvelle grille

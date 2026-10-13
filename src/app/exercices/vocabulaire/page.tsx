@@ -16,7 +16,7 @@ export default function VocabularyExercisePage() {
           </p>
           <h1 className="mt-1 text-[var(--ink)] sm:mt-3">Exercice sur mon vocabulaire</h1>
           <ExerciseOptions>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
             Basé sur les mots déjà ajoutés à tes{" "}
             <Link href="/decks" className="link-button text-sm!">
               decks

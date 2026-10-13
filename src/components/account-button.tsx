@@ -117,7 +117,7 @@ export function AccountButton() {
               onClick={() => setIsOpen(false)}
               className="mt-1 flex w-full items-center rounded-lg px-3 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--tint)]"
             >
-              Admin : comptes, coûts, avis
+              Admin&nbsp;: comptes, coûts, avis
             </Link>
           ) : null}
           <InstallAppMenuItem onDone={() => setIsOpen(false)} />

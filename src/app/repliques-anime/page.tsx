@@ -6,7 +6,7 @@ import { ANIME_QUOTES } from "@/lib/games/anime-quotes";
 import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Répliques cultes d'animes en japonais : sens et traduction · MoriWords",
+  title: "Répliques cultes d'animes en japonais\u00A0: sens et traduction · MoriWords",
   description:
     "Omae wa mō shinde iru, tatakae, dattebayo, ryōiki tenkai… Les répliques d'animes les plus célèbres expliquées mot à mot, avec la lecture et l'écoute.",
   path: "/repliques-anime",
@@ -22,7 +22,7 @@ export default function AnimeQuotesPage() {
         <header className="fade-in-up">
           <h1 className="text-[var(--ink)]">Répliques cultes d&apos;animes</h1>
           <p className="mt-2 text-[var(--muted)] max-md:text-sm">
-            Ce que veulent vraiment dire les phrases qu&apos;on entend dans les animes : la lecture, la traduction et chaque mot
+            Ce que veulent vraiment dire les phrases qu&apos;on entend dans les animes&nbsp;: la lecture, la traduction et chaque mot
             expliqué.
           </p>
           <p className="mt-1 sm:mt-2">

@@ -99,7 +99,7 @@ export function MemoryGame() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-x-4 text-sm text-[var(--muted)]">
         <span className="font-semibold text-[var(--ink)]">
-          Paires : {found.size} / {PAIRS} · Coups : {moves}
+          Paires&nbsp;: {found.size} / {PAIRS} · Coups&nbsp;: {moves}
         </span>
         <RecordLine record={record} unit="coups" />
       </div>
@@ -139,7 +139,7 @@ export function MemoryGame() {
       {isDone ? (
         <div className="fade-in-up panel flex flex-wrap items-center gap-3" role="status">
           <p className="font-bold text-[var(--ink)]">
-            Bravo, toutes les paires en {moves} coups !{isRecord ? " Nouveau record 🎉" : ""}
+            Bravo, toutes les paires en {moves} coups&#8239;!{isRecord ? " Nouveau record 🎉" : ""}
           </p>
           <button type="button" onClick={start} className="primary-button ml-auto">
             Rejouer

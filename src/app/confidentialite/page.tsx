@@ -16,30 +16,30 @@ const SECTIONS: Array<{ title: string; paragraphs: string[] }> = [
   {
     title: "Ce que MoriWords enregistre",
     paragraphs: [
-      "Ton compte : le nom ou pseudo choisi, ton adresse email et ton mot de passe, stocké uniquement sous forme chiffrée (haché). Si tu te connectes avec Google, MoriWords reçoit ton nom, ton email et ta photo de profil Google.",
-      "Tes sessions de connexion : un cookie de session, l'adresse IP et le navigateur utilisés, pour garder ta connexion active et pouvoir la sécuriser.",
-      "Ce que tu crées : les textes analysés, tes decks, cartes et historique de révision, ton vocabulaire et tes réponses aux exercices.",
-      "Le suivi des coûts : pour chaque génération par l'intelligence artificielle, le nombre de tokens consommés et le type d'action, rattachés à ton compte.",
-      "La protection contre les abus : des compteurs de requêtes par adresse IP, effacés automatiquement après 2 jours.",
-      "Tes avis (bouton « Donner mon avis ») : ton message, la page d'où tu l'envoies et, si tu la donnes, ton adresse email pour que je puisse te répondre.",
-      "Les erreurs techniques : si une page plante dans ton navigateur, le message d'erreur, la page concernée et le type de navigateur sont envoyés automatiquement, pour corriger le bug.",
-      "La mesure d'audience : le nombre de visites par page, le pays, le type d'appareil et le site d'où tu viens, sans cookie et sans pouvoir t'identifier (Vercel Web Analytics).",
+      "Ton compte\u00A0: le nom ou pseudo choisi, ton adresse email et ton mot de passe, stocké uniquement sous forme chiffrée (haché). Si tu te connectes avec Google, MoriWords reçoit ton nom, ton email et ta photo de profil Google.",
+      "Tes sessions de connexion\u00A0: un cookie de session, l'adresse IP et le navigateur utilisés, pour garder ta connexion active et pouvoir la sécuriser.",
+      "Ce que tu crées\u00A0: les textes analysés, tes decks, cartes et historique de révision, ton vocabulaire et tes réponses aux exercices.",
+      "Le suivi des coûts\u00A0: pour chaque génération par l'intelligence artificielle, le nombre de tokens consommés et le type d'action, rattachés à ton compte.",
+      "La protection contre les abus\u00A0: des compteurs de requêtes par adresse IP, effacés automatiquement après 2 jours.",
+      "Tes avis (bouton «\u00A0Donner mon avis\u00A0»)\u00A0: ton message, la page d'où tu l'envoies et, si tu la donnes, ton adresse email pour que je puisse te répondre.",
+      "Les erreurs techniques\u00A0: si une page plante dans ton navigateur, le message d'erreur, la page concernée et le type de navigateur sont envoyés automatiquement, pour corriger le bug.",
+      "La mesure d'audience\u00A0: le nombre de visites par page, le pays, le type d'appareil et le site d'où tu viens, sans cookie et sans pouvoir t'identifier (Vercel Web Analytics).",
     ],
   },
   {
     title: "Pourquoi",
     paragraphs: [
-      "Uniquement pour faire fonctionner le service que tu utilises (base légale : l'exécution du service) et le protéger contre les abus (intérêt légitime). Aucune publicité, aucune revente, aucun profilage.",
+      "Uniquement pour faire fonctionner le service que tu utilises (base légale\u00A0: l'exécution du service) et le protéger contre les abus (intérêt légitime). Aucune publicité, aucune revente, aucun profilage.",
     ],
   },
   {
     title: "Qui y a accès",
     paragraphs: [
       "Vercel (hébergement du site) et Neon (base de données PostgreSQL), qui stockent les données pour le compte de MoriWords.",
-      "Anthropic (Claude) : les mots et phrases à traduire, et tes réponses aux exercices à corriger, lui sont envoyés, sans ton nom ni ton email. Anthropic n'utilise pas les données reçues par son API pour entraîner ses modèles.",
+      "Anthropic (Claude)\u00A0: les mots et phrases à traduire, et tes réponses aux exercices à corriger, lui sont envoyés, sans ton nom ni ton email. Anthropic n'utilise pas les données reçues par son API pour entraîner ses modèles.",
       "Google, seulement si tu choisis de te connecter avec Google.",
-      "Resend (envoi d'emails), seulement si tu demandes un nouveau mot de passe : ton adresse email et le lien de réinitialisation.",
-      "Certains de ces prestataires sont situés aux États-Unis ; les transferts s'appuient sur les clauses contractuelles types de la Commission européenne.",
+      "Resend (envoi d'emails), seulement si tu demandes un nouveau mot de passe\u00A0: ton adresse email et le lien de réinitialisation.",
+      "Certains de ces prestataires sont situés aux États-Unis\u202F; les transferts s'appuient sur les clauses contractuelles types de la Commission européenne.",
     ],
   },
   {
@@ -51,7 +51,7 @@ const SECTIONS: Array<{ title: string; paragraphs: string[] }> = [
   {
     title: "Combien de temps",
     paragraphs: [
-      "Tant que ton compte existe. Quand tu le supprimes, tout ce qui lui est rattaché est effacé immédiatement ; seul le suivi des coûts garde des compteurs de tokens anonymes (détachés de tout compte). Un avis envoyé sans compte est gardé jusqu'à ce qu'il soit traité, puis effacé sur simple demande.",
+      "Tant que ton compte existe. Quand tu le supprimes, tout ce qui lui est rattaché est effacé immédiatement\u202F; seul le suivi des coûts garde des compteurs de tokens anonymes (détachés de tout compte). Un avis envoyé sans compte est gardé jusqu'à ce qu'il soit traité, puis effacé sur simple demande.",
     ],
   },
   {
@@ -68,7 +68,7 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-3xl">
         <header className="fade-in-up mb-3 sm:mb-6">
           <h1 className="text-[var(--ink)]">Politique de confidentialité</h1>
-          <p className="mt-2 text-sm text-[var(--muted)]">Dernière mise à jour : 28 septembre 2026.</p>
+          <p className="mt-2 text-sm text-[var(--muted)]">Dernière mise à jour&nbsp;: 28 septembre 2026.</p>
         </header>
         <article className="panel">
           <ScreenPager
