@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { readApiError } from "@/lib/api-error";
+import { celebrate, reportAchievement } from "@/lib/achievements/achievement-store";
 import { forgetCourseStatus } from "@/lib/course/course-status";
 import type { LevelStatus } from "@/lib/exams/attempts";
 import { CATEGORY_LABELS, type CategoryResult, type ExamCategory, type ExamQuestion } from "@/lib/exams/types";
@@ -109,6 +110,10 @@ export default function LevelsPage() {
       // Palier N5 réussi : le parcours débutant peut quitter le menu.
       if (data.passed && running.level === "N5") {
         forgetCourseStatus();
+      }
+      if (data.passed) {
+        celebrate();
+        reportAchievement({ type: "exam-passed", level: running.level });
       }
     } finally {
       setIsBusy(false);
