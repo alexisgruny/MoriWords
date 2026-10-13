@@ -970,3 +970,15 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         inexactes (二十 "comme en francais", 待/持, し = mort, traduction N1).
       - Reste : les pieges N2 et N1 sont souvent des phrases de sens
         inverse, justes mais faciles a eliminer.
+
+150. Aspect ludique : combo, celebrations, succes [TERMINE]
+      - Combo 🔥 (bonnes reponses d'affilee) dans les QCM de lecon, les
+        quiz de fin de partie, l'exercice ecrit et le quiz des kana, avec
+        un mot d'encouragement aux paliers (3, 5, 10…).
+      - Confettis (sans librairie, coupes si l'appareil demande moins
+        d'animations) : lecon validee, quiz sans faute, record battu.
+      - 14 succes a debloquer (bonnes reponses, combos, sans-faute, lecons,
+        mini-jeux, records), gardes dans le navigateur comme les records ;
+        bandeau a chaque deblocage, page /jeux/succes et apercu sur /jeux.
+      - [IDEE] Les synchroniser avec le compte (table dediee) si les gens
+        changent souvent d'appareil.

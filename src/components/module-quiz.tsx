@@ -3,6 +3,8 @@
 import { useState } from "react";
 
 import { ChoiceMark } from "@/components/choice-mark";
+import { ComboBadge, useCombo } from "@/components/combo";
+import { celebrate, reportAchievement } from "@/lib/achievements/achievement-store";
 import { SpeakButton } from "@/components/speak-button";
 import type { ModuleQuizItem } from "@/lib/course/module-quiz";
 import { shuffle } from "@/lib/shuffle";
@@ -18,6 +20,7 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
   const [score, setScore] = useState(0);
   const [isDone, setIsDone] = useState(false);
   const [missed, setMissed] = useState<ModuleQuizItem[]>([]);
+  const { combo, register } = useCombo();
 
   if (items.length === 0) {
     return null;
@@ -29,6 +32,7 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
   function choose(choice: string) {
     if (isAnswered) return;
     setChosen(choice);
+    register(choice === item.answer);
     if (choice === item.answer) setScore(score + 1);
     else setMissed([...missed, item]);
   }
@@ -37,6 +41,11 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
     setChosen(null);
     if (position + 1 >= series.length) {
       setIsDone(true);
+      // Sans-faute sur le quiz entier (pas sur la reprise des seules erreurs) : on fête ça.
+      if (missed.length === 0 && series.length === items.length) {
+        celebrate();
+        reportAchievement({ type: "perfect-quiz" });
+      }
     } else {
       setPosition(position + 1);
     }
@@ -56,7 +65,10 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
     <section className="panel border-dashed!" aria-label={title}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-bold text-[var(--ink)]">✅ {title}</p>
-        <p className="text-sm text-[var(--muted)]">{isDone ? `${score} / ${series.length}` : `Question ${position + 1} / ${series.length}`}</p>
+        <p className="flex items-center gap-2 text-sm text-[var(--muted)]">
+          {isDone ? null : <ComboBadge combo={combo} />}
+          {isDone ? `${score} / ${series.length}` : `Question ${position + 1} / ${series.length}`}
+        </p>
       </div>
 
       {isDone ? (

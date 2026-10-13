@@ -902,3 +902,92 @@ details[open] > summary ~ * {
   border-color: var(--accent) !important;
   background: color-mix(in srgb, var(--accent) 14%, var(--paper)) !important;
 }
+
+/* Confettis (components/celebration.tsx) : une pluie courte, sans bloquer
+   les clics. Masqués si l'appareil demande moins d'animations. */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.4, 1);
+  animation-fill-mode: both;
+}
+
+@keyframes confetti-fall {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: var(--drift, 0) 70vh;
+    rotate: 540deg;
+  }
+}
+
+/* Bandeau « Succès débloqué » : en haut, au-dessus de la barre d'onglets du téléphone. */
+.achievement-banner {
+  position: fixed;
+  top: 0.9rem;
+  left: 50%;
+  z-index: 81;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  translate: -50% 0;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  background: var(--paper);
+  padding: 0.7rem 1rem;
+  box-shadow: 0 10px 30px rgb(31 35 40 / 0.18);
+  animation: achievement-in 380ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes achievement-in {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pastille de combo : un petit rebond à chaque bonne réponse. */
+.combo-pop {
+  animation: combo-pop 260ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes combo-pop {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-layer {
+    display: none;
+  }
+
+  .achievement-banner,
+  .combo-pop {
+    animation: none;
+  }
+}

@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from "react";
 
 import { AnswerDiff } from "@/components/answer-diff";
+import { ComboBadge, useCombo } from "@/components/combo";
 import { KanaInput } from "@/components/games/kana-input";
 import { RestartNotice } from "@/components/lesson-quiz";
 import { SpeakButton } from "@/components/speak-button";
@@ -40,6 +41,7 @@ export function LessonWriting({
   const [result, setResult] = useState<boolean | null>(null);
   const [mistakes, setMistakes] = useState(0);
   const mustRestart = goal !== undefined && mistakes > questions.length - goal;
+  const { combo, register } = useCombo();
 
   const questionIndex = order[position];
   const question = questions[questionIndex];
@@ -56,6 +58,7 @@ export function LessonWriting({
     }
     const correct = isWrittenAnswerCorrect(input, question.answers);
     setResult(correct);
+    register(correct);
     if (!correct) {
       setMistakes(mistakes + 1);
       setMissed([...missed, questionIndex]);
@@ -81,8 +84,11 @@ export function LessonWriting({
 
   return (
     <div className="panel">
-      <p className="mb-1 text-xs text-[var(--muted)]">
-        Phrase {position + 1} / {questions.length}
+      <p className="mb-1 flex min-h-6 items-center justify-between gap-2 text-xs text-[var(--muted)]">
+        <span>
+          Phrase {position + 1} / {questions.length}
+        </span>
+        <ComboBadge combo={combo} />
       </p>
       <div className="rounded-2xl border border-[var(--line)] bg-[var(--tint)] p-3 sm:p-4">
         <p className="eyebrow">Écris en japonais</p>

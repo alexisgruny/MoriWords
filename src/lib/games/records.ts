@@ -2,6 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
+import { celebrate, reportAchievement } from "@/lib/achievements/achievement-store";
 import { shuffle } from "@/lib/shuffle";
 import { GAME_WORDS, type GameWord } from "@/lib/games/words";
 
@@ -53,6 +54,13 @@ export function useRecord(game: GameId, lowerIsBetter = false) {
     const all = parse(readRaw());
     const previous = all[game] ?? null;
     const isBetter = previous === null || (lowerIsBetter ? score < previous : score > previous);
+    // Un vrai record bat un score précédent (pas la toute première partie).
+    // Les mots croisés comptent les grilles finies : pas de record à battre.
+    const beatsRecord = isBetter && previous !== null && game !== "mots-croises";
+    reportAchievement({ type: "game-finished", game, record: beatsRecord });
+    if (beatsRecord) {
+      celebrate();
+    }
     if (!isBetter) {
       return false;
     }

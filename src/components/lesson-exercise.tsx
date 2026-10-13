@@ -10,6 +10,7 @@ import { LessonWriting } from "@/components/lesson-writing";
 import { SpeakButton } from "@/components/speak-button";
 import { TranslationExercise } from "@/components/translation-exercise";
 import { authClient } from "@/lib/auth/auth-client";
+import { celebrate, reportAchievement } from "@/lib/achievements/achievement-store";
 import { forgetCourseStatus } from "@/lib/course/course-status";
 import type { Lesson } from "@/lib/course/lessons";
 
@@ -75,6 +76,8 @@ export function LessonExercise({
   function complete() {
     setIsCompleted(true);
     setIsDialogOpen(true);
+    celebrate();
+    reportAchievement({ type: "lesson-completed", lessonId: lesson.id });
     if (isLoggedIn && !savedRef.current) {
       savedRef.current = true;
       void fetch("/api/course", {

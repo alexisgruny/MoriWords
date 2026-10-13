@@ -9,6 +9,7 @@ import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { OfflineBanner } from "@/components/offline-banner";
 import { PlatformPing } from "@/components/platform-ping";
 import { ServiceWorker } from "@/components/service-worker";
+import { CelebrationLayer } from "@/components/celebration";
 import { ToastProvider } from "@/components/toast-provider";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Footer />
           <MobileTabBar />
+          <CelebrationLayer />
         </ToastProvider>
         {/* Mesure d'audience sans cookie (pages vues), active seulement sur Vercel. */}
         <Analytics />

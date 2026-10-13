@@ -5,6 +5,7 @@ import { FormEvent, useRef, useState } from "react";
 import { SessionSummary, useReportRunning } from "@/components/exercise-session";
 
 import { ChoiceMark } from "@/components/choice-mark";
+import { ComboBadge, useCombo } from "@/components/combo";
 import { ProgressBar } from "@/components/progress-bar";
 import { SpeakButton } from "@/components/speak-button";
 import { authClient } from "@/lib/auth/auth-client";
@@ -59,6 +60,7 @@ export function KanaQuiz({
   // Choix du QCM, tirés au lancement de la série (un jeu par kana).
   const [choices, setChoices] = useState<string[][]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { combo, register } = useCombo();
 
   const pool = KANA.filter(
     (entry) => (scriptChoice === "both" || entry.script === scriptChoice) && groups.has(entry.group),
@@ -139,6 +141,7 @@ export function KanaQuiz({
 
     const correct = isCorrectKanaAnswer(current, value);
     onAnswered?.(correct);
+    register(correct);
     setLastResult({ correct, entry: current });
 
     // Trace pour les statistiques et les couleurs de la page Kana, seulement
@@ -251,6 +254,7 @@ export function KanaQuiz({
             <span>
               {position + 1} / {queue.length}
             </span>
+            <ComboBadge combo={combo} />
             <span className="mono">{correctCount} bonne{correctCount > 1 ? "s" : ""} réponse{correctCount > 1 ? "s" : ""}</span>
           </div>
           <div className="mb-4">

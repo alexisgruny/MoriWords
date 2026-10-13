@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AchievementsPanel } from "@/components/achievements-panel";
 import { GAMES } from "@/lib/games/catalog";
 import { pageMetadata } from "@/lib/seo";
 
@@ -42,6 +43,7 @@ export default function GamesPage() {
             </li>
           ))}
         </ul>
+        <AchievementsPanel compact />
       </div>
     </main>
   );
