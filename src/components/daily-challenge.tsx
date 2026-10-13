@@ -10,22 +10,25 @@ import { type ChallengeItem, FIRST_CHALLENGE_DAY, challengeStreak, shareText } f
 import { dayNumber } from "@/lib/daily/day-number";
 
 // Partie du jour gardée dans le navigateur : on la reprend après un
-// rechargement, et on ne rejoue pas un défi déjà fini (comme Wordle).
+// rechargement, et on ne rejoue pas un défi déjà fini (comme Wordle). Les
+// questions sont gardées avec les réponses : si le contenu des cours change
+// dans la journée (mise en ligne), la partie commencée reste la même.
 const STORAGE_KEY = "moriwords-defi";
-type Saved = { day: number; picks: string[] };
+type Saved = { day: number; picks: string[]; items?: ChallengeItem[] };
 
-function readSaved(day: number): string[] {
+function readSaved(day: number): { picks: string[]; items: ChallengeItem[] | null } {
   try {
     const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null") as Saved | null;
-    return saved && saved.day === day && Array.isArray(saved.picks) ? saved.picks : [];
+    if (!saved || saved.day !== day || !Array.isArray(saved.picks)) return { picks: [], items: null };
+    return { picks: saved.picks, items: Array.isArray(saved.items) && saved.items.length > 0 ? saved.items : null };
   } catch {
-    return [];
+    return { picks: [], items: null };
   }
 }
 
-function writeSaved(day: number, picks: string[]) {
+function writeSaved(day: number, picks: string[], items: ChallengeItem[]) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ day, picks }));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ day, picks, items }));
   } catch {
     // Stockage indisponible : la partie ne survivra pas à un rechargement.
   }
@@ -55,8 +58,10 @@ export function DailyChallenge() {
       .then((data) => {
         if (cancelled) return;
         setDay(today);
-        setItems(data.items);
-        setPicks(readSaved(today));
+        const saved = readSaved(today);
+        // Partie déjà commencée aujourd'hui : on garde ses questions.
+        setItems(saved.items && saved.picks.length > 0 ? saved.items : data.items);
+        setPicks(saved.picks);
       })
       .catch(() => !cancelled && setFailed(true));
     return () => {
@@ -79,7 +84,7 @@ export function DailyChallenge() {
     const correct = choice === items[picks.length].answer;
     register(correct);
     setPicks(next);
-    writeSaved(day, next);
+    writeSaved(day, next, items);
     if (next.length === items.length) {
       const score = next.filter((pick, index) => pick === items[index].answer).length;
       const perfect = score === items.length;
