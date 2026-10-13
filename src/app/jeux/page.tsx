@@ -23,6 +23,14 @@ export default function GamesPage() {
             sur cet appareil. Memory et Contre la montre proposent aussi les mots N4 et, avec un compte, ceux de tes decks.
           </p>
         </header>
+        <Link href="/defi" className="panel flex items-center gap-3 border-[var(--accent)]! transition hover:shadow-[0_0_0_1px_var(--accent)]">
+          <span className="text-3xl" aria-hidden="true">📅</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-bold text-[var(--ink)]">Défi du jour</span>
+            <span className="block text-sm text-[var(--muted)]">10 questions, les mêmes pour tout le monde. Partage ton score.</span>
+          </span>
+          <span className="text-[var(--accent)]" aria-hidden="true">→</span>
+        </Link>
         {/* Téléphone : tuiles sur deux colonnes, pour voir tous les jeux d'un coup. */}
         <ul className="grid grid-cols-2 gap-3">
           {GAMES.map((game) => (

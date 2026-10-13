@@ -10,6 +10,8 @@ import { OfflineBanner } from "@/components/offline-banner";
 import { PlatformPing } from "@/components/platform-ping";
 import { ServiceWorker } from "@/components/service-worker";
 import { CelebrationLayer } from "@/components/celebration";
+import { Onboarding } from "@/components/onboarding";
+import { ProgressSync } from "@/components/progress-sync";
 import { ToastProvider } from "@/components/toast-provider";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -79,6 +81,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <MobileTabBar />
           <CelebrationLayer />
+          <Onboarding />
+          <ProgressSync />
         </ToastProvider>
         {/* Mesure d'audience sans cookie (pages vues), active seulement sur Vercel. */}
         <Analytics />

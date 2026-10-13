@@ -33,6 +33,7 @@ const allGroups: NavGroup[] = [
     title: "S'entraîner",
     links: [
       { href: "/exercices", label: "Exercices", description: "Grammaire, conjugaison, kanji, kana", icon: "✍️" },
+      { href: "/defi", label: "Défi du jour", description: "10 questions, un score à partager", icon: "📅", isPublic: true },
       { href: "/jeux", label: "Mini-jeux", description: "Memory, shiritori, mots croisés…", icon: "🎮", isPublic: true },
       { href: "/paliers", label: "Paliers", description: "Un examen blanc par niveau", icon: "🏅" },
     ],

@@ -125,9 +125,14 @@ export default function WelcomePage() {
                     <h2 className="text-[var(--ink)]">Envie de jouer d&apos;abord&#8239;?</h2>
                     <p className="mt-1 text-[var(--muted)]">Memory, shiritori, mots croisés en kana… Des mini-jeux sur le vocabulaire N5, sans compte.</p>
                   </div>
-                  <Link href="/jeux" className="secondary-button shrink-0">
-                    🎮 Voir les mini-jeux
-                  </Link>
+                  <div className="flex shrink-0 flex-wrap gap-2">
+                    <Link href="/defi" className="primary-button">
+                      📅 Défi du jour
+                    </Link>
+                    <Link href="/jeux" className="secondary-button">
+                      🎮 Mini-jeux
+                    </Link>
+                  </div>
                 </section>
               ),
             },
