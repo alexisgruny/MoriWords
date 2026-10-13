@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type TouchEvent, useEffect, useRef, useState } from "react";
 
+import { useFocusTrap } from "@/components/use-focus-trap";
+
 // Accueil du premier passage : 3 écrans pour comprendre l'appli en
 // 20 secondes (glisser, toucher un mot, gagner des succès). Montré une seule
 // fois par navigateur, et seulement sur les pages d'entrée : quelqu'un qui
@@ -48,6 +50,7 @@ export function Onboarding() {
   const [index, setIndex] = useState(0);
   const touchStart = useRef<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
 
   useEffect(() => {
     if (!ENTRY_PAGES.includes(pathname) || hasSeen()) return;

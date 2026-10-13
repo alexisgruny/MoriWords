@@ -625,16 +625,46 @@ export const LESSONS: Lesson[] = [
         ],
       },
     ],
+    // Les 20 kanji de la leçon (fenêtre : sens, lectures, tracé, mots d'exemple).
+    kanji: ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千", "日", "月", "火", "水", "木", "金", "土", "人"],
+    // QCM écrit à la main (comme les autres leçons) : sans compte et sans
+    // Claude, la leçon reste jouable dans le parcours gratuit.
     exercise: {
-      kind: "kanji",
-      kanji: ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千", "日", "月", "火", "水", "木", "金", "土", "人"],
+      kind: "lesson-qcm",
+      questions: [
+        { fr: "trois", answer: "三", wrong: ["二", "四", "川"] },
+        { fr: "huit", answer: "八", wrong: ["人", "六", "入"] },
+        { fr: "dix", answer: "十", wrong: ["千", "七", "土"] },
+        { fr: "vingt", answer: "二十", wrong: ["十二", "二千", "二百"] },
+        { fr: "onze", answer: "十一", wrong: ["一十", "十二", "千一"] },
+        { fr: "trente-cinq", answer: "三十五", wrong: ["五十三", "三五", "三百五"] },
+        { fr: "cent", answer: "百", wrong: ["一百", "千", "白"] },
+        { fr: "mille", answer: "千", wrong: ["一千", "百", "十"] },
+        { fr: "lundi", answer: "月曜日", wrong: ["日曜日", "月", "火曜日"] },
+        { fr: "mardi", answer: "火曜日", wrong: ["水曜日", "火", "木曜日"] },
+        { fr: "mercredi", answer: "水曜日", wrong: ["木曜日", "水", "火曜日"] },
+        { fr: "vendredi", answer: "金曜日", wrong: ["土曜日", "金", "木曜日"] },
+        { fr: "dimanche", answer: "日曜日", wrong: ["月曜日", "日本", "日曜"] },
+        { fr: "Je suis français(e).", answer: "わたしはフランス人です。", wrong: ["わたしはフランス入です。", "わたしはフランス日です。", "わたしは人フランスです。"] },
+      ],
+    },
+    writing: {
+      goal: 4,
+      questions: [
+        { fr: "lundi", answers: ["月曜日", "げつようび"] },
+        { fr: "dimanche", answers: ["日曜日", "にちようび"] },
+        { fr: "dix", answers: ["十", "じゅう"] },
+        { fr: "cent", answers: ["百", "ひゃく"] },
+        { fr: "sept", answers: ["七", "なな", "しち"] },
+        { fr: "Je suis japonais(e).", answers: ["わたしは日本人です。", "わたしはにほんじんです。", "日本人です。", "にほんじんです。"] },
+      ],
     },
     keyPoints: [
       "Un kanji a un sens et souvent plusieurs lectures.",
       "Les jours de la semaine : élément + 曜日 (月曜日 = lundi).",
       "人 après un pays donne la nationalité : フランス人.",
     ],
-    goal: 12,
+    goal: 10,
   },
   {
     id: "bilan",
