@@ -41,6 +41,14 @@ describe("progressSchema", () => {
     expect(progressSchema.safeParse({ ...valid, achievements: huge }).success).toBe(false);
   });
 
+  it("accepts a copy saved before the review fields existed", () => {
+    const { reviewDays, cardsReviewed, ...older } = EMPTY_STATE.stats;
+    void reviewDays;
+    void cardsReviewed;
+    const parsed = progressSchema.safeParse({ achievements: { stats: older, unlocked: {} }, records: {} });
+    expect(parsed.success && parsed.data.achievements.stats.reviewDays).toEqual([]);
+  });
+
   it("falls back to an empty copy when the stored JSON is broken", () => {
     expect(parseStoredProgress(null, "oops")).toEqual({ achievements: EMPTY_STATE, records: {} });
   });

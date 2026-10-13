@@ -22,7 +22,9 @@ const VISITOR_TABS: Tab[] = [
   { href: "/lecons", label: "Leçons", icon: "📖" },
   { href: "/kana", label: "Kana", icon: "あ" },
   { href: "/kanji", label: "Kanji", icon: "漢" },
-  { href: "/grammaire", label: "Grammaire", icon: "文" },
+  // Le défi du jour plutôt que la grammaire : la porte d'entrée la plus ludique
+  // pour un visiteur (la grammaire reste dans le menu).
+  { href: "/defi", label: "Défi", icon: "📅" },
   { href: "/jeux", label: "Jeux", icon: "🎮" },
 ];
 

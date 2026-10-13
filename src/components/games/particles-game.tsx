@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { ChoiceMark } from "@/components/choice-mark";
+import { ComboBadge, useCombo } from "@/components/combo";
 import { RecordLine } from "@/components/games/game-word";
 import { SpeakButton } from "@/components/speak-button";
 import { PARTICLE_SENTENCES, type ParticleSentence } from "@/lib/games/particles";
@@ -27,6 +28,7 @@ export function ParticlesGame() {
   const [score, setScore] = useState(0);
   const [isRecord, setIsRecord] = useState(false);
   const { record, submit } = useRecord("particules");
+  const { combo, register } = useCombo();
 
   function start() {
     setRounds(newGame());
@@ -74,6 +76,7 @@ export function ParticlesGame() {
       return;
     }
     setChosen(choice);
+    register(choice === sentence.answer);
     if (choice === sentence.answer) {
       setScore(score + 1);
     }
@@ -91,7 +94,7 @@ export function ParticlesGame() {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-[var(--muted)]">
-        Phrase {position + 1} / {ROUNDS} · Score&nbsp;: {score}
+        Phrase {position + 1} / {ROUNDS} · Score&nbsp;: {score} <ComboBadge combo={combo} />
       </p>
       <div className="panel">
         <p className="text-2xl leading-relaxed text-[var(--ink)]" lang="ja">

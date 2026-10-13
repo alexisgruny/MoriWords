@@ -1,12 +1,9 @@
+import { dayNumber } from "@/lib/daily/day-number";
 import { type GrammarLevel, grammarPoints } from "@/lib/grammar/points";
 
 type DailySentence = { ja: string; fr: string; pattern: string; level: GrammarLevel };
 
-// Numéro du jour (calendrier local de l'utilisateur) : la phrase change à
-// minuit chez lui, pas à minuit UTC.
-export function dayNumber(date: Date): number {
-  return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
-}
+export { dayNumber };
 
 // Phrase du jour : un exemple de grammaire du niveau choisi (écrit et traduit
 // à la main, donc gratuit, sans Claude), le même pour tout le monde ce

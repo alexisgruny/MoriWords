@@ -6,6 +6,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { PagedList, ScreenPager } from "@/components/paged-list";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ProgressBar } from "@/components/progress-bar";
+import { DailyChallengeCard } from "@/components/daily-challenge-card";
 import { DailySentenceCard } from "@/components/daily-sentence-card";
 import { JlptProgressPanel } from "@/components/jlpt-progress-panel";
 import { TodayPanel } from "@/components/today-panel";
@@ -181,6 +182,7 @@ export default function DecksPage() {
               title: "Phrase du jour",
               content: (
                 <>
+                  <DailyChallengeCard />
                   <DailySentenceCard />
                   <JlptProgressPanel />
                 </>

@@ -10,7 +10,8 @@ export type AchievementEvent =
   | { type: "perfect-quiz" }
   | { type: "lesson-completed"; lessonId: string }
   | { type: "game-finished"; game: string; record: boolean }
-  | { type: "daily-challenge"; day: number; perfect: boolean };
+  | { type: "daily-challenge"; day: number; perfect: boolean }
+  | { type: "review-session"; day: number; cards: number };
 
 export type AchievementStats = {
   correct: number;
@@ -21,6 +22,8 @@ export type AchievementStats = {
   records: number;
   challengeDays: number[];
   perfectChallenges: number;
+  reviewDays: number[];
+  cardsReviewed: number;
 };
 
 export type AchievementState = { stats: AchievementStats; unlocked: Record<string, string> };
@@ -58,11 +61,14 @@ export const ACHIEVEMENTS: Achievement[] = [
   count(1, (s) => s.challengeDays.length, { id: "premier-defi", icon: "📅", title: "Défi relevé", description: "Finir un défi du jour." }),
   count(1, (s) => s.perfectChallenges, { id: "defi-parfait", icon: "🌸", title: "Journée parfaite", description: "Faire 10 / 10 au défi du jour." }),
   count(7, (s) => longestRun(s.challengeDays), { id: "defi-semaine", icon: "🗓️", title: "Une semaine sans faillir", description: "Faire le défi du jour 7 jours de suite." }),
+  count(1, (s) => s.reviewDays.length, { id: "premiere-revision", icon: "🗂️", title: "Mémoire en marche", description: "Terminer une séance de révision de tes cartes." }),
+  count(100, (s) => s.cardsReviewed, { id: "cent-cartes", icon: "🃏", title: "Cent cartes", description: "Réviser 100 cartes au total." }),
+  count(7, (s) => longestRun(s.reviewDays), { id: "revision-semaine", icon: "🧠", title: "Régularité", description: "Réviser tes cartes 7 jours de suite." }),
   count(1, (s) => s.records, { id: "record", icon: "🥇", title: "Record battu", description: "Battre ton propre record dans un mini-jeu." }),
 ];
 
 export const EMPTY_STATE: AchievementState = {
-  stats: { correct: 0, bestCombo: 0, perfectQuizzes: 0, lessons: [], games: [], records: 0, challengeDays: [], perfectChallenges: 0 },
+  stats: { correct: 0, bestCombo: 0, perfectQuizzes: 0, lessons: [], games: [], records: 0, challengeDays: [], perfectChallenges: 0, reviewDays: [], cardsReviewed: 0 },
   unlocked: {},
 };
 
@@ -81,6 +87,12 @@ function updateStats(stats: AchievementStats, event: AchievementEvent): Achievem
         ...stats,
         games: stats.games.includes(event.game) ? stats.games : [...stats.games, event.game],
         records: stats.records + (event.record ? 1 : 0),
+      };
+    case "review-session":
+      return {
+        ...stats,
+        reviewDays: stats.reviewDays.includes(event.day) ? stats.reviewDays : [...stats.reviewDays, event.day],
+        cardsReviewed: stats.cardsReviewed + event.cards,
       };
     case "daily-challenge":
       return stats.challengeDays.includes(event.day)
@@ -109,7 +121,7 @@ export function parseState(raw: string | null): AchievementState {
     if (!parsed || typeof parsed !== "object") return EMPTY_STATE;
     const candidate = parsed as Partial<AchievementState>;
     const stats = { ...EMPTY_STATE.stats, ...(candidate.stats ?? {}) };
-    if (!Array.isArray(stats.lessons) || !Array.isArray(stats.games) || !Array.isArray(stats.challengeDays)) return EMPTY_STATE;
+    if (!Array.isArray(stats.lessons) || !Array.isArray(stats.games) || !Array.isArray(stats.challengeDays) || !Array.isArray(stats.reviewDays)) return EMPTY_STATE;
     return { stats, unlocked: candidate.unlocked && typeof candidate.unlocked === "object" ? candidate.unlocked : {} };
   } catch {
     return EMPTY_STATE;
