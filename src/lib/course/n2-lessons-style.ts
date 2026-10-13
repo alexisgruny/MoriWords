@@ -129,7 +129,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
           { ja: "風邪のときは、無理をしない[ことだ]。", reading: "かぜのときは、むりをしない[ことだ]。", romaji: "Kaze no toki wa, muri o shinai [koto da].", fr: "Quand on est enrhumé, le mieux est de ne pas forcer." },
           { ja: "上手になりたいなら、たくさん話す[ことだ]。", reading: "じょうずになりたいなら、たくさんはなす[ことだ]。", romaji: "Jouzu ni naritai nara, takusan hanasu [koto da].", fr: "Si tu veux progresser, le mieux est de parler beaucoup." },
         ],
-        tip: "ことだ s'adresse à quelqu'un de même rang ou plus jeune : à un supérieur, il serait trop direct.",
+        tip: "ことだ suit souvent une condition en ～たければ ou ～なら : 痩せたければ、甘い物を控えることだ.",
       },
       {
         title: "Pas la peine : ことはない",
@@ -143,7 +143,7 @@ export const N2_STYLE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
           { ja: "君が謝る[ことはない]よ。", reading: "きみがあやまる[ことはない]よ。", romaji: "Kimi ga ayamaru [koto wa nai] yo.", fr: "Tu n'as pas à t'excuser." },
           { ja: "まだ時間があるから、急ぐ[ことはない]。", reading: "まだじかんがあるから、いそぐ[ことはない]。", romaji: "Mada jikan ga aru kara, isogu [koto wa nai].", fr: "Il reste du temps, pas la peine de se presser." },
         ],
-        tip: "Avec la forme en た, le sens change : 行った[ことはない] = je n'y suis jamais allé·e.",
+        tip: "À l'oral, は tombe souvent : 気にすることないよ (ne t'en fais pas).",
       },
     ],
     vocabulary: [

@@ -39,7 +39,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
       },
       {
         title: "Comparer les trois formes",
-        tip: "Pour les verbes du groupe 1, la forme courte [される] remplace souvent させられる : 書か[される] = 書かせられる.",
+        tip: "La contrainte peut durer : 毎日残業させられている (on me fait faire des heures supplémentaires tous les jours).",
         formula: "食べ[させる] (faire manger)　食べ[られる] (être mangé)　食べ[させられる] (être forcé de manger)",
         paragraphs: [
           "Trois points de vue : [させる] (je fais faire), [られる] (je subis l'action d'un autre), [させられる] (je fais moi-même, mais forcé·e).",
@@ -300,7 +300,7 @@ export const N3_REGISTRE_LESSONS: Omit<Lesson, "number" | "kanji">[] = [
           { ja: "傘を持た[ないで]出かけた。", reading: "かさをもた[ないで]でかけた。", romaji: "Kasa o mota[naide] dekaketa.", fr: "Je suis sorti·e sans parapluie." },
           { ja: "勉強[せずに]試験を受けた。", reading: "べんきょう[せずに]しけんをうけた。", romaji: "Benkyou [sezu ni] shiken o uketa.", fr: "J'ai passé l'examen sans avoir étudié." },
         ],
-        tip: "する → [せずに], jamais しずに.",
+        tip: "ないで (sans) n'est pas なくて (faute de) : 食べないで出かけた (je suis sorti·e sans manger), 食べなくておなかがすいた (j'ai faim faute d'avoir mangé).",
       },
       {
         title: "Tel quel : まま",

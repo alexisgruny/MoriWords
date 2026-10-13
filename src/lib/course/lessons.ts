@@ -183,7 +183,7 @@ export const LESSONS: Lesson[] = [
     exercise: { kind: "kana", script: "katakana", groups: ["base"] },
     keyPoints: [
       "Les katakana servent surtout aux mots étrangers : コーヒー, テレビ.",
-      "Le trait ー allonge la voyelle d'avant : コー = koo.",
+      "Le trait ー allonge la voyelle d'avant : コー = kō.",
       "Mêmes sons que les hiragana, seule l'écriture change.",
     ],
     goal: 15,
@@ -380,7 +380,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         title: "を, に et へ, で",
-        tip: "On mange [で] un lieu (レストランで食べます) mais on va [に] un lieu (レストランに行きます) : ne confonds pas les deux.",
+        tip: "Le lieu où l'on mange prend [で] (レストランで食べます), le lieu où l'on va prend [に] (レストランに行きます) : ne confonds pas les deux.",
         paragraphs: [
           "を (prononcé « o ») marque ce sur quoi porte l'action : l'objet. に et へ (prononcé « e ») marquent la destination. で marque le lieu où l'action se passe, ou le moyen utilisé.",
         ],
@@ -605,7 +605,7 @@ export const LESSONS: Lesson[] = [
       {
         title: "Les chiffres",
         tip: "Pas de « un » devant cent et mille : 百 (hyaku), 千 (sen). Mais dix mille se dit 一万 (ichiman).",
-        paragraphs: ["Les chiffres de un à dix, puis cent et mille, se combinent comme en français : 二十 = deux-dix = vingt.", "Au-delà de dix, on combine : 十一 = dix-un = onze, 三十五 = trois-dix-cinq = trente-cinq. Quatre se dit souvent よん et sept なな, plus faciles à distinguer à l'oral."],
+        paragraphs: ["Les chiffres de un à dix, puis cent et mille, se combinent comme des briques : 二十 = deux-dix = vingt.", "Au-delà de dix, on combine : 十一 = dix-un = onze, 三十五 = trois-dix-cinq = trente-cinq. Quatre se dit souvent よん et sept なな, plus faciles à distinguer à l'oral."],
         examples: [
           { ja: "一 二 三 四 五", reading: "いち に さん よん ご", fr: "1 2 3 4 5" },
           { ja: "六 七 八 九 十", reading: "ろく なな はち きゅう じゅう", fr: "6 7 8 9 10" },

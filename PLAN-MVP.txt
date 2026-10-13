@@ -959,3 +959,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - [A FAIRE] Reproduire le souci du bouton de trace avec la testeuse.
       - [V2] Choisir ou exclure des animes dans les jeux de repliques.
       - [NON] Vrais extraits audio d'anime : droits d'auteur.
+
+149. Relecture linguistique de toutes les lecons (debutant a N1) [TERMINE]
+      - 6 cours relus en entier : regles, exemples, pieges, QCM, exercices
+        ecrits, bilans. Contenu juste dans l'ensemble.
+      - 22 corrections : un piege de QCM presque correct (言わなくても
+        よかった), deux pieges avec だに douteux (N1), un exemple 寿司を
+        好き -> 寿司が好き, 9 encadres "piege" qui repetaient leur
+        paragraphe (remplaces par une info nouvelle), 4 formulations
+        inexactes (二十 "comme en francais", 待/持, し = mort, traduction N1).
+      - Reste : les pieges N2 et N1 sont souvent des phrases de sens
+        inverse, justes mais faciles a eliminer.

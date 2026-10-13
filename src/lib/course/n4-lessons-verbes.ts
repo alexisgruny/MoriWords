@@ -143,7 +143,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
           { ja: "靴を脱がな[くてもいいです]か。", reading: "くつをぬがな[くてもいいです]か。", romaji: "Kutsu o nugana[kute mo ii desu] ka.", fr: "Est-ce que je peux garder mes chaussures ?" },
           { ja: "全部食べな[くてもいいです]よ。", reading: "ぜんぶたべな[くてもいいです]よ。", romaji: "Zenbu tabena[kute mo ii desu] yo.", fr: "Tu n'es pas obligé de tout manger." },
         ],
-        tip: "なくてもいい (pas obligé) n'est pas てはいけない (interdit) : 払わなくてもいい = c'est gratuit.",
+        tip: "なくてもいい (pas obligé) n'est pas てはいけない (interdit) : 来なくてもいい = tu peux ne pas venir ; 来てはいけない = tu ne dois pas venir.",
       },
     ],
     vocabulary: [
@@ -237,7 +237,7 @@ export const N4_VERBES_LESSONS: Omit<Lesson, "number">[] = [
           { ja: "ビールが冷や[してあります]よ。", reading: "ビールがひや[してあります]よ。", romaji: "Biiru ga hiya[shite arimasu] yo.", fr: "La bière est au frais (je l'y ai mise)." },
           { ja: "ここに名前が書[いてあります]。", reading: "ここになまえがか[いてあります]。", romaji: "Koko ni namae ga ka[ite arimasu].", fr: "Le nom est écrit ici." },
         ],
-        tip: "Avec ～てある, la chose prend [が] (ou は), plus を.",
+        tip: "Avec ～てある, la chose prend [が] (ou は), et non plus を.",
       },
     ],
     vocabulary: [
