@@ -9,6 +9,7 @@ import { LessonQuiz } from "@/components/lesson-quiz";
 import { LessonWriting } from "@/components/lesson-writing";
 import { SpeakButton } from "@/components/speak-button";
 import { TranslationExercise } from "@/components/translation-exercise";
+import { useFocusTrap } from "@/components/use-focus-trap";
 import { authClient } from "@/lib/auth/auth-client";
 import { celebrate, reportAchievement } from "@/lib/achievements/achievement-store";
 import { forgetCourseStatus } from "@/lib/course/course-status";
@@ -318,6 +319,7 @@ export function LessonExercise({
 // choix (la leçon suivante) reçoit le focus.
 function CompletedDialog({ onClose, children }: { onClose: () => void; children: ReactNode }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(panelRef, true);
   const onCloseRef = useRef(onClose);
   useEffect(() => {
     onCloseRef.current = onClose;
