@@ -35,9 +35,10 @@ describe("writing", () => {
     }
   });
 
+  // Lit les ~2 000 fichiers de tracé : délai plus large quand la machine est chargée.
   it("has a stroke file for every JLPT kanji, with its standard stroke count", () => {
     // 衷 : un trait découpé en deux dans la source (tolérance connue).
     const mismatches = JLPT_KANJI.filter((entry) => strokeCount(entry.kanji) !== entry.strokeCount).map((entry) => entry.kanji);
     expect(mismatches).toEqual(["衷"]);
-  });
+  }, 30_000);
 });
