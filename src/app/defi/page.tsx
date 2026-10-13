@@ -3,11 +3,20 @@ import type { Metadata } from "next";
 import { DailyChallenge } from "@/components/daily-challenge";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
+const base = pageMetadata({
   title: "Défi du jour\u00A0: 10 questions de japonais · MoriWords",
   description: "Chaque jour, 10 questions de japonais en français, les mêmes pour tout le monde, du débutant au N3. Partage ton score\u202F!",
   path: "/defi",
 });
+
+// Image propre au défi (opengraph-image.tsx de ce dossier), à la place de celle du site.
+const CHALLENGE_IMAGE = { url: "/defi/opengraph-image", width: 1200, height: 630, alt: "Défi du jour MoriWords" };
+
+export const metadata: Metadata = {
+  ...base,
+  openGraph: { ...base.openGraph, images: [CHALLENGE_IMAGE] },
+  twitter: { ...base.twitter, images: [CHALLENGE_IMAGE.url] },
+};
 
 export default function ChallengePage() {
   return (
