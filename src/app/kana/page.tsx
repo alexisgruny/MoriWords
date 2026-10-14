@@ -57,6 +57,9 @@ export default function KanaPage() {
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
               <span className="max-md:hidden">Les deux alphabets syllabiques du japonais, avec leur prononciation en romaji. </span>
               Commence par les hiragana de base, ce sont eux qu&apos;on lit le plus.
+              <span className="max-md:hidden">
+                {" "}Les guides des <Link href="/guides/apprendre-hiragana" className="link-button text-sm!">hiragana</Link> et des <Link href="/guides/apprendre-katakana" className="link-button text-sm!">katakana</Link> aident à les apprendre pas à pas.
+              </span>
             </p>
           </div>
           <Link href="/exercices/kana" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">

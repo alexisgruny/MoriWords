@@ -38,6 +38,7 @@ export default function GrammarPage() {
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
               Les structures à connaître de N5 à N1. Ouvre un point pour sa règle, ses exemples
               (lecture, romaji, audio) et le piège à éviter. Choisis un niveau ou cherche un motif.
+              Pour démarrer, lis le <Link href="/guides/particules-japonaises" className="link-button text-sm!">guide des particules</Link>.
             </p>
           </div>
           <Link href="/exercices/grammaire" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">

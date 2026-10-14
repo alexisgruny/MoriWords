@@ -45,7 +45,7 @@ const allGroups: NavGroup[] = [
       { href: "/kanji", label: "Kanji", description: "Classés par niveau, du N5 au N1", icon: "漢", isPublic: true },
       { href: "/grammaire", label: "Grammaire", description: "Les points expliqués avec exemples", icon: "文", isPublic: true },
       { href: "/conjugaison", label: "Conjugaison", description: "Les formes des verbes et adjectifs", icon: "変", isPublic: true },
-      { href: "/guides", label: "Guides", description: "Par où commencer, hiragana, JLPT N5", icon: "🧭", isPublic: true },
+      { href: "/guides", label: "Guides", description: "Débuter, particules, kanji, JLPT N5 et N4", icon: "🧭", isPublic: true },
     ],
   },
 ];

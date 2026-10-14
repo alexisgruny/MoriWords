@@ -168,7 +168,8 @@ export default function KanjiPage() {
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
               Les kanji à connaître de N5 à N1, avec leurs lectures on&apos;yomi et
               kun&apos;yomi et leur sens. Choisis un niveau ou cherche un kanji, une
-              lecture ou un sens.
+              lecture ou un sens. Le <Link href="/guides/apprendre-les-kanji" className="link-button text-sm!">guide des kanji</Link> donne une
+              méthode pour les retenir.
             </p>
             {/* Listes complètes par niveau (pages statiques, lues par Google). */}
             <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden">
