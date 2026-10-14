@@ -1042,3 +1042,20 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Build local limite a 2 processus (manque de memoire avec 11).
       - [DISCUTE] Lottie : pas pour une seule animation. App native : la PWA
         installee suffit pour l'instant.
+
+156. Audit mobile automatise (360 px, mode clair et sombre) [TERMINE]
+      - Debordement de 13 px sur toutes les pages a 360 px (en-tete trop
+        large) : marges et ecarts resserres, mot « MoriWords » masque sous
+        360 px (le sceau reste). Plus aucun debordement de 320 a 768 px.
+      - axe-core (WCAG 2.2 AA) sur 47 pages publiques et 22 pages connectees :
+        petits textes en --accent illisibles en mode sombre (3,4:1) passes en
+        --accent-dark ; aria-label interdits sur les squelettes ; points de
+        l'accueil et liens « ← Retour » agrandis a 24 px pour le doigt.
+        0 violation apres correction.
+      - Mesure LCP / CLS (4G lente, processeur x4) : LCP 2 a 3,2 s. CLS a
+        0,14 (accueil) et 0,18 (parcours) : le centrage vertical des ecrans
+        sur telephone se fait apres hydratation.
+        [A DISCUTER] centrage en CSS pur (main en flex) ou contenu en haut.
+      - Alerte Dependabot (deepmerge-ts via la CLI Prisma, 2 « high ») :
+        outil de build qui ne lit que notre config, sans risque reel ; la
+        seule correction proposee est un retour a Prisma 6. Laissee en l'etat.
