@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { SectionTip } from "@/components/lesson-view";
 import { PagedBlocks, ScreenPager } from "@/components/paged-list";
+import { exampleScreens, ruleScreens } from "@/components/section-screens";
 import { SpeakButton } from "@/components/speak-button";
 import { conjugationFormPath, conjugationTable, findConjugationForm } from "@/lib/conjugation/form-pages";
+import { lessonSectionForForm } from "@/lib/conjugation/form-sections";
 import { conjugationForms } from "@/lib/conjugation/forms";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { JsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -35,6 +38,9 @@ export default async function ConjugationFormPage({ params }: PageProps<"/conjug
   const index = conjugationForms.findIndex((candidate) => candidate.id === form.id);
   const previous = index > 0 ? conjugationForms[index - 1] : null;
   const next = index < conjugationForms.length - 1 ? conjugationForms[index + 1] : null;
+  // La partie de leçon qui enseigne la forme : ses explications, son piège et
+  // ses exemples lus et traduits, en plus du tableau.
+  const inLesson = lessonSectionForForm(form.id);
 
   const tableRows =
     table?.kind === "verbes"
@@ -178,6 +184,13 @@ export default async function ConjugationFormPage({ params }: PageProps<"/conjug
                   },
                 ]
               : []),
+            ...(inLesson
+              ? [
+                  ...ruleScreens({ title: `Dans la leçon : ${inLesson.section.title}`, formula: inLesson.section.formula, paragraphs: inLesson.section.paragraphs }, "lesson", "Dans la leçon"),
+                  ...(inLesson.section.tip ? [{ key: "lesson-tip", title: "Piège", content: <SectionTip tip={inLesson.section.tip} /> }] : []),
+                  ...exampleScreens("lesson-examples", inLesson.section.examples ?? []),
+                ]
+              : []),
             {
               key: "pratique",
               title: "S'entraîner",
@@ -188,9 +201,15 @@ export default async function ConjugationFormPage({ params }: PageProps<"/conjug
                     <Link href={`/exercices/conjugaison?forme=${encodeURIComponent(form.id)}`} className="primary-button text-center">
                       ✍️ S&apos;entraîner sur cette forme →
                     </Link>
-                    <Link href="/lecons" className="secondary-button text-center">
-                      📖 Les cours de japonais par niveau
-                    </Link>
+                    {inLesson ? (
+                      <Link href={`${inLesson.course.basePath}/${inLesson.lesson.id}`} className="secondary-button text-center">
+                        📖 La leçon complète&nbsp;: {inLesson.course.title}, leçon {inLesson.lesson.number} →
+                      </Link>
+                    ) : (
+                      <Link href="/lecons" className="secondary-button text-center">
+                        📖 Les cours de japonais par niveau
+                      </Link>
+                    )}
                   </section>
                   <nav className="flex flex-wrap justify-between gap-3" aria-label="Autres formes">
                     {previous ? (
