@@ -117,7 +117,7 @@ export function Onboarding() {
           <p className="mt-2 text-sm text-[var(--muted)]">{screen.hint}</p>
         </div>
 
-        <div className="mt-4 flex justify-center gap-1.5" role="group" aria-label={`Écran ${index + 1} sur ${SCREENS.length}`}>
+        <div className="mt-3 flex justify-center" role="group" aria-label={`Écran ${index + 1} sur ${SCREENS.length}`}>
           {SCREENS.map((entry, dot) => (
             <button
               key={entry.title}
@@ -125,8 +125,14 @@ export function Onboarding() {
               onClick={() => setIndex(dot)}
               aria-label={`Écran ${dot + 1}`}
               aria-current={dot === index ? "step" : undefined}
-              className={`h-2 cursor-pointer rounded-full transition-all ${dot === index ? "w-6 bg-[var(--accent)]" : "w-2 bg-[var(--line-strong)]"}`}
-            />
+              // Zone de toucher de 24 px (WCAG 2.5.8) autour du point de 8 px.
+              className="grid h-6 min-w-6 cursor-pointer place-items-center px-0.5"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-2 rounded-full transition-all ${dot === index ? "w-6 bg-[var(--accent)]" : "w-2 bg-[var(--line-strong)]"}`}
+              />
+            </button>
           ))}
         </div>
 
