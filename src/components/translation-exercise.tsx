@@ -277,7 +277,7 @@ export function TranslationExercise({
         </>
       )}
 
-      {isLoadingExercise ? <div className="skeleton h-36 rounded-2xl" aria-label="Préparation de la phrase" /> : null}
+      {isLoadingExercise ? <div className="skeleton h-36 rounded-2xl"><span className="sr-only">Préparation de la phrase</span></div> : null}
 
       {!isLoadingExercise && info ? <div className="empty-state">{info}</div> : null}
 

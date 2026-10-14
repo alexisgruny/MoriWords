@@ -117,7 +117,7 @@ export function Onboarding() {
           <p className="mt-2 text-sm text-[var(--muted)]">{screen.hint}</p>
         </div>
 
-        <div className="mt-4 flex justify-center gap-1.5" aria-label={`Écran ${index + 1} sur ${SCREENS.length}`}>
+        <div className="mt-4 flex justify-center gap-1.5" role="group" aria-label={`Écran ${index + 1} sur ${SCREENS.length}`}>
           {SCREENS.map((entry, dot) => (
             <button
               key={entry.title}

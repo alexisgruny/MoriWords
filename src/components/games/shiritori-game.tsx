@@ -168,7 +168,7 @@ export function ShiritoriGame() {
             </button>
           </div>
           {error ? (
-            <p className="text-sm text-[var(--accent)]" role="alert">
+            <p className="text-sm text-[var(--accent-dark)]" role="alert">
               {error}
             </p>
           ) : null}

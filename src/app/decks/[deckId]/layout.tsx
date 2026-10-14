@@ -213,7 +213,7 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
                 {deck ? (
                   <h1 className="fade-in-up text-[var(--ink)] max-md:text-xl!">{deck.name}</h1>
                 ) : (
-                  <div className="skeleton mt-1 h-10 w-56" aria-label="Chargement du deck" />
+                  <div className="skeleton mt-1 h-10 w-56"><span className="sr-only">Chargement du deck</span></div>
                 )}
               </div>
             )}

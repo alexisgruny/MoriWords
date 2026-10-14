@@ -191,7 +191,7 @@ export function CrosswordGame() {
             </button>
           </div>
           {message ? (
-            <p className="text-sm text-[var(--accent)]" role="alert">
+            <p className="text-sm text-[var(--accent-dark)]" role="alert">
               {message}
             </p>
           ) : null}

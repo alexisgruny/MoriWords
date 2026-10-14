@@ -72,7 +72,7 @@ export default async function GamePage({ params }: PageProps<"/jeux/[gameId]">) 
                   </span>
                   <span className="min-w-0">
                     <span className="block font-semibold text-[var(--ink)]">{other.title}</span>
-                    <span className="block text-xs text-[var(--accent)]">{other.skill}</span>
+                    <span className="block text-xs text-[var(--accent-dark)]">{other.skill}</span>
                   </span>
                 </Link>
               </li>

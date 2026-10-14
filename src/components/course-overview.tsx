@@ -76,7 +76,7 @@ export function CourseOverview({
     <span className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[var(--accent)] px-4 py-2.5 font-semibold text-white">
       <span className="min-w-0">
         {doneCount === 0 ? "Commencer" : doneCount === lessons.length ? "Revoir" : "Continuer"} : leçon {nextLesson.number}
-        <span className="block text-sm font-normal opacity-90">{nextLesson.title}</span>
+        <span className="block text-sm font-normal">{nextLesson.title}</span>
       </span>
       <span aria-hidden="true">→</span>
     </span>

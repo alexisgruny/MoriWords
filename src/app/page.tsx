@@ -1455,7 +1455,7 @@ export default function Home() {
                       </details>
                     </div>
                   ) : isTranslating ? (
-                    <div className="skeleton mt-3 h-12 w-2/3" aria-label="Traduction en cours" />
+                    <div className="skeleton mt-3 h-12 w-2/3"><span className="sr-only">Traduction en cours</span></div>
                   ) : translationError?.scope === "word" ? (
                     <TranslationNotice message={translationError.message} />
                   ) : null
