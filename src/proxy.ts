@@ -41,8 +41,11 @@ export function proxy(request: NextRequest) {
   const hasSession = getSessionCookie(request) !== null;
 
   // Un visiteur sans compte découvre d'abord le site, pas un formulaire.
+  // Réécriture, pas redirection : la page de bienvenue est servie à l'adresse
+  // "/" elle-même. Redirigée, la racine passait pour un doublon aux yeux de
+  // Google (Search Console : « autre URL canonique choisie »).
   if (!hasSession && pathname === "/") {
-    return NextResponse.redirect(new URL("/bienvenue", request.url));
+    return NextResponse.rewrite(new URL("/bienvenue", request.url));
   }
 
   if (!hasSession && !matches(pathname, PUBLIC_PATHS)) {

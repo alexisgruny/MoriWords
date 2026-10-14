@@ -56,7 +56,7 @@ const publicGroups: NavGroup[] = allGroups
     ...group,
     links: [
       ...(group.title === "Apprendre"
-        ? [{ href: "/bienvenue", label: "Découvrir MoriWords", description: "Ce que l'appli peut faire pour toi", icon: "🌱" }]
+        ? [{ href: "/", label: "Découvrir MoriWords", description: "Ce que l'appli peut faire pour toi", icon: "🌱" }]
         : []),
       ...group.links.filter((link) => link.isPublic),
     ],
