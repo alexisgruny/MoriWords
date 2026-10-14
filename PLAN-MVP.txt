@@ -1028,3 +1028,17 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - QCM au clavier (1 a 4, Entree) dans les lecons, les quiz de fin de
         partie et le defi ; numeros affiches sur ordinateur.
       - Apres le defi : creer un compte pour garder sa serie, ou le parcours.
+
+155. Retours de la testeuse (2e passe) et suite du 14/10 [TERMINE]
+      - Defi : lecture en kana sous les choix en kanji ; correction ouverte
+        d'emblee (difference surlignee, lecture, lien vers la lecon) ; intro
+        en une ligne + « i ».
+      - Exercices de grammaire, conjugaison et kanji : lien « Revoir la fiche »
+        apres une erreur. Quiz de fin de partie : « Il fallait X, pas Y » +
+        rappel de la regle.
+      - Ajout au deck sans deck : « Mes kanji » cree sur place.
+      - Accueil : main 👈 animee. Fin du defi : encart « installer l'app »
+        (plein ecran, sans barres du navigateur).
+      - Build local limite a 2 processus (manque de memoire avec 11).
+      - [DISCUTE] Lottie : pas pour une seule animation. App native : la PWA
+        installee suffit pour l'instant.
