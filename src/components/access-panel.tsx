@@ -87,7 +87,9 @@ export function AccessPanel() {
         Accès à l&apos;IA
       </h2>
       {status === null ? (
-        <div className="skeleton h-12 w-64" aria-hidden="true" />
+        // Hauteur du cas le plus courant (compte démo et son formulaire) : sinon
+        // l'écran du compte saute quand le statut arrive.
+        <div className="skeleton h-64 sm:h-40" aria-hidden="true" />
       ) : status.awaitingEmailVerification ? (
         <>
           <p className="text-sm text-[var(--ink)]">
