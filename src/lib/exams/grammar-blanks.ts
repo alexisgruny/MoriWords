@@ -1,3 +1,6 @@
+import { stripMarks } from "@/lib/course/lessons";
+import { LESSON_GRAMMAR_DETAILS } from "@/lib/grammar/lesson-point-details";
+
 // Partie grammaticale à cacher dans chaque exemple de grammaire, pour les
 // questions à trous des paliers. Écrite à la main : les formes changent dans
 // les phrases (たことがある → たことがありません, ている → でいます), un
@@ -5,7 +8,7 @@
 // points du même niveau : on choisit la forme selon le sens, pas selon un
 // mot connu de la phrase. Vérifié par build-exam.test.ts (chaque exemple a
 // son trou, présent dans la phrase).
-export const GRAMMAR_BLANKS: Record<string, string> = {
+const HAND_WRITTEN_BLANKS: Record<string, string> = {
   // N5
   "私は学生です。": "は",
   "これは私の本です。": "は",
@@ -215,5 +218,26 @@ export const GRAMMAR_BLANKS: Record<string, string> = {
   "このペンは書きやすいです。": "やすい",
   "この漢字は覚えにくい。": "にくい",
 };
+
+// Points tirés des leçons (N3 à N1) : la partie en couleur de l'exemple
+// ([…]) est déjà la forme exacte de la phrase. Plusieurs parties (ば～ほど) :
+// de la première à la dernière si le tout reste court, sinon la première.
+function blankOf(marked: string): string {
+  const marks = [...marked.matchAll(/\[([^\]]*)\]/g)];
+  const plain = stripMarks(marked);
+  if (marks.length < 2) return stripMarks(marks[0]?.[1] ?? "");
+  const first = stripMarks(marks[0][1]);
+  const last = stripMarks(marks[marks.length - 1][1]);
+  const start = plain.indexOf(first);
+  const end = plain.indexOf(last, start + first.length) + last.length;
+  const span = plain.slice(start, end);
+  return span.length <= 8 ? span : first;
+}
+
+const LESSON_BLANKS = Object.fromEntries(
+  Object.values(LESSON_GRAMMAR_DETAILS).flatMap((details) => details.examples.map((example) => [stripMarks(example.ja), blankOf(example.ja)])),
+);
+
+export const GRAMMAR_BLANKS: Record<string, string> = { ...LESSON_BLANKS, ...HAND_WRITTEN_BLANKS };
 
 export const BLANK = "＿＿＿";
