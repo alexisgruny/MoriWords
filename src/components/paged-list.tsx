@@ -295,7 +295,6 @@ export function ScreenPager({
   const shown = groups[current];
   const paged = groups.length > 1;
   const [inner, setInner] = useState<InnerPages | null>(null);
-  useFillScreen(fillRef, paged && isPhone, `${current}|${inner?.current ?? 0}|${groups.length}`);
   const activeScreen = useMemo(() => ({ active: true, register: setInner }), []);
   const hiddenScreen = useMemo(() => ({ active: false, register: setInner }), []);
 
@@ -369,7 +368,8 @@ export function ScreenPager({
     : `${current + 1}/${groups.length}`;
 
   return (
-    <div ref={fillRef} className={`max-md:flex max-md:flex-col max-md:gap-3 ${desktopClassName}`}>
+    // data-fill : la zone s'étire jusqu'à la barre du bas (CSS, globals.css).
+    <div ref={fillRef} data-fill={paged ? "" : undefined} className={`max-md:flex max-md:flex-col max-md:gap-3 ${desktopClassName}`}>
       {screens.map((screen, screenIndex) => {
         const isShown = shown.includes(screenIndex);
         // Le groupe affiché est centré : marge auto avant le premier écran et après le dernier.

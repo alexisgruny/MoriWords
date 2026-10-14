@@ -2,7 +2,7 @@
 
 import { type ReactNode, type TouchEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { PagerBar, spaceBelow, useFillScreen, useIsPhone } from "@/components/paged-list";
+import { PagerBar, spaceBelow, useIsPhone } from "@/components/paged-list";
 
 // Un module = une partie de la leçon, découpée en écrans (règle, exemples,
 // piège, exercice…). Sur téléphone, un écran à la fois pour que tout tienne
@@ -47,7 +47,6 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
   const isLastModule = position.module === modules.length - 1;
   const isLastScreen = screen === screenCount - 1;
   const isFirst = position.module === 0 && screen === 0;
-  useFillScreen(fillRef, isPhone, `${position.module}|${screen}|${measured}`);
 
   // Une fois sur téléphone : mesure les écrans regroupables (copies
   // invisibles), puis, du dernier au premier, rattache chacun à l'écran
@@ -190,7 +189,7 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
           état si l'on revient en arrière. Sur ordinateur, tous les écrans du
           module s'affichent ; sur téléphone, un seul (CSS, dès le rendu
           serveur), centré dans une zone qui va jusqu'à la barre du bas. */}
-      <div ref={fillRef} className="flex flex-col" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div ref={fillRef} data-fill="" className="flex flex-col" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {modules.map((module, moduleIndex) => (
           <div
             key={module.id}
