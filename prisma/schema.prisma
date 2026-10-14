@@ -435,3 +435,13 @@ model GameProgress {
 
   @@map("game_progress")
 }
+
+// Défi du jour figé à sa première demande : ajouter des questions au cours
+// (déploiement) ne change plus celui de la journée, il reste le même pour tous.
+model DailyChallenge {
+  day       Int      @id
+  items     Json
+  createdAt DateTime @default(now())
+
+  @@map("daily_challenge")
+}
