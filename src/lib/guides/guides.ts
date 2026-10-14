@@ -520,6 +520,125 @@ export const GUIDES: Guide[] = [
       { href: "/decks/officiels/jlpt-n5", label: "Le vocabulaire du JLPT N5 en fiches" },
     ],
   },
+  {
+    slug: "conjugaison-japonaise",
+    title: "La conjugaison japonaise : les verbes expliqués simplement",
+    seoTitle: "Conjugaison japonaise : verbes, groupes et formes · MoriWords",
+    description:
+      "Comment se conjuguent les verbes japonais : les trois groupes, la forme en ます, les formes en ない, た et て, puis les formes avancées, avec des exemples.",
+    intro:
+      "Bonne nouvelle : la conjugaison japonaise est très régulière. Les verbes ne changent ni selon la personne ni selon le nombre. 食べます veut dire « je mange », « tu manges » ou « ils mangent » selon le contexte.",
+    sections: [
+      {
+        heading: "Trois groupes de verbes",
+        paragraphs: [
+          "Le groupe 1 réunit les verbes dont la dernière syllabe change de voyelle en se conjuguant : 書く (écrire), 飲む (boire), 話す (parler). Le groupe 2 réunit la plupart des verbes en える ou いる, qui perdent simplement leur る : 食べる (manger), 見る (voir).",
+          "Le groupe 3 ne compte que deux verbes irréguliers, する (faire) et 来る (venir). Attention, quelques verbes en る appartiennent au groupe 1, comme 帰る (rentrer) ou 入る (entrer).",
+        ],
+      },
+      {
+        heading: "La forme polie en ます",
+        paragraphs: [
+          "C'est la première qu'on apprend. Au groupe 1, le dernier son passe en « i » avant ます : 書く devient 書きます. Au groupe 2, ます remplace る : 食べる devient 食べます. Les irréguliers donnent します et 来ます (きます).",
+          "Au négatif, ます devient ません. Au passé, il devient ました, puis ませんでした au passé négatif.",
+        ],
+      },
+      {
+        heading: "Les formes simples : dictionnaire, ない et た",
+        paragraphs: [
+          "Entre amis, on utilise les formes simples. La forme du dictionnaire (書く) sert au présent affirmatif. La forme en ない donne le négatif : 書かない, 食べない.",
+          "La forme en た donne le passé. Elle se construit exactement comme la forme en て : 書いた, 食べた, 行った.",
+        ],
+      },
+      {
+        heading: "La forme en て, la plus utile",
+        paragraphs: [
+          "Elle relie plusieurs actions (起きて、食べて、出かけます), sert à demander poliment avec ～てください et entre dans de nombreuses tournures comme ～ている ou ～てもいい.",
+          "Au groupe 2, て remplace る : 食べて. Au groupe 1, la terminaison dépend de la dernière syllabe : 書く donne 書いて, 飲む donne 飲んで, 待つ donne 待って. Le verbe 行く fait exception avec 行って.",
+        ],
+      },
+      {
+        heading: "Les formes avancées",
+        paragraphs: [],
+        list: [
+          "La forme potentielle dit qu'on peut faire : 書ける, 食べられる.",
+          "La forme volitive sert à proposer ou à annoncer une intention : 書こう, 食べよう.",
+          "Le conditionnel exprime « si » : 書けば, 書いたら.",
+          "Le passif et le causatif se forment sur les mêmes bases : 書かれる (être écrit), 書かせる (faire écrire).",
+        ],
+      },
+      {
+        heading: "Comment s'entraîner",
+        paragraphs: [
+          "Apprends chaque forme sur les trois groupes à la fois, avec quelques verbes courants. Conjugue ensuite à voix haute des verbes tirés au hasard, jusqu'à ce que la forme vienne sans réfléchir.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/conjugaison", label: "Toutes les formes de conjugaison" },
+      { href: "/conjugaison/n5-masu", label: "La forme en ます" },
+      { href: "/conjugaison/n5-te-form", label: "La forme en て" },
+      { href: "/lecons/n5/n5-formes-simples", label: "La leçon sur les formes simples" },
+    ],
+  },
+  {
+    slug: "jlpt-n4-programme",
+    title: "JLPT N4 : le programme complet et comment le préparer",
+    seoTitle: "JLPT N4 : programme, kanji, grammaire et préparation · MoriWords",
+    description:
+      "Ce qu'il faut savoir pour réussir le JLPT N4 : kanji, vocabulaire, grammaire, ce qui change depuis le N5 et un plan de révision, avec des cours gratuits en français.",
+    intro:
+      "Le JLPT N4 est le deuxième niveau de l'examen officiel de japonais. Il valide un japonais de base solide. On y comprend des conversations du quotidien et on lit des textes simples sur des sujets familiers.",
+    sections: [
+      {
+        heading: "Le niveau N4 en bref",
+        paragraphs: [
+          "On estime généralement qu'il faut connaître environ 1 500 mots et 300 kanji, ceux du N5 compris. C'est à peu près le double du N5.",
+          "Le N4 est aussi demandé pour certains visas de travail au Japon. Il prouve qu'on se débrouille dans les situations simples de la vie quotidienne.",
+        ],
+      },
+      {
+        heading: "Comment se déroule l'examen",
+        paragraphs: [
+          "Comme au N5, l'examen comporte trois parties : le vocabulaire et l'écriture, la grammaire et la lecture, puis la compréhension orale. Toutes les questions sont à choix multiples.",
+          "Le score est noté sur 180. Pour réussir, il faut au moins 90 points au total, avec un minimum dans chaque partie.",
+        ],
+      },
+      {
+        heading: "Ce qui change par rapport au N5",
+        paragraphs: [],
+        list: [
+          "Les formes simples (dictionnaire, ない, た) deviennent indispensables, car la grammaire du N4 s'appuie dessus.",
+          "Les formes potentielle, volitive, passive et causative font leur apparition.",
+          "Tu apprends les conditions avec ば, たら et と, les conseils avec ～たほうがいい et les obligations avec ～なければならない.",
+          "Tu découvres comment donner et recevoir avec あげる, くれる et もらう, puis les premières formes de politesse.",
+          "Les textes de lecture s'allongent et l'oral va plus vite.",
+        ],
+      },
+      {
+        heading: "Un plan de révision réaliste",
+        paragraphs: ["Si le N5 est acquis, voici un découpage possible, à adapter à ton rythme :"],
+        ordered: true,
+        list: [
+          "Pendant trois mois, suis le cours N4 au rythme d'une leçon tous les trois ou quatre jours, en révisant le vocabulaire chaque jour.",
+          "En parallèle, apprends cinq nouveaux kanji par jour. Ceux du niveau sont couverts en un peu plus d'un mois.",
+          "Le dernier mois, passe des examens blancs pour repérer tes points faibles et écoute du japonais tous les jours.",
+        ],
+      },
+      {
+        heading: "S'entraîner avec MoriWords",
+        paragraphs: [
+          "Le cours N4 de MoriWords couvre le programme en 19 leçons gratuites, expliquées en français, avec des exercices corrigés. Le deck officiel N4 réunit le vocabulaire et les kanji à réviser en répétition espacée. Le palier N4 propose un examen blanc pour vérifier que tu es prêt.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/lecons/n4", label: "Le cours N4 en 19 leçons" },
+      { href: "/kanji/niveau/n4", label: "La liste des kanji du N4" },
+      { href: "/decks/officiels/jlpt-n4", label: "Le vocabulaire du N4 à réviser" },
+      { href: "/guides/jlpt-n5-programme", label: "Le guide du JLPT N5" },
+    ],
+  },
 ];
 
 export function findGuide(slug: string): Guide | undefined {

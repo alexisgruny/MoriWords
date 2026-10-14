@@ -1107,3 +1107,5 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - « Autres guides » sur un ecran a part, titres courts : le dernier
         ecran de chaque guide debordait sur telephone (0 apres).
       - [A FAIRE] relecture humaine des trois guides.
+      - [TERMINE] Deux guides de plus : /guides/conjugaison-japonaise et
+        /guides/jlpt-n4-programme (10 guides, 0 ecran qui deborde).
