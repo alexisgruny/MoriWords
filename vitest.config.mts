@@ -14,6 +14,10 @@ export default defineConfig(({ mode }) => ({
     // les 5 s par défaut sautaient quand la machine est chargée.
     testTimeout: 30_000,
     hookTimeout: 30_000,
+    // Deux processus au plus : chaque fichier de test charge les données des
+    // cours et du dictionnaire. Avec un processus par cœur, le PC de dev (8 Go)
+    // saturait sa RAM et écrivait dans le fichier d'échange, sur un disque lent.
+    maxWorkers: 2,
   },
   resolve: {
     alias: {

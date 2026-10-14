@@ -53,18 +53,31 @@ function seededShuffle<T>(items: T[], random: () => number): T[] {
   return copy;
 }
 
+// Empreinte d'un texte pour un jour donné (FNV-1a) : chaque question reçoit un
+// « tirage » qui ne dépend que d'elle et du jour.
+function hashFor(day: number, text: string): number {
+  let hash = (2166136261 ^ day) >>> 0;
+  for (let index = 0; index < text.length; index++) {
+    hash = Math.imul(hash ^ text.charCodeAt(index), 16777619) >>> 0;
+  }
+  return hash;
+}
+
+// On garde, par cours, les questions au plus petit tirage du jour. Ajouter ou
+// retirer d'autres questions (mise en ligne en pleine journée) ne change donc
+// presque jamais le défi : il faudrait qu'une nouvelle question batte le tirage.
 export function buildChallenge(day: number): ChallengeItem[] {
-  const random = seededRandom(Math.imul(day, 2654435761));
   const seen = new Set<string>();
   return MIX.flatMap(([courseId, label, count]) =>
-    seededShuffle(poolFor(courseId, label), random)
+    [...poolFor(courseId, label)]
+      .sort((a, b) => hashFor(day, a.fr + a.answer) - hashFor(day, b.fr + b.answer))
       .filter((question) => (seen.has(question.fr) ? false : (seen.add(question.fr), true)))
       .slice(0, count)
       .map((question) => ({
         fr: question.fr,
         answer: question.answer,
         level: question.level,
-        choices: seededShuffle([question.answer, ...question.wrong.slice(0, 3)], random),
+        choices: seededShuffle([question.answer, ...question.wrong.slice(0, 3)], seededRandom(hashFor(day, question.answer))),
       })),
   );
 }
