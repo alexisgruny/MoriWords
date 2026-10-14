@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { ChoiceMark } from "@/components/choice-mark";
 import { ComboBadge, useCombo } from "@/components/combo";
 import { celebrate, reportAchievement } from "@/lib/achievements/achievement-store";
+import { MarkedText } from "@/components/marked-text";
 import { SpeakButton } from "@/components/speak-button";
 import { useChoiceKeys } from "@/components/use-choice-keys";
 import type { ModuleQuizItem } from "@/lib/course/module-quiz";
@@ -142,8 +143,22 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
             <div className="fade-in-up mt-3 flex flex-wrap items-center gap-3" role="status">
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-[var(--ink)]">
-                  {chosen === item.answer ? "Bonne réponse\u202F!" : "Pas tout à fait\u00A0: la bonne réponse est en vert."}
+                  {chosen === item.answer ? (
+                    "Bonne réponse\u202F!"
+                  ) : (
+                    <>
+                      Il fallait <span lang={item.choicesLang} className="font-bold text-[var(--success-dark)]">{item.answer}</span>, pas{" "}
+                      <span lang={item.choicesLang} className="line-through decoration-[var(--accent)]">{chosen}</span>.
+                    </>
+                  )}
                 </p>
+                {/* Après une erreur : la règle de la partie, comme un mini-rappel de cours. */}
+                {chosen !== item.answer && item.rule ? (
+                  <p className="mt-1 rounded-lg bg-[var(--tint)] px-2 py-1 text-sm text-[var(--ink)]">
+                    <span className="font-semibold">Rappel&nbsp;: </span>
+                    <MarkedText text={item.rule} />
+                  </p>
+                ) : null}
                 {item.solution ? (
                   <>
                     <p className="mt-1 flex items-center gap-2 text-[var(--ink)]" lang="ja">

@@ -15,6 +15,8 @@ export type ModuleQuizItem = {
   choicesLang: "ja" | "fr";
   // Montré après la réponse : la phrase complète, sa lecture et son romaji.
   solution?: { ja: string; reading?: string; romaji?: string };
+  // Rappel montré après une erreur : la règle de la partie (formule, sinon piège).
+  rule?: string;
 };
 
 const BLANK = "＿＿＿";
@@ -89,6 +91,7 @@ export function sectionQuiz(lesson: Lesson, sectionIndex: number): ModuleQuizIte
         choices: [answer, ...distractors].sort((a, b) => a.localeCompare(b, "ja")),
         choicesLang: "ja" as const,
         solution: { ja: stripMarks(example.ja), reading: example.reading ? stripMarks(example.reading) : undefined, romaji: stripMarks(romajiOf(example)) },
+        rule: lesson.sections[sectionIndex]?.formula ?? lesson.sections[sectionIndex]?.tip,
       },
     ];
   });
