@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
@@ -317,7 +318,7 @@ export function TranslationExercise({
                       onClick={() => void handleSubmit(choice)}
                       disabled={isCorrecting || correction !== null}
                       lang={isKanji && !isReading ? "fr" : "ja"}
-                      className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-left text-lg text-[var(--ink)] transition disabled:cursor-default ${
+                      className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2.5 text-left text-lg max-md:min-h-10 max-md:py-1.5 max-md:text-base text-[var(--ink)] transition disabled:cursor-default ${
                         isRight
                           ? "border-[var(--success)] bg-[var(--success-soft)]"
                           : isWrongPick
@@ -401,9 +402,16 @@ export function TranslationExercise({
           )}
 
           {correction && format === "choice" ? (
-            <p className={`fade-in-up mt-4 rounded-2xl border p-4 text-sm ${VERDICT_STYLES[correction.correction.verdict]}`} role="status">
+            <p className={`fade-in-up mt-4 rounded-2xl border p-4 text-sm max-md:mt-2 max-md:p-3 ${VERDICT_STYLES[correction.correction.verdict]}`} role="status">
               <span className="font-bold">{VERDICT_LABELS[correction.correction.verdict]}.</span>{" "}
-              {correction.correction.verdict === "correct" ? "Bien joué\u202F!" : "La bonne réponse est en vert."}
+              {correction.correction.verdict === "correct" ? (
+                "Bien joué\u202F!"
+              ) : isKanji ? (
+                // Plutôt que « la bonne réponse est en vert » (évident) : la fiche du kanji pour réviser.
+                <Link href={`/kanji/${encodeURIComponent(exercise.focus)}`} className="link-button text-sm!">
+                  Revoir la fiche de <span lang="ja">{exercise.focus}</span> →
+                </Link>
+              ) : null}
               {isKanji && !isReading ? null : (
                 <SpeakButton
                   text={isReading ? correction.reference.replace(/[.-]/g, "") : correction.reference}

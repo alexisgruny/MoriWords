@@ -6,7 +6,16 @@ export const CHALLENGE_SIZE = 10;
 // Jour n°1 du défi (13 octobre 2026), pour numéroter les défis partagés.
 export const FIRST_CHALLENGE_DAY = Math.floor(Date.UTC(2026, 9, 13) / 86_400_000);
 
-export type ChallengeItem = { fr: string; answer: string; choices: string[]; level: string };
+// lesson : la leçon d'où vient la question (lien « revoir la leçon » à la
+// correction). readings : lecture en kana des choix écrits en kanji.
+export type ChallengeItem = {
+  fr: string;
+  answer: string;
+  choices: string[];
+  level: string;
+  lesson?: { title: string; href: string };
+  readings?: Record<string, string>;
+};
 
 // Texte à partager, façon Wordle : le numéro du défi, le score et une ligne de carrés.
 export function shareText(day: number, results: boolean[]): string {

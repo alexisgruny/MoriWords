@@ -25,10 +25,20 @@ export default function ChallengePage() {
         <header className="fade-in-up">
           <p className="eyebrow mb-1 max-md:hidden">Pour s&apos;amuser</p>
           <h1 className="text-[var(--ink)]">Défi du jour</h1>
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
-            10 questions, du débutant au N3, les mêmes pour tout le monde aujourd&apos;hui. Une seule tentative, puis partage ton
-            score. Un nouveau défi arrive chaque jour à minuit.
-          </p>
+          {/* Une ligne qui se lit d'un coup d'œil ; le détail dans le ⓘ, pour garder l'écran au quiz. */}
+          <details className="mt-1 text-sm text-[var(--muted)] sm:mt-2">
+            <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              10 questions, les mêmes pour tous.{" "}
+              <span className="inline-grid h-5 w-5 place-items-center rounded-full border border-[var(--line-strong)] align-middle text-xs font-bold text-[var(--ink)]" aria-label="En savoir plus">
+                i
+              </span>
+            </summary>
+            <p className="mt-2 leading-6">
+              Les questions vont du tout débutant au N3 (le niveau intermédiaire de l&apos;examen officiel de japonais). Tu as une
+              seule tentative par question. À la fin, tu vois les corrections expliquées et tu peux partager ton score. Un nouveau
+              défi arrive chaque jour à minuit.
+            </p>
+          </details>
         </header>
         <DailyChallenge />
       </div>

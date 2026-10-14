@@ -22,7 +22,9 @@ const SCREENS = [
     hint: "Le N1 est le niveau le plus avancé du JLPT, l'examen officiel de japonais, qui en compte cinq.",
   },
   {
-    icon: "👆",
+    // Main qui glisse vers la gauche (animée en CSS, .swipe-hint) : 👆 faisait penser à un geste vertical.
+    icon: "👈",
+    animated: true,
     title: "Glisse et touche",
     text: "Sur téléphone, glisse vers la gauche pour passer à l'écran suivant d'une leçon. Les boutons restent là si tu préfères.",
     hint: "Dans un texte analysé, touche un mot japonais pour voir sa lecture et son sens.",
@@ -105,7 +107,7 @@ export function Onboarding() {
         className="confirm-panel text-center"
       >
         <div key={index} className="fade-in-up">
-          <p className="text-5xl" aria-hidden="true">
+          <p className={`text-5xl ${"animated" in screen ? "swipe-hint" : ""}`} aria-hidden="true">
             {screen.icon}
           </p>
           <h2 id="onboarding-title" className="mt-3 text-xl font-bold text-[var(--ink)]">
