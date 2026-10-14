@@ -7,6 +7,7 @@ import { ComboBadge, useCombo } from "@/components/combo";
 import { SpeakButton } from "@/components/speak-button";
 import { useChoiceKeys } from "@/components/use-choice-keys";
 import { celebrate, reportAchievement, useAchievementState } from "@/lib/achievements/achievement-store";
+import { authClient } from "@/lib/auth/auth-client";
 import { type ChallengeItem, FIRST_CHALLENGE_DAY, challengeStreak, shareText } from "@/lib/daily-challenge/challenge-share";
 import { dayNumber } from "@/lib/daily/day-number";
 
@@ -49,6 +50,7 @@ export function DailyChallenge() {
   const [copied, setCopied] = useState(false);
   const { combo, register } = useCombo();
   const { stats } = useAchievementState();
+  const { data: session } = authClient.useSession();
   const panelRef = useRef<HTMLElement>(null);
   const currentChoices = items && picks.length < items.length ? items[picks.length].choices : [];
   useChoiceKeys({ ref: panelRef, choices: currentChoices, answered: false, onChoose: (choice) => choose(choice) });
@@ -142,6 +144,25 @@ export function DailyChallenge() {
           </Link>
         </div>
         <p className="mt-4 text-sm text-[var(--muted)]">Prochain défi dans {untilMidnight(new Date())}.</p>
+
+        {/* Suite pour un visiteur venu d'un lien partagé : garder sa série, ou apprendre. */}
+        <div className="mt-4 flex flex-col gap-2 rounded-xl border border-[var(--line)] p-3 text-left">
+          {session ? null : (
+            <p className="text-sm text-[var(--ink)]">
+              <Link href="/inscription?suivant=%2Fdefi" className="link-button text-sm!">
+                Crée un compte
+              </Link>{" "}
+              pour garder ta série et tes succès sur tous tes appareils.
+            </p>
+          )}
+          <p className="text-sm text-[var(--ink)]">
+            Envie d&apos;aller plus loin&#8239;?{" "}
+            <Link href="/parcours" className="link-button text-sm!">
+              Le parcours débutant
+            </Link>{" "}
+            t&apos;apprend à lire le japonais en 10 leçons.
+          </p>
+        </div>
 
         <details className="mt-4 text-left">
           <summary className="cursor-pointer text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Revoir les réponses</summary>
