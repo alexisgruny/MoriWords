@@ -23,6 +23,7 @@ function isTodaySummary(value: unknown): value is TodaySummary {
 // la page d'analyse pour la garder dégagée sur téléphone.)
 export function TodayPanel() {
   const [summary, setSummary] = useState<TodaySummary | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -32,11 +33,12 @@ export function TodayPanel() {
         const response = await fetch("/api/today");
         const data: unknown = await response.json();
 
-        if (!cancelled && response.ok && isTodaySummary(data)) {
-          setSummary(data);
-        }
+        if (cancelled) return;
+        if (response.ok && isTodaySummary(data)) setSummary(data);
+        else setFailed(true);
       } catch {
         // Le bloc reste masqué : l'analyse reste utilisable sans lui.
+        if (!cancelled) setFailed(true);
       }
     }
 
@@ -46,8 +48,17 @@ export function TodayPanel() {
     };
   }, []);
 
-  if (!summary) {
+  // Pendant le chargement, un bloc de la hauteur du panneau : vide, le premier
+  // écran de Decks était regroupé avec le suivant, puis tout sautait à l'arrivée.
+  if (failed) {
     return null;
+  }
+  if (!summary) {
+    return (
+      <div className="skeleton mb-3 h-[32rem] rounded-2xl sm:mb-8 sm:h-64">
+        <span className="sr-only">Chargement de ta journée…</span>
+      </div>
+    );
   }
 
   // Nouveau compte : rien à réviser encore, on propose trois façons de démarrer

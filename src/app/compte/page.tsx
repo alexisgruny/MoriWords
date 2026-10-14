@@ -70,7 +70,8 @@ export default function AccountPage() {
                   <section className="panel">
                     <h2 className="text-[var(--ink)]">Informations</h2>
                     {isPending ? (
-                      <div className="skeleton mt-4 h-12 w-64" aria-hidden="true" />
+                      // Hauteur du nom et de l'e-mail empilés : sinon l'écran saute au chargement.
+                      <div className="skeleton mt-4 h-[6.5rem] w-64 sm:h-12" aria-hidden="true" />
                     ) : session ? (
                       <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-[8rem_1fr]">
                         <dt className="text-[var(--muted)]">Nom</dt>
