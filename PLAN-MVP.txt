@@ -1095,3 +1095,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         反面, といったらない, にしては). [A FAIRE] relecture humaine N2-N1.
       - [TERMINE] ～てみる enseigne dans la lecon N4 « Experiences » (regle,
         3 exemples, piege, 2 QCM) : les 199 points ont leur partie de lecon.
+      - [TERMINE] Fiches de conjugaison : meme traitement (26 formes sur 27
+        reliees a leur partie de lecon, src/lib/conjugation/form-sections.ts),
+        ~300 -> 650-730 mots ; lien vers la lecon exacte. Ecrans partages
+        dans src/components/section-screens.tsx.

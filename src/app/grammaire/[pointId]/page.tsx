@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { SectionExamples, SectionRule, SectionRuleContent, SectionTip } from "@/components/lesson-view";
+import { SectionTip } from "@/components/lesson-view";
+import { exampleScreens, ruleScreens } from "@/components/section-screens";
 import { ScreenPager } from "@/components/paged-list";
 import { COURSES } from "@/lib/course/courses";
-import { type LessonExample, type LessonSection, stripMarks } from "@/lib/course/lessons";
+import { stripMarks } from "@/lib/course/lessons";
 import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
 import { lessonSectionFor } from "@/lib/grammar/point-sections";
 import { grammarPoints } from "@/lib/grammar/points";
@@ -100,13 +101,7 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
             ...exampleScreens("examples", section.examples),
             ...(section.tip ? [{ key: "tip", title: "Piège", content: <SectionTip tip={section.tip} /> }] : []),
             ...(inLesson && lessonParagraphs
-              ? [
-                  {
-                    key: "lesson",
-                    title: "Dans la leçon",
-                    content: <SectionRule section={{ title: `Dans la leçon : ${inLesson.section.title}`, paragraphs: lessonParagraphs }} number={null} />,
-                  },
-                ]
+              ? ruleScreens({ title: `Dans la leçon : ${inLesson.section.title}`, paragraphs: lessonParagraphs }, "lesson", "Dans la leçon")
               : []),
             ...(lessonTip ? [{ key: "lesson-tip", title: "Piège", content: <SectionTip tip={lessonTip} /> }] : []),
             ...exampleScreens("lesson-examples", lessonExamples),
@@ -149,34 +144,4 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
       </div>
     </main>
   );
-}
-
-// La règle : entière sur ordinateur ; sur téléphone, un paragraphe par écran,
-// regroupés ensuite tant qu'ils tiennent (comme dans les leçons).
-function ruleScreens(section: LessonSection) {
-  if (section.paragraphs.length < 2) return [{ key: "rule", title: "La règle", content: <SectionRule section={section} number={null} /> }];
-  return [
-    { key: "rule", title: "La règle", desktopOnly: true, content: <SectionRule section={section} number={null} /> },
-    ...section.paragraphs.map((paragraph, paragraphIndex) => ({
-      key: `rule-${paragraphIndex}`,
-      title: "La règle",
-      phoneOnly: true,
-      content: (
-        <section className="panel">
-          <SectionRuleContent section={section} number={null} paragraphs={[paragraph]} continued={paragraphIndex > 0} />
-        </section>
-      ),
-    })),
-  ];
-}
-
-// Des exemples : un seul cadre sur ordinateur ; sur téléphone, un exemple par
-// écran (lecture, romaji et traduction : trois ne tenaient pas), que le
-// découpage regroupe ensuite quand ils tiennent ensemble.
-function exampleScreens(key: string, examples: LessonExample[]) {
-  if (examples.length === 0) return [];
-  return [
-    { key, title: "Exemples", desktopOnly: true, content: <SectionExamples examples={examples} showRomaji /> },
-    ...examples.map((example) => ({ key: `${key}-${example.ja}`, title: "Exemples", phoneOnly: true, content: <SectionExamples examples={[example]} showRomaji /> })),
-  ];
 }

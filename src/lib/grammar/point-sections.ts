@@ -1,4 +1,4 @@
-import { COURSES } from "@/lib/course/courses";
+import { findLessonSection } from "@/lib/course/lesson-sections";
 import { LESSON_GRAMMAR_SECTIONS } from "@/lib/grammar/lesson-point-details";
 
 // Pour chaque point de grammaire, la partie de leçon qui l'enseigne (vérifiée
@@ -112,12 +112,5 @@ const HAND_CHECKED_SECTIONS: Record<string, { lessonId: string; section: string 
 export const GRAMMAR_POINT_SECTIONS: Record<string, { lessonId: string; section: string }> = { ...HAND_CHECKED_SECTIONS, ...LESSON_GRAMMAR_SECTIONS };
 
 export function lessonSectionFor(pointId: string) {
-  const reference = GRAMMAR_POINT_SECTIONS[pointId];
-  if (!reference) return undefined;
-  for (const course of COURSES) {
-    const lesson = course.lessons.find((candidate) => candidate.id === reference.lessonId);
-    const section = lesson?.sections?.find((candidate) => candidate.title === reference.section);
-    if (lesson && section) return { course, lesson, section };
-  }
-  return undefined;
+  return findLessonSection(GRAMMAR_POINT_SECTIONS[pointId]);
 }
