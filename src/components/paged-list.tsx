@@ -280,7 +280,9 @@ export function ScreenPager({
   // title : nom de l'écran lui-même (annoncé « ensuite : … » depuis l'écran d'avant).
   // phoneOnly : écran ajouté seulement sur téléphone (un bloc que l'ordinateur
   // affiche déjà ailleurs, côte à côte avec un autre).
-  screens: { key: string; title: string; content: ReactNode; phoneOnly?: boolean }[];
+  // desktopOnly : l'inverse, un bloc que le téléphone découpe en écrans phoneOnly
+  // (une liste d'exemples en un cadre sur ordinateur, un exemple par écran).
+  screens: { key: string; title: string; content: ReactNode; phoneOnly?: boolean; desktopOnly?: boolean }[];
   label: string;
   desktopClassName?: string;
 }) {
@@ -290,7 +292,11 @@ export function ScreenPager({
   // Sur téléphone, les écrans courts voisins sont regroupés quand ils tiennent
   // ensemble (une page ne fait plus « vide ») ; null : un écran par groupe.
   const [measuredGroups, setGroups] = useState<number[][] | null>(null);
-  const groups = useMemo(() => measuredGroups ?? screens.map((_, screenIndex) => [screenIndex]), [measuredGroups, screens]);
+  // Une lettre par écran (p : téléphone, d : ordinateur seulement) : clé stable
+  // pour les effets, le tableau screens étant recréé à chaque rendu.
+  const screenKinds = screens.map((screen) => (screen.desktopOnly ? "d" : "p")).join("");
+  const phoneScreens = useMemo(() => [...screenKinds].flatMap((kind, screenIndex) => (kind === "p" ? [screenIndex] : [])), [screenKinds]);
+  const groups = useMemo(() => measuredGroups ?? phoneScreens.map((screenIndex) => [screenIndex]), [measuredGroups, phoneScreens]);
   const current = Math.min(index, groups.length - 1);
   const shown = groups[current];
   const paged = groups.length > 1;
@@ -304,7 +310,7 @@ export function ScreenPager({
   // seul : sa liste occupe déjà la place, et une seule liste par barre.
   useLayoutEffect(() => {
     const fill = fillRef.current;
-    if (!isPhone || !fill || screens.length < 2) return;
+    if (!isPhone || !fill || phoneScreens.length < 2) return;
     const elements = Array.from(fill.children).filter((child): child is HTMLElement => child instanceof HTMLElement && child.dataset.screen !== undefined);
     const heights = elements.map((element) => {
       const previous = element.style.display;
@@ -318,9 +324,12 @@ export function ScreenPager({
     const available = window.innerHeight - top - spaceBelow(fill) - pagerBarReserve(fill);
     const next: number[][] = [];
     let height = 0;
-    heights.forEach((screenHeight, screenIndex) => {
+    // Les éléments mesurés sont les écrans du téléphone, dans l'ordre : position
+    // k dans la mesure = écran phoneScreens[k].
+    heights.forEach((screenHeight, position) => {
+      const screenIndex = phoneScreens[position];
       const last = next[next.length - 1];
-      const canJoin = last && !alone[screenIndex] && !alone[last[last.length - 1]] && height + SCREENS_GAP + screenHeight <= available;
+      const canJoin = last && !alone[position] && !alone[position - 1] && height + SCREENS_GAP + screenHeight <= available;
       if (canJoin) {
         last.push(screenIndex);
         height += SCREENS_GAP + screenHeight;
@@ -331,7 +340,7 @@ export function ScreenPager({
     });
     setGroups(next);
     setIndex(0);
-  }, [isPhone, screens.length]);
+  }, [isPhone, phoneScreens]);
 
   // Filet de sécurité : un groupe qui déborde (contenu chargé après la mesure)
   // rend son dernier écran au groupe suivant.
@@ -375,7 +384,11 @@ export function ScreenPager({
         // Le groupe affiché est centré : marge auto avant le premier écran et après le dernier.
         const margins = isShown ? `${screenIndex === shown[0] ? "max-md:mt-auto" : ""} ${screenIndex === shown[shown.length - 1] ? "max-md:mb-auto" : ""}` : "max-md:hidden";
         return (
-          <div key={screen.key} data-screen="" className={`flex min-w-0 flex-col gap-3 ${screen.phoneOnly ? "md:hidden" : ""} ${margins}`}>
+          <div
+            key={screen.key}
+            data-screen={screen.desktopOnly ? undefined : ""}
+            className={`flex min-w-0 flex-col gap-3 ${screen.phoneOnly ? "md:hidden" : ""} ${screen.desktopOnly ? "max-md:hidden" : margins}`}
+          >
             <NestedPagerContext.Provider value={isShown ? activeScreen : hiddenScreen}>{screen.content}</NestedPagerContext.Provider>
           </div>
         );
