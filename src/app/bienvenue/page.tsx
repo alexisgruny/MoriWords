@@ -9,7 +9,9 @@ import { JsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "MoriWords · Apprendre le japonais en français, mot par mot",
   description: "Colle une phrase en japonais\u00A0: MoriWords t'explique chaque mot en français et en fait des fiches de révision. Cours gratuits du débutant au N1.",
-  path: "/bienvenue",
+  // Servie aussi à la racine pour les visiteurs (src/proxy.ts) : une seule
+  // adresse de référence pour Google.
+  path: "/",
 });
 
 // Les trois temps du parcours, dans les mots de Léa (voir PERSONAS.txt).

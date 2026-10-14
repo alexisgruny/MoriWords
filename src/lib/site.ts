@@ -13,7 +13,8 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://moriwords.c
 // Pages lisibles sans compte, à faire connaître aux moteurs de recherche
 // (les pages privées redirigent vers la connexion, voir src/proxy.ts).
 export const INDEXABLE_PATHS: string[] = [
-  "/bienvenue",
+  // Page de bienvenue, servie à la racine aux visiteurs (src/proxy.ts).
+  "/",
   "/guides",
   ...GUIDES.map((guide) => `/guides/${guide.slug}`),
   "/lecons",
