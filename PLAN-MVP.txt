@@ -1064,3 +1064,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Alerte Dependabot (deepmerge-ts via la CLI Prisma, 2 « high ») :
         outil de build qui ne lit que notre config, sans risque reel ; la
         seule correction proposee est un retour a Prisma 6. Laissee en l'etat.
+      - [TERMINE] Squelettes de Decks et du compte a la hauteur finale
+        (CLS 0,5 -> 0,03 et 0,16 -> 0,025).
+      - [TERMINE] Search Console « page en double » : la racine redirigeait
+        (307) vers /bienvenue ; bienvenue servie a la racine (reecriture),
+        canonique et plan du site sur « / ».
