@@ -89,3 +89,59 @@ export function InstallAppMenuItem({ onDone }: { onDone: () => void }) {
     </div>
   );
 }
+
+const HINT_DISMISSED_KEY = "moriwords-installer-masque";
+
+function isHintDismissed(): boolean {
+  try {
+    return window.localStorage.getItem(HINT_DISMISSED_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+// Petit encart d'installation à un moment où l'envie de revenir est forte
+// (fin du défi du jour) : navigateur mobile seulement, et plus jamais une fois
+// fermé. Installée, l'appli s'ouvre sans les barres du navigateur.
+export function InstallAppHint({ reason }: { reason: string }) {
+  const mode = useInstallMode();
+  // Lu au moment du rendu, côté navigateur seulement (mode « unavailable » côté serveur).
+  const [dismissed, setDismissed] = useState(() => typeof window !== "undefined" && isHintDismissed());
+  const [showSteps, setShowSteps] = useState(false);
+
+  if ((mode !== "prompt" && mode !== "ios") || dismissed) {
+    return null;
+  }
+
+  function dismiss() {
+    try {
+      window.localStorage.setItem(HINT_DISMISSED_KEY, new Date().toISOString());
+    } catch {
+      // Tant pis : l'encart reviendra à la prochaine visite.
+    }
+    setDismissed(true);
+  }
+
+  return (
+    <div className="rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] p-3 text-left text-sm text-[var(--ink)]">
+      <p>
+        📲 {reason} Installée, MoriWords s&apos;ouvre en plein écran, sans les barres du navigateur.
+      </p>
+      <div className="mt-2 flex flex-wrap items-center gap-3">
+        {mode === "prompt" ? (
+          <button type="button" onClick={() => void promptInstall()} className="primary-button text-sm!">
+            Installer l&apos;app
+          </button>
+        ) : (
+          <button type="button" onClick={() => setShowSteps(!showSteps)} className="secondary-button text-sm!">
+            Comment faire&#8239;?
+          </button>
+        )}
+        <button type="button" onClick={dismiss} className="link-button text-sm!">
+          Plus tard
+        </button>
+      </div>
+      {showSteps ? <IosSteps /> : null}
+    </div>
+  );
+}

@@ -19,6 +19,8 @@ type Exercise = {
   level: string | null;
   focus: string;
   hint?: string;
+  // Après une erreur : la fiche à revoir (point de grammaire, forme, kanji).
+  review?: { label: string; href: string };
   // QCM : les choix proposés, bonne réponse comprise.
   choices?: string[] | null;
 };
@@ -406,10 +408,10 @@ export function TranslationExercise({
               <span className="font-bold">{VERDICT_LABELS[correction.correction.verdict]}.</span>{" "}
               {correction.correction.verdict === "correct" ? (
                 "Bien joué\u202F!"
-              ) : isKanji ? (
-                // Plutôt que « la bonne réponse est en vert » (évident) : la fiche du kanji pour réviser.
-                <Link href={`/kanji/${encodeURIComponent(exercise.focus)}`} className="link-button text-sm!">
-                  Revoir la fiche de <span lang="ja">{exercise.focus}</span> →
+              ) : exercise.review ? (
+                // Plutôt que « la bonne réponse est en vert » (évident) : la fiche à revoir.
+                <Link href={exercise.review.href} className="link-button text-sm!">
+                  📖 Revoir {exercise.review.label} →
                 </Link>
               ) : null}
               {isKanji && !isReading ? null : (
@@ -457,6 +459,12 @@ export function TranslationExercise({
                     </li>
                   ))}
                 </ul>
+              ) : null}
+
+              {correction.correction.verdict !== "correct" && exercise.review ? (
+                <Link href={exercise.review.href} className="link-button mt-2 inline-block text-sm!">
+                  📖 Revoir {exercise.review.label} →
+                </Link>
               ) : null}
 
               {isKanji ? (

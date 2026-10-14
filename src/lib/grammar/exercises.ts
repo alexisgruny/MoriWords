@@ -27,6 +27,8 @@ type Exercise = {
   focus: string;
   // Indice affiché sous la question (lectures ou sens d'un kanji).
   hint?: string;
+  // Après une erreur : la fiche à revoir (point de grammaire, forme, kanji).
+  review?: { label: string; href: string };
 };
 
 export class ExerciseServiceError extends Error {
@@ -261,7 +263,13 @@ export async function pickGrammarExercise(
 
     if (unseen.length > 0) {
       const entry = unseen[Math.floor(Math.random() * unseen.length)];
-      return { id: entry.id, french: entry.french, level: point.level, focus: point.pattern };
+      return {
+        id: entry.id,
+        french: entry.french,
+        level: point.level,
+        focus: point.pattern,
+        review: { label: `la fiche « ${point.pattern} »`, href: `/grammaire/${point.id}` },
+      };
     }
   }
 
@@ -328,6 +336,7 @@ export async function pickConjugationExercise(
         french: example.meaning,
         level: form.level,
         focus: form.name,
+        review: { label: `la forme « ${form.name} »`, href: `/conjugaison/${form.id}` },
       })),
     )
     .filter((entry) => !seen.has(entry.id));
@@ -363,6 +372,7 @@ export async function pickKanjiExercise(
       french: entry.kanji,
       level: entry.level,
       focus: entry.kanji,
+      review: { label: `la fiche de ${entry.kanji}`, href: `/kanji/${encodeURIComponent(entry.kanji)}` },
       hint: mode === "reading" ? `Sens : ${entry.meaning}` : `Lectures : ${readingsOf(entry)}`,
     }))
     .filter((entry) => !seen.has(entry.id));

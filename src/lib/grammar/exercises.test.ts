@@ -582,3 +582,12 @@ describe("correctTranslation", () => {
     expect(correction.errors).toHaveLength(1);
   });
 });
+
+describe("review link", () => {
+  it("points to the page to revise after a mistake", async () => {
+    const conjugation = await pickConjugationExercise("N5", []);
+    expect(conjugation?.review?.href).toMatch(/^\/conjugaison\/[\w-]+$/);
+    const kanji = await pickKanjiExercise("N5", []);
+    expect(kanji?.review?.href).toBe(`/kanji/${encodeURIComponent(kanji!.focus)}`);
+  });
+});

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { AnswerDiff } from "@/components/answer-diff";
 import { ComboBadge, useCombo } from "@/components/combo";
+import { InstallAppHint } from "@/components/install-app";
 import { SpeakButton } from "@/components/speak-button";
 import { useChoiceKeys } from "@/components/use-choice-keys";
 import { celebrate, reportAchievement, useAchievementState } from "@/lib/achievements/achievement-store";
@@ -145,6 +146,9 @@ export function DailyChallenge() {
           </Link>
         </div>
         <p className="mt-4 text-sm text-[var(--muted)]">Prochain défi dans {untilMidnight(new Date())}.</p>
+        <div className="mt-3">
+          <InstallAppHint reason="Ajoute MoriWords à ton écran d'accueil pour retrouver le défi de demain en un geste." />
+        </div>
 
         {/* Suite pour un visiteur venu d'un lien partagé : garder sa série, ou apprendre. */}
         <div className="mt-4 flex flex-col gap-2 rounded-xl border border-[var(--line)] p-3 text-left">
