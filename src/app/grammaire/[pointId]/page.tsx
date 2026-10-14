@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import { SectionExamples, SectionRule, SectionTip } from "@/components/lesson-view";
 import { ScreenPager } from "@/components/paged-list";
 import { COURSES } from "@/lib/course/courses";
+import type { LessonExample } from "@/lib/course/lessons";
 import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
+import { lessonSectionFor } from "@/lib/grammar/point-sections";
 import { grammarPoints } from "@/lib/grammar/points";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { JsonLd, breadcrumbJsonLd, grammarPointJsonLd, pageMetadata } from "@/lib/seo";
@@ -40,8 +42,9 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
   const index = sameLevel.indexOf(point);
   const previous = sameLevel[index - 1];
   const next = sameLevel[index + 1];
-  const course = details?.lessonId ? COURSES.find((candidate) => candidate.lessons.some((lesson) => lesson.id === details.lessonId)) : undefined;
-  const lesson = course?.lessons.find((candidate) => candidate.id === details?.lessonId);
+  const inLesson = lessonSectionFor(point.id);
+  const course = inLesson?.course ?? (details?.lessonId ? COURSES.find((candidate) => candidate.lessons.some((lesson) => lesson.id === details.lessonId)) : undefined);
+  const lesson = inLesson?.lesson ?? course?.lessons.find((candidate) => candidate.id === details?.lessonId);
   const section = {
     title: "La règle",
     formula: details?.formula ?? point.formation,
@@ -49,8 +52,11 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
     examples: details?.examples ?? point.examples,
     tip: details?.tip,
   };
-  // Sur téléphone, trois exemples par écran pour que tout tienne sans défiler.
-  const exampleChunks = Array.from({ length: Math.ceil(section.examples.length / 3) }, (_, chunk) => section.examples.slice(chunk * 3, chunk * 3 + 3));
+  // La partie de leçon qui enseigne le point : ses explications, son piège et
+  // ses exemples, sans répéter ce que la fiche montre déjà.
+  const shownExamples = new Set(section.examples.map((example) => example.ja));
+  const lessonExamples = (inLesson?.section.examples ?? []).filter((example) => !shownExamples.has(example.ja));
+  const lessonTip = inLesson?.section.tip && inLesson.section.tip !== section.tip ? inLesson.section.tip : undefined;
 
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
@@ -87,17 +93,24 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
           desktopClassName="flex flex-col gap-6"
           screens={[
             { key: "rule", title: "La règle", content: <SectionRule section={section} number={null} /> },
-            ...exampleChunks.map((chunk, chunkIndex) => ({
-              key: `examples-${chunkIndex}`,
-              title: "Exemples",
-              content: <SectionExamples examples={chunk} showRomaji />,
-            })),
+            ...exampleScreens("examples", section.examples),
+            ...(section.tip ? [{ key: "tip", title: "Piège", content: <SectionTip tip={section.tip} /> }] : []),
+            ...(inLesson
+              ? [
+                  {
+                    key: "lesson",
+                    title: "Dans la leçon",
+                    content: <SectionRule section={{ title: `Dans la leçon : ${inLesson.section.title}`, paragraphs: inLesson.section.paragraphs }} number={null} />,
+                  },
+                ]
+              : []),
+            ...(lessonTip ? [{ key: "lesson-tip", title: "Piège", content: <SectionTip tip={lessonTip} /> }] : []),
+            ...exampleScreens("lesson-examples", lessonExamples),
             {
               key: "further",
               title: "Pour aller plus loin",
               content: (
                 <>
-                  {section.tip ? <SectionTip tip={section.tip} /> : null}
                   <section className="panel flex flex-col gap-3" aria-label="Pour aller plus loin">
                     <p className="font-semibold text-[var(--ink)]">Pour aller plus loin</p>
                     {course && lesson ? (
@@ -132,4 +145,15 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
       </div>
     </main>
   );
+}
+
+// Des exemples : un seul cadre sur ordinateur ; sur téléphone, un exemple par
+// écran (lecture, romaji et traduction : trois ne tenaient pas), que le
+// découpage regroupe ensuite quand ils tiennent ensemble.
+function exampleScreens(key: string, examples: LessonExample[]) {
+  if (examples.length === 0) return [];
+  return [
+    { key, title: "Exemples", desktopOnly: true, content: <SectionExamples examples={examples} showRomaji /> },
+    ...examples.map((example) => ({ key: `${key}-${example.ja}`, title: "Exemples", phoneOnly: true, content: <SectionExamples examples={[example]} showRomaji /> })),
+  ];
 }

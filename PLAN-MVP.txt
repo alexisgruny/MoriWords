@@ -1069,3 +1069,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - [TERMINE] Search Console « page en double » : la racine redirigeait
         (307) vers /bienvenue ; bienvenue servie a la racine (reecriture),
         canonique et plan du site sur « / ».
+
+157. Fiches de grammaire etoffees avec leur partie de lecon [TERMINE]
+      - Chaque point (100 sur 101) relie a la partie de lecon qui l'enseigne,
+        verifiee a la main (src/lib/grammar/point-sections.ts, test qui
+        casse si un titre de partie change). La fiche reprend ses
+        explications, son piege et ses exemples en plus des siens :
+        ~250 -> ~400 mots (Search Console : fiches « explorees, non indexees »).
+      - Telephone : un exemple par ecran, regroupes quand ils tiennent
+        (ecrans desktopOnly / phoneOnly) : 29 ecrans qui depassaient en prod,
+        4 (de 7 a 34 px) apres. Ordinateur : un seul cadre d'exemples.
+      - Reste : ～てみる n'a pas de partie de lecon.
