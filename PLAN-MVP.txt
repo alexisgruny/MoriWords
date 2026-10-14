@@ -1055,7 +1055,12 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Mesure LCP / CLS (4G lente, processeur x4) : LCP 2 a 3,2 s. CLS a
         0,14 (accueil) et 0,18 (parcours) : le centrage vertical des ecrans
         sur telephone se fait apres hydratation.
-        [A DISCUTER] centrage en CSS pur (main en flex) ou contenu en haut.
+        [TERMINE] Centrage en CSS des le rendu serveur (main et parents en
+        colonnes flex, :has([data-fill])) : CLS sous 0,04 sur les pages
+        publiques, position finale identique, ordinateur inchange.
+        [A FAIRE] /decks connecte (CLS ~0,5) et /compte (0,16) : les panneaux
+        qui chargent leurs donnees grandissent apres le regroupement des
+        ecrans. Deja le cas avant ; donner a leurs squelettes la hauteur finale.
       - Alerte Dependabot (deepmerge-ts via la CLI Prisma, 2 « high ») :
         outil de build qui ne lit que notre config, sans risque reel ; la
         seule correction proposee est un retour a Prisma 6. Laissee en l'etat.
