@@ -165,13 +165,13 @@ export default function Nav() {
   const activeLabel = groups.flatMap((group) => group.links).find((link) => isActiveLink(link.href, pathname))?.label;
 
   return (
-    <header ref={navRef} className="relative z-30 border-b border-[var(--line)] bg-[var(--paper)] px-5 sm:px-8 lg:px-12">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-2 md:py-3">
+    <header ref={navRef} className="relative z-30 border-b border-[var(--line)] bg-[var(--paper)] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 py-2 sm:gap-4 md:py-3">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-[var(--ink)]">
           <span className="seal" aria-hidden="true">
             森
           </span>
-          <span className="text-xl font-extrabold" lang="fr">
+          <span className="text-xl font-extrabold max-sm:text-lg max-[359px]:sr-only" lang="fr">
             MoriWords
           </span>
         </Link>
@@ -221,7 +221,9 @@ export default function Nav() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Sur 360 px, logo + Connexion + thème + menu tenaient à peine : marges
+            et écarts resserrés, sinon la page entière débordait de 13 px. */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
           <AccountButton />
           <button
