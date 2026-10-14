@@ -282,6 +282,18 @@ a {
   text-underline-offset: 4px;
 }
 
+/* Zone de toucher d'au moins 24 px (WCAG 2.5.8) sans toucher à la mise en page :
+   le pseudo-élément déborde autour du texte (20 px de haut sinon). */
+.link-button {
+  position: relative;
+}
+
+.link-button::after {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
+}
+
 .link-button:hover:not(:disabled) {
   text-decoration-color: var(--accent-dark);
 }
