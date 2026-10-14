@@ -1115,3 +1115,5 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         grammaire et des reponses de QCM et d'exercices ecrits (lecture
         d'abord), jusqu'a 8 par fiche : 309 fiches avec 5 phrases ou plus
         (186 avant), 101 sans phrase (133 avant).
+      - [TERMINE] Fiches kanji sur telephone : sens a cote du kanji, plus
+        petit. 24 premiers ecrans sur 603 debordaient, 1 apres (17 px).
