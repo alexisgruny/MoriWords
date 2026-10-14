@@ -260,7 +260,7 @@ export function SectionRule({ section, number }: { section: LessonSection; numbe
 
 // paragraphs : seulement ces paragraphes (règle découpée sur téléphone) ;
 // continued : morceau suivant, sans le titre ni la formule.
-function SectionRuleContent({
+export function SectionRuleContent({
   section,
   number,
   paragraphs = section.paragraphs,

@@ -1080,3 +1080,16 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         (ecrans desktopOnly / phoneOnly) : 29 ecrans qui depassaient en prod,
         4 (de 7 a 34 px) apres. Ordinateur : un seul cadre d'exemples.
       - Reste : ～てみる n'a pas de partie de lecon.
+
+158. Reference de grammaire : 98 points N3 a N1 tires des lecons [TERMINE]
+      - Les lecons N3 a N1 enseignaient ~100 tournures sans fiche (N2 : 10
+        points pour 49 parties). Chaque partie de lecon avec un motif devient
+        un point (src/lib/grammar/lesson-points.ts, details a part pour ne pas
+        alourdir la page client) : 101 -> 199 points, 974 -> 1072 pages.
+        Contenu deja relu avec les cours (etape 149).
+      - Phrases a trous des paliers : le trou vient de la partie en couleur
+        des exemples ; les paliers N3 a N1 ont 294 phrases de plus.
+      - Regle longue : entiere sur ordinateur, un paragraphe par ecran sur
+        telephone. 6 ecrans sur 1 497 depassent encore (7 a 50 px).
+      - Sens courts tires des titres de partie, 5 retouches (ものだ, ございます,
+        反面, といったらない, にしては). [A FAIRE] relecture humaine N2-N1.

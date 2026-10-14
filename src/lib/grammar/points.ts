@@ -4,6 +4,8 @@
 
 export type GrammarLevel = "N5" | "N4" | "N3" | "N2" | "N1";
 
+import { LESSON_GRAMMAR_POINTS } from "./lesson-points";
+
 export const GRAMMAR_LEVELS: GrammarLevel[] = ["N5", "N4", "N3", "N2", "N1"];
 
 export type GrammarExample = {
@@ -21,7 +23,7 @@ export type GrammarPoint = {
   examples: GrammarExample[];
 };
 
-export const grammarPoints: GrammarPoint[] = [
+const HAND_WRITTEN_POINTS: GrammarPoint[] = [
   // ---------------------------------------------------------------- N5
   {
     id: "n5-wa-desu",
@@ -1316,6 +1318,9 @@ export const grammarPoints: GrammarPoint[] = [
     ],
   },
 ];
+
+// Écrits à la main d'abord, puis ceux tirés des parties de leçon N3 à N1.
+export const grammarPoints: GrammarPoint[] = [...HAND_WRITTEN_POINTS, ...LESSON_GRAMMAR_POINTS];
 
 // Filtre les points de grammaire par niveau JLPT (ou tous) et par texte
 // libre, cherché dans le motif, le sens et l'explication (sans accents ni casse).

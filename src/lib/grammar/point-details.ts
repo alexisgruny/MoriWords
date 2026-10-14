@@ -1,12 +1,13 @@
 import type { LessonExample } from "@/lib/course/lessons";
+import { LESSON_GRAMMAR_DETAILS } from "@/lib/grammar/lesson-point-details";
 
 // Détails des points de grammaire, au format des leçons : règle avec la partie
 // importante en couleur ([…]), exemples avec lecture et romaji, piège à
 // éviter, et la leçon des cours qui l'enseigne. Lectures et romaji générés
 // avec kuromoji puis relus et corrigés à la main ; vérifié par points.test.ts.
-type GrammarPointDetails = { formula: string; examples: LessonExample[]; tip: string; lessonId?: string };
+export type GrammarPointDetails = { formula: string; examples: LessonExample[]; tip: string; lessonId?: string };
 
-export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
+const HAND_WRITTEN_DETAILS: Record<string, GrammarPointDetails> = {
   "n5-wa-desu": {
     formula: "Nom + [は] + Nom + [です]",
     examples: [
@@ -899,3 +900,6 @@ export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = {
     tip: "Le tout se conjugue comme un adjectif en い : 書きやすかった, 覚えにくくない.",
   },
 };
+
+// Avec ceux des points tirés des leçons (N3 à N1).
+export const GRAMMAR_POINT_DETAILS: Record<string, GrammarPointDetails> = { ...HAND_WRITTEN_DETAILS, ...LESSON_GRAMMAR_DETAILS };

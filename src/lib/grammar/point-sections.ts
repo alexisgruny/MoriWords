@@ -1,10 +1,11 @@
 import { COURSES } from "@/lib/course/courses";
+import { LESSON_GRAMMAR_SECTIONS } from "@/lib/grammar/lesson-point-details";
 
 // Pour chaque point de grammaire, la partie de leçon qui l'enseigne (vérifiée
 // à la main : le rapprochement automatique des titres confondait par exemple
 // そうだ « apparence » et « ouï-dire »). La fiche reprend ses explications, son
 // piège et ses exemples en plus des siens.
-export const GRAMMAR_POINT_SECTIONS: Record<string, { lessonId: string; section: string }> = {
+const HAND_CHECKED_SECTIONS: Record<string, { lessonId: string; section: string }> = {
   "n5-wa-desu": { lessonId: "se-presenter", section: "La structure" },
   "n5-wo": { lessonId: "particules", section: "を, に et へ, で" },
   "n5-ni-he": { lessonId: "particules", section: "を, に et へ, で" },
@@ -106,6 +107,8 @@ export const GRAMMAR_POINT_SECTIONS: Record<string, { lessonId: string; section:
   "n1-to-iedomo": { lessonId: "n1-concession", section: "Même s'il s'agit de : といえども" },
   "n1-to-mo-naru-to": { lessonId: "n1-statut", section: "Quand on en arrive là : ともなると" },
 };
+
+export const GRAMMAR_POINT_SECTIONS: Record<string, { lessonId: string; section: string }> = { ...HAND_CHECKED_SECTIONS, ...LESSON_GRAMMAR_SECTIONS };
 
 export function lessonSectionFor(pointId: string) {
   const reference = GRAMMAR_POINT_SECTIONS[pointId];

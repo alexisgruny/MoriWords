@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { SectionExamples, SectionRule, SectionTip } from "@/components/lesson-view";
+import { SectionExamples, SectionRule, SectionRuleContent, SectionTip } from "@/components/lesson-view";
 import { ScreenPager } from "@/components/paged-list";
 import { COURSES } from "@/lib/course/courses";
-import type { LessonExample } from "@/lib/course/lessons";
+import { type LessonExample, type LessonSection, stripMarks } from "@/lib/course/lessons";
 import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
 import { lessonSectionFor } from "@/lib/grammar/point-sections";
 import { grammarPoints } from "@/lib/grammar/points";
@@ -45,10 +45,13 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
   const inLesson = lessonSectionFor(point.id);
   const course = inLesson?.course ?? (details?.lessonId ? COURSES.find((candidate) => candidate.lessons.some((lesson) => lesson.id === details.lessonId)) : undefined);
   const lesson = inLesson?.lesson ?? course?.lessons.find((candidate) => candidate.id === details?.lessonId);
+  // Points tirés d'une leçon : leur explication est celle de la leçon. On garde
+  // ses paragraphes (avec la mise en couleur), sans la répéter plus bas.
+  const fromLesson = inLesson !== undefined && stripMarks(inLesson.section.paragraphs.join(" ")) === point.explanation;
   const section = {
     title: "La règle",
     formula: details?.formula ?? point.formation,
-    paragraphs: [point.explanation],
+    paragraphs: fromLesson ? inLesson.section.paragraphs : [point.explanation],
     examples: details?.examples ?? point.examples,
     tip: details?.tip,
   };
@@ -56,6 +59,7 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
   // ses exemples, sans répéter ce que la fiche montre déjà.
   const shownExamples = new Set(section.examples.map((example) => example.ja));
   const lessonExamples = (inLesson?.section.examples ?? []).filter((example) => !shownExamples.has(example.ja));
+  const lessonParagraphs = inLesson && !fromLesson ? inLesson.section.paragraphs : null;
   const lessonTip = inLesson?.section.tip && inLesson.section.tip !== section.tip ? inLesson.section.tip : undefined;
 
   return (
@@ -92,15 +96,15 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
           label="Écrans du point de grammaire"
           desktopClassName="flex flex-col gap-6"
           screens={[
-            { key: "rule", title: "La règle", content: <SectionRule section={section} number={null} /> },
+            ...ruleScreens(section),
             ...exampleScreens("examples", section.examples),
             ...(section.tip ? [{ key: "tip", title: "Piège", content: <SectionTip tip={section.tip} /> }] : []),
-            ...(inLesson
+            ...(inLesson && lessonParagraphs
               ? [
                   {
                     key: "lesson",
                     title: "Dans la leçon",
-                    content: <SectionRule section={{ title: `Dans la leçon : ${inLesson.section.title}`, paragraphs: inLesson.section.paragraphs }} number={null} />,
+                    content: <SectionRule section={{ title: `Dans la leçon : ${inLesson.section.title}`, paragraphs: lessonParagraphs }} number={null} />,
                   },
                 ]
               : []),
@@ -145,6 +149,25 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
       </div>
     </main>
   );
+}
+
+// La règle : entière sur ordinateur ; sur téléphone, un paragraphe par écran,
+// regroupés ensuite tant qu'ils tiennent (comme dans les leçons).
+function ruleScreens(section: LessonSection) {
+  if (section.paragraphs.length < 2) return [{ key: "rule", title: "La règle", content: <SectionRule section={section} number={null} /> }];
+  return [
+    { key: "rule", title: "La règle", desktopOnly: true, content: <SectionRule section={section} number={null} /> },
+    ...section.paragraphs.map((paragraph, paragraphIndex) => ({
+      key: `rule-${paragraphIndex}`,
+      title: "La règle",
+      phoneOnly: true,
+      content: (
+        <section className="panel">
+          <SectionRuleContent section={section} number={null} paragraphs={[paragraph]} continued={paragraphIndex > 0} />
+        </section>
+      ),
+    })),
+  ];
 }
 
 // Des exemples : un seul cadre sur ordinateur ; sur téléphone, un exemple par
