@@ -1093,3 +1093,5 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         telephone. 6 ecrans sur 1 497 depassent encore (7 a 50 px).
       - Sens courts tires des titres de partie, 5 retouches (ものだ, ございます,
         反面, といったらない, にしては). [A FAIRE] relecture humaine N2-N1.
+      - [TERMINE] ～てみる enseigne dans la lecon N4 « Experiences » (regle,
+        3 exemples, piege, 2 QCM) : les 199 points ont leur partie de lecon.
