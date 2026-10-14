@@ -1117,3 +1117,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         (186 avant), 101 sans phrase (133 avant).
       - [TERMINE] Fiches kanji sur telephone : sens a cote du kanji, plus
         petit. 24 premiers ecrans sur 603 debordaient, 1 apres (17 px).
+      - [TERMINE] Lecons sur telephone (96 lecons, 1 950 ecrans) : exemples
+        un par ecran puis regroupes, tableau des kana par 4 rangees. Ecrans
+        qui depassaient : 160 (dont 54 de plus de 100 px) -> 24 (aucun de
+        plus de 100 px). Ordinateur inchange (un seul cadre d'exemples).

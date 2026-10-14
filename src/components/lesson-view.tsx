@@ -18,24 +18,17 @@ import { JLPT_KANJI } from "@/lib/kanji/kanji";
 import { kanjiWords } from "@/lib/kanji/kanji-pages";
 
 // Tailles des écrans de téléphone (tout doit tenir sans défiler).
-const EXAMPLES_PER_SCREEN = 3;
 const WORDS_PER_SCREEN = 4;
 // 6 : une rangée de moins, pour les sens longs des kanji N1 sur téléphone.
 const KANJI_PER_SCREEN = 6;
-const KANA_PER_SCREEN = 20;
+// En rangées, pas en kana : une rangée de combinés (きゃ きゅ きょ) est aussi
+// haute qu'une rangée de cinq.
+const KANA_ROWS_PER_SCREEN = 4;
 
 function chunk<T>(items: T[], size: number): T[][] {
   const chunks: T[][] = [];
   for (let index = 0; index < items.length; index += size) chunks.push(items.slice(index, index + size));
   return chunks;
-}
-
-// Comme chunk, mais à parts égales : 4 exemples font 2 + 2, pas 3 + 1.
-function balancedChunk<T>(items: T[], size: number): T[][] {
-  const count = Math.ceil(items.length / size);
-  return Array.from({ length: count }, (_, index) =>
-    items.slice(Math.round((index * items.length) / count), Math.round(((index + 1) * items.length) / count)),
-  );
 }
 
 // Les kana d'une leçon, par écrans de lignes entières (あいうえお, やゆよ…) :
@@ -44,12 +37,15 @@ function kanaRanges(script: "hiragana" | "katakana", groups: KanaGroup[]): [numb
   const ranges: [number, number][] = [];
   let start = 0;
   let end = 0;
+  let rows = 0;
   for (const row of groups.flatMap((group) => kanaRowLengths(group))) {
-    if (end > start && end + row - start > KANA_PER_SCREEN) {
+    if (rows === KANA_ROWS_PER_SCREEN) {
       ranges.push([start, end]);
       start = end;
+      rows = 0;
     }
     end += row;
+    rows += 1;
   }
   if (end > start) ranges.push([start, end]);
   // Même nombre de kana que le tableau (sécurité si les données changent).
@@ -201,8 +197,8 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
   );
 }
 
-// Les écrans d'une partie : la règle, les exemples (par trois au plus,
-// répartis à parts égales : jamais un exemple seul sur son écran), le piège,
+// Les écrans d'une partie : la règle, les exemples (un par écran sur
+// téléphone, regroupés quand ils tiennent), le piège,
 // puis l'exercice de fin de module. Le piège, souvent court, rejoint l'écran
 // d'avant quand ils tiennent ensemble (joinable). LessonPager regroupe ce qui tient.
 function sectionScreens(
@@ -211,7 +207,6 @@ function sectionScreens(
   showRomaji: boolean,
   quiz: ReactNode,
 ): { screens: ReactNode[]; joinable: number[]; phoneOnly: number[] } {
-  const examples = balancedChunk(section.examples ?? [], EXAMPLES_PER_SCREEN);
   // Règle de plusieurs paragraphes : entière sur ordinateur ; sur téléphone,
   // un paragraphe par écran, regroupés ensuite par LessonPager tant qu'ils
   // tiennent (seule une règle trop longue reste coupée).
@@ -234,10 +229,31 @@ function sectionScreens(
         <SectionRuleContent section={section} number={number} paragraphs={[paragraph]} continued />
       </section>
     )),
-    ...examples.map((part, index) => <SectionExamples key={`examples-${index}`} examples={part} showRomaji={showRomaji} />),
   ];
   const phoneOnly = ruleParts.map((_, index) => index + 1);
   const joinable: number[] = [...phoneOnly];
+  // Exemples : tous ensemble sur ordinateur ; sur téléphone, un par écran,
+  // regroupés tant qu'ils tiennent (trois longs exemples avec lecture et
+  // romaji dépassaient l'écran de 100 px et plus).
+  const allExamples = section.examples ?? [];
+  if (allExamples.length > 0) {
+    joinable.push(screens.length);
+    screens.push(
+      <div key="examples" className="flex flex-col">
+        <div className="max-md:hidden">
+          <SectionExamples examples={allExamples} showRomaji={showRomaji} />
+        </div>
+        <div className="md:hidden">
+          <SectionExamples examples={allExamples.slice(0, 1)} showRomaji={showRomaji} />
+        </div>
+      </div>,
+    );
+    for (const example of allExamples.slice(1)) {
+      phoneOnly.push(screens.length);
+      joinable.push(screens.length);
+      screens.push(<SectionExamples key={`example-${example.ja}`} examples={[example]} showRomaji={showRomaji} />);
+    }
+  }
   if (section.tip) {
     joinable.push(screens.length);
     screens.push(<SectionTip key="tip" tip={section.tip} />);
