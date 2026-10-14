@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { AnswerDiff } from "@/components/answer-diff";
 import { ComboBadge, useCombo } from "@/components/combo";
 import { SpeakButton } from "@/components/speak-button";
 import { useChoiceKeys } from "@/components/use-choice-keys";
@@ -164,24 +165,34 @@ export function DailyChallenge() {
           </p>
         </div>
 
-        <details className="mt-4 text-left">
-          <summary className="cursor-pointer text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Revoir les réponses</summary>
+        {/* Ouvert d'emblée : la correction sert de mini-cours (différence, lecture, leçon à revoir). */}
+        <details className="mt-4 text-left" open>
+          <summary className="cursor-pointer text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Comprendre mes réponses</summary>
           <ol className="mt-3 flex flex-col gap-2">
             {items.map((item, index) => (
               <li key={item.fr} className="rounded-xl border border-[var(--line)] p-3">
                 <p className="text-sm text-[var(--muted)]">
                   {results[index] ? "🟩" : "🟥"} {item.fr}
                 </p>
-                <p className="mt-1 flex items-center gap-2 text-lg text-[var(--ink)]" lang="ja">
-                  {item.answer}
-                  <SpeakButton text={item.answer} label="Écouter" size="sm" />
-                </p>
-                {results[index] ? null : (
-                  <p className="text-sm text-[var(--accent-dark)]" lang="ja">
-                    <span lang="fr">Ta réponse&nbsp;: </span>
-                    {picks[index]}
+                {results[index] ? (
+                  <p className="mt-1 flex items-center gap-2 text-lg text-[var(--ink)]" lang="ja">
+                    {item.answer}
+                    <SpeakButton text={item.answer} label="Écouter" size="sm" />
                   </p>
+                ) : (
+                  <AnswerDiff given={picks[index]} expected={item.answer} />
                 )}
+                {item.readings?.[item.answer] ? (
+                  <p className="mt-1 text-sm text-[var(--muted)]" lang="ja">
+                    <span lang="fr">Lecture&nbsp;: </span>
+                    {item.readings[item.answer]}
+                  </p>
+                ) : null}
+                {item.lesson ? (
+                  <Link href={item.lesson.href} className="link-button mt-1 inline-block text-sm!">
+                    📖 Revoir la leçon «&nbsp;{item.lesson.title}&nbsp;» →
+                  </Link>
+                ) : null}
               </li>
             ))}
           </ol>
@@ -228,12 +239,15 @@ export function DailyChallenge() {
               <span className="kbd shrink-0 max-md:hidden" aria-hidden="true">
                 {index + 1}
               </span>
-              {choice}
+              <span className="flex flex-col">
+                {choice}
+                {/* Lecture en kana : un débutant peut lire les kanji sans que ça donne la réponse. */}
+                {item.readings?.[choice] ? <span className="text-xs text-[var(--muted)]">{item.readings[choice]}</span> : null}
+              </span>
             </span>
           </button>
         ))}
       </div>
-      <p className="mt-3 text-xs text-[var(--muted)]">Une seule tentative par question&nbsp;: la correction complète s&apos;affiche à la fin.</p>
     </section>
   );
 }

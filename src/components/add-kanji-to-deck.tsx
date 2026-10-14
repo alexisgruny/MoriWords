@@ -25,7 +25,7 @@ function rememberDeck(deckId: string) {
   }
 }
 
-type State = "idle" | "loading" | "choosing" | "added" | "already" | "no-deck" | "error";
+type State = "idle" | "loading" | "choosing" | "added" | "already" | "error";
 
 // Bouton « Ajouter ce kanji à un deck » après un exercice (surtout utile
 // quand on l'a raté). Le sens et la lecture viennent du référentiel des
@@ -72,6 +72,29 @@ export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inlin
     }
   }
 
+  // Pas encore de deck : on en crée un sur place (« Mes kanji ») et on y
+  // ajoute le kanji, sans quitter l'exercice en cours.
+  async function createAndAdd() {
+    setState("loading");
+    try {
+      const response = await fetch("/api/decks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "Mes kanji", description: "Les kanji ajoutés depuis les exercices." }),
+      });
+      const data = (await response.json()) as { deck?: DeckSummary };
+      if (!response.ok || !data.deck) {
+        setState("error");
+        return;
+      }
+      const created = { ...data.deck, cards: [] } as DeckSummary;
+      setDecks([created]);
+      await add(created.id, [created]);
+    } catch {
+      setState("error");
+    }
+  }
+
   async function open() {
     setState("loading");
     try {
@@ -84,7 +107,7 @@ export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inlin
       }
       setDecks(loaded);
       if (loaded.length === 0) {
-        setState("no-deck");
+        await createAndAdd();
         return;
       }
       const remembered = rememberedDeck();
@@ -135,17 +158,6 @@ export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inlin
         {deckName} ».
         <Link href={`/decks/${deckId}`} className="link-button text-sm!">
           Voir le deck
-        </Link>
-      </p>
-    );
-  }
-
-  if (state === "no-deck") {
-    return (
-      <p className={box}>
-        Pas encore de deck.{" "}
-        <Link href="/decks" className="link-button text-sm!">
-          Créer un deck
         </Link>
       </p>
     );

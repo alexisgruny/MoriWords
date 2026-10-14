@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
     // ses écritures et sa compaction occupaient le disque plusieurs minutes
     // et ralentissaient tout le PC. Le build (Vercel) garde son cache.
     turbopackFileSystemCacheForDev: false,
+    // En local, 2 processus pour générer les ~1 000 pages statiques : avec un
+    // par cœur (11), le poste de dev (8 Go de RAM) manquait de mémoire et le
+    // build s'arrêtait. Vercel garde sa valeur par défaut.
+    ...(process.env.VERCEL ? {} : { cpus: 2 }),
   },
   // Une seule adresse publique : www et l'ancienne adresse Vercel renvoient vers
   // moriwords.com (référencement, cookies de connexion sur un seul domaine).

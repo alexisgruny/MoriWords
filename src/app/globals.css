@@ -991,3 +991,35 @@ details[open] > summary ~ * {
     animation: none;
   }
 }
+
+/* Accueil : la main mime le geste « glisser vers la gauche ». */
+.swipe-hint {
+  display: inline-block;
+  animation: swipe-hint 1.6s ease-in-out infinite;
+}
+
+@keyframes swipe-hint {
+  0%,
+  15% {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-28px);
+    opacity: 1;
+  }
+  85%,
+  100% {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-hint {
+    animation: none;
+  }
+}
