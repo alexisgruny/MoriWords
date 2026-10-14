@@ -775,6 +775,27 @@ details[open] > summary ~ * {
     padding-bottom: 3.5rem;
   }
 
+  /* Écrans centrés jusqu'à la barre du bas, en CSS dès le rendu serveur :
+     calculée en JavaScript après le chargement, la hauteur faisait sauter le
+     contenu (CLS 0,18). main et chaque parent de la zone deviennent des
+     colonnes qui s'étirent ; la place de la barre est réservée d'emblée. */
+  main:has([data-fill]) {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 3.5rem;
+  }
+
+  main :has([data-fill]) {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    width: 100%;
+  }
+
+  main [data-fill] {
+    flex-grow: 1;
+  }
+
   body.with-pager-bar .toast-stack {
     bottom: calc(8.25rem + env(safe-area-inset-bottom));
   }
