@@ -1099,3 +1099,11 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         reliees a leur partie de lecon, src/lib/conjugation/form-sections.ts),
         ~300 -> 650-730 mots ; lien vers la lecon exacte. Ecrans partages
         dans src/components/section-screens.tsx.
+
+159. Trois guides de plus [TERMINE]
+      - /guides/particules-japonaises, /guides/politesse-japonaise-keigo,
+        /guides/apprendre-les-kanji : recherches courantes des debutants,
+        avec liens vers les fiches, lecons et jeux du site (8 guides).
+      - « Autres guides » sur un ecran a part, titres courts : le dernier
+        ecran de chaque guide debordait sur telephone (0 apres).
+      - [A FAIRE] relecture humaine des trois guides.

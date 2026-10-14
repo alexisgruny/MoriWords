@@ -118,22 +118,33 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                       {link.label} →
                     </Link>
                   ))}
-                  {others.length ? (
-                    <p className="text-sm text-[var(--muted)]">
-                      Autres guides&nbsp;:{" "}
-                      {others.map((other, index) => (
-                        <span key={other.slug}>
-                          {index > 0 ? " · " : ""}
-                          <Link href={`/guides/${other.slug}`} className="link-button text-sm!">
-                            {other.title}
-                          </Link>
-                        </span>
-                      ))}
-                    </p>
-                  ) : null}
                 </section>
               ),
             },
+            // Écran à part : la liste grandit avec chaque guide (elle faisait
+            // déborder « Pour continuer » sur téléphone).
+            ...(others.length
+              ? [
+                  {
+                    key: "autres",
+                    title: "Autres guides",
+                    content: (
+                      <section className="panel">
+                        <h2 className="text-lg font-bold text-[var(--ink)]">Autres guides</h2>
+                        <ul className="mt-2 flex flex-col gap-1.5">
+                          {others.map((other) => (
+                            <li key={other.slug}>
+                              <Link href={`/guides/${other.slug}`} title={other.title} className="link-button text-sm!">
+                                {other.title.split(" : ")[0]}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    ),
+                  },
+                ]
+              : []),
           ]}
         />
       </article>

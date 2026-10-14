@@ -329,6 +329,197 @@ export const GUIDES: Guide[] = [
       { href: "/jeux/anime", label: "Lire des titres d'animes" },
     ],
   },
+  {
+    slug: "particules-japonaises",
+    title: "Les particules japonaises : は, が, を, に, で expliquées simplement",
+    seoTitle: "Particules japonaises は, が, を, に, で : le guide · MoriWords",
+    description:
+      "Les particules japonaises expliquées en français : は et が, を, に et へ, で, の, も, と. Le rôle de chacune, des exemples et les pièges des débutants.",
+    intro:
+      "Les particules sont de petits mots placés juste après un nom pour indiquer son rôle dans la phrase. Le français s'appuie sur l'ordre des mots et les prépositions. Le japonais colle une particule derrière chaque élément. C'est elle qui dit qui fait quoi, où et avec quoi.",
+    sections: [
+      {
+        heading: "Le principe : la particule suit le mot",
+        paragraphs: [
+          "Une particule se place toujours après le mot qu'elle accompagne, jamais avant. Dans 私は学生です (je suis étudiant), は suit 私 (je) et en fait le thème de la phrase.",
+          "Comme chaque élément porte sa particule, l'ordre des mots reste assez libre. Seul le verbe garde toujours sa place, à la fin de la phrase.",
+        ],
+      },
+      {
+        heading: "は : le thème de la phrase",
+        paragraphs: [
+          "は se prononce « wa » quand c'est une particule. Il annonce ce dont on parle : 私は日本人です veut dire « moi, je suis japonais ». La suite de la phrase dit quelque chose de ce thème.",
+          "Il sert aussi à marquer un contraste. 肉は食べません sous-entend « la viande, je n'en mange pas, mais le reste oui ».",
+        ],
+      },
+      {
+        heading: "が : celui qui fait l'action",
+        paragraphs: [
+          "が désigne le sujet, souvent une information nouvelle. À la question 誰が来ましたか (qui est venu ?), on répond 田中さんが来ました. La particule が met en avant la réponse.",
+          "Certains mots demandent toujours が : 好き (aimer), 上手 (doué), わかる (comprendre), ある et いる (il y a). On dit 寿司が好きです, jamais 寿司を好きです.",
+        ],
+      },
+      {
+        heading: "を : l'objet de l'action",
+        paragraphs: [
+          "を se prononce « o ». Il marque ce sur quoi porte l'action : 水を飲みます (je bois de l'eau), 本を読みます (je lis un livre).",
+          "Avec un verbe de déplacement, を indique aussi le lieu qu'on traverse ou qu'on parcourt : 公園を歩きます (je me promène dans le parc).",
+        ],
+      },
+      {
+        heading: "に et へ : la destination et le moment",
+        paragraphs: [
+          "に indique l'endroit où l'on va (学校に行きます, je vais à l'école), le moment précis (七時に起きます, je me lève à sept heures) ou le lieu où se trouve quelque chose (部屋に猫がいます, il y a un chat dans la chambre).",
+          "へ se prononce « e » et n'indique que la direction. Pour aller quelque part, に et へ sont presque interchangeables : 日本へ行きます.",
+        ],
+      },
+      {
+        heading: "で : le lieu de l'action et le moyen",
+        paragraphs: [
+          "で indique l'endroit où l'action se passe (図書館で勉強します, j'étudie à la bibliothèque) ou le moyen utilisé (バスで行きます, j'y vais en bus).",
+          "Le piège classique oppose に et で pour un lieu. On emploie に pour l'endroit où l'on est ou où l'on va, で pour celui où l'on fait quelque chose.",
+        ],
+      },
+      {
+        heading: "の, も, と : relier les mots",
+        paragraphs: [],
+        list: [
+          "の relie deux noms, un peu comme « de » : 私の本 (mon livre), 日本の車 (une voiture japonaise).",
+          "も veut dire « aussi » et prend la place de は, が ou を : 私も学生です (moi aussi, je suis étudiant).",
+          "と veut dire « et » entre deux noms (パンと牛乳, du pain et du lait) ou « avec » quelqu'un (友達と行きます, j'y vais avec un ami).",
+        ],
+      },
+      {
+        heading: "Comment les retenir",
+        paragraphs: [],
+        list: [
+          "Apprends chaque particule avec une phrase complète plutôt qu'avec une traduction isolée.",
+          "En lisant, repère les particules de chaque phrase et demande-toi quel rôle elles donnent au mot d'avant.",
+          "Ne cherche pas à tout maîtriser d'un coup. La différence entre は et が s'affine pendant des années, même chez les apprenants avancés.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/parcours/particules", label: "La leçon débutant sur les particules" },
+      { href: "/lecons/n5/n5-particules", label: "Les particules du JLPT N5" },
+      { href: "/jeux/particules", label: "Le jeu des particules" },
+    ],
+  },
+  {
+    slug: "politesse-japonaise-keigo",
+    title: "La politesse en japonais : です, ます et keigo expliqués",
+    seoTitle: "Politesse japonaise et keigo : です, ます, respect · MoriWords",
+    description:
+      "Être poli en japonais : la forme en です et ます, puis le keigo (respect et modestie) et ses verbes spéciaux. Le guide clair pour les francophones.",
+    intro:
+      "Le japonais change de forme selon la personne à qui l'on parle. Le vocabulaire n'est pas seul en jeu : les verbes eux-mêmes se conjuguent autrement avec un ami, un collègue ou un client.",
+    sections: [
+      {
+        heading: "Trois niveaux de langue",
+        paragraphs: [
+          "On distingue en gros trois registres. La forme familière s'utilise entre amis et en famille. La forme polie, avec です et ます, convient à presque toutes les autres situations. Le keigo, la langue honorifique, sert au travail, avec les clients et dans les situations formelles.",
+        ],
+      },
+      {
+        heading: "La forme polie avec です et ます",
+        paragraphs: [
+          "On l'apprend en premier, à raison : un débutant poli ne vexe personne. Les verbes prennent ます (食べます, je mange) et les phrases avec un nom se terminent par です (学生です, je suis étudiant).",
+          "Au négatif, ます devient ません. Au passé, il devient ました, puis ませんでした au passé négatif.",
+        ],
+      },
+      {
+        heading: "Le respect : élever l'autre",
+        paragraphs: [
+          "Pour parler de ce que fait une personne qu'on respecte, on utilise le langage de respect (尊敬語). Un verbe régulier prend la forme お, radical, puis になる : 読む devient お読みになる.",
+          "Les verbes très courants ont une forme spéciale. 行く, 来る et いる deviennent いらっしゃる, 食べる devient 召し上がる, 言う devient おっしゃる.",
+        ],
+      },
+      {
+        heading: "La modestie : s'abaisser soi-même",
+        paragraphs: [
+          "Pour parler de ses propres actions face à quelqu'un de plus haut placé, on utilise le langage de modestie (謙譲語). Un verbe régulier prend la forme お, radical, puis する : 持つ devient お持ちする (je vous le porte).",
+          "Là aussi, les verbes courants ont leur forme spéciale. 行く et 来る deviennent 参る, 言う devient 申す, 見る devient 拝見する.",
+        ],
+      },
+      {
+        heading: "Les pièges à éviter",
+        paragraphs: [],
+        list: [
+          "On n'emploie jamais le langage de respect pour soi-même. Dire 私がいらっしゃいます serait une faute, car on se mettrait en valeur. Pour soi, on dit 参ります.",
+          "On ne parle pas de sa propre famille avec respect devant quelqu'un d'extérieur. On dit 父 pour « mon père ». On réserve お父さん au père de son interlocuteur.",
+        ],
+      },
+      {
+        heading: "Par où commencer",
+        paragraphs: [],
+        ordered: true,
+        list: [
+          "Maîtrise d'abord la forme polie en です et ます. Elle suffit pour voyager et pour tes premières conversations.",
+          "Apprends ensuite les verbes spéciaux les plus fréquents : いらっしゃる, 召し上がる, おっしゃる, 参る, 申す.",
+          "Écoute comment on te parle dans les magasins au Japon. Ce keigo du quotidien est le meilleur exemple vivant.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/conjugaison/n5-masu", label: "La forme en ます" },
+      { href: "/conjugaison/n2-sonkeigo-irregular", label: "Les verbes de respect" },
+      { href: "/conjugaison/n2-kenjougo-irregular", label: "Les verbes de modestie" },
+      { href: "/lecons/n4/n4-politesse", label: "La leçon N4 sur la politesse" },
+    ],
+  },
+  {
+    slug: "apprendre-les-kanji",
+    title: "Apprendre les kanji : la méthode pour les retenir vraiment",
+    seoTitle: "Apprendre les kanji : la méthode pour débutants · MoriWords",
+    description:
+      "Combien de kanji apprendre, dans quel ordre et comment les retenir : lectures on et kun, ordre des traits, mots de vocabulaire et révisions espacées.",
+    intro:
+      "Les kanji impressionnent. Pourtant, on les apprend comme le reste, un peu chaque jour et dans le bon ordre. Le JLPT N5 en demande une centaine, le N1 environ deux mille.",
+    sections: [
+      {
+        heading: "Un kanji, un sens et plusieurs lectures",
+        paragraphs: [
+          "Chaque kanji porte un sens : 山 veut dire « montagne », 日 « soleil » ou « jour ». Il se lit de plusieurs façons selon le mot où il apparaît.",
+          "La lecture on, venue du chinois, apparaît surtout dans les mots composés : 富士山 (ふじさん, le mont Fuji). La lecture kun, japonaise, sert quand le kanji est seul : 山 (やま, la montagne).",
+        ],
+      },
+      {
+        heading: "Dans quel ordre les apprendre",
+        paragraphs: [
+          "Suis l'ordre du JLPT, du N5 au N1. Il commence par les kanji les plus utiles (nombres, jours, personnes) puis monte progressivement.",
+          "Commence seulement quand tu lis bien les hiragana, car les lectures des kanji s'écrivent avec eux.",
+        ],
+      },
+      {
+        heading: "Apprendre des mots plutôt que des kanji isolés",
+        paragraphs: [
+          "Retenir 食 seul est difficile. Retenir 食べる (manger) et 食事 (repas) est plus facile et bien plus utile. Ces deux mots te donnent le sens et deux lectures en même temps.",
+        ],
+      },
+      {
+        heading: "Les astuces qui marchent",
+        paragraphs: [],
+        list: [
+          "Écris chaque kanji à la main en respectant l'ordre des traits. Le geste aide la mémoire. L'ordre devient vite logique, de haut en bas puis de gauche à droite.",
+          "Repère les morceaux qui reviennent : 休 (se reposer) montre une personne (亻) adossée à un arbre (木).",
+          "Révise juste avant d'oublier, avec des fiches en répétition espacée. Quelques minutes par jour suffisent.",
+          "Lis de vraies phrases dès que possible pour voir chaque kanji en contexte.",
+        ],
+      },
+      {
+        heading: "Combien de temps faut-il ?",
+        paragraphs: [
+          "À raison de cinq nouveaux kanji par jour, la centaine du N5 prend environ trois semaines. Les deux mille du N1 demandent plutôt un à deux ans de travail régulier.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/parcours/premiers-kanji", label: "Les 20 premiers kanji du parcours débutant" },
+      { href: "/kanji/niveau/n5", label: "Les kanji du JLPT N5" },
+      { href: "/kanji", label: "Tous les kanji, avec lectures et traits" },
+      { href: "/decks/officiels/jlpt-n5", label: "Le vocabulaire du JLPT N5 en fiches" },
+    ],
+  },
 ];
 
 export function findGuide(slug: string): Guide | undefined {

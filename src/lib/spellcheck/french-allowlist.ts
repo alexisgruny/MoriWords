@@ -45,6 +45,8 @@ export const FRENCH_ALLOWLIST: string[] = [
   "katakana",
   "kun'yomi",
   "on'yomi",
+  // Lecture on / lecture kun, dans les guides.
+  "kun",
   // Parcours débutant (src/lib/course/lessons.ts) : syllabes et mots en
   // rōmaji donnés comme prononciation, noms des signes diacritiques.
   "ten",
