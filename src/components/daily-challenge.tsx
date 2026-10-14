@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ComboBadge, useCombo } from "@/components/combo";
 import { SpeakButton } from "@/components/speak-button";
+import { useChoiceKeys } from "@/components/use-choice-keys";
 import { celebrate, reportAchievement, useAchievementState } from "@/lib/achievements/achievement-store";
 import { type ChallengeItem, FIRST_CHALLENGE_DAY, challengeStreak, shareText } from "@/lib/daily-challenge/challenge-share";
 import { dayNumber } from "@/lib/daily/day-number";
@@ -48,6 +49,9 @@ export function DailyChallenge() {
   const [copied, setCopied] = useState(false);
   const { combo, register } = useCombo();
   const { stats } = useAchievementState();
+  const panelRef = useRef<HTMLElement>(null);
+  const currentChoices = items && picks.length < items.length ? items[picks.length].choices : [];
+  useChoiceKeys({ ref: panelRef, choices: currentChoices, answered: false, onChoose: (choice) => choose(choice) });
 
   // Le jour se lit dans le navigateur (minuit chez l'utilisateur).
   useEffect(() => {
@@ -169,7 +173,7 @@ export function DailyChallenge() {
   const item = items[position];
 
   return (
-    <section className="panel" aria-label="Défi du jour">
+    <section ref={panelRef} className="panel" aria-label="Défi du jour">
       <div className="mb-2 flex min-h-6 items-center justify-between gap-2 text-xs text-[var(--muted)]">
         <span>
           Question {position + 1} / {items.length} · <span className="font-semibold">{item.level}</span>
@@ -191,7 +195,7 @@ export function DailyChallenge() {
         <p className="mt-1 text-lg font-semibold text-[var(--ink)] sm:text-xl">{item.fr}</p>
       </div>
       <div className="mt-3 grid gap-2">
-        {item.choices.map((choice) => (
+        {item.choices.map((choice, index) => (
           <button
             key={choice}
             type="button"
@@ -199,7 +203,12 @@ export function DailyChallenge() {
             lang="ja"
             className="flex min-h-11 cursor-pointer items-center justify-between rounded-xl border border-[var(--line-strong)] bg-[var(--paper)] px-4 py-2 text-left text-lg text-[var(--ink)] transition hover:border-[var(--ink)]"
           >
-            {choice}
+            <span className="flex items-center gap-3">
+              <span className="kbd shrink-0 max-md:hidden" aria-hidden="true">
+                {index + 1}
+              </span>
+              {choice}
+            </span>
           </button>
         ))}
       </div>

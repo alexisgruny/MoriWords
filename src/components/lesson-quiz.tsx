@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { AnswerDiff } from "@/components/answer-diff";
 import { ChoiceMark } from "@/components/choice-mark";
 import { ComboBadge, useCombo } from "@/components/combo";
 import { SpeakButton } from "@/components/speak-button";
+import { useChoiceKeys } from "@/components/use-choice-keys";
 import { similarity } from "@/lib/course/answer-diff";
 import { frenchSpacing } from "@/lib/french-typography";
 import type { LessonQuestion } from "@/lib/course/lessons";
@@ -108,8 +109,11 @@ export function LessonQuiz({
     }
   }
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  useChoiceKeys({ ref: panelRef, choices: round.choices, answered: isAnswered, onChoose: choose, onNext: mustRestart ? undefined : next });
+
   return (
-    <div className="panel">
+    <div ref={panelRef} className="panel">
       <p className="mb-1 flex min-h-6 items-center justify-between gap-2 text-xs text-[var(--muted)]">
         <span>
           Question {position + 1} / {series.length}
@@ -122,7 +126,7 @@ export function LessonQuiz({
       </div>
 
       <div className="mt-3 grid gap-2 sm:mt-4">
-        {round.choices.map((choice) => {
+        {round.choices.map((choice, index) => {
           const isRight = isAnswered && choice === round.question.answer;
           const isWrongPick = isAnswered && choice === chosen && !isRight;
           return (
@@ -140,7 +144,12 @@ export function LessonQuiz({
                     : "border-[var(--line-strong)] bg-[var(--paper)] hover:border-[var(--ink)]"
               }`}
             >
-              <span>{choice}</span>
+              <span className="flex items-center gap-3">
+                <span className="kbd shrink-0 max-md:hidden" aria-hidden="true">
+                  {index + 1}
+                </span>
+                {choice}
+              </span>
               <ChoiceMark right={isRight} wrong={isWrongPick} />
             </button>
           );
