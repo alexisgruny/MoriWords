@@ -1018,3 +1018,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         fenetres (accueil, lecon validee) ; exercice d'ecriture des kanji
         compacte sur telephone.
       - Test des fichiers de trace stabilise (delai de 30 s sous charge).
+
+154. Session autonome du 14/10 [TERMINE]
+      - Defi du jour stable dans la journee : chaque question a un tirage du
+        jour qui ne depend que d'elle (ajouter des questions ne change plus
+        le defi en cours).
+      - Vitest limite a 2 processus : le PC de dev (8 Go) saturait sa RAM et
+        ecrivait dans le fichier d'echange (D:, disque dur).
+      - QCM au clavier (1 a 4, Entree) dans les lecons, les quiz de fin de
+        partie et le defi ; numeros affiches sur ordinateur.
+      - Apres le defi : creer un compte pour garder sa serie, ou le parcours.
