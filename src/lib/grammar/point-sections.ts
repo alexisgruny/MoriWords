@@ -30,6 +30,7 @@ const HAND_CHECKED_SECTIONS: Record<string, { lessonId: string; section: string 
   "n5-mae-ni": { lessonId: "n5-avant-apres", section: "Avant de… : まえに" },
   "n5-to": { lessonId: "n5-particules", section: "Aussi, avec, et : も, と, や" },
   "n4-koto-ga-aru": { lessonId: "n4-experiences", section: "« J'ai déjà… » : ～たことがあります" },
+  "n4-te-miru": { lessonId: "n4-experiences", section: "Essayer pour voir : ～てみる" },
   "n4-nagara": { lessonId: "n4-experiences", section: "Deux actions en même temps : ～ながら" },
   "n4-to-omou": { lessonId: "n4-avis", section: "« Je pense que… » : ～と思います" },
   "n4-you-ni-suru": { lessonId: "n4-habitudes", section: "« Faire en sorte de… » : ～ようにしています" },

@@ -99,9 +99,9 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
   },
   {
     id: "n4-experiences",
-    title: "Expériences et conseils : ～たことがある, ～ながら, ～たほうがいい",
+    title: "Expériences et conseils : ～たことがある, ～てみる, ～ながら, ～たほうがいい",
     minutes: 15,
-    summary: "Dire ce qu'on a déjà fait (ou jamais fait), faire deux choses à la fois, et donner un conseil.",
+    summary: "Dire ce qu'on a déjà fait (ou jamais fait), essayer pour voir, faire deux choses à la fois, et donner un conseil.",
     sections: [
       {
         title: "« J'ai déjà… » : ～たことがあります",
@@ -116,6 +116,20 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
           { ja: "日本に行った[ことがありますか]。", reading: "にほんにいった[ことがありますか]。", romaji: "Nihon ni itta [koto ga arimasu ka].", fr: "Es-tu déjà allé·e au Japon ?" },
         ],
         tip: "Toujours la forme en た : 行く[ことがあります] veut dire « il m'arrive d'aller », pas « je suis déjà allé·e ».",
+      },
+      {
+        title: "Essayer pour voir : ～てみる",
+        formula: "Verbe en て + [みます]",
+        paragraphs: [
+          "Pour dire qu'on **essaie** quelque chose pour voir ce que ça donne : forme en て + [みます] (食べる → 食べて[みます], 着る → 着て[みます]).",
+          "みる s'écrit en hiragana et se conjugue comme 見る : 行って[みたい] (j'aimerais essayer d'y aller), 読んで[みてください] (lis-le, pour voir).",
+        ],
+        examples: [
+          { ja: "この服を着て[みてもいいですか]。", reading: "このふくをきて[みてもいいですか]。", romaji: "Kono fuku o kite [mite mo ii desu ka].", fr: "Je peux essayer ce vêtement ?" },
+          { ja: "日本のお茶を飲んで[みました]。", reading: "にほんのおちゃをのんで[みました]。", romaji: "Nihon no ocha o nonde [mimashita].", fr: "J'ai goûté le thé japonais, pour voir." },
+          { ja: "一度、京都に行って[みたい]です。", reading: "いちど、きょうとにいって[みたい]です。", romaji: "Ichido, Kyouto ni itte [mitai] desu.", fr: "J'aimerais aller à Kyoto au moins une fois." },
+        ],
+        tip: "～てみる, c'est faire pour **voir ce que ça donne**. « Essayer de… » au sens de faire un effort sans être sûr d'y arriver se dit autrement (～ようとする, au N3).",
       },
       {
         title: "Deux actions en même temps : ～ながら",
@@ -158,6 +172,7 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
     kanji: ["旅", "館", "世", "界", "海", "洋", "京", "映", "画"],
     keyPoints: [
       "Expérience : forme en た + [ことがあります] ; jamais : [ことがありません].",
+      "Essayer pour voir : forme en て + [みる] (食べて[みる], 行って[みたい]).",
       "En même temps : ます sans ます + [ながら], l'action principale à la fin.",
       "Conseil : forme en た + [ほうがいい] ; déconseiller : forme en ない + [ほうがいい].",
     ],
@@ -174,9 +189,11 @@ export const N4_PARLER_LESSONS: Omit<Lesson, "number">[] = [
         { fr: "Je n'ai jamais vu de match de judo.", answer: "柔道の試合を見たことがありません。", wrong: ["柔道の試合を見たことがあります。", "柔道の試合を見ることがありません。", "柔道の試合を見ていません。"] },
         { fr: "Tu ferais mieux de prendre un médicament.", answer: "薬を飲んだほうがいいです。", wrong: ["薬を飲みながらいいです。", "薬を飲んだことがいいです。", "薬を飲まないほうがいいです。"] },
         { fr: "Il vaut mieux ne pas sortir ce soir.", answer: "今晩は出かけないほうがいいです。", wrong: ["今晩は出かけなかったほうがいいです。", "今晩は出かけないことがあります。", "今晩は出かけたほうがいいです。"] },
+        { fr: "J'ai goûté ce plat, pour voir.", answer: "この料理を食べてみました。", wrong: ["この料理を食べたことがあります。", "この料理を食べみました。", "この料理を食べてみます。"] },
+        { fr: "J'aimerais essayer d'aller au Japon une fois.", answer: "一度、日本に行ってみたいです。", wrong: ["一度、日本に行ったことがあります。", "一度、日本に行きてみたいです。", "一度、日本に行ってみました。"] },
       ],
     },
-    goal: 7,
+    goal: 8,
     writing: {
       goal: 4,
       questions: [
