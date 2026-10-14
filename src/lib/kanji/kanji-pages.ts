@@ -1,6 +1,8 @@
 import { COURSES } from "@/lib/course/courses";
 import { stripMarks } from "@/lib/course/lessons";
 import { GAME_WORDS, GAME_WORDS_N4 } from "@/lib/games/words";
+import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
+import { grammarPoints } from "@/lib/grammar/points";
 import { KANJI_PAGE_LEVELS, kanjiPagePath } from "./kanji-page-path";
 
 import KANJI_WORDS from "./data/kanji-words.json";
@@ -24,7 +26,7 @@ export function findKanjiPage(kanji: string): KanjiEntry | undefined {
 }
 
 export type KanjiWord = { word: string; reading: string | null; meaning: string };
-type KanjiExample = { ja: string; reading: string | null; fr: string; lesson: { title: string; href: string } };
+type KanjiExample = { ja: string; reading: string | null; fr: string; source: { label: string; href: string } };
 
 export type KanjiPageContent = {
   entry: KanjiEntry;
@@ -44,7 +46,7 @@ export function indexableKanjiPaths(): string[] {
 }
 
 const MAX_WORDS = 12;
-const MAX_EXAMPLES = 5;
+const MAX_EXAMPLES = 8;
 
 // Mots qui contiennent le kanji : d'abord ceux écrits à la main (vocabulaire
 // des cours, mini-jeux), puis le vocabulaire JLPT dont la lecture a été
@@ -78,30 +80,48 @@ export function kanjiWords(kanji: string, limit = MAX_WORDS): KanjiWord[] {
   return (wordIndex.get(kanji) ?? []).slice(0, limit);
 }
 
+// Toutes les phrases relues du site, avec leur traduction : exemples des
+// leçons et des fiches de grammaire (avec lecture), puis réponses des QCM et
+// des exercices écrits des leçons (sans lecture).
+let sentencePool: KanjiExample[] | null = null;
+
+function buildSentencePool(): KanjiExample[] {
+  const pool: KanjiExample[] = [];
+  const seen = new Set<string>();
+  const add = (example: KanjiExample) => {
+    if (seen.has(example.ja)) return;
+    seen.add(example.ja);
+    pool.push(example);
+  };
+  const lessons = COURSES.flatMap((course) => course.lessons.map((lesson) => ({ lesson, source: { label: `Leçon : ${lesson.title}`, href: `${course.basePath}/${lesson.id}` } })));
+  for (const { lesson, source } of lessons) {
+    for (const example of lesson.sections.flatMap((section) => section.examples ?? [])) {
+      add({ ja: stripMarks(example.ja), reading: example.reading ? stripMarks(example.reading) : null, fr: stripMarks(example.fr), source });
+    }
+  }
+  for (const point of grammarPoints) {
+    const source = { label: `Grammaire : ${point.pattern}`, href: `/grammaire/${point.id}` };
+    for (const example of GRAMMAR_POINT_DETAILS[point.id]?.examples ?? []) {
+      add({ ja: stripMarks(example.ja), reading: example.reading ? stripMarks(example.reading) : null, fr: stripMarks(example.fr), source });
+    }
+  }
+  for (const { lesson, source } of lessons) {
+    const questions = lesson.exercise.kind === "lesson-qcm" ? lesson.exercise.questions.map((question) => ({ ja: question.answer, fr: question.fr })) : [];
+    const written = (lesson.writing?.questions ?? []).map((question) => ({ ja: question.answers[0], fr: question.fr }));
+    for (const { ja, fr } of [...questions, ...written]) if (ja) add({ ja, reading: null, fr, source });
+  }
+  return pool;
+}
+
 export function kanjiPageContent(entry: KanjiEntry): KanjiPageContent {
   const lessons = COURSES.flatMap((course) => course.lessons.map((lesson) => ({ course, lesson })));
 
-
-  // Phrases d'exemple des leçons qui contiennent le kanji (courtes d'abord).
-  const examples: KanjiExample[] = [];
-  const seen = new Set<string>();
-  for (const { course, lesson } of lessons) {
-    for (const section of lesson.sections) {
-      for (const example of section.examples ?? []) {
-        const ja = stripMarks(example.ja);
-        if (ja.includes(entry.kanji) && !seen.has(ja)) {
-          seen.add(ja);
-          examples.push({
-            ja,
-            reading: example.reading ? stripMarks(example.reading) : null,
-            fr: stripMarks(example.fr),
-            lesson: { title: lesson.title, href: `${course.basePath}/${lesson.id}` },
-          });
-        }
-      }
-    }
-  }
-  examples.sort((a, b) => a.ja.length - b.ja.length);
+  // Phrases qui contiennent le kanji : celles avec lecture d'abord, puis les
+  // plus courtes.
+  sentencePool ??= buildSentencePool();
+  const examples = sentencePool
+    .filter((example) => example.ja.includes(entry.kanji))
+    .sort((a, b) => Number(a.reading === null) - Number(b.reading === null) || a.ja.length - b.ja.length);
 
   const teaching = lessons
     .filter(({ lesson }) => (lesson.kanji ?? []).includes(entry.kanji) || (lesson.exercise.kind === "kanji" && lesson.exercise.kanji.includes(entry.kanji)))

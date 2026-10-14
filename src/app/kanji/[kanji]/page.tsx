@@ -176,8 +176,8 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
                                 </p>
                               ) : null}
                               <p className="text-sm text-[var(--ink)]">{example.fr}</p>
-                              <Link href={example.lesson.href} className="link-button text-xs!">
-                                Leçon&nbsp;: {example.lesson.title}
+                              <Link href={example.source.href} className="link-button text-xs!">
+                                {example.source.label}
                               </Link>
                             </div>
                           ))}
