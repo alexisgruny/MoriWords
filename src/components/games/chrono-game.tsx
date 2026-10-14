@@ -125,7 +125,7 @@ export function ChronoGame() {
       <div className="flex items-center justify-between text-sm">
         <span className="font-semibold text-[var(--ink)]">Score&nbsp;: {score}</span>
         <ComboBadge combo={combo} />
-        <span className={`font-bold tabular-nums ${secondsLeft <= 10 ? "text-[var(--accent)]" : "text-[var(--ink)]"}`}>
+        <span className={`font-bold tabular-nums ${secondsLeft <= 10 ? "text-[var(--accent-dark)]" : "text-[var(--ink)]"}`}>
           ⏱ {secondsLeft} s
         </span>
       </div>
@@ -147,7 +147,7 @@ export function ChronoGame() {
           </button>
         ))}
       </div>
-      <p className="min-h-5 text-sm text-[var(--accent)]" role="status">
+      <p className="min-h-5 text-sm text-[var(--accent-dark)]" role="status">
         {flash ? `Raté\u00A0: ${flash.right}` : ""}
       </p>
     </div>

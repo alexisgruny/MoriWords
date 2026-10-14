@@ -44,7 +44,7 @@ export default function GamesPage() {
                 </span>
                 <span className="flex flex-col">
                   <span className="text-lg font-bold text-[var(--ink)] max-md:text-base max-md:leading-tight">{game.title}</span>
-                  <span className="text-xs font-semibold text-[var(--accent)]">{game.skill}</span>
+                  <span className="text-xs font-semibold text-[var(--accent-dark)]">{game.skill}</span>
                   <span className="mt-1 text-sm text-[var(--muted)] max-md:hidden">{game.summary}</span>
                 </span>
               </Link>

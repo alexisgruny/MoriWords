@@ -81,7 +81,11 @@ export function DailyChallenge() {
     return <p className="error-banner">Le défi du jour n&apos;a pas pu être chargé. Réessaie dans un instant.</p>;
   }
   if (!items || day === null) {
-    return <div className="skeleton h-72 rounded-2xl" aria-label="Préparation du défi" />;
+    return (
+      <div className="skeleton h-72 rounded-2xl">
+        <span className="sr-only">Préparation du défi…</span>
+      </div>
+    );
   }
 
   const results = picks.map((pick, index) => pick === items[index].answer);

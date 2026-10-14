@@ -331,7 +331,7 @@ function ExamResult({ result, onClose }: { result: Result; onClose: () => void }
                 <p className="text-[var(--ink)]" lang={question.choicesLang}>
                   ✓ {question.choices[answer]}
                 </p>
-                <p className="text-[var(--accent)]" lang={question.choicesLang}>
+                <p className="text-[var(--accent-dark)]" lang={question.choicesLang}>
                   ✗ {given === -1 ? "Pas de réponse" : question.choices[given]}
                 </p>
               </li>

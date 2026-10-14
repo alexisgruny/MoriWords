@@ -32,7 +32,7 @@ export default function CoursesPage() {
                   {index + 1}
                 </span>
                 <span className="flex min-w-0 flex-col">
-                  <span className="text-xs font-semibold text-[var(--accent)]">
+                  <span className="text-xs font-semibold text-[var(--accent-dark)]">
                     {course.level} · {course.lessons.length} leçons
                   </span>
                   <span className="text-lg font-bold text-[var(--ink)]">{course.title}</span>

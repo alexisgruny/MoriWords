@@ -288,7 +288,7 @@ function SectionRuleContent({
   return (
     <>
       <h2 className="text-lg font-bold text-[var(--ink)]">
-        {number ? <span className="mr-2 text-[var(--accent)]">{number}.</span> : null}
+        {number ? <span className="mr-2 text-[var(--accent-dark)]">{number}.</span> : null}
         <MarkedText text={section.title} />
       </h2>
       {section.formula ? (

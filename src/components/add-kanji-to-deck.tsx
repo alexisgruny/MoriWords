@@ -177,7 +177,7 @@ export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inlin
         )}
       </button>
       {state === "error" ? (
-        <span className="text-[var(--accent)]" role="alert">
+        <span className="text-[var(--accent-dark)]" role="alert">
           L&apos;ajout a échoué, réessaie.
         </span>
       ) : null}
