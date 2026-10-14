@@ -37,7 +37,8 @@ export default function ConjugationPage() {
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
               Les formes verbales et adjectivales à connaître de N5 à N1, avec leur
               règle de formation et des exemples traduits. Choisis un niveau ou
-              cherche un mot-clé (en japonais ou en français).
+              cherche un mot-clé (en japonais ou en français). Le
+              <Link href="/guides/conjugaison-japonaise" className="link-button text-sm!">guide de la conjugaison</Link> explique les trois groupes de verbes.
             </p>
           </div>
           <Link href="/exercices/conjugaison" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">

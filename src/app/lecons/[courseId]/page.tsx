@@ -6,6 +6,12 @@ import { CourseOverview } from "@/components/course-overview";
 import { type Course, COURSES, findCourse } from "@/lib/course/courses";
 import { JsonLd, breadcrumbJsonLd, courseJsonLd, pageMetadata } from "@/lib/seo";
 
+// Guides d'examen des niveaux qui en ont un.
+const EXAM_GUIDES: Record<string, { href: string; label: string }> = {
+  n5: { href: "/guides/jlpt-n5-programme", label: "guide du JLPT N5" },
+  n4: { href: "/guides/jlpt-n4-programme", label: "guide du JLPT N4" },
+};
+
 // Le parcours débutant garde son adresse /parcours.
 export function generateStaticParams() {
   return COURSES.filter((course) => course.id !== "debutant").map((course) => ({
@@ -47,6 +53,15 @@ export default async function CoursePage({ params }: PageProps<"/lecons/[courseI
                 </p>
                 <h1 className="mt-1 text-2xl! text-[var(--ink)] sm:text-[2.1rem]!">{course.title}</h1>
                 <p className="mt-2 text-[var(--muted)] max-md:text-sm">{course.summary}</p>
+                {EXAM_GUIDES[course.id] ? (
+                  <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden">
+                    Pour préparer l&apos;examen, lis le{" "}
+                    <Link href={EXAM_GUIDES[course.id].href} className="link-button text-sm!">
+                      {EXAM_GUIDES[course.id].label}
+                    </Link>
+                    .
+                  </p>
+                ) : null}
               </header>
               {course.goal ? <CourseProgram course={course} /> : null}
             </>
