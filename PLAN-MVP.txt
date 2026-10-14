@@ -1111,3 +1111,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         /guides/jlpt-n4-programme (10 guides, 0 ecran qui deborde).
       - [TERMINE] Liens vers les guides depuis /grammaire, /conjugaison,
         /kanji, /kana et les cours N5 et N4 (ils n'etaient que dans le menu).
+      - [TERMINE] Fiches kanji : phrases d'exemple tirees aussi des fiches de
+        grammaire et des reponses de QCM et d'exercices ecrits (lecture
+        d'abord), jusqu'a 8 par fiche : 309 fiches avec 5 phrases ou plus
+        (186 avant), 101 sans phrase (133 avant).
