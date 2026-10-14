@@ -74,11 +74,13 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
               ← Kanji du JLPT {entry.level}
             </Link>
           </p>
-          <h1 className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[var(--ink)]">
+          {/* Téléphone : le sens à côté du kanji, plus petit (sous le kanji, un sens
+              long sur deux lignes faisait déborder le premier écran). */}
+          <h1 className="mt-2 flex items-center gap-x-3 text-[var(--ink)] md:flex-wrap md:items-baseline">
             <span className="text-5xl" lang="ja">
               {entry.kanji}
             </span>
-            <span className="text-2xl!">{entry.meaning}</span>
+            <span className="min-w-0 text-lg! leading-tight md:text-2xl!">{entry.meaning}</span>
           </h1>
           <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-[var(--muted)]">
             <span className={jlptBadgeClass(entry.level)}>{entry.level}</span>
