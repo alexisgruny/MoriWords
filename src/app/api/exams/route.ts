@@ -1,5 +1,5 @@
 import { requireUser } from "@/lib/auth/session";
-import { getExamStatuses, isExamLevel, startExam } from "@/lib/exams/attempts";
+import { getExamStatuses, parseExam, startExam } from "@/lib/exams/attempts";
 import { limitUserWrites } from "@/lib/security/rate-limit";
 
 // État des paliers du compte : réussis, meilleur score, délai avant de repasser.
@@ -32,11 +32,12 @@ export async function POST(request: Request) {
   try {
     const body: unknown = await request.json().catch(() => null);
     const level = typeof body === "object" && body !== null ? (body as Record<string, unknown>).level : null;
-    if (!isExamLevel(level)) {
+    const ref = parseExam(level);
+    if (!ref) {
       return Response.json({ error: "Palier inconnu." }, { status: 400 });
     }
 
-    const result = await startExam(user.id, level);
+    const result = await startExam(user.id, ref);
     if (!result.ok) {
       return Response.json({ error: "Tu pourras repasser ce palier un peu plus tard.", retryAt: result.retryAt }, { status: 429 });
     }

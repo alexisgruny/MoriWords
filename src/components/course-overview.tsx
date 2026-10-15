@@ -21,16 +21,19 @@ type CoursePart = { title: string; lessonIds: string[] };
 // basePath : adresse du cours (/parcours pour le débutant, /lecons/n4…).
 // parts : leçons regroupées sous des titres de partie (cours N5).
 // intro : en-tête de la page (titre, programme), premier écran sur téléphone.
+// examLevel : niveau du cours (N5…) ; chaque partie finit par son examen.
 export function CourseOverview({
   lessons,
   basePath = "/parcours",
   parts,
   intro,
+  examLevel,
 }: {
   lessons: LessonSummary[];
   basePath?: string;
   parts?: CoursePart[];
   intro?: ReactNode;
+  examLevel?: string;
 }) {
   const { data: session } = authClient.useSession();
   const [completed, setCompleted] = useState<Set<string>>(new Set());
@@ -63,10 +66,12 @@ export function CourseOverview({
     ? parts.map((part, index) => ({
         title: `Partie ${index + 1} · ${part.title}`,
         lessons: lessons.filter((lesson) => part.lessonIds.includes(lesson.id)),
+        examId: examLevel ? `${examLevel}-p${index + 1}` : null,
       }))
     : Array.from({ length: Math.ceil(lessons.length / 5) }, (_, index) => ({
         title: `Leçons ${index * 5 + 1} à ${Math.min(lessons.length, index * 5 + 5)}`,
         lessons: lessons.slice(index * 5, index * 5 + 5),
+        examId: null,
       }));
 
   // La carte de progression mène à la prochaine leçon : on a envie de toucher
@@ -160,6 +165,12 @@ export function CourseOverview({
               );
             })}
           </ol>
+          {group.examId ? (
+            // Après les leçons de la partie : vérifier qu'on a compris (20 questions).
+            <Link href={`/paliers?examen=${group.examId}`} className="secondary-button self-start text-sm!">
+              📝 Examen de la partie · 20 questions
+            </Link>
+          ) : null}
         </section>
       ),
     })),

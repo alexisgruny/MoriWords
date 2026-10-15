@@ -1,18 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { readApiError } from "@/lib/api-error";
 import { celebrate, reportAchievement } from "@/lib/achievements/achievement-store";
 import { forgetCourseStatus } from "@/lib/course/course-status";
 import type { LevelStatus } from "@/lib/exams/attempts";
+import { parseExamId } from "@/lib/exams/exam-id";
 import { CATEGORY_LABELS, type CategoryResult, type ExamCategory, type ExamQuestion } from "@/lib/exams/types";
-import type { GrammarLevel } from "@/lib/grammar/points";
 
-type Running = { level: GrammarLevel; attemptId: string; questions: ExamQuestion[] };
+// examId : « N5 » (palier complet) ou « N5-p2 » (examen d'une partie du cours).
+type Running = { examId: string; attemptId: string; questions: ExamQuestion[] };
 type Result = {
-  level: GrammarLevel;
+  examId: string;
   questions: ExamQuestion[];
   given: number[];
   answers: number[];
@@ -44,6 +45,14 @@ export default function LevelsPage() {
   const [error, setError] = useState("");
   const [isBusy, setIsBusy] = useState(false);
 
+  // Nom affiché : « Palier N5 » ou « N5 · Partie 2 : Décrire et conjuguer ».
+  function examLabel(examId: string): string {
+    const ref = parseExamId(examId);
+    if (!ref || ref.part === null) return `Palier ${examId}`;
+    const part = statuses?.find((status) => status.level === ref.level)?.parts[ref.part - 1];
+    return `${ref.level} · Partie ${ref.part}${part ? `\u00A0: ${part.title}` : ""}`;
+  }
+
   // Incrémenté après un examen rendu pour recharger les badges.
   const [statusVersion, setStatusVersion] = useState(0);
 
@@ -64,21 +73,21 @@ export default function LevelsPage() {
     };
   }, [statusVersion]);
 
-  async function start(level: GrammarLevel) {
+  async function start(examId: string) {
     setIsBusy(true);
     setError("");
     try {
       const response = await fetch("/api/exams", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ level }),
+        body: JSON.stringify({ level: examId }),
       });
       if (!response.ok) {
         setError(await readApiError(response, "Impossible de lancer l'examen."));
         return;
       }
       const data = (await response.json()) as { attemptId: string; questions: ExamQuestion[] };
-      setRunning({ level, ...data });
+      setRunning({ examId, ...data });
       setGiven(data.questions.map(() => -1));
       setPosition(0);
       setResult(null);
@@ -103,22 +112,38 @@ export default function LevelsPage() {
         return;
       }
       const data = (await response.json()) as Omit<Result, "level" | "questions" | "given">;
-      setResult({ ...data, level: running.level, questions: running.questions, given });
+      setResult({ ...data, examId: running.examId, questions: running.questions, given });
       setRunning(null);
       window.scrollTo({ top: 0 });
       setStatusVersion((version) => version + 1);
       // Palier N5 réussi : le parcours débutant peut quitter le menu.
-      if (data.passed && running.level === "N5") {
+      if (data.passed && running.examId === "N5") {
         forgetCourseStatus();
       }
       if (data.passed) {
         celebrate();
-        reportAchievement({ type: "exam-passed", level: running.level });
+        // Succès et badge : seulement pour un palier complet.
+        const ref = parseExamId(running.examId);
+        if (ref && ref.part === null) reportAchievement({ type: "exam-passed", level: ref.level });
       }
     } finally {
       setIsBusy(false);
     }
   }
+
+  // Lien « Examen de la partie » d'un cours : /paliers?examen=N5-p2. Lu dans
+  // l'effet (après une navigation, l'adresse n'est à jour qu'une fois rendue),
+  // une seule fois.
+  const autoStartDone = useRef(false);
+  useEffect(() => {
+    if (autoStartDone.current || statuses === null) return;
+    autoStartDone.current = true;
+    const examId = new URLSearchParams(window.location.search).get("examen");
+    if (!examId) return;
+    window.history.replaceState(null, "", "/paliers");
+    // Juste après l'effet (lancer l'examen met à jour l'état de la page).
+    if (parseExamId(examId)) queueMicrotask(() => void start(examId));
+  }, [statuses]);
 
   function choose(choice: number) {
     if (!running) return;
@@ -142,8 +167,8 @@ export default function LevelsPage() {
       <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
         <div className="mx-auto flex max-w-2xl flex-col gap-4">
           <div className="flex items-center justify-between text-sm text-[var(--muted)]">
-            <h1 className="text-base! font-semibold text-[var(--ink)]">Palier {running.level}</h1>
-            <span>
+            <h1 className="min-w-0 truncate text-base! font-semibold text-[var(--ink)]">{examLabel(running.examId)}</h1>
+            <span className="shrink-0">
               Question {position + 1} / {running.questions.length} · {answeredCount} répondue{answeredCount > 1 ? "s" : ""}
             </span>
           </div>
@@ -223,13 +248,14 @@ export default function LevelsPage() {
           <h1 className="text-[var(--ink)]">Paliers MoriWords</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Un examen blanc par niveau&nbsp;: 40 questions à choix (kanji, vocabulaire, grammaire, conjugaison), réussi à partir de 75 %. Chaque examen est tiré au
-            hasard. Si tu le rates, tu pourras le repasser 24 h plus tard. C&apos;est un repère pour progresser, pas le JLPT officiel ni un certificat.
+            hasard. Si tu le rates, tu pourras le repasser 24 h plus tard. Après chaque partie d&apos;un cours, un examen de 20 questions vérifie que tu as compris
+            ses leçons, et se repasse quand tu veux. C&apos;est un repère pour progresser, pas le JLPT officiel ni un certificat.
           </p>
         </header>
 
         {errorBox}
 
-        {result ? <ExamResult result={result} onClose={() => setResult(null)} /> : null}
+        {result ? <ExamResult result={result} label={examLabel(result.examId)} onClose={() => setResult(null)} /> : null}
 
         {statuses === null ? (
           <p className="text-sm text-[var(--muted)]">Chargement…</p>
@@ -238,8 +264,9 @@ export default function LevelsPage() {
             {statuses.map((status) => (
               <li
                 key={status.level}
-                className={`panel flex flex-col gap-2 max-md:flex-row max-md:items-center max-md:justify-between max-md:py-3! ${status.passed ? "border-[var(--success)]! bg-[var(--success-soft)]!" : ""}`}
+                className={`panel flex flex-col gap-3 max-md:py-3! ${status.passed ? "border-[var(--success)]! bg-[var(--success-soft)]!" : ""}`}
               >
+                <div className="flex flex-col gap-2 max-md:flex-row max-md:items-center max-md:justify-between">
                 <div className="flex min-w-0 flex-col gap-1">
                   <div className="flex items-center justify-between gap-2">
                     <h2 className="text-xl font-bold text-[var(--ink)]">Palier {status.level}</h2>
@@ -260,6 +287,33 @@ export default function LevelsPage() {
                     {status.inProgress ? "Reprendre l'examen" : status.passed ? "Repasser" : "Passer l'examen"}
                   </button>
                 )}
+                </div>
+                {status.parts.length > 0 ? (
+                  <div className="border-t border-[var(--line)] pt-2">
+                    <p className="eyebrow">Examens par partie · 20 questions</p>
+                    <ul className="mt-1.5 flex flex-col gap-1.5">
+                      {status.parts.map((part, index) => (
+                        <li key={part.id} className="flex items-center justify-between gap-2 text-sm">
+                          <span className="min-w-0 text-[var(--ink)]">
+                            <span className="font-semibold">Partie {index + 1}</span> · {part.title}
+                            <span className="text-[var(--muted)]"> ({part.lessonCount} leçons)</span>
+                          </span>
+                          <span className="flex shrink-0 items-center gap-2">
+                            {part.bestScore !== null ? (
+                              <span className={`mono text-xs ${part.passed ? "font-semibold text-[var(--success-dark)]" : "text-[var(--muted)]"}`}>
+                                {part.passed ? "✓ " : ""}
+                                {part.bestScore}/{part.total}
+                              </span>
+                            ) : null}
+                            <button type="button" onClick={() => void start(part.id)} disabled={isBusy} className="chip">
+                              {part.inProgress ? "Reprendre" : part.bestScore !== null ? "Refaire" : "Passer"}
+                            </button>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -269,7 +323,7 @@ export default function LevelsPage() {
   );
 }
 
-function ExamResult({ result, onClose }: { result: Result; onClose: () => void }) {
+function ExamResult({ result, label, onClose }: { result: Result; label: string; onClose: () => void }) {
   const percent = Math.round((result.score / result.total) * 100);
   const mistakes = result.questions
     .map((question, index) => ({ question, given: result.given[index], answer: result.answers[index] }))
@@ -280,11 +334,15 @@ function ExamResult({ result, onClose }: { result: Result; onClose: () => void }
     <section className="fade-in-up panel flex flex-col gap-4" role="status" aria-labelledby="exam-result-title">
       <div>
         <h2 id="exam-result-title" className="text-xl font-bold text-[var(--ink)]">
-          {result.passed ? `🏅 Palier ${result.level} réussi\u202F!` : `Palier ${result.level} pas encore validé`}
+          {result.passed ? `🏅 ${label}\u00A0: réussi\u202F!` : `${label}\u00A0: pas encore validé`}
         </h2>
         <p className="mt-1 text-[var(--ink)]">
           {result.score} / {result.total} ({percent} %).{" "}
-          {result.passed ? "Bravo, ton badge est sur cette page." : "Il faut 75 %\u00A0: regarde tes points faibles ci-dessous."}
+          {result.passed
+            ? parseExamId(result.examId)?.part === null
+              ? "Bravo, ton badge est sur cette page."
+              : "Bravo, tu peux passer à la partie suivante."
+            : "Il faut 75 %\u00A0: regarde tes points faibles ci-dessous."}
         </p>
       </div>
 

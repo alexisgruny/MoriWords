@@ -222,7 +222,7 @@ const HAND_WRITTEN_BLANKS: Record<string, string> = {
 // Points tirés des leçons (N3 à N1) : la partie en couleur de l'exemple
 // ([…]) est déjà la forme exacte de la phrase. Plusieurs parties (ば～ほど) :
 // de la première à la dernière si le tout reste court, sinon la première.
-function blankOf(marked: string): string {
+export function blankOf(marked: string): string {
   const marks = [...marked.matchAll(/\[([^\]]*)\]/g)];
   const plain = stripMarks(marked);
   if (marks.length < 2) return stripMarks(marks[0]?.[1] ?? "");

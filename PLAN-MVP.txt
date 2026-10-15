@@ -1154,3 +1154,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - [TERMINE] Fiches -> guides : les 8 fiches de particules renvoient au
         guide des particules, les formes de conjugaison au guide de la
         conjugaison (keigo pour les formes de politesse).
+
+160. Examens de partie (apres chaque groupe de lecons) [TERMINE]
+      - Pour chaque partie des cours N5 a N1 (4 par niveau, 3 a 6 lecons) :
+        un examen de 20 questions sur ses seules lecons (kanji, vocabulaire,
+        QCM des lecons, phrases a trous des exemples, formes enseignees),
+        pieges tires de tout le niveau. 75 % pour reussir, se repasse tout de
+        suite (nouvelles questions) ; le palier complet garde ses 24 h.
+      - Identifiant « N5-p2 » dans ExamAttempt.level : pas de migration.
+      - /paliers : parties sous chaque niveau (score, Passer / Refaire) ; fin
+        de chaque partie d'un cours : « Examen de la partie » (demarrage
+        direct). Badge et succes reserves au palier complet.
