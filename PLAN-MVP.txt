@@ -1127,3 +1127,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - [TERMINE] Exercices en QCM : la correction (et « Revoir la fiche »)
         juste sous les choix, avant le bouton ; « Point travaille » masque
         apres la reponse sur telephone. Elle tombait sous la barre d'onglets.
+      - [TERMINE] Mots croises sur telephone : fleches indice precedent /
+        suivant au lieu de la liste (sous la barre d'onglets), cases plus
+        serrees pour les grilles hautes. Autres jeux : aucun debordement.

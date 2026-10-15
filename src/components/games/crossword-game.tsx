@@ -119,14 +119,15 @@ export function CrosswordGame() {
     setChecked(null);
   }
 
-  const cellSize = crossword.cols > 8 ? "2rem" : "2.6rem";
+  // Grilles hautes un peu plus serrées : la saisie doit rester visible sur téléphone.
+  const cellSize = crossword.cols > 8 ? "2rem" : crossword.rows > 6 ? "2.2rem" : "2.6rem";
   const across = crossword.words.map((placed, index) => ({ placed, index })).filter((item) => item.placed.direction === "across");
   const down = crossword.words.map((placed, index) => ({ placed, index })).filter((item) => item.placed.direction === "down");
   const numberAt = new Map(crossword.words.map((placed) => [cellKey(placed.row, placed.col), placed.number]));
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="panel overflow-x-auto">
+      <div className="panel overflow-x-auto max-md:p-3!">
         <div
           className="mx-auto grid w-fit gap-0.5"
           style={{ gridTemplateColumns: `repeat(${crossword.cols}, ${cellSize})`, gridAutoRows: cellSize }}
@@ -178,12 +179,32 @@ export function CrosswordGame() {
         </div>
       ) : (
         <form onSubmit={place} className="panel flex flex-col gap-2">
-          <p className="text-[var(--ink)]">
-            <span className="font-bold">
-              {current.number} {current.direction === "across" ? "→" : "↓"}
-            </span>{" "}
-            {current.word.fr} <span className="text-sm text-[var(--muted)]">({length} kana)</span>
-          </p>
+          <div className="flex items-center gap-2">
+            {/* Téléphone : les flèches remplacent la liste des indices (masquée, elle
+                passait sous la barre d'onglets) ; toucher une case marche aussi. */}
+            <button
+              type="button"
+              onClick={() => select((selected - 1 + crossword.words.length) % crossword.words.length)}
+              aria-label="Indice précédent"
+              className="secondary-button min-h-0! px-3! py-1! md:hidden"
+            >
+              ‹
+            </button>
+            <p className="min-w-0 flex-1 text-[var(--ink)]">
+              <span className="font-bold">
+                {current.number} {current.direction === "across" ? "→" : "↓"}
+              </span>{" "}
+              {current.word.fr} <span className="text-sm text-[var(--muted)]">({length} kana)</span>
+            </p>
+            <button
+              type="button"
+              onClick={() => select((selected + 1) % crossword.words.length)}
+              aria-label="Indice suivant"
+              className="secondary-button min-h-0! px-3! py-1! md:hidden"
+            >
+              ›
+            </button>
+          </div>
           <div className="flex gap-2">
             <KanaInput value={input} onChange={setInput} label="Mot en kana" inputRef={inputRef} maxLength={length + 2} />
             <button type="submit" className="primary-button shrink-0">
@@ -206,7 +227,7 @@ export function CrosswordGame() {
         </form>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 max-md:hidden sm:grid-cols-2">
         {[
           { title: "Horizontal →", items: across },
           { title: "Vertical ↓", items: down },
