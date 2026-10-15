@@ -302,7 +302,11 @@ export function TranslationExercise({
             >
               {exercise.french}
             </p>
-            <p className="mt-2 text-sm text-[var(--muted)]" lang={isKanji && !isReading ? "ja" : undefined}>
+            {/* Une fois répondu (QCM), le lien « Revoir la fiche » prend le relais : place gagnée sur téléphone. */}
+            <p
+              className={`mt-2 text-sm text-[var(--muted)] ${correction && format === "choice" ? "max-md:hidden" : ""}`}
+              lang={isKanji && !isReading ? "ja" : undefined}
+            >
               {exercise.hint ?? `Point travaillé\u00A0: ${exercise.focus}`}
             </p>
           </div>
@@ -337,9 +341,38 @@ export function TranslationExercise({
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 {correction ? (
-                  <button type="button" onClick={() => void loadExercise(level, seenIds)} className="primary-button">
-                    Question suivante →
-                  </button>
+                  // La correction juste sous les choix, à côté du bouton : en
+                  // dessous, elle tombait sous la barre d'onglets du téléphone.
+                  <>
+                    <p className={`fade-in-up min-w-0 flex-1 basis-56 rounded-2xl border p-3 text-sm sm:p-4 ${VERDICT_STYLES[correction.correction.verdict]}`} role="status">
+                      <span className="font-bold">{VERDICT_LABELS[correction.correction.verdict]}.</span>{" "}
+                      {correction.correction.verdict === "correct" ? (
+                        "Bien joué\u202F!"
+                      ) : exercise.review ? (
+                        // Plutôt que « la bonne réponse est en vert » (évident) : la fiche à revoir.
+                        <Link href={exercise.review.href} className="link-button text-sm!">
+                          📖 Revoir {exercise.review.label} →
+                        </Link>
+                      ) : null}
+                      {isKanji && !isReading ? null : (
+                        <SpeakButton
+                          text={isReading ? correction.reference.replace(/[.-]/g, "") : correction.reference}
+                          label="Écouter la bonne réponse"
+                          size="sm"
+                          className="ml-2 align-middle"
+                        />
+                      )}
+                      {isReading ? (
+                        <>
+                          {" "}
+                          Lectures&nbsp;: <span lang="ja">{correction.reference}</span>
+                        </>
+                      ) : null}
+                    </p>
+                    <button type="button" onClick={() => void loadExercise(level, seenIds)} className="primary-button">
+                      Question suivante →
+                    </button>
+                  </>
                 ) : (
                   <button
                     type="button"
@@ -403,33 +436,7 @@ export function TranslationExercise({
             </>
           )}
 
-          {correction && format === "choice" ? (
-            <p className={`fade-in-up mt-4 rounded-2xl border p-4 text-sm max-md:mt-2 max-md:p-3 ${VERDICT_STYLES[correction.correction.verdict]}`} role="status">
-              <span className="font-bold">{VERDICT_LABELS[correction.correction.verdict]}.</span>{" "}
-              {correction.correction.verdict === "correct" ? (
-                "Bien joué\u202F!"
-              ) : exercise.review ? (
-                // Plutôt que « la bonne réponse est en vert » (évident) : la fiche à revoir.
-                <Link href={exercise.review.href} className="link-button text-sm!">
-                  📖 Revoir {exercise.review.label} →
-                </Link>
-              ) : null}
-              {isKanji && !isReading ? null : (
-                <SpeakButton
-                  text={isReading ? correction.reference.replace(/[.-]/g, "") : correction.reference}
-                  label="Écouter la bonne réponse"
-                  size="sm"
-                  className="ml-2 align-middle"
-                />
-              )}
-              {isReading ? (
-                <>
-                  {" "}
-                  Lectures&nbsp;: <span lang="ja">{correction.reference}</span>
-                </>
-              ) : null}
-            </p>
-          ) : correction ? (
+          {correction && format !== "choice" ? (
             <div className={`fade-in-up mt-3 rounded-2xl border p-3 sm:mt-4 sm:p-4 ${VERDICT_STYLES[correction.correction.verdict]}`}>
               <p className="flex items-center gap-2 text-base font-bold">
                 <span
