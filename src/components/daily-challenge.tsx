@@ -241,7 +241,9 @@ export function DailyChallenge() {
             type="button"
             onClick={() => choose(choice)}
             lang="ja"
-            className="flex min-h-11 cursor-pointer items-center justify-between rounded-xl border border-[var(--line-strong)] bg-[var(--paper)] px-4 py-2 text-left text-lg text-[var(--ink)] transition hover:border-[var(--ink)]"
+            // Choix longs (N3) un peu plus petits sur téléphone : avec la lecture,
+            // quatre phrases sur deux lignes dépassaient l'écran.
+            className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl border border-[var(--line-strong)] bg-[var(--paper)] px-4 py-2 text-left text-lg text-[var(--ink)] transition hover:border-[var(--ink)] ${choice.length > 14 ? "max-md:px-3 max-md:py-1.5 max-md:text-base" : ""}`}
           >
             <span className="flex items-center gap-3">
               <span className="kbd shrink-0 max-md:hidden" aria-hidden="true">
