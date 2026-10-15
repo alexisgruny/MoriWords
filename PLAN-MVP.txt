@@ -1138,3 +1138,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         deck et types d'exercices pagines sur telephone, filtres des mots
         sur une ligne qui defile, intro de /exercices masquee. Toutes
         tiennent (6 px de trop au pire), contre 811 a 1 349 px avant.
+      - [TERMINE] Compteur « IA : x/20 aujourd'hui » sous « Traduire la phrase »
+        pour les testeurs (relu apres chaque traduction, rouge a 0) : une
+        testeuse a ete bloquee sans voir venir la limite. [A FAIRE,
+        utilisateur] verifier son compte dans /admin et, au besoin, relever
+        CLAUDE_MAX_CALLS_PER_TESTER_PER_DAY sur Vercel.
