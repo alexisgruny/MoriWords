@@ -1130,3 +1130,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - [TERMINE] Mots croises sur telephone : fleches indice precedent /
         suivant au lieu de la liste (sous la barre d'onglets), cases plus
         serrees pour les grilles hautes. Autres jeux : aucun debordement.
+      - [TERMINE] Revision sur telephone : introduction masquee, « Annuler la
+        derniere reponse » raccourci en « Annuler » sur la ligne du titre.
+        20 cartes revisees sans debordement (776 px avant).
