@@ -68,6 +68,7 @@ export default async function CoursePage({ params }: PageProps<"/lecons/[courseI
           }
           basePath={course.basePath}
           parts={course.parts}
+          examLevel={course.level}
           lessons={course.lessons.map(({ id, number, title, minutes, summary, kanji }) => ({
             id,
             number,
