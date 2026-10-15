@@ -649,11 +649,17 @@ export const GUIDES: Guide[] = [
       "Le JLPT est l'examen officiel de japonais pour les personnes dont ce n'est pas la langue maternelle. Il compte cinq niveaux, du N5 (le plus simple) au N1 (le plus difficile). Selon les pays, il a lieu en juillet, en décembre ou aux deux sessions.",
     sections: [
       {
-        heading: "Les cinq niveaux en un coup d'œil",
+        heading: "Les niveaux de base : N5 et N4",
         paragraphs: [],
         list: [
           "Le N5 valide les bases : environ 800 mots et une centaine de kanji. Il faut 80 points sur 180 pour réussir.",
           "Le N4 valide un japonais de base solide : environ 1 500 mots et 300 kanji. Il faut 90 points.",
+        ],
+      },
+      {
+        heading: "Les niveaux avancés : du N3 au N1",
+        paragraphs: [],
+        list: [
           "Le N3 fait le pont vers le japonais courant : environ 3 700 mots et 650 kanji. Il faut 95 points.",
           "Le N2 permet de suivre la plupart des conversations et des articles : environ 6 000 mots et 1 000 kanji. Il faut 90 points.",
           "Le N1 correspond à un japonais avancé, celui des journaux et des textes spécialisés : environ 10 000 mots et 2 000 kanji. Il faut 100 points.",
