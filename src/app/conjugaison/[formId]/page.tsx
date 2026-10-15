@@ -210,6 +210,16 @@ export default async function ConjugationFormPage({ params }: PageProps<"/conjug
                         📖 Les cours de japonais par niveau
                       </Link>
                     )}
+                    {/* Le guide qui situe la forme : keigo pour les formes de politesse. */}
+                    {/sonkeigo|kenjougo/.test(form.id) ? (
+                      <Link href="/guides/politesse-japonaise-keigo" className="link-button self-center text-sm!">
+                        🧭 Le guide de la politesse et du keigo
+                      </Link>
+                    ) : (
+                      <Link href="/guides/conjugaison-japonaise" className="link-button self-center text-sm!">
+                        🧭 Le guide de la conjugaison japonaise
+                      </Link>
+                    )}
                   </section>
                   <nav className="flex flex-wrap justify-between gap-3" aria-label="Autres formes">
                     {previous ? (

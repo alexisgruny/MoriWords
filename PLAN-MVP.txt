@@ -957,6 +957,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         progression cliquable, glisser pour changer d'ecran, textes plus
         coupes sur telephone, meilleure voix japonaise.
       - [A FAIRE] Reproduire le souci du bouton de trace avec la testeuse.
+        (15/10 : relu sans trouver de bouton qui garde un etat perime ; chaque
+        case est remontee a chaque caractere. Il faut ses gestes exacts.)
       - [V2] Choisir ou exclure des animes dans les jeux de repliques.
       - [NON] Vrais extraits audio d'anime : droits d'auteur.
 
@@ -1149,3 +1151,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         niveau) : aucun depassement ; les nouvelles phrases a trous tirees
         des lecons donnent des questions justes (piege = autre tournure du
         niveau).
+      - [TERMINE] Fiches -> guides : les 8 fiches de particules renvoient au
+        guide des particules, les formes de conjugaison au guide de la
+        conjugaison (keigo pour les formes de politesse).

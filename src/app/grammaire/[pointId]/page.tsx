@@ -13,6 +13,9 @@ import { grammarPoints } from "@/lib/grammar/points";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { JsonLd, breadcrumbJsonLd, grammarPointJsonLd, pageMetadata } from "@/lib/seo";
 
+// Points sur les particules : leur fiche renvoie au guide qui les compare.
+const PARTICLE_POINTS = new Set(["n5-wa-desu", "n5-wo", "n5-ni-he", "n5-de", "n5-mo", "n5-no", "n5-ka", "n5-to"]);
+
 export function generateStaticParams() {
   return grammarPoints.map((point) => ({ pointId: point.id }));
 }
@@ -120,6 +123,11 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
                     <Link href={`/exercices/grammaire?point=${encodeURIComponent(point.id)}`} className="secondary-button text-center">
                       ✍️ S&apos;entraîner sur ce point →
                     </Link>
+                    {PARTICLE_POINTS.has(point.id) ? (
+                      <Link href="/guides/particules-japonaises" className="link-button self-center text-sm!">
+                        🧭 Le guide des particules japonaises
+                      </Link>
+                    ) : null}
                   </section>
                 </>
               ),
