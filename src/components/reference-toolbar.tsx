@@ -115,14 +115,22 @@ export function FilterChips<T extends string>({
   value,
   onChange,
   label,
+  scrollOnPhone = false,
 }: {
   options: Array<{ value: T; label: string; count?: number }>;
   value: T;
   onChange: (value: T) => void;
   label: string;
+  // Beaucoup de filtres : une seule ligne qui défile sur téléphone (sur
+  // plusieurs lignes, ils repoussaient la liste sous la barre du bas).
+  scrollOnPhone?: boolean;
 }) {
   return (
-    <div className="flex flex-wrap gap-1.5 max-md:justify-center" role="group" aria-label={label}>
+    <div
+      className={scrollOnPhone ? "flex gap-1.5 max-md:-mx-1 max-md:overflow-x-auto max-md:px-1 max-md:pb-1 md:flex-wrap" : "flex flex-wrap gap-1.5 max-md:justify-center"}
+      role="group"
+      aria-label={label}
+    >
       {options.map((option) => {
         const isActive = value === option.value;
 

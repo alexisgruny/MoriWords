@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ExerciseStatsPanel } from "@/components/exercise-stats";
-import { ScreenPager } from "@/components/paged-list";
+import { PagedBlocks, ScreenPager } from "@/components/paged-list";
 
 const EXERCISE_TYPES = [
   {
@@ -53,7 +53,7 @@ export default function ExercisesPage() {
           <div>
             <p className="eyebrow mb-1 max-md:hidden">S&apos;entraîner</p>
             <h1 className="text-[var(--ink)]">Exercices</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:mt-3">
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
               Choisis un exercice. Pour commencer en douceur, prends le mode QCM&#8239;; ensuite, écris
               tes réponses toi-même.
             </p>
@@ -68,8 +68,12 @@ export default function ExercisesPage() {
               key: "exercices",
               title: "Exercices",
               content: (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {EXERCISE_TYPES.map((type, index) => (
+                // Téléphone : trois exercices par page (les six d'un coup dépassaient l'écran).
+                <PagedBlocks
+                  pageSize={3}
+                  label="exercices"
+                  className="grid gap-3 sm:grid-cols-2"
+                  blocks={EXERCISE_TYPES.map((type, index) => (
                     <Link
                       key={type.href}
                       href={type.href}
@@ -95,7 +99,7 @@ export default function ExercisesPage() {
                       </span>
                     </Link>
                   ))}
-                </div>
+                />
               ),
             },
             {
