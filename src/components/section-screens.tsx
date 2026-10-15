@@ -1,21 +1,22 @@
-import { SectionExamples, SectionRule, SectionRuleContent } from "@/components/lesson-view";
+import { SectionExamples, SectionRule, SectionRuleContent, splitParagraph } from "@/components/lesson-view";
 import type { LessonExample, LessonSection } from "@/lib/course/lessons";
 
 // Écrans pour ScreenPager, au format des leçons (fiches de grammaire et de
 // conjugaison).
 
-// Une règle : entière sur ordinateur ; sur téléphone, un paragraphe par écran,
-// regroupés ensuite tant qu'ils tiennent (comme dans les leçons).
+// Une règle : entière sur ordinateur ; sur téléphone, en morceaux de quelques
+// phrases, regroupés ensuite tant qu'ils tiennent (comme dans les leçons).
 export function ruleScreens(section: LessonSection, key = "rule", title = "La règle") {
-  if (section.paragraphs.length < 2) return [{ key, title, content: <SectionRule section={section} number={null} /> }];
+  const parts = section.paragraphs.flatMap((paragraph) => splitParagraph(paragraph));
+  if (parts.length < 2) return [{ key, title, content: <SectionRule section={section} number={null} /> }];
   return [
     { key, title, desktopOnly: true, content: <SectionRule section={section} number={null} /> },
-    ...section.paragraphs.map((paragraph, paragraphIndex) => ({
+    ...parts.map((paragraph, paragraphIndex) => ({
       key: `${key}-${paragraphIndex}`,
       title,
       phoneOnly: true,
       content: (
-        <section className="panel">
+        <section className={paragraphIndex > 0 ? "panel rule-continued" : "panel"}>
           <SectionRuleContent section={section} number={null} paragraphs={[paragraph]} continued={paragraphIndex > 0} />
         </section>
       ),
