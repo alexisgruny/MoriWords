@@ -441,6 +441,7 @@ export default function DeckWordsPage() {
             value={filter}
             onChange={setFilter}
             label="Filtrer les mots"
+            scrollOnPhone
           />
         </div>
 

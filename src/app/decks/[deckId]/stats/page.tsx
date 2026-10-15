@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { ScreenPager } from "@/components/paged-list";
+import { PagedBlocks, ScreenPager } from "@/components/paged-list";
 import { getCardStatus, isLeechCard, pickHardestCards } from "@/lib/decks/card-utils";
 import type { DeckCardWithOccurrences, DeckStats } from "@/types/shared";
 
@@ -175,9 +175,13 @@ export default function DeckStatsPage() {
                 <h2 className="text-[var(--ink)]">Mots les plus difficiles</h2>
 
                 {hardestCards.length > 0 ? (
-                  <ul className="mt-4 flex flex-col gap-2">
-                    {hardestCards.map((card) => (
-                      <li key={card.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] px-1 py-3">
+                  // Téléphone : quelques mots par page (la liste entière dépassait l'écran).
+                  <PagedBlocks
+                    pageSize={4}
+                    label="mots"
+                    className="mt-4 flex flex-col gap-2"
+                    blocks={hardestCards.map((card) => (
+                      <div key={card.id} className="flex flex-wrap items-center justify-between gap-x-3 border-b border-[var(--line)] px-1 py-3 max-md:py-2">
                         <span>
                           <span className="text-lg font-semibold text-[var(--ink)]" lang="ja">
                             {card.lemma}
@@ -192,9 +196,9 @@ export default function DeckStatsPage() {
                         <span className="text-xs text-[var(--muted)]">
                           {card._count?.reviewLogs ?? 0} révision(s) · facilité {card.easeFactor?.toFixed(2)}
                         </span>
-                      </li>
+                      </div>
                     ))}
-                  </ul>
+                  />
                 ) : (
                   <p className="mt-4 text-sm text-[var(--muted)]">Pas encore assez de révisions pour repérer les mots difficiles.</p>
                 )}
@@ -209,9 +213,12 @@ export default function DeckStatsPage() {
                 <h2 className="text-[var(--ink)]">Dernières révisions</h2>
 
                 {stats && stats.recentReviews.length > 0 ? (
-                  <ul className="mt-4 flex flex-col gap-2">
-                    {stats.recentReviews.map((review) => (
-                      <li key={review.id} className="flex items-center justify-between gap-3 border-b border-[var(--line)] px-1 py-2 text-sm">
+                  <PagedBlocks
+                    pageSize={7}
+                    label="révisions"
+                    className="mt-4 flex flex-col gap-2"
+                    blocks={stats.recentReviews.map((review) => (
+                      <div key={review.id} className="flex items-center justify-between gap-3 border-b border-[var(--line)] px-1 py-2 text-sm">
                         <span className="text-[var(--ink)]" lang="ja">
                           {review.lemma}
                         </span>
@@ -223,9 +230,9 @@ export default function DeckStatsPage() {
                         >
                           {review.quality}/5
                         </span>
-                      </li>
+                      </div>
                     ))}
-                  </ul>
+                  />
                 ) : (
                   <p className="mt-4 text-sm text-[var(--muted)]">Aucune révision enregistrée pour ce deck pour le moment.</p>
                 )}

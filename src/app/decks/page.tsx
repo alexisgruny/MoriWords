@@ -177,17 +177,11 @@ export default function DecksPage() {
                 </>
               ),
             },
-            {
-              key: "jlpt",
-              title: "Phrase du jour",
-              content: (
-                <>
-                  <DailyChallengeCard />
-                  <DailySentenceCard />
-                  <JlptProgressPanel />
-                </>
-              ),
-            },
+            // Un écran par panneau : regroupés seulement s'ils tiennent ensemble
+            // (à trois sur un écran, la progression chargée faisait déborder).
+            { key: "defi", title: "Défi du jour", content: <DailyChallengeCard /> },
+            { key: "phrase", title: "Phrase du jour", content: <DailySentenceCard /> },
+            { key: "jlpt", title: "Progression JLPT", content: <JlptProgressPanel /> },
             {
               key: "due",
               title: "À réviser",
