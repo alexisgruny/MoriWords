@@ -1121,3 +1121,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         un par ecran puis regroupes, tableau des kana par 4 rangees. Ecrans
         qui depassaient : 160 (dont 54 de plus de 100 px) -> 24 (aucun de
         plus de 100 px). Ordinateur inchange (un seul cadre d'exemples).
+      - [TERMINE] Defi du jour : choix longs (N3) plus compacts sur telephone,
+        les questions 8 et 9 depassaient de 36 px. Jeux, paliers et kana :
+        aucun debordement.
