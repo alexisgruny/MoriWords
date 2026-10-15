@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
+import { AiQuota } from "@/components/ai-quota";
 import { FuriganaSentence } from "@/components/furigana-sentence";
 import { KanaHint } from "@/components/kana-hint";
 import { FilterChips } from "@/components/reference-toolbar";
@@ -97,6 +98,8 @@ export default function Home() {
   // Erreur de traduction (accès démo, quota…) montrée dans la fiche du mot ou
   // sous la phrase, plutôt qu'en haut de la page, hors de vue.
   const [translationError, setTranslationError] = useState<{ scope: "word" | "sentence"; message: string } | null>(null);
+  // Change après chaque traduction : le compteur d'IA du jour se relit.
+  const [quotaRefresh, setQuotaRefresh] = useState(0);
   const [isTranslating, setIsTranslating] = useState(false);
   const [decks, setDecks] = useState<DeckSummary[]>([]);
   const [selectedDeckId, setSelectedDeckId] = useState<string | null>(null);
@@ -578,6 +581,7 @@ export default function Home() {
       });
     } finally {
       setIsTranslating(false);
+      setQuotaRefresh((value) => value + 1);
     }
   }
 
@@ -624,6 +628,7 @@ export default function Home() {
       });
     } finally {
       setIsTranslating(false);
+      setQuotaRefresh((value) => value + 1);
     }
   }
 
@@ -932,6 +937,7 @@ export default function Home() {
     } finally {
       setIsBulkTranslating(false);
       setBulkProgress(null);
+      setQuotaRefresh((value) => value + 1);
     }
   }
 
@@ -1285,14 +1291,12 @@ export default function Home() {
                   showFurigana={showFurigana}
                   onWordClick={handleSentenceWordClick}
                 />
-                <button
-                  type="button"
-                  onClick={() => void handleTranslateText()}
-                  disabled={isTranslating}
-                  className="link-button mt-2"
-                >
-                  {isTranslating ? "Traduction..." : "Traduire la phrase"}
-                </button>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <button type="button" onClick={() => void handleTranslateText()} disabled={isTranslating} className="link-button">
+                    {isTranslating ? "Traduction..." : "Traduire la phrase"}
+                  </button>
+                  <AiQuota refreshKey={quotaRefresh} />
+                </div>
                 {translationError?.scope === "sentence" ? <TranslationNotice message={translationError.message} /> : null}
                 {textTranslation ? (
                   <div className="mt-3">
