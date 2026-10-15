@@ -19,6 +19,10 @@ export type DeckCard = {
   reading?: string | null;
   meaning?: string | null;
   dueAt?: string | null;
+  // Répétitions SM-2 réussies d'affilée (QCM tant qu'il y en a moins de 2).
+  repetitions?: number;
+  // reviewLogs à 0 : mot jamais révisé (quota de nouveaux mots du jour).
+  _count?: { reviewLogs: number };
 };
 
 // Un deck avec toutes ses cartes.

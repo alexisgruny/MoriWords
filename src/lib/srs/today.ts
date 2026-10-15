@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db/prisma";
 import { MATURE_INTERVAL_DAYS } from "@/lib/decks/card-utils";
+import { newCardsLeftToday } from "@/lib/srs/new-cards-server";
 import { computeStreak, type Streak } from "@/lib/srs/streak";
 import { computeWeeklyProgress, type WeekProgress } from "@/lib/srs/weekly-progress";
 
@@ -22,8 +23,11 @@ export async function getTodaySummary(userId: string, now: Date = new Date()): P
   const startOfDay = new Date(now);
   startOfDay.setHours(0, 0, 0, 0);
 
-  const [dueCount, totalCards, matureCards, reviewsToday, reviewDates] = await Promise.all([
-    prisma.card.count({ where: { ...ownCards, dueAt: { lte: now } } }),
+  // Cartes dues : celles déjà vues, plus les nouvelles dans la limite du jour.
+  const [seenDue, newDue, newLeft, totalCards, matureCards, reviewsToday, reviewDates] = await Promise.all([
+    prisma.card.count({ where: { ...ownCards, dueAt: { lte: now }, reviewLogs: { some: {} } } }),
+    prisma.card.count({ where: { ...ownCards, dueAt: { lte: now }, reviewLogs: { none: {} } } }),
+    newCardsLeftToday(userId, now),
     prisma.card.count({ where: ownCards }),
     prisma.card.count({ where: { ...ownCards, interval: { gte: MATURE_INTERVAL_DAYS } } }),
     prisma.reviewLog.count({ where: { card: ownCards, reviewedAt: { gte: startOfDay } } }),
@@ -31,7 +35,7 @@ export async function getTodaySummary(userId: string, now: Date = new Date()): P
   ]);
 
   return {
-    dueCount,
+    dueCount: seenDue + Math.min(newDue, newLeft),
     totalCards,
     matureCards,
     reviewsToday,

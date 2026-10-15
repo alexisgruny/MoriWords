@@ -2,6 +2,7 @@
 
 import { type ReactNode, type TouchEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 
+import { packScreens } from "@/components/pack-screens";
 import { PagerBar, spaceBelow, useIsPhone } from "@/components/paged-list";
 
 // Un module = une partie de la leçon, découpée en écrans (règle, exemples,
@@ -17,6 +18,9 @@ export type LessonModule = { id: string; title: string; screens: ReactNode[]; jo
 const SCREEN_GAP = 12;
 
 // Les écrans affichés : chacun regroupe un ou plusieurs écrans d'origine.
+// Pixels gardés en réserve sous chaque groupe (voir la mesure plus bas).
+const FIT_MARGIN = 12;
+
 function groupScreens(module: LessonModule, moduleIndex: number, joined: Set<string>): number[][] {
   const groups: number[][] = [];
   module.screens.forEach((_, index) => {
@@ -49,38 +53,36 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
   const isFirst = position.module === 0 && screen === 0;
 
   // Une fois sur téléphone : mesure les écrans regroupables (copies
-  // invisibles), puis, du dernier au premier, rattache chacun à l'écran
-  // d'avant tant que l'ensemble tient au-dessus de la barre.
+  // invisibles), puis les regroupe au mieux : le moins d'écrans possible, les
+  // plus équilibrés (voir pack-screens.ts).
   useLayoutEffect(() => {
     if (!isPhone || measured || !measureRef.current || !fillRef.current) return;
     const fill = fillRef.current;
     const introHeight = introRef.current ? introRef.current.offsetHeight + SCREEN_GAP : 0;
     const top = fill.getBoundingClientRect().top + window.scrollY;
     // Place d'un écran ordinaire (l'en-tête de la leçon n'est que sur le premier).
-    const available = window.innerHeight - (top - introHeight) - spaceBelow(fill);
+    // Marge : la place mesurée ici dépasse de quelques pixels celle de l'écran
+    // affiché ; sans elle, un groupe débordait de 3 px et le filet ci-dessous
+    // laissait son dernier écran (souvent le piège) seul et presque vide.
+    const available = window.innerHeight - (top - introHeight) - spaceBelow(fill) - FIT_MARGIN;
+    // Copies à la largeur réelle de la zone : posées sur toute la largeur de
+    // l'écran, elles paraissaient moins hautes, les écrans regroupés débordaient
+    // ensuite et le filet de sécurité laissait le piège seul sur son écran.
+    measureRef.current.style.width = `${fill.clientWidth}px`;
     const heights = new Map<string, number>();
     for (const copy of Array.from(measureRef.current.children)) {
       if (copy instanceof HTMLElement) heights.set(copy.dataset.screen ?? "", copy.offsetHeight);
     }
     const next = new Set<string>();
     modules.forEach((module, moduleIndex) => {
-      // Hauteur de chaque groupe, repérée par son premier écran.
-      const groupHeight = new Map<number, number>();
-      const startOf = (index: number) => {
-        let start = index;
-        while (start > 0 && next.has(`${moduleIndex}-${start}`)) start -= 1;
-        return start;
-      };
-      for (const index of [...(module.joinable ?? [])].filter((i) => i > 0).sort((a, b) => b - a)) {
-        const height = groupHeight.get(index) ?? heights.get(`${moduleIndex}-${index}`) ?? Infinity;
-        const previousStart = startOf(index - 1);
-        const previous = groupHeight.get(previousStart) ?? heights.get(`${moduleIndex}-${previousStart}`) ?? Infinity;
-        const room = moduleIndex === 0 && previousStart === 0 ? available - introHeight : available;
-        if (previous + SCREEN_GAP + height <= room) {
-          next.add(`${moduleIndex}-${index}`);
-          groupHeight.set(previousStart, previous + SCREEN_GAP + height);
-        }
-      }
+      const joinable = new Set(module.joinable ?? []);
+      const packed = packScreens(
+        module.screens.map((_, index) => heights.get(`${moduleIndex}-${index}`) ?? Infinity),
+        module.screens.map((_, index) => index > 0 && joinable.has(index)),
+        (first) => (moduleIndex === 0 && first === 0 ? available - introHeight : available),
+        SCREEN_GAP,
+      );
+      for (const index of packed) next.add(`${moduleIndex}-${index}`);
     });
     setJoined(next);
     setMeasured(true);
@@ -197,7 +199,7 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
             className={moduleIndex === position.module ? "my-auto flex min-w-0 flex-col gap-3 sm:gap-5" : "hidden"}
           >
             {groups[moduleIndex].map((group, groupIndex) => (
-              <div key={group[0]} className={`flex flex-col gap-3 sm:gap-5 ${groupIndex === screen ? "" : "max-md:hidden"}`}>
+              <div key={group[0]} data-screen-group="" className={`flex flex-col gap-3 sm:gap-5 ${groupIndex === screen ? "" : "max-md:hidden"}`}>
                 {group.map((index) => (
                   <div key={index} className={`flex flex-col gap-3 sm:gap-5 ${module.phoneOnly?.includes(index) ? "md:hidden" : ""}`}>
                     {module.screens[index]}

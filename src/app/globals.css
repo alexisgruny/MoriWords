@@ -294,6 +294,17 @@ a {
   inset: -4px -2px;
 }
 
+/* Suite d'une règle sur le même écran que son début : sans le titre « (suite) ». */
+[data-screen-group] > :not(:first-child) .rule-continued > .eyebrow:first-child,
+[data-screen]:not(.max-md\:hidden) + [data-screen]:not(.max-md\:hidden) .rule-continued > .eyebrow:first-child {
+  display: none;
+}
+
+[data-screen-group] > :not(:first-child) .rule-continued > .eyebrow:first-child + p,
+[data-screen]:not(.max-md\:hidden) + [data-screen]:not(.max-md\:hidden) .rule-continued > .eyebrow:first-child + p {
+  margin-top: 0;
+}
+
 .link-button:hover:not(:disabled) {
   text-decoration-color: var(--accent-dark);
 }

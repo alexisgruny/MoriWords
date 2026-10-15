@@ -1,9 +1,15 @@
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
+import { limitNewCards } from "@/lib/srs/new-cards";
+import { newCardsLeftToday } from "@/lib/srs/new-cards-server";
+
+// Sens servant de pièges au QCM des nouveaux mots.
+const DISTRACTOR_POOL = 80;
 
 // Renvoie toutes les cartes dues, tous decks confondus, triées par échéance
 // (les plus en retard d'abord), avec le nom du deck de chacune. Sert la page
 // « Réviser tout », qui permet d'enchaîner les révisions sans changer de deck.
+// Les cartes jamais révisées sont limitées au quota de nouveaux mots du jour.
 export async function GET(request: Request) {
   const user = await requireUser(request);
   if (user instanceof Response) {
@@ -11,13 +17,24 @@ export async function GET(request: Request) {
   }
 
   try {
-    const cards = await prisma.card.findMany({
-      where: { dueAt: { lte: new Date() }, deck: { userId: user.id } },
-      orderBy: { dueAt: "asc" },
-      include: { deck: { select: { id: true, name: true } } },
-    });
+    const [due, newLeft, meanings] = await Promise.all([
+      prisma.card.findMany({
+        where: { dueAt: { lte: new Date() }, deck: { userId: user.id } },
+        orderBy: { dueAt: "asc" },
+        include: { deck: { select: { id: true, name: true } }, _count: { select: { reviewLogs: true } } },
+      }),
+      newCardsLeftToday(user.id),
+      prisma.card.findMany({
+        where: { deck: { userId: user.id }, meaning: { not: null } },
+        select: { meaning: true },
+        distinct: ["meaning"],
+        take: DISTRACTOR_POOL,
+      }),
+    ]);
+    const cards = limitNewCards(due, (card) => card._count.reviewLogs === 0, newLeft);
+    const distractors = meanings.map((card) => card.meaning).filter((meaning): meaning is string => Boolean(meaning));
 
-    return Response.json({ cards });
+    return Response.json({ cards, newLeft, distractors });
   } catch (error) {
     console.error("Failed to fetch due cards:", error);
     return Response.json({ error: "Impossible de récupérer les cartes à réviser." }, { status: 500 });

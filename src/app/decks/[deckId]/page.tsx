@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
+import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard, limitNewCards } from "@/lib/srs/new-cards";
 import { SpeakButton } from "@/components/speak-button";
 import { useToast } from "@/components/toast-provider";
 import { buildQuizChoices } from "@/lib/decks/card-utils";
@@ -27,8 +28,6 @@ const reviewModes: Array<{ id: ReviewMode; label: string; description: string }>
 // Note de qualité SM-2 (0-5) envoyée automatiquement selon la réponse au
 // quiz : plus indulgent qu'un échec total puisque reconnaître un sens parmi
 // 4 choix est plus facile qu'un rappel libre, mais loin du score max.
-const QUIZ_CORRECT_QUALITY = 4;
-const QUIZ_INCORRECT_QUALITY = 1;
 
 // Met en évidence le lemme dans la phrase de contexte sans injecter de HTML brut.
 function highlightLemma(sentence: string, lemma: string): ReactNode {
@@ -64,6 +63,10 @@ export default function DeckTrainingPage() {
   const [isReviewing, setIsReviewing] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
   const [reviewMode, setReviewMode] = useState<ReviewMode>("standard");
+  // Nouveaux mots encore permis aujourd'hui (null : pas encore chargé).
+  const [newLeft, setNewLeft] = useState<number | null>(null);
+  // Carte en découverte sans QCM possible (pas assez de sens pour les pièges).
+  const [noQuizCardId, setNoQuizCardId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [quizChoices, setQuizChoices] = useState<string[]>([]);
   const [selectedQuizChoice, setSelectedQuizChoice] = useState<string | null>(null);
@@ -107,6 +110,7 @@ export default function DeckTrainingPage() {
         data.deck !== null
       ) {
         setDeck(data.deck as DeckSummary);
+        if ("newLeft" in data && typeof data.newLeft === "number") setNewLeft(data.newLeft);
       }
     } catch {
       // The deck can be refreshed again later.
@@ -214,17 +218,24 @@ export default function DeckTrainingPage() {
       })
     : [];
 
-  // Ne garde que les cartes dont la date de révision est passée (ou jamais révisées).
-  const dueCards = sortedCards.filter((card) => {
-    if (!card.dueAt) {
-      return true;
-    }
-
-    return new Date(card.dueAt).getTime() <= Date.now();
-  });
+  // Ne garde que les cartes dont la date de révision est passée (ou jamais
+  // révisées), et les mots nouveaux dans la limite du jour.
+  const dueCards = limitNewCards(
+    sortedCards.filter((card) => !card.dueAt || new Date(card.dueAt).getTime() <= Date.now()),
+    (card) => (card._count?.reviewLogs ?? 0) === 0,
+    newLeft ?? Number.POSITIVE_INFINITY,
+  );
 
   // La carte actuellement proposée en révision (la plus urgente).
   const activeCard = dueCards[0];
+  // Mot en découverte : QCM automatique en mode standard, jusqu'à deux
+  // bonnes réponses d'affilée ; ensuite le mot seul, sens à retrouver.
+  const autoQuiz =
+    reviewMode === "standard" &&
+    Boolean(activeCard) &&
+    activeCard.id !== noQuizCardId &&
+    isLearningCard({ repetitions: activeCard.repetitions ?? 0, meaning: activeCard.meaning });
+  const effectiveMode: ReviewMode = autoQuiz ? "quiz" : reviewMode;
 
   // N'affiche le bouton d'annulation que si la carte concernée appartient
   // encore au deck affiché (évite un bouton qui pointerait vers un autre deck
@@ -241,7 +252,7 @@ export default function DeckTrainingPage() {
 
   // Charge les choix du mode quiz dès qu'on l'active ou que la carte due change.
   useEffect(() => {
-    if (reviewMode !== "quiz" || !activeCard) {
+    if (effectiveMode !== "quiz" || !activeCard) {
       return;
     }
 
@@ -249,7 +260,7 @@ export default function DeckTrainingPage() {
     // deckCards fournit le pool de leurres "même deck" ; loadQuizChoices lit
     // la valeur actuelle via la fermeture, pas besoin de plus de dépendances.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reviewMode, activeCard?.id, activeCard?.meaning, deckCards]);
+  }, [effectiveMode, activeCard?.id, activeCard?.meaning, deckCards]);
 
   // Raccourcis clavier, pour éviter d'avoir à prendre la souris à chaque
   // carte pendant une session de révision (l'action la plus répétée du
@@ -266,7 +277,7 @@ export default function DeckTrainingPage() {
         return;
       }
 
-      if (reviewMode === "quiz") {
+      if (effectiveMode === "quiz") {
         if (selectedQuizChoice || quizChoices.length === 0) {
           return;
         }
@@ -308,7 +319,7 @@ export default function DeckTrainingPage() {
     // close over state already listed below; omitted to avoid re-binding the
     // listener on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeCard, reviewMode, showAnswer, quizChoices, selectedQuizChoice, isReviewing, reviewCardId]);
+  }, [activeCard, effectiveMode, showAnswer, quizChoices, selectedQuizChoice, isReviewing, reviewCardId]);
 
   // Charge les choix du mode quiz pour une carte : la bonne réponse et
   // jusqu'à 3 leurres, d'abord pris parmi les autres mots déjà traduits du
@@ -371,7 +382,7 @@ export default function DeckTrainingPage() {
 
     setSelectedQuizChoice(choice);
 
-    const quality = choice === card.meaning ? QUIZ_CORRECT_QUALITY : QUIZ_INCORRECT_QUALITY;
+    const quality = choice === card.meaning ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY;
 
     // Laisse le temps de lire le verdict (texte "Bonne réponse"/"la bonne
     // réponse était...", pas seulement la couleur) avant que la carte
@@ -416,7 +427,9 @@ export default function DeckTrainingPage() {
           </div>
         </div>
 
-        <div className="mb-2 flex flex-wrap gap-2 sm:mb-4">
+        {/* Téléphone : les modes sur une ligne qui défile (sur deux lignes, la carte
+            et ses choix dépassaient l'écran). */}
+        <div className="mb-2 flex gap-2 max-md:-mx-1 max-md:overflow-x-auto max-md:px-1 max-md:pb-1 sm:mb-4 md:flex-wrap">
           {reviewModes.map((mode) => (
             <button
               key={mode.id}
@@ -425,7 +438,7 @@ export default function DeckTrainingPage() {
                 setReviewMode(mode.id);
                 setShowAnswer(false);
               }}
-              className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition ${
+              className={`shrink-0 rounded-sm border px-3 py-1.5 text-xs font-medium transition ${
                 reviewMode === mode.id
                   ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-dark)]"
                   : "border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)] hover:border-[var(--ink)]"
@@ -449,7 +462,7 @@ export default function DeckTrainingPage() {
               key={activeCard.id}
               className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4 text-center sm:p-8"
             >
-              {reviewMode === "context" ? (
+              {effectiveMode === "context" ? (
                 activeCardContextSentence ? (
                   <>
                     <p className="text-sm text-[var(--muted)]">Phrase à comprendre</p>
@@ -469,11 +482,11 @@ export default function DeckTrainingPage() {
                 )
               ) : (
                 <>
-                  <p className="text-sm text-[var(--muted)]">Mot à revoir</p>
+                  <p className="text-sm text-[var(--muted)]">{autoQuiz ? "Nouveau mot · choisis son sens" : "Mot à revoir"}</p>
                   <p className="mt-2 text-4xl font-bold text-[var(--ink)] sm:text-5xl" lang="ja">
                     {activeCard.lemma}
                   </p>
-                  {reviewMode === "standard" || reviewMode === "quiz" ? (
+                  {effectiveMode === "standard" || effectiveMode === "quiz" ? (
                     <p className="mt-2 text-sm text-[var(--muted)]">
                       {activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}
                     </p>
@@ -481,13 +494,13 @@ export default function DeckTrainingPage() {
                 </>
               )}
 
-              {reviewMode !== "quiz" && showAnswer ? (
+              {effectiveMode !== "quiz" && showAnswer ? (
                 <div className="fade-in-up mt-5 border-t border-dashed border-[var(--line-strong)] pt-5">
                   <p className="flex items-center justify-center gap-2 text-sm font-semibold text-[var(--accent-dark)]">
                     Réponse
                     <SpeakButton text={activeCard.reading ?? activeCard.lemma} label="Écouter le mot" size="sm" />
                   </p>
-                  {reviewMode !== "standard" ? (
+                  {effectiveMode !== "standard" ? (
                     <p className="mt-2 text-lg text-[var(--ink)]" lang="ja">
                       {activeCard.lemma} · {activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}
                     </p>
@@ -500,7 +513,7 @@ export default function DeckTrainingPage() {
             </div>
 
             <div className="mt-4 flex flex-wrap justify-center gap-3">
-              {reviewMode === "quiz" ? (
+              {effectiveMode === "quiz" ? (
                 !activeCard.meaning ? (
                   <p className="text-sm text-[var(--muted)]">
                     Ce mot n&apos;a pas encore de sens enregistré — ajoute-le depuis l&apos;onglet Mots ou
@@ -509,6 +522,11 @@ export default function DeckTrainingPage() {
                 ) : quizChoices.length === 0 ? (
                   <p className="text-sm text-[var(--muted)]">
                     {isLoadingQuizChoices ? "Préparation du quiz..." : "Pas assez de mots connus pour un quiz. Traduis-en d'autres d'abord."}
+                    {autoQuiz && !isLoadingQuizChoices ? (
+                      <button type="button" onClick={() => setNoQuizCardId(activeCard.id)} className="link-button ml-2 text-sm!">
+                        Réviser sans QCM
+                      </button>
+                    ) : null}
                   </p>
                 ) : (
                   <>
@@ -546,7 +564,7 @@ export default function DeckTrainingPage() {
                             type="button"
                             onClick={() => handleQuizAnswer(activeCard, choice)}
                             disabled={selectedQuizChoice !== null}
-                            className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-left text-sm font-medium transition ${feedbackClass}`}
+                            className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-left text-sm font-medium transition max-md:py-2 ${feedbackClass}`}
                           >
                             <span className="mono text-xs text-[var(--muted)]">
                               {selectedQuizChoice

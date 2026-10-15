@@ -40,16 +40,23 @@ export function MobileTabBar() {
   const { data: session, isPending } = authClient.useSession();
 
   // Pages de connexion et d'inscription : rien qui détourne du formulaire.
-  if (isPending || pathname.startsWith("/connexion") || pathname.startsWith("/inscription")) {
+  if (pathname.startsWith("/connexion") || pathname.startsWith("/inscription")) {
     return null;
+  }
+
+  // Réserve la place de la barre, pour que le bas de page reste visible. Rendue
+  // dès le départ, même avant la session : sinon la page rapetissait une fois
+  // la barre affichée, et les écrans des leçons, mesurés trop grands, débordaient.
+  const spacer = <div className="h-[calc(3.5rem+1px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />;
+  if (isPending) {
+    return spacer;
   }
 
   const tabs = session ? MEMBER_TABS : VISITOR_TABS;
 
   return (
     <>
-      {/* Réserve la place de la barre, pour que le bas de page reste visible. */}
-      <div className="h-[calc(3.5rem+1px+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true" />
+      {spacer}
       <nav
         aria-label="Raccourcis"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--line)] bg-[var(--paper)] pb-[env(safe-area-inset-bottom)] md:hidden"

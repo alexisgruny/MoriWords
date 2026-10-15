@@ -4,6 +4,7 @@ import { findOwnedDeck } from "@/lib/decks/ownership";
 import { rejectIfOfficialDeck } from "@/lib/decks/official-guard";
 import { MAX_DECK_DESCRIPTION_LENGTH, MAX_DECK_NAME_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
 import { limitUserWrites } from "@/lib/security/rate-limit";
+import { newCardsLeftToday } from "@/lib/srs/new-cards-server";
 
 // Renvoie un seul deck avec ses cartes, pour la page de détail d'un deck.
 export async function GET(
@@ -20,14 +21,15 @@ export async function GET(
 
     const deck = await prisma.deck.findFirst({
       where: { id: deckId, userId: user.id },
-      include: { cards: { orderBy: { createdAt: "desc" } } },
+      // _count.reviewLogs : 0 pour un mot jamais révisé (quota de nouveaux mots).
+      include: { cards: { orderBy: { createdAt: "desc" }, include: { _count: { select: { reviewLogs: true } } } } },
     });
 
     if (!deck) {
       return Response.json({ error: "Deck introuvable." }, { status: 404 });
     }
 
-    return Response.json({ deck });
+    return Response.json({ deck, newLeft: await newCardsLeftToday(user.id) });
   } catch (error) {
     console.error("Failed to fetch deck:", error);
     return Response.json(

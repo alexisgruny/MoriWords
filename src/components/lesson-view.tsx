@@ -143,7 +143,36 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
       id: "exercices",
       title: lesson.keyPoints ? "À retenir et exercices" : "Exercices",
       screens: [
-        ...(lesson.keyPoints ? [<KeyPoints key="points" points={lesson.keyPoints} />] : []),
+        ...(lesson.keyPoints
+          ? [
+              <div key="points" className="flex flex-col gap-3">
+                <KeyPoints points={lesson.keyPoints} />
+                {/* Téléphone : les fiches pour réviser, sous le résumé (seul sur son
+                    écran, il paraissait vide ; sous l'exercice, elles ne tenaient pas). */}
+                {grammarLinks.length > 0 || lesson.morePractice ? (
+                  <section className="panel md:hidden" aria-label="Pour réviser">
+                    <p className="eyebrow">Pour réviser</p>
+                    <ul className="mt-2 flex flex-col gap-1.5">
+                      {grammarLinks.map((point) => (
+                        <li key={point.id}>
+                          <Link href={`/grammaire/${point.id}`} className="link-button text-sm!">
+                            📖 La fiche <span lang="ja">{point.pattern}</span>
+                          </Link>
+                        </li>
+                      ))}
+                      {lesson.morePractice ? (
+                        <li>
+                          <Link href={lesson.morePractice.href} className="link-button text-sm!">
+                            ✍️ {lesson.morePractice.label}
+                          </Link>
+                        </li>
+                      ) : null}
+                    </ul>
+                  </section>
+                ) : null}
+              </div>,
+            ]
+          : []),
         <div key="exercise" className="flex flex-col gap-3 sm:gap-5">
           <LessonExercise lesson={lesson} nextLesson={next ? { id: next.id, title: next.title } : null} course={courseInfo} />
           {lesson.morePractice ? (
@@ -197,6 +226,24 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
   );
 }
 
+// Un paragraphe long, en morceaux de phrases d'environ PART_LENGTH caractères
+// (jamais au milieu d'une phrase) : sur téléphone, de quoi compléter un écran.
+const PART_LENGTH = 160;
+
+export function splitParagraph(paragraph: string): string[] {
+  if (paragraph.length <= PART_LENGTH * 1.3) return [paragraph];
+  const sentences = paragraph.split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖØ-Þ«])/u);
+  const parts: string[] = [];
+  for (const sentence of sentences) {
+    const last = parts.length - 1;
+    if (last >= 0 && parts[last].length + sentence.length < PART_LENGTH) parts[last] += ` ${sentence}`;
+    else parts.push(sentence);
+  }
+  // Pas de queue d'une demi-ligne : elle rejoint le morceau d'avant.
+  if (parts.length > 1 && parts[parts.length - 1].length < 50) parts.splice(-2, 2, `${parts[parts.length - 2]} ${parts[parts.length - 1]}`);
+  return parts;
+}
+
 // Les écrans d'une partie : la règle, les exemples (un par écran sur
 // téléphone, regroupés quand ils tiennent), le piège,
 // puis l'exercice de fin de module. Le piège, souvent court, rejoint l'écran
@@ -207,10 +254,10 @@ function sectionScreens(
   showRomaji: boolean,
   quiz: ReactNode,
 ): { screens: ReactNode[]; joinable: number[]; phoneOnly: number[] } {
-  // Règle de plusieurs paragraphes : entière sur ordinateur ; sur téléphone,
-  // un paragraphe par écran, regroupés ensuite par LessonPager tant qu'ils
-  // tiennent (seule une règle trop longue reste coupée).
-  const ruleParts = section.paragraphs.length > 1 ? section.paragraphs.slice(1) : [];
+  // Règle : entière sur ordinateur ; sur téléphone, en morceaux de quelques
+  // phrases, regroupés ensuite par LessonPager tant qu'ils tiennent. Par
+  // paragraphes entiers, un long paragraphe laissait l'écran d'avant presque vide.
+  const [firstPart, ...ruleParts] = section.paragraphs.flatMap((paragraph) => splitParagraph(paragraph));
   const screens: ReactNode[] = [
     ruleParts.length > 0 ? (
       <div key="rule" className="flex flex-col">
@@ -218,14 +265,14 @@ function sectionScreens(
           <SectionRule section={section} number={number} />
         </div>
         <section className="panel md:hidden">
-          <SectionRuleContent section={section} number={number} paragraphs={section.paragraphs.slice(0, 1)} />
+          <SectionRuleContent section={section} number={number} paragraphs={[firstPart]} />
         </section>
       </div>
     ) : (
       <SectionRule key="rule" section={section} number={number} />
     ),
     ...ruleParts.map((paragraph) => (
-      <section key={`rule-${paragraph}`} className="panel">
+      <section key={`rule-${paragraph}`} className="panel rule-continued">
         <SectionRuleContent section={section} number={number} paragraphs={[paragraph]} continued />
       </section>
     )),
