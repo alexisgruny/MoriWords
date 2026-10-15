@@ -1145,3 +1145,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         CLAUDE_MAX_CALLS_PER_TESTER_PER_DAY sur Vercel.
       - [TERMINE] Guide /guides/niveaux-jlpt (les 5 niveaux, lequel viser),
         relie depuis /lecons. 11 guides, aucun ecran qui deborde.
+      - [TERMINE] Paliers N3 a N1 parcourus sur telephone (39 questions par
+        niveau) : aucun depassement ; les nouvelles phrases a trous tirees
+        des lecons donnent des questions justes (piege = autre tournure du
+        niveau).
