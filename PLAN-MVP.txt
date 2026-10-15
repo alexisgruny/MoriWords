@@ -1151,3 +1151,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         niveau) : aucun depassement ; les nouvelles phrases a trous tirees
         des lecons donnent des questions justes (piege = autre tournure du
         niveau).
+      - [TERMINE] Fiches -> guides : les 8 fiches de particules renvoient au
+        guide des particules, les formes de conjugaison au guide de la
+        conjugaison (keigo pour les formes de politesse).
