@@ -639,6 +639,69 @@ export const GUIDES: Guide[] = [
       { href: "/guides/jlpt-n5-programme", label: "Le guide du JLPT N5" },
     ],
   },
+  {
+    slug: "niveaux-jlpt",
+    title: "Les niveaux du JLPT : du N5 au N1, lequel viser ?",
+    seoTitle: "Niveaux du JLPT, du N5 au N1 : lequel viser ? · MoriWords",
+    description:
+      "Les cinq niveaux du JLPT expliqués : ce que chacun valide, le vocabulaire et les kanji attendus, la note pour réussir et le niveau à viser selon ton projet.",
+    intro:
+      "Le JLPT est l'examen officiel de japonais pour les personnes dont ce n'est pas la langue maternelle. Il compte cinq niveaux, du N5 (le plus simple) au N1 (le plus difficile). Selon les pays, il a lieu en juillet, en décembre ou aux deux sessions.",
+    sections: [
+      {
+        heading: "Les cinq niveaux en un coup d'œil",
+        paragraphs: [],
+        list: [
+          "Le N5 valide les bases : environ 800 mots et une centaine de kanji. Il faut 80 points sur 180 pour réussir.",
+          "Le N4 valide un japonais de base solide : environ 1 500 mots et 300 kanji. Il faut 90 points.",
+          "Le N3 fait le pont vers le japonais courant : environ 3 700 mots et 650 kanji. Il faut 95 points.",
+          "Le N2 permet de suivre la plupart des conversations et des articles : environ 6 000 mots et 1 000 kanji. Il faut 90 points.",
+          "Le N1 correspond à un japonais avancé, celui des journaux et des textes spécialisés : environ 10 000 mots et 2 000 kanji. Il faut 100 points.",
+        ],
+      },
+      {
+        heading: "Des chiffres à prendre comme des repères",
+        paragraphs: [
+          "Le JLPT ne publie plus de liste officielle de vocabulaire ni de kanji depuis 2010. Les chiffres ci-dessus viennent des listes de référence utilisées par les apprenants et les écoles.",
+        ],
+      },
+      {
+        heading: "Comment se déroule l'examen",
+        paragraphs: [
+          "Toutes les questions sont à choix multiples, sur papier. On n'écrit pas de texte et on ne parle pas : le JLPT évalue la lecture, le vocabulaire, la grammaire et la compréhension orale.",
+          "Chaque niveau exige aussi un minimum dans chaque partie. Une très bonne lecture ne compense donc pas une écoute trop faible.",
+        ],
+      },
+      {
+        heading: "Quel niveau viser ?",
+        paragraphs: [],
+        list: [
+          "Pour voyager et te débrouiller au quotidien, le N4 suffit largement.",
+          "Pour travailler au Japon, beaucoup d'employeurs demandent au moins le N2.",
+          "Le N1 sert surtout aux métiers où le japonais est central, comme la traduction ou l'enseignement.",
+          "Rien n'oblige à passer chaque niveau. Beaucoup d'apprenants commencent directement par le N4 ou le N3.",
+        ],
+      },
+      {
+        heading: "Combien de temps faut-il ?",
+        paragraphs: [
+          "Tout dépend de ton rythme et de ton point de départ. Avec 30 minutes à une heure par jour, on compte en général quelques mois pour le N5, environ un an pour le N4 et plusieurs années pour le N1.",
+        ],
+      },
+      {
+        heading: "Préparer chaque niveau avec MoriWords",
+        paragraphs: [
+          "MoriWords propose un cours gratuit pour chaque niveau, du N5 au N1, avec la grammaire expliquée en français, des exemples lus et traduits et des exercices. Chaque niveau a aussi un palier, un examen blanc pour vérifier que tu es prêt.",
+        ],
+      },
+    ],
+    links: [
+      { href: "/lecons", label: "Les cours du N5 au N1" },
+      { href: "/grammaire", label: "La grammaire de chaque niveau" },
+      { href: "/guides/jlpt-n5-programme", label: "Le guide du JLPT N5" },
+      { href: "/guides/jlpt-n4-programme", label: "Le guide du JLPT N4" },
+    ],
+  },
 ];
 
 export function findGuide(slug: string): Guide | undefined {

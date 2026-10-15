@@ -21,6 +21,13 @@ export default function CoursesPage() {
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
             Des cours courts en français, de plus en plus avancés&nbsp;: à chaque leçon, une règle de grammaire expliquée,
             du vocabulaire, des exemples à écouter et un exercice pour la valider. Lisibles sans compte.
+            <span className="max-md:hidden">
+              {" "}Pour choisir ton niveau, lis le{" "}
+              <Link href="/guides/niveaux-jlpt" className="link-button text-sm!">
+                guide des niveaux du JLPT
+              </Link>
+              .
+            </span>
           </p>
         </header>
 

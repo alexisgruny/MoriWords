@@ -1143,3 +1143,5 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         testeuse a ete bloquee sans voir venir la limite. [A FAIRE,
         utilisateur] verifier son compte dans /admin et, au besoin, relever
         CLAUDE_MAX_CALLS_PER_TESTER_PER_DAY sur Vercel.
+      - [TERMINE] Guide /guides/niveaux-jlpt (les 5 niveaux, lequel viser),
+        relie depuis /lecons. 11 guides, aucun ecran qui deborde.
