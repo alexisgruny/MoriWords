@@ -402,7 +402,15 @@ export default function DeckTrainingPage() {
                 disabled={isUndoing}
                 className="link-button"
               >
-                {isUndoing ? "Annulation..." : "Annuler la dernière réponse"}
+                {isUndoing ? (
+                  "Annulation..."
+                ) : (
+                  // Téléphone : libellé court, sur la ligne du titre (il passait à la ligne).
+                  <>
+                    <span className="md:hidden" aria-hidden="true">↶ Annuler</span>
+                    <span className="max-md:sr-only">Annuler la dernière réponse</span>
+                  </>
+                )}
               </button>
             ) : null}
           </div>

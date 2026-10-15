@@ -156,12 +156,12 @@ export default function ReviewAllDuePage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-        <header className="mb-8">
+        <header className="mb-3 sm:mb-8">
           <Link href="/decks" className="eyebrow">
             ← Decks
           </Link>
           <h1 className="mt-1 text-[var(--ink)]">Réviser tout</h1>
-          <p className="mt-2 text-[var(--muted)] max-md:text-sm">
+          <p className="mt-2 text-[var(--muted)] max-md:hidden">
             Toutes les cartes dues, tous decks confondus, dans l&apos;ordre des plus en retard.
           </p>
         </header>
@@ -181,7 +181,15 @@ export default function ReviewAllDuePage() {
                   disabled={isUndoing}
                   className="link-button"
                 >
-                  {isUndoing ? "Annulation..." : "Annuler la dernière réponse"}
+                  {isUndoing ? (
+                    "Annulation..."
+                  ) : (
+                    // Téléphone : libellé court, sur la ligne du titre (il passait à la ligne).
+                    <>
+                      <span className="md:hidden" aria-hidden="true">↶ Annuler</span>
+                      <span className="max-md:sr-only">Annuler la dernière réponse</span>
+                    </>
+                  )}
                 </button>
               ) : null}
               <span className="count-badge" aria-label={`${dueCards.length} carte(s) à réviser`}>
