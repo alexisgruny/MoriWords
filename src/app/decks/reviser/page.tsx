@@ -1,19 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { FollowOfficialDeck } from "@/components/follow-official-deck";
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
 import { SpeakButton } from "@/components/speak-button";
 import { useToast } from "@/components/toast-provider";
+import { buildQuizChoices } from "@/lib/decks/card-utils";
+import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard } from "@/lib/srs/new-cards";
 import type { DueCard } from "@/types/shared";
 
 // Page « Réviser tout » : enchaîne les cartes dues de tous les decks, sans
-// avoir à entrer dans chacun. Un seul mode simple (kanji + lecture, sens à
-// deviner) : les modes contexte/quiz restent propres à chaque deck (page
-// /decks/[deckId]), où le pool de leurres et les phrases de contexte sont
-// disponibles.
+// avoir à entrer dans chacun. Un mot nouveau se découvre en QCM (son sens
+// parmi quatre) jusqu'à deux bonnes réponses d'affilée ; ensuite, le mot seul
+// et son sens à retrouver de mémoire. Le mode contexte reste propre à chaque
+// deck (page /decks/[deckId]).
 export default function ReviewAllDuePage() {
   const { showToast } = useToast();
 
@@ -25,6 +27,9 @@ export default function ReviewAllDuePage() {
   const [isUndoing, setIsUndoing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sessionReviewed, setSessionReviewed] = useState(0);
+  // Sens d'autres cartes du compte : les pièges du QCM.
+  const [distractors, setDistractors] = useState<string[]>([]);
+  const [quizChoice, setQuizChoice] = useState<string | null>(null);
 
   useEffect(() => {
     void loadDueCards();
@@ -37,6 +42,7 @@ export default function ReviewAllDuePage() {
 
       if (response.ok && typeof data === "object" && data !== null && "cards" in data && Array.isArray(data.cards)) {
         setDueCards(data.cards as DueCard[]);
+        if ("distractors" in data && Array.isArray(data.distractors)) setDistractors(data.distractors as string[]);
       } else {
         setError("Impossible de charger les cartes à réviser.");
       }
@@ -48,6 +54,21 @@ export default function ReviewAllDuePage() {
   }
 
   const activeCard = dueCards[0];
+  // QCM pour un mot en découverte, s'il y a assez de sens pour les pièges.
+  const quizChoices = useMemo(
+    () => (activeCard && isLearningCard(activeCard) && activeCard.meaning ? buildQuizChoices(activeCard.meaning, distractors) : []),
+    // Une fois par carte : les choix ne se mélangent pas à chaque rendu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activeCard?.id, distractors.length],
+  );
+  const isQuiz = quizChoices.length === 4;
+
+  function chooseQuiz(card: DueCard, choice: string) {
+    if (quizChoice || isReviewing) return;
+    setQuizChoice(choice);
+    // Le temps de lire le verdict, puis la note SM-2 correspondante.
+    setTimeout(() => void submitReview(card, choice === card.meaning ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY), 1500);
+  }
 
   // Raccourcis clavier : espace/entrée révèle la réponse, 0-5 note la carte
   // (voir la même logique et sa justification sur la page d'entraînement
@@ -60,6 +81,15 @@ export default function ReviewAllDuePage() {
 
       const target = event.target as HTMLElement | null;
       if (target && ["INPUT", "TEXTAREA"].includes(target.tagName)) {
+        return;
+      }
+
+      if (isQuiz) {
+        const index = Number(event.key) - 1;
+        if (index >= 0 && index < quizChoices.length) {
+          event.preventDefault();
+          chooseQuiz(activeCard, quizChoices[index]);
+        }
         return;
       }
 
@@ -90,7 +120,7 @@ export default function ReviewAllDuePage() {
     // déjà listé ci-dessous ; on l'omet pour ne pas rebrancher l'écouteur à
     // chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeCard, showAnswer, isReviewing]);
+  }, [activeCard, showAnswer, isReviewing, isQuiz, quizChoices, quizChoice]);
 
   async function submitReview(card: DueCard, quality: number) {
     setIsReviewing(true);
@@ -114,6 +144,7 @@ export default function ReviewAllDuePage() {
 
       await loadDueCards();
       setShowAnswer(false);
+      setQuizChoice(null);
       setUndoableCard({ id: card.id, deckId: card.deckId });
       setSessionReviewed((count) => count + 1);
     } catch (requestError) {
@@ -211,6 +242,7 @@ export default function ReviewAllDuePage() {
                 <Link href={`/decks/${activeCard.deckId}`} className="link-button text-sm!">
                   {activeCard.deck.name}
                 </Link>
+                {isQuiz ? <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Nouveau mot · choisis son sens</p> : null}
                 <p className="mt-3 text-5xl font-bold text-[var(--ink)]" lang="ja">
                   {activeCard.lemma}
                 </p>
@@ -230,7 +262,46 @@ export default function ReviewAllDuePage() {
               </div>
 
               <div className="mt-4 flex flex-wrap justify-center gap-3">
-                {!showAnswer ? (
+                {isQuiz ? (
+                  <>
+                    {quizChoice ? (
+                      <p
+                        className={`w-full rounded-xl border px-4 py-2.5 text-sm font-semibold ${
+                          quizChoice === activeCard.meaning
+                            ? "border-[var(--success)] bg-[var(--success-soft)] text-[var(--success-dark)]"
+                            : "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-dark)]"
+                        }`}
+                        role="status"
+                      >
+                        {quizChoice === activeCard.meaning ? "✓ Bonne réponse\u202F!" : `✗ C'était\u00A0: ${activeCard.meaning}`}
+                      </p>
+                    ) : null}
+                    <div className="grid w-full gap-2 sm:grid-cols-2">
+                      {quizChoices.map((choice, index) => {
+                        const isRight = quizChoice !== null && choice === activeCard.meaning;
+                        const isWrongPick = quizChoice === choice && choice !== activeCard.meaning;
+                        return (
+                          <button
+                            key={choice}
+                            type="button"
+                            onClick={() => chooseQuiz(activeCard, choice)}
+                            disabled={quizChoice !== null || isReviewing}
+                            className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border px-4 py-2 text-left text-[var(--ink)] disabled:cursor-default ${
+                              isRight
+                                ? "border-[var(--success)] bg-[var(--success-soft)]"
+                                : isWrongPick
+                                  ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                                  : "border-[var(--line-strong)] bg-[var(--paper)] hover:border-[var(--ink)]"
+                            }`}
+                          >
+                            <span className="kbd shrink-0 max-md:hidden">{index + 1}</span>
+                            <span className="flex-1">{choice}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </>
+                ) : !showAnswer ? (
                   <button type="button" onClick={() => setShowAnswer(true)} className="primary-button w-full sm:w-auto">
                     Afficher la réponse <span className="kbd ml-1.5 border-white/40! bg-transparent! text-white">espace</span>
                   </button>
