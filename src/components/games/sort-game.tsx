@@ -126,7 +126,10 @@ export function SortGame({ pool }: { pool: SortPool }) {
     setScore(score + points);
     setStreak(nextStreak);
     setSuccesses(nextSuccesses);
-    setBoard(shuffleBoard(refill(removeTiles(board, ids), pool, levelIndexFor(nextSuccesses), Math.random, newId), Math.random));
+    // Trio trouvé : un plateau tout neuf (garder les intrus laissait deviner
+    // le nouveau mot). Intrus jeté : remplacé, puis le plateau est remélangé.
+    const kept = ids.length === 3 ? emptyBoard() : removeTiles(board, ids);
+    setBoard(shuffleBoard(refill(kept, pool, levelIndexFor(nextSuccesses), Math.random, newId), Math.random));
     setRound((value) => value + 1);
     setSelected([]);
     setFlash({ ok: true, text: `+${formatScore(points)}${multiplierFor(nextStreak) > 1 ? ` (x${multiplierFor(nextStreak)})` : ""}` });
