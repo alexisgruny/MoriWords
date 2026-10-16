@@ -16,6 +16,8 @@ export const OFFICIAL_DECKS: OfficialDeck[] = [
   { id: "jlpt-n1", level: "N1", courseIds: ["n1"], name: "JLPT N1 · vocabulaire et kanji", description: "Les mots et les kanji clés du cours N1." },
 ];
 
+const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
+
 type OfficialCard = { lemma: string; reading: string | null; meaning: string; kind: "mot" | "kanji" };
 
 export function findOfficialDeck(id: string): OfficialDeck | undefined {
@@ -35,6 +37,12 @@ export function officialDeckCards(deck: OfficialDeck): OfficialCard[] {
     }
   }
 
+  // Un mot noté en kana (がくせい, parcours débutant) dont la forme en kanji
+  // est aussi dans le deck (学生, lue がくせい) : en double, on garde le kanji.
+  const kanjiReadings = new Set([...cards.values()].filter((card) => card.reading).map((card) => card.reading));
+  for (const lemma of [...cards.keys()]) {
+    if (KANA_ONLY.test(lemma) && kanjiReadings.has(lemma)) cards.delete(lemma);
+  }
   const kanjiCards = lessons
     .flatMap((lesson) => lesson.kanji ?? [])
     .concat(lessons.flatMap((lesson) => (lesson.exercise.kind === "kanji" ? lesson.exercise.kanji : [])));

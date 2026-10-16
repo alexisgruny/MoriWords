@@ -483,12 +483,15 @@ export default function DeckTrainingPage() {
               ) : (
                 <>
                   <p className="text-sm text-[var(--muted)]">{autoQuiz ? "Nouveau mot · choisis son sens" : "Mot à revoir"}</p>
+                  {/* Mot découvert (après le QCM) : son écriture en kanji, les kana en lecture. */}
                   <p className="mt-2 text-4xl font-bold text-[var(--ink)] sm:text-5xl" lang="ja">
-                    {activeCard.lemma}
+                    {!autoQuiz && activeCard.written ? activeCard.written : activeCard.lemma}
                   </p>
                   {effectiveMode === "standard" || effectiveMode === "quiz" ? (
                     <p className="mt-2 text-sm text-[var(--muted)]">
-                      {activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}
+                      {!autoQuiz && activeCard.written
+                        ? activeCard.lemma
+                        : (activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : ""))}
                     </p>
                   ) : null}
                 </>
