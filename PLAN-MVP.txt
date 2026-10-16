@@ -1197,3 +1197,12 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         « Examen de la partie » en premier, puis la lecon suivante.
       - [TERMINE] Page d'un cours : resultat de chaque examen de partie sous
         son lien (« ✓ Reussi : 18/20 » ou « Meilleur score : 10/20 »).
+
+163. Mini-jeu « Le grand tri » avec classement [TERMINE]
+      - 8 tuiles : deux mots entiers (kanji, kana, sens) a regrouper et deux
+        intrus a jeter a la poubelle. Serie de bonnes reponses = multiplicateur
+        (jusqu'a x5), mots du N5 au N1 (niveau suivant toutes les 8 bonnes
+        reponses), 5 minutes, 3 vies. Mots prepares cote serveur (jeux + cours).
+      - Classement : table game_score (migration additive), /api/classement
+        (lecture publique, envoi pour un compte connecte, score plausible) ;
+        meilleur score par compte, prenom seul affiche.

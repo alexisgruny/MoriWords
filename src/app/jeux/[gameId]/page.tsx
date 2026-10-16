@@ -8,7 +8,9 @@ import { CrosswordGame } from "@/components/games/crossword-game";
 import { MemoryGame } from "@/components/games/memory-game";
 import { ParticlesGame } from "@/components/games/particles-game";
 import { ShiritoriGame } from "@/components/games/shiritori-game";
+import { SortGame } from "@/components/games/sort-game";
 import { GAMES, findGame } from "@/lib/games/catalog";
+import { buildSortPool } from "@/lib/games/sort-pool";
 import type { GameId } from "@/lib/games/records";
 import { pageMetadata } from "@/lib/seo";
 
@@ -20,6 +22,10 @@ const COMPONENTS: Record<GameId, () => React.ReactNode> = {
   "mots-croises": CrosswordGame,
   anime: function TitlesGame() {
     return <AnimeGame />;
+  },
+  // Mots préparés ici (côté serveur) : la page ne reçoit pas les cours entiers.
+  tri: function SortGamePage() {
+    return <SortGame pool={buildSortPool()} />;
   },
   repliques: function QuotesGame() {
     return <AnimeGame mode="repliques" />;

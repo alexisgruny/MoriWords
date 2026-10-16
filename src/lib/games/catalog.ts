@@ -4,6 +4,7 @@ type GameInfo = { id: GameId; title: string; summary: string; icon: string; skil
 
 // Les mini-jeux : tout se joue dans le navigateur, sans compte ni appel à Claude.
 export const GAMES: GameInfo[] = [
+  { id: "tri", title: "Le grand tri", icon: "🗑️", skill: "Kanji, kana et vocabulaire", summary: "Regroupe kanji, kana et sens, jette les intrus. 5 minutes, 3 vies, un classement." },
   { id: "memory", title: "Memory", icon: "🃏", skill: "Vocabulaire", summary: "Retrouve les paires mot japonais ↔ sens français." },
   { id: "chrono", title: "Contre la montre", icon: "⏱", skill: "Vocabulaire", summary: "Un maximum de bons sens en 60 secondes." },
   { id: "particules", title: "Particules à trous", icon: "🧩", skill: "Grammaire", summary: "Choisis la bonne particule : は, を, に, で…" },

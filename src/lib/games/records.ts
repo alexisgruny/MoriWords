@@ -6,7 +6,7 @@ import { celebrate, reportAchievement } from "@/lib/achievements/achievement-sto
 import { shuffle } from "@/lib/shuffle";
 import { GAME_WORDS, type GameWord } from "@/lib/games/words";
 
-export type GameId = "memory" | "chrono" | "particules" | "shiritori" | "mots-croises" | "anime" | "repliques";
+export type GameId = "memory" | "chrono" | "particules" | "shiritori" | "mots-croises" | "anime" | "repliques" | "tri";
 
 // Records gardés dans le navigateur : les jeux marchent sans compte et un
 // record perdu n'est pas grave. Tout accès au stockage peut échouer
