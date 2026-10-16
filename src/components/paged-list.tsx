@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, type ReactNode, type RefObject, type TouchEvent, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
 // Sur téléphone, une page doit tenir sur un écran : les longues listes sont
@@ -16,6 +16,33 @@ export function useIsPhone(): boolean {
     return () => query.removeEventListener("change", update);
   }, []);
   return isPhone;
+}
+
+// Glisser le doigt vers la gauche ou la droite tourne la page, comme les
+// boutons (sur téléphone). Ignoré sur le tracé des kana, les champs et les
+// listes qui défilent, et quand le geste est surtout vertical.
+// null : pas de page dans ce sens.
+export function useSwipe(onNext: (() => void) | null, onPrevious: (() => void) | null) {
+  const start = useRef<{ x: number; y: number } | null>(null);
+  function onTouchStart(event: TouchEvent) {
+    const target = event.target as HTMLElement;
+    if (event.touches.length !== 1 || target.closest("canvas, input, textarea, [data-no-swipe], [data-scroll-list]")) {
+      start.current = null;
+      return;
+    }
+    start.current = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }
+  function onTouchEnd(event: TouchEvent) {
+    const from = start.current;
+    start.current = null;
+    if (!from || !window.matchMedia("(max-width: 767px)").matches) return;
+    const dx = event.changedTouches[0].clientX - from.x;
+    const dy = event.changedTouches[0].clientY - from.y;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) onNext?.();
+    else onPrevious?.();
+  }
+  return { onTouchStart, onTouchEnd };
 }
 
 // Une liste paginée dans un écran de ScreenPager n'a pas sa propre barre : elle
@@ -195,6 +222,7 @@ export function PagedList<T>({
     setPage(next);
     topRef.current?.scrollIntoView({ block: "nearest" });
   }
+  const swipe = useSwipe(ownBar && current < pageCount - 1 ? () => go(current + 1) : null, ownBar && current > 0 ? () => go(current - 1) : null);
 
   useEffect(() => {
     if (!nested?.active) return;
@@ -204,7 +232,7 @@ export function PagedList<T>({
 
   return (
     // data-paged-list : repère pour ScreenPager (un écran avec une liste paginée reste seul).
-    <div ref={topRef} className="flex flex-col gap-3" data-paged-list={paged ? "" : undefined}>
+    <div ref={topRef} className="flex flex-col gap-3" data-paged-list={paged ? "" : undefined} {...swipe}>
       <div className={ownBar ? "min-w-0 max-md:my-auto" : "min-w-0"}>
         <div className={className}>
           {items.map((item, index) => (
@@ -370,6 +398,11 @@ export function ScreenPager({
 
   const innerNext = inner !== null && inner.current < inner.count - 1;
   const innerPrevious = inner !== null && inner.current > 0;
+  const canNext = current < groups.length - 1 || innerNext;
+  const canPrevious = current > 0 || innerPrevious;
+  const next = () => (innerNext ? inner.go(inner.current + 1) : go(current + 1));
+  const previous = () => (innerPrevious ? inner.go(inner.current - 1) : go(current - 1));
+  const swipe = useSwipe(paged && canNext ? next : null, paged && canPrevious ? previous : null);
   // Juste le compteur entre les boutons : « ensuite : … » ne tenait pas sur
   // un téléphone et n'apportait rien d'essentiel.
   const status = inner
@@ -378,7 +411,7 @@ export function ScreenPager({
 
   return (
     // data-fill : la zone s'étire jusqu'à la barre du bas (CSS, globals.css).
-    <div ref={fillRef} data-fill={paged ? "" : undefined} className={`max-md:flex max-md:flex-col max-md:gap-3 ${desktopClassName}`}>
+    <div ref={fillRef} data-fill={paged ? "" : undefined} className={`max-md:flex max-md:flex-col max-md:gap-3 ${desktopClassName}`} {...swipe}>
       {screens.map((screen, screenIndex) => {
         const isShown = shown.includes(screenIndex);
         // Le groupe affiché est centré : marge auto avant le premier écran et après le dernier.
@@ -397,10 +430,10 @@ export function ScreenPager({
         <PagerBar
           label={label}
           status={status}
-          canPrevious={current > 0 || innerPrevious}
-          canNext={current < groups.length - 1 || innerNext}
-          onPrevious={() => (innerPrevious ? inner.go(inner.current - 1) : go(current - 1))}
-          onNext={() => (innerNext ? inner.go(inner.current + 1) : go(current + 1))}
+          canPrevious={canPrevious}
+          canNext={canNext}
+          onPrevious={previous}
+          onNext={next}
           fixed
         />
       ) : null}
