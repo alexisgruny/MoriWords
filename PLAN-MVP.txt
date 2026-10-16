@@ -1189,4 +1189,5 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         elle est connue et sans ambiguite (src/lib/decks/written-form.ts).
       - [TERMINE] Decks officiels : un mot en kana dont la forme en kanji est
         aussi dans le deck est retire (N5 : 229 -> 219, ともだち/友達...). Les
-        copies deja suivies se mettent a jour au prochain « Reviser le deck ».
+        copies deja suivies sont nettoyees a l'ouverture du deck (et ces
+        cartes ne sont plus proposees dans « Reviser tout »).

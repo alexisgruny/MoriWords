@@ -460,7 +460,7 @@ export default function DeckTrainingPage() {
                 l'animation d'entrée rejoue à chaque passage à la suivante. */}
             <div
               key={activeCard.id}
-              className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-4 text-center sm:p-8"
+              className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-3 text-center sm:p-8"
             >
               {effectiveMode === "context" ? (
                 activeCardContextSentence ? (
@@ -567,7 +567,7 @@ export default function DeckTrainingPage() {
                             type="button"
                             onClick={() => handleQuizAnswer(activeCard, choice)}
                             disabled={selectedQuizChoice !== null}
-                            className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-left text-sm font-medium transition max-md:py-2 ${feedbackClass}`}
+                            className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-left text-sm font-medium transition max-md:py-1.5 ${feedbackClass}`}
                           >
                             <span className="mono text-xs text-[var(--muted)]">
                               {selectedQuizChoice

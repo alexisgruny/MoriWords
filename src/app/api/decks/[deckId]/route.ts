@@ -1,6 +1,7 @@
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 import { writtenFormOf } from "@/lib/decks/written-form";
+import { pruneOfficialCopy } from "@/lib/decks/official-sync";
 import { findOwnedDeck } from "@/lib/decks/ownership";
 import { rejectIfOfficialDeck } from "@/lib/decks/official-guard";
 import { MAX_DECK_DESCRIPTION_LENGTH, MAX_DECK_NAME_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
@@ -31,7 +32,9 @@ export async function GET(
     }
 
     // written : écriture en kanji d'un mot noté en kana, montrée une fois le mot découvert.
-    const cards = deck.cards.map((card) => ({ ...card, written: writtenFormOf(card.lemma) }));
+    // Copie d'un deck officiel : les cartes retirées du contenu officiel partent.
+    const removed = await pruneOfficialCopy(deck);
+    const cards = deck.cards.filter((card) => !removed.has(card.id)).map((card) => ({ ...card, written: writtenFormOf(card.lemma) }));
     return Response.json({ deck: { ...deck, cards }, newLeft: await newCardsLeftToday(user.id) });
   } catch (error) {
     console.error("Failed to fetch deck:", error);
