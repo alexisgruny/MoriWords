@@ -356,6 +356,7 @@ model User {
   feedbacks        Feedback[]
   platformVisits   PlatformVisit[]
   gameProgress     GameProgress?
+  gameScores       GameScore[]
 
   @@map("user")
 }
@@ -434,6 +435,21 @@ model GameProgress {
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("game_progress")
+}
+
+// Scores des parties d'un mini-jeu à classement (le grand tri) : une ligne
+// par partie finie, le classement garde le meilleur score de chaque compte.
+model GameScore {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      String
+  score     Int
+  createdAt DateTime @default(now())
+
+  @@index([game, score])
+  @@index([userId, game])
+  @@map("game_score")
 }
 
 // Défi du jour figé à sa première demande : ajouter des questions au cours
