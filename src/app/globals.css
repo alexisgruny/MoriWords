@@ -134,6 +134,13 @@ body {
   line-height: 1.65;
 }
 
+/* Glisser le doigt vers la droite tourne la page vers l'arrière : le
+   navigateur ne doit pas en faire un retour à la page précédente. */
+html,
+body {
+  overscroll-behavior-x: none;
+}
+
 /* Le japonais passe toujours par la gothique, avec un peu d'air entre les caractères. */
 [lang="ja"] {
   font-family: var(--font-jp), "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
