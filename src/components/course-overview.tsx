@@ -37,6 +37,8 @@ export function CourseOverview({
 }) {
   const { data: session } = authClient.useSession();
   const [completed, setCompleted] = useState<Set<string>>(new Set());
+  // Résultat de chaque examen de partie (compte connecté).
+  const [partScores, setPartScores] = useState<Map<string, PartScore>>(new Map());
   const isLoggedIn = Boolean(session);
 
   useEffect(() => {
@@ -56,6 +58,23 @@ export function CourseOverview({
       cancelled = true;
     };
   }, [isLoggedIn]);
+
+  useEffect(() => {
+    if (!isLoggedIn || !examLevel) {
+      return;
+    }
+    let cancelled = false;
+    void fetch("/api/exams")
+      .then((response) => (response.ok ? (response.json() as Promise<{ levels: { level: string; parts?: (PartScore & { id: string })[] }[] }>) : null))
+      .then((data) => {
+        const parts = data?.levels.find((status) => status.level === examLevel)?.parts ?? [];
+        if (!cancelled) setPartScores(new Map(parts.map((part) => [part.id, part])));
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [isLoggedIn, examLevel]);
 
   const nextId = lessons.find((lesson) => !completed.has(lesson.id))?.id;
   const doneCount = lessons.filter((lesson) => completed.has(lesson.id)).length;
@@ -167,9 +186,12 @@ export function CourseOverview({
           </ol>
           {group.examId ? (
             // Après les leçons de la partie : vérifier qu'on a compris (20 questions).
-            <Link href={`/paliers?examen=${group.examId}`} className="secondary-button self-start text-sm!">
-              📝 Examen de la partie · 20 questions
-            </Link>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Link href={`/paliers?examen=${group.examId}`} className="secondary-button text-sm!">
+                📝 Examen de la partie · 20 questions
+              </Link>
+              <PartScoreBadge score={partScores.get(group.examId)} />
+            </p>
           ) : null}
         </section>
       ),
@@ -177,4 +199,18 @@ export function CourseOverview({
   ];
 
   return <ScreenPager screens={screens} label="Parties du cours" />;
+}
+
+type PartScore = { passed: boolean; bestScore: number | null; total: number | null };
+
+// « ✓ Réussi : 18/20 » ou « Meilleur score : 12/20 », rien si pas encore tenté.
+function PartScoreBadge({ score }: { score: PartScore | undefined }) {
+  if (!score || score.bestScore === null) {
+    return null;
+  }
+  return (
+    <span className={`text-sm ${score.passed ? "font-semibold text-[var(--success-dark)]" : "text-[var(--muted)]"}`}>
+      {score.passed ? "✓ Réussi" : "Meilleur score"}&nbsp;: {score.bestScore}/{score.total}
+    </span>
+  );
 }

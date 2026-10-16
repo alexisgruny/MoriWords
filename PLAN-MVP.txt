@@ -1195,3 +1195,5 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         (5+5+4 au lieu de 6+6+2) : ecrans presque vides 87 -> 58.
       - [TERMINE] Fenetre « Lecon validee » de la derniere lecon d'une partie :
         « Examen de la partie » en premier, puis la lecon suivante.
+      - [TERMINE] Page d'un cours : resultat de chaque examen de partie sous
+        son lien (« ✓ Reussi : 18/20 » ou « Meilleur score : 10/20 »).
