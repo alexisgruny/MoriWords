@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { BOARD_SIZE, type Board, type SortPool, type SortWord, isIntruder, isTrio, levelIndexFor, multiplierFor, pointsFor, refill, removeTiles } from "./sort-game";
+import { BOARD_SIZE, type Board, type SortPool, type SortWord, isIntruder, isTrio, levelIndexFor, multiplierFor, pointsFor, refill, removeTiles, shuffleBoard } from "./sort-game";
 
 const words = (prefix: string, count: number): SortWord[] =>
   Array.from({ length: count }, (_, index) => ({ written: `${prefix}漢${index}`, kana: `${prefix}かな${index}`, fr: `${prefix} sens ${index}` }));
@@ -20,12 +20,12 @@ function fullBoard(seed = 1): Board {
 }
 
 describe("le grand tri", () => {
-  it("fills the board with two whole words and two intruders, all texts distinct", () => {
+  it("fills the board with one whole word and intruders, all texts distinct", () => {
     const board = fullBoard();
     const tiles = board.filter((tile) => tile !== null);
     expect(tiles).toHaveLength(BOARD_SIZE);
-    expect(new Set(tiles.filter((tile) => tile.role === "trio").map((tile) => tile.word)).size).toBe(2);
-    expect(tiles.filter((tile) => tile.role === "intrus")).toHaveLength(2);
+    expect(new Set(tiles.filter((tile) => tile.role === "trio").map((tile) => tile.word)).size).toBe(1);
+    expect(tiles.filter((tile) => tile.role === "intrus")).toHaveLength(BOARD_SIZE - 3);
     expect(new Set(tiles.map((tile) => tile.text)).size).toBe(BOARD_SIZE);
     for (const tile of tiles) expect(isIntruder(tile, board), tile.text).toBe(tile.role === "intrus");
   });
@@ -52,6 +52,13 @@ describe("le grand tri", () => {
       if (tile && !removedIds.includes(tile.id)) expect(next[index]?.id).toBe(tile.id);
     });
     expect(next.every((tile) => tile !== null)).toBe(true);
+  });
+
+  it("reshuffles the board, so a new word does not land in the freed slots", () => {
+    const board = fullBoard(5);
+    const shuffled = shuffleBoard(board, seeded(6));
+    expect(shuffled.map((tile) => tile?.id).sort()).toEqual(board.map((tile) => tile?.id).sort());
+    expect(shuffled.map((tile) => tile?.id)).not.toEqual(board.map((tile) => tile?.id));
   });
 
   it("gets harder and pays more as the player succeeds", () => {
