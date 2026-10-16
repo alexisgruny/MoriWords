@@ -12,6 +12,7 @@ import {
   LIVES,
   SORT_LEVELS,
   type SortPool,
+  type SortWord,
   type Tile,
   isIntruder,
   isTrio,
@@ -48,6 +49,8 @@ export function SortGame({ pool }: { pool: SortPool }) {
   const [flash, setFlash] = useState<Flash | null>(null);
   const [isRecord, setIsRecord] = useState(false);
   const [leaderboard, setLeaderboard] = useState<Leaderboard | null>(null);
+  // Mots sur lesquels on s'est trompé, à revoir en fin de partie.
+  const [mistakes, setMistakes] = useState<SortWord[]>([]);
   const nextId = useRef(0);
   const newId = () => ++nextId.current;
   const levelIndex = levelIndexFor(successes);
@@ -85,6 +88,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
     setSuccesses(0);
     setFlash(null);
     setIsRecord(false);
+    setMistakes([]);
     setEndAt(Date.now() + GAME_SECONDS * 1000);
     setSecondsLeft(GAME_SECONDS);
     setPhase("play");
@@ -123,7 +127,9 @@ export function SortGame({ pool }: { pool: SortPool }) {
     setFlash({ ok: true, text: `+${formatScore(points)}${multiplierFor(nextStreak) > 1 ? ` (x${multiplierFor(nextStreak)})` : ""}` });
   }
 
-  function fail(text: string) {
+  function fail(text: string, words: string[]) {
+    const missed = words.map((word) => wordFaces(word, pool)).filter((word): word is SortWord => word !== null);
+    setMistakes((previous) => [...previous, ...missed.filter((word) => !previous.some((known) => known.written === word.written))]);
     const left = lives - 1;
     setLives(left);
     setStreak(0);
@@ -145,7 +151,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
     }
     const tiles = board.filter((candidate): candidate is Tile => candidate !== null && next.includes(candidate.id));
     if (isTrio(tiles)) succeed(next);
-    else fail("Ces trois tuiles ne vont pas ensemble.");
+    else fail("Ces trois tuiles ne vont pas ensemble.", [...new Set(tiles.map((candidate) => candidate.word))]);
   }
 
   function trash() {
@@ -156,7 +162,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
       return;
     }
     const word = wordFaces(tile.word, pool);
-    fail(word ? `Pas un intrus : ${word.written} = ${word.kana} = ${word.fr}` : "Ce n'était pas un intrus.");
+    fail(word ? `Pas un intrus : ${word.written} = ${word.kana} = ${word.fr}` : "Ce n'était pas un intrus.", [tile.word]);
   }
 
   if (phase === "intro") {
@@ -190,6 +196,18 @@ export function SortGame({ pool }: { pool: SortPool }) {
             Niveau atteint&nbsp;: {SORT_LEVELS[levelIndex]} · {successes} bonne{successes > 1 ? "s" : ""} réponse{successes > 1 ? "s" : ""}
             {leaderboard?.me ? ` · ${leaderboard.me.rank}e du classement` : ""}
           </p>
+          {mistakes.length > 0 ? (
+            <div>
+              <p className="text-sm font-semibold text-[var(--ink)]">À revoir&nbsp;:</p>
+              <ul className="mt-1 grid gap-1 text-sm sm:grid-cols-2">
+                {mistakes.slice(0, 10).map((word) => (
+                  <li key={word.written} className="text-[var(--ink)]">
+                    <span lang="ja">{word.written}</span> <span className="text-[var(--muted)]" lang="ja">({word.kana})</span>&nbsp;: {word.fr}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <button type="button" onClick={start} className="primary-button self-start">
             Rejouer
           </button>
@@ -212,7 +230,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
       <p className={`min-h-5 text-center text-sm font-semibold ${flash?.ok ? "text-[var(--success-dark)]" : "text-[var(--accent-dark)]"}`} role="status">
         {flash?.text ?? ""}
       </p>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {board.map((tile, index) =>
           tile ? (
             <button

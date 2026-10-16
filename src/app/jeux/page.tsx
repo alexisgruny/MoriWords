@@ -19,8 +19,9 @@ export default function GamesPage() {
           <p className="eyebrow mb-1 max-md:hidden">Pour s&apos;amuser</p>
           <h1 className="text-[var(--ink)]">Mini-jeux</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
-            Des parties courtes pour réviser le vocabulaire et les particules du N5. Pas besoin de compte&nbsp;: tes records restent
-            sur cet appareil. Memory et Contre la montre proposent aussi les mots N4 et, avec un compte, ceux de tes decks.
+            Des parties courtes pour réviser le vocabulaire, les kanji et les particules. Pas besoin de compte&nbsp;: tes records
+            restent sur cet appareil. <span className="max-md:hidden">Le grand tri monte du N5 au N1 et a son classement, ouvert aux comptes.
+            Memory et Contre la montre proposent aussi les mots N4 et, avec un compte, ceux de tes decks.</span>
           </p>
         </header>
         <Link href="/defi" className="panel flex items-center gap-3 border-[var(--accent)]! transition hover:shadow-[0_0_0_1px_var(--accent)]">

@@ -1206,3 +1206,5 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Classement : table game_score (migration additive), /api/classement
         (lecture publique, envoi pour un compte connecte, score plausible) ;
         meilleur score par compte, prenom seul affiche.
+      - [TERMINE] « A revoir » en fin de partie (mots des erreurs), plateau sur
+        4 colonnes sur ordinateur, intro de /jeux a jour.
