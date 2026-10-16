@@ -14,8 +14,10 @@ export type Tile = { id: number; word: string; kind: TileKind; text: string; rol
 export type Board = (Tile | null)[];
 
 export const BOARD_SIZE = 8;
-const TRIOS_ON_BOARD = 2;
-const INTRUDERS_ON_BOARD = 2;
+// Un seul mot complet à trouver parmi des intrus : avec deux, on repérait
+// trop vite les bonnes tuiles.
+const TRIOS_ON_BOARD = 1;
+const INTRUDERS_ON_BOARD = BOARD_SIZE - 3;
 
 // Bonnes réponses avant de passer au niveau suivant (N5 -> N4 -> … -> N1).
 export const SUCCESSES_PER_LEVEL = 8;
@@ -80,6 +82,18 @@ export function refill(board: Board, pool: SortPool, levelIndex: number, random:
     if (!word) break;
     const kind = (["kanji", "kana", "fr"] as const)[Math.floor(random() * 3)];
     place({ id: nextId(), word: keyOf(word), kind, text: textOf(word, kind), role: "intrus" });
+  }
+  return next;
+}
+
+// Plateau remélangé après chaque bonne réponse : sinon les trois tuiles du
+// nouveau mot arrivaient dans les cases libérées, et il suffisait de retoucher
+// les mêmes cases en boucle.
+export function shuffleBoard(board: Board, random: () => number): Board {
+  const next = [...board];
+  for (let index = next.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(random() * (index + 1));
+    [next[index], next[other]] = [next[other], next[index]];
   }
   return next;
 }

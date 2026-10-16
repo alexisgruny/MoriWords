@@ -21,6 +21,7 @@ import {
   pointsFor,
   refill,
   removeTiles,
+  shuffleBoard,
   wordFaces,
 } from "@/lib/games/sort-game";
 
@@ -51,6 +52,9 @@ export function SortGame({ pool }: { pool: SortPool }) {
   const [leaderboard, setLeaderboard] = useState<Leaderboard | null>(null);
   // Mots sur lesquels on s'est trompé, à revoir en fin de partie.
   const [mistakes, setMistakes] = useState<SortWord[]>([]);
+  // Tour de jeu : tout le plateau réapparaît à chaque bonne réponse (animer
+  // les seules nouvelles tuiles trahissait le mot à former).
+  const [round, setRound] = useState(0);
   const nextId = useRef(0);
   const newId = () => ++nextId.current;
   const levelIndex = levelIndexFor(successes);
@@ -122,7 +126,8 @@ export function SortGame({ pool }: { pool: SortPool }) {
     setScore(score + points);
     setStreak(nextStreak);
     setSuccesses(nextSuccesses);
-    setBoard(refill(removeTiles(board, ids), pool, levelIndexFor(nextSuccesses), Math.random, newId));
+    setBoard(shuffleBoard(refill(removeTiles(board, ids), pool, levelIndexFor(nextSuccesses), Math.random, newId), Math.random));
+    setRound((value) => value + 1);
     setSelected([]);
     setFlash({ ok: true, text: `+${formatScore(points)}${multiplierFor(nextStreak) > 1 ? ` (x${multiplierFor(nextStreak)})` : ""}` });
   }
@@ -230,7 +235,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
       <p className={`min-h-5 text-center text-sm font-semibold ${flash?.ok ? "text-[var(--success-dark)]" : "text-[var(--accent-dark)]"}`} role="status">
         {flash?.text ?? ""}
       </p>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div key={round} className="fade-in-up grid grid-cols-2 gap-2 sm:grid-cols-4">
         {board.map((tile, index) =>
           tile ? (
             <button
@@ -239,7 +244,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
               onClick={() => tap(tile)}
               aria-pressed={selected.includes(tile.id)}
               lang={tile.kind === "fr" ? "fr" : "ja"}
-              className={`fade-in-up flex min-h-16 cursor-pointer items-center justify-center rounded-xl border-2 px-2 py-2 text-center transition ${
+              className={`flex min-h-16 cursor-pointer items-center justify-center rounded-xl border-2 px-2 py-2 text-center transition ${
                 tile.kind === "fr" ? "text-sm font-semibold" : "text-xl font-bold"
               } ${
                 selected.includes(tile.id)
