@@ -25,10 +25,13 @@ const KANJI_PER_SCREEN = 6;
 // haute qu'une rangée de cinq.
 const KANA_ROWS_PER_SCREEN = 4;
 
+// Au plus size éléments par écran, répartis à parts égales : 14 kanji font
+// 5 + 5 + 4 plutôt que 6 + 6 + 2 (une dernière page presque vide).
 function chunk<T>(items: T[], size: number): T[][] {
-  const chunks: T[][] = [];
-  for (let index = 0; index < items.length; index += size) chunks.push(items.slice(index, index + size));
-  return chunks;
+  const count = Math.ceil(items.length / size);
+  return Array.from({ length: count }, (_, index) =>
+    items.slice(Math.round((index * items.length) / count), Math.round(((index + 1) * items.length) / count)),
+  );
 }
 
 // Les kana d'une leçon, par écrans de lignes entières (あいうえお, やゆよ…) :
@@ -59,12 +62,18 @@ function kanaRanges(script: "hiragana" | "katakana", groups: KanaGroup[]): [numb
 export function LessonView({ lesson, course }: { lesson: Lesson; course: Course }) {
   const next = course.lessons.find((candidate) => candidate.number === lesson.number + 1);
   const following = nextCourse(course);
+  // Dernière leçon d'une partie (cours N5 à N1) : son examen de 20 questions.
+  const partIndex = course.parts?.findIndex((part) => part.lessonIds[part.lessonIds.length - 1] === lesson.id) ?? -1;
   const courseInfo: LessonCourseInfo = {
     basePath: course.basePath,
     title: course.title,
     isBeginner: course.id === "debutant",
     examLevel: course.examLevel,
     next: following ? { title: following.title, href: following.basePath } : null,
+    partExam:
+      course.parts && partIndex >= 0 && /^N[1-5]$/.test(course.level)
+        ? { href: `/paliers?examen=${course.level}-p${partIndex + 1}`, number: partIndex + 1, title: course.parts[partIndex].title }
+        : null,
   };
   const showRomaji = lesson.exercise.kind !== "kana";
   // Kanji de la leçon : sens et lectures du référentiel (page serveur).

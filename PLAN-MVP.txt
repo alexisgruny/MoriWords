@@ -1191,3 +1191,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         aussi dans le deck est retire (N5 : 229 -> 219, ともだち/友達...). Les
         copies deja suivies sont nettoyees a l'ouverture du deck (et ces
         cartes ne sont plus proposees dans « Reviser tout »).
+      - [TERMINE] Kanji et vocabulaire d'une lecon repartis a parts egales
+        (5+5+4 au lieu de 6+6+2) : ecrans presque vides 87 -> 58.
+      - [TERMINE] Fenetre « Lecon validee » de la derniere lecon d'une partie :
+        « Examen de la partie » en premier, puis la lecon suivante.

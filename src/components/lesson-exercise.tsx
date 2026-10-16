@@ -26,6 +26,8 @@ export type LessonCourseInfo = {
   isBeginner: boolean;
   examLevel: string;
   next: { title: string; href: string } | null;
+  // Dernière leçon d'une partie du cours : l'examen de cette partie.
+  partExam?: { href: string; number: number; title: string } | null;
 };
 
 export function LessonExercise({
@@ -188,7 +190,13 @@ export function LessonExercise({
           </p>
           {nextLesson ? (
             <div className="mt-4 flex flex-col gap-2">
-              <Link href={`${course.basePath}/${nextLesson.id}`} className="primary-button text-center">
+              {/* Fin d'une partie : vérifier qu'on a compris avant d'aller plus loin. */}
+              {course.partExam ? (
+                <Link href={course.partExam.href} className="primary-button text-center">
+                  📝 Examen de la partie {course.partExam.number} · 20 questions
+                </Link>
+              ) : null}
+              <Link href={`${course.basePath}/${nextLesson.id}`} className={`${course.partExam ? "secondary-button" : "primary-button"} text-center`}>
                 Leçon suivante&nbsp;: {nextLesson.title} →
               </Link>
               <button type="button" onClick={() => setIsDialogOpen(false)} className="secondary-button">
@@ -209,6 +217,11 @@ export function LessonExercise({
                   Analyser une vraie réplique d&apos;anime →
                 </Link>
               )}
+              {course.partExam ? (
+                <Link href={course.partExam.href} className="secondary-button text-center">
+                  📝 Examen de la partie {course.partExam.number} · 20 questions
+                </Link>
+              ) : null}
               <Link href="/paliers" className="secondary-button text-center">
                 🏅 Passer le palier {course.examLevel} (examen blanc)
               </Link>
