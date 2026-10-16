@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
+import { officialLemmas } from "@/lib/decks/official-sync";
 import { writtenFormOf } from "@/lib/decks/written-form";
 import { limitNewCards } from "@/lib/srs/new-cards";
 import { newCardsLeftToday } from "@/lib/srs/new-cards-server";
@@ -22,7 +23,7 @@ export async function GET(request: Request) {
       prisma.card.findMany({
         where: { dueAt: { lte: new Date() }, deck: { userId: user.id } },
         orderBy: { dueAt: "asc" },
-        include: { deck: { select: { id: true, name: true } }, _count: { select: { reviewLogs: true } } },
+        include: { deck: { select: { id: true, name: true, officialId: true } }, _count: { select: { reviewLogs: true } } },
       }),
       newCardsLeftToday(user.id),
       prisma.card.findMany({
@@ -33,7 +34,15 @@ export async function GET(request: Request) {
       }),
     ]);
     // written : écriture en kanji d'un mot noté en kana, montrée une fois le mot découvert.
-    const cards = limitNewCards(due, (card) => card._count.reviewLogs === 0, newLeft).map((card) => ({ ...card, written: writtenFormOf(card.lemma) }));
+    // Cartes qui ne font plus partie d'un deck officiel suivi : écartées (elles
+    // sont retirées à l'ouverture du deck).
+    const wantedByDeck = new Map<string, Set<string> | null>();
+    const current = due.filter((card) => {
+      if (!wantedByDeck.has(card.deck.id)) wantedByDeck.set(card.deck.id, officialLemmas(card.deck.officialId));
+      const wanted = wantedByDeck.get(card.deck.id);
+      return !wanted || wanted.has(card.lemma);
+    });
+    const cards = limitNewCards(current, (card) => card._count.reviewLogs === 0, newLeft).map((card) => ({ ...card, written: writtenFormOf(card.lemma) }));
     const distractors = meanings.map((card) => card.meaning).filter((meaning): meaning is string => Boolean(meaning));
 
     return Response.json({ cards, newLeft, distractors });
