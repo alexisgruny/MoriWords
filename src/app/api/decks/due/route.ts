@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
+import { writtenFormOf } from "@/lib/decks/written-form";
 import { limitNewCards } from "@/lib/srs/new-cards";
 import { newCardsLeftToday } from "@/lib/srs/new-cards-server";
 
@@ -31,7 +32,8 @@ export async function GET(request: Request) {
         take: DISTRACTOR_POOL,
       }),
     ]);
-    const cards = limitNewCards(due, (card) => card._count.reviewLogs === 0, newLeft);
+    // written : écriture en kanji d'un mot noté en kana, montrée une fois le mot découvert.
+    const cards = limitNewCards(due, (card) => card._count.reviewLogs === 0, newLeft).map((card) => ({ ...card, written: writtenFormOf(card.lemma) }));
     const distractors = meanings.map((card) => card.meaning).filter((meaning): meaning is string => Boolean(meaning));
 
     return Response.json({ cards, newLeft, distractors });

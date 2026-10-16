@@ -1,5 +1,6 @@
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
+import { writtenFormOf } from "@/lib/decks/written-form";
 import { findOwnedDeck } from "@/lib/decks/ownership";
 import { rejectIfOfficialDeck } from "@/lib/decks/official-guard";
 import { MAX_DECK_DESCRIPTION_LENGTH, MAX_DECK_NAME_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
@@ -29,7 +30,9 @@ export async function GET(
       return Response.json({ error: "Deck introuvable." }, { status: 404 });
     }
 
-    return Response.json({ deck, newLeft: await newCardsLeftToday(user.id) });
+    // written : écriture en kanji d'un mot noté en kana, montrée une fois le mot découvert.
+    const cards = deck.cards.map((card) => ({ ...card, written: writtenFormOf(card.lemma) }));
+    return Response.json({ deck: { ...deck, cards }, newLeft: await newCardsLeftToday(user.id) });
   } catch (error) {
     console.error("Failed to fetch deck:", error);
     return Response.json(

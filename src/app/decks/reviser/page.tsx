@@ -243,10 +243,15 @@ export default function ReviewAllDuePage() {
                   {activeCard.deck.name}
                 </Link>
                 {isQuiz ? <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Nouveau mot · choisis son sens</p> : null}
+                {/* Mot découvert (après le QCM) : son écriture en kanji, les kana en lecture. */}
                 <p className="mt-3 text-5xl font-bold text-[var(--ink)]" lang="ja">
-                  {activeCard.lemma}
+                  {!isQuiz && activeCard.written ? activeCard.written : activeCard.lemma}
                 </p>
-                <p className="mt-2 text-sm text-[var(--muted)]">{activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}</p>
+                <p className="mt-2 text-sm text-[var(--muted)]">
+                  {!isQuiz && activeCard.written
+                    ? activeCard.lemma
+                    : (activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : ""))}
+                </p>
 
                 {showAnswer ? (
                   <div className="fade-in-up mt-5 border-t border-dashed border-[var(--line-strong)] pt-5">

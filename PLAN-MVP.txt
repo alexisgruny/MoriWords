@@ -1184,3 +1184,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         reponses d'affilee, puis le mot seul et son sens a retrouver. QCM
         aussi sur « Reviser tout » (pieges : sens des autres cartes).
       - [IDEE] Limite reglable dans Mon compte si des gens la trouvent basse.
+      - [TERMINE] Mot decouvert (apres le QCM) : un mot note en kana s'affiche
+        dans son ecriture en kanji, les kana en lecture (わたし -> 私), quand
+        elle est connue et sans ambiguite (src/lib/decks/written-form.ts).
+      - [TERMINE] Decks officiels : un mot en kana dont la forme en kanji est
+        aussi dans le deck est retire (N5 : 229 -> 219, ともだち/友達...). Les
+        copies deja suivies se mettent a jour au prochain « Reviser le deck ».

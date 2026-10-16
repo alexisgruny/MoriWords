@@ -23,6 +23,8 @@ export type DeckCard = {
   repetitions?: number;
   // reviewLogs à 0 : mot jamais révisé (quota de nouveaux mots du jour).
   _count?: { reviewLogs: number };
+  // Écriture en kanji d'un mot noté en kana (がくせい → 学生), si connue.
+  written?: string | null;
 };
 
 // Un deck avec toutes ses cartes.
@@ -75,6 +77,8 @@ export type DueCard = {
   interval: number;
   easeFactor: number;
   dueAt: string;
+  // Écriture en kanji d'un mot noté en kana (がくせい → 学生), si connue.
+  written?: string | null;
 };
 
 // Les statistiques de révision d'un deck.
