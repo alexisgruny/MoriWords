@@ -120,15 +120,17 @@ export function SortGame({ pool }: { pool: SortPool }) {
   }
 
   function succeed(ids: number[]) {
+    const trio = ids.length === 3;
     const nextStreak = streak + 1;
-    const points = pointsFor(levelIndex, nextStreak);
-    const nextSuccesses = successes + 1;
+    const points = pointsFor(levelIndex, nextStreak, trio);
+    // Seuls les trios font monter de niveau.
+    const nextSuccesses = successes + (trio ? 1 : 0);
     setScore(score + points);
     setStreak(nextStreak);
     setSuccesses(nextSuccesses);
     // Trio trouvé : un plateau tout neuf (garder les intrus laissait deviner
     // le nouveau mot). Intrus jeté : remplacé, puis le plateau est remélangé.
-    const kept = ids.length === 3 ? emptyBoard() : removeTiles(board, ids);
+    const kept = trio ? emptyBoard() : removeTiles(board, ids);
     setBoard(shuffleBoard(refill(kept, pool, levelIndexFor(nextSuccesses), Math.random, newId), Math.random));
     setRound((value) => value + 1);
     setSelected([]);
@@ -178,8 +180,8 @@ export function SortGame({ pool }: { pool: SortPool }) {
       <div className="flex flex-col gap-4">
         <div className="panel flex flex-col items-start gap-3">
           <ul className="flex flex-col gap-1.5 text-[var(--ink)]">
-            <li>Touche les 3 tuiles d&apos;un même mot&nbsp;: kanji, kana et sens (学生, がくせい, étudiant).</li>
-            <li>Une tuile seule, sans ses deux partenaires sur le plateau, va à la poubelle 🗑️.</li>
+            <li>Un seul mot complet se cache sur le plateau&nbsp;: touche ses 3 tuiles (学生, がくせい, étudiant). Le plateau change ensuite entièrement.</li>
+            <li>Les autres tuiles sont des intrus. Jeter un intrus à la poubelle 🗑️ rapporte un peu de points.</li>
             <li>Enchaîne les bonnes réponses pour multiplier tes points. Les mots montent du N5 au N1.</li>
             <li>5 minutes et 3 vies&nbsp;: une erreur coûte une vie.</li>
           </ul>

@@ -1208,3 +1208,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         meilleur score par compte, prenom seul affiche.
       - [TERMINE] « A revoir » en fin de partie (mots des erreurs), plateau sur
         4 colonnes sur ordinateur, intro de /jeux a jour.
+      - [TERMINE] Retours de test : le nouveau mot arrivait dans les cases liberees
+        (on retouchait les memes cases en boucle). Desormais un seul mot entier
+        parmi 5 intrus, plateau tout neuf apres un trio, remelange apres un
+        intrus. Un intrus rapporte le quart d'un trio ; seuls les trios font
+        monter de niveau.
+
+164. Glisser le doigt pour tourner les pages, partout [TERMINE]
+      - Le geste n'existait que dans les lecons : hook commun useSwipe
+        (paged-list.tsx) pour ScreenPager, les listes paginees et les lecons.
+      - overscroll-behavior-x: none : Chrome faisait d'un glissement vers la
+        droite un retour a la page precedente.

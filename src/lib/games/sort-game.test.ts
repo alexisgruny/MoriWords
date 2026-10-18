@@ -69,5 +69,6 @@ describe("le grand tri", () => {
     expect(multiplierFor(3)).toBe(2);
     expect(multiplierFor(100)).toBe(5);
     expect(pointsFor(4, 12)).toBeGreaterThan(pointsFor(0, 0));
+    expect(pointsFor(0, 0, false) * 4).toBe(pointsFor(0, 0));
   });
 });
