@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { AddWordsToDeck } from "@/components/add-words-to-deck";
 import { authClient } from "@/lib/auth/auth-client";
 // Type seul : le module (Prisma) reste côté serveur.
 import type { Leaderboard } from "@/lib/games/leaderboard";
@@ -234,6 +235,9 @@ export function SortGame({ pool }: { pool: SortPool }) {
                   </li>
                 ))}
               </ul>
+              <div className="mt-2">
+                <AddWordsToDeck words={mistakes.slice(0, 10)} />
+              </div>
             </div>
           ) : null}
           <div className="flex flex-wrap gap-2">

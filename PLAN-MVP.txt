@@ -1219,6 +1219,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         general, affiche en premier : une place a prendre pour les nouveaux.
       - [TERMINE] « Partager mon score » en fin de partie (score, niveau, mots
         trouves et lien), comme le defi du jour.
+      - [TERMINE] « Ajouter ces mots a un deck » sous « A revoir » : mots rates
+        ajoutes avec leur lecture et leur sens (sans appel a Claude), dernier
+        deck retenu, deck « Mots a revoir » cree s'il n'y en a aucun.
 
 164. Glisser le doigt pour tourner les pages, partout [TERMINE]
       - Le geste n'existait que dans les lecons : hook commun useSwipe
