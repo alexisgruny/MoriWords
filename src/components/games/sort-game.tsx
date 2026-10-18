@@ -222,7 +222,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
           </p>
           <p className="text-sm text-[var(--muted)]">
             Niveau atteint&nbsp;: {SORT_LEVELS[levelIndex]} · {successes} mot{successes > 1 ? "s" : ""} trouvé{successes > 1 ? "s" : ""}
-            {leaderboard?.me ? ` · ${leaderboard.me.rank}e du classement` : ""}
+            {leaderboard?.me ? ` · ${leaderboard.me.rank === 1 ? "1er" : `${leaderboard.me.rank}e`} du classement` : ""}
           </p>
           {mistakes.length > 0 ? (
             <div>
