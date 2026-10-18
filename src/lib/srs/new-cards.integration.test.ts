@@ -5,6 +5,7 @@ const { testUser } = vi.hoisted(() => ({ testUser: { id: "", email: "" } }));
 
 vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
+import { GET as getPreferences, PATCH } from "@/app/api/account/preferences/route";
 import { GET } from "@/app/api/decks/due/route";
 import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
 import { prisma } from "@/lib/db/prisma";
@@ -56,5 +57,17 @@ describe("quota de nouveaux mots", () => {
     await prisma.reviewLog.create({ data: { cardId: seen.id, quality: 4, interval: 3, easeFactor: 2.5, repetitions: 2, reviewedAt: new Date() } });
 
     expect(await newCardsLeftToday(testUser.id)).toBe(NEW_CARDS_PER_DAY - 3);
+  });
+
+  it("follows the limit chosen on the account page, among the allowed values", async () => {
+    const patch = (body: unknown) => PATCH(new Request("http://localhost/api/account/preferences", { method: "PATCH", body: JSON.stringify(body) }));
+    expect((await patch({ newCardsPerDay: 7 })).status).toBe(400);
+    expect((await patch({ newCardsPerDay: "20" })).status).toBe(400);
+    expect((await patch({ newCardsPerDay: 5 })).status).toBe(200);
+    expect(await (await getPreferences(new Request("http://localhost/api/account/preferences"))).json()).toEqual({ newCardsPerDay: 5 });
+    // 3 mots déjà découverts aujourd'hui : il en reste 2.
+    expect(await newCardsLeftToday(testUser.id)).toBe(2);
+    expect((await patch({ newCardsPerDay: 20 })).status).toBe(200);
+    expect(await newCardsLeftToday(testUser.id)).toBe(17);
   });
 });

@@ -15,7 +15,7 @@ export async function GET(request: Request) {
     const [account, decks, sourceTexts, vocabulary, exerciseAttempts, lessonProgress, examAttempts, feedback] = await Promise.all([
       prisma.user.findUnique({
         where: { id: user.id },
-        select: { name: true, email: true, createdAt: true, hideCourse: true, access: true, accounts: { select: { providerId: true } } },
+        select: { name: true, email: true, createdAt: true, hideCourse: true, newCardsPerDay: true, access: true, accounts: { select: { providerId: true } } },
       }),
       prisma.deck.findMany({
         where: { userId: user.id },
@@ -81,6 +81,7 @@ export async function GET(request: Request) {
         email: account.email,
         createdAt: account.createdAt,
         hideCourse: account.hideCourse,
+        newCardsPerDay: account.newCardsPerDay,
         signInMethods: account.accounts.map((entry) => entry.providerId),
       },
       decks,
