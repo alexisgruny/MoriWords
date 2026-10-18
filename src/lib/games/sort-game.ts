@@ -19,7 +19,7 @@ export const BOARD_SIZE = 8;
 const TRIOS_ON_BOARD = 1;
 const INTRUDERS_ON_BOARD = BOARD_SIZE - 3;
 
-// Bonnes réponses avant de passer au niveau suivant (N5 -> N4 -> … -> N1).
+// Trios trouvés avant de passer au niveau suivant (N5 -> N4 -> … -> N1).
 export const SUCCESSES_PER_LEVEL = 8;
 // Points par bonne réponse selon le niveau, multipliés par la série.
 const LEVEL_POINTS = [100, 150, 200, 300, 400];
@@ -36,8 +36,11 @@ export function multiplierFor(streak: number): number {
   return Math.min(5, 1 + Math.floor(streak / 3));
 }
 
-export function pointsFor(levelIndex: number, streak: number): number {
-  return LEVEL_POINTS[levelIndex] * multiplierFor(streak);
+// Un intrus jeté rapporte le quart d'un trio : il y en a cinq par plateau, et
+// les jeter un à un ne doit pas valoir mieux que chercher le mot complet.
+export function pointsFor(levelIndex: number, streak: number, trio = true): number {
+  const points = LEVEL_POINTS[levelIndex] * multiplierFor(streak);
+  return trio ? points : Math.round(points / 4);
 }
 
 const keyOf = (word: SortWord) => `${word.written}|${word.kana}`;
