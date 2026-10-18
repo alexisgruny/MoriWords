@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { BOARD_SIZE, type Board, type SortPool, type SortWord, isIntruder, isTrio, levelIndexFor, multiplierFor, pointsFor, refill, removeTiles, shuffleBoard } from "./sort-game";
+import { BOARD_SIZE, type Board, type SortPool, type SortWord, isIntruder, isTrio, levelIndexFor, multiplierFor, pointsFor, refill, removeTiles, shareSortText, shuffleBoard } from "./sort-game";
 
 const words = (prefix: string, count: number): SortWord[] =>
   Array.from({ length: count }, (_, index) => ({ written: `${prefix}漢${index}`, kana: `${prefix}かな${index}`, fr: `${prefix} sens ${index}` }));
@@ -59,6 +59,14 @@ describe("le grand tri", () => {
     const shuffled = shuffleBoard(board, seeded(6));
     expect(shuffled.map((tile) => tile?.id).sort()).toEqual(board.map((tile) => tile?.id).sort());
     expect(shuffled.map((tile) => tile?.id)).not.toEqual(board.map((tile) => tile?.id));
+  });
+
+  it("writes a score to share, with the level and the words found", () => {
+    const text = shareSortText(12400, 1, 9);
+    expect(text).toContain("points");
+    expect(text).toContain("Niveau N4 · 9 mots trouvés");
+    expect(text).toContain("https://moriwords.com/jeux/tri");
+    expect(shareSortText(0, 0, 1)).toContain("1 mot trouvé");
   });
 
   it("gets harder and pays more as the player succeeds", () => {
