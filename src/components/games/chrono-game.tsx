@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { AddWordsToDeck } from "@/components/add-words-to-deck";
 import { ComboBadge, useCombo } from "@/components/combo";
 import { GameWordLabel, RecordLine } from "@/components/games/game-word";
 import { useWordSource } from "@/components/games/word-source";
@@ -111,6 +112,9 @@ export function ChronoGame() {
                 </li>
               ))}
             </ul>
+            <div className="mt-2">
+              <AddWordsToDeck words={mistakes} />
+            </div>
           </div>
         ) : null}
         <button type="button" onClick={start} className="primary-button self-start">
