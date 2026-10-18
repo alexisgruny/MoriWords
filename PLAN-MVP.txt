@@ -1215,7 +1215,6 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         parmi 5 intrus, plateau tout neuf apres un trio, remelange apres un
         intrus. Un intrus rapporte le quart d'un trio ; seuls les trios font
         monter de niveau.
-
       - [TERMINE] Classement de la semaine (lundi 0 h UTC) a cote du classement
         general, affiche en premier : une place a prendre pour les nouveaux.
 
