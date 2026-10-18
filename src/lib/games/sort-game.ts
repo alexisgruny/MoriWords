@@ -115,6 +115,12 @@ export function removeTiles(board: Board, ids: number[]): Board {
   return board.map((tile) => (tile && ids.includes(tile.id) ? null : tile));
 }
 
+// Texte à partager en fin de partie (même esprit que le défi du jour).
+export function shareSortText(score: number, levelIndex: number, words: number): string {
+  const found = `${words} mot${words > 1 ? "s" : ""} trouvé${words > 1 ? "s" : ""}`;
+  return `MoriWords · Le grand tri\n${score.toLocaleString("fr-FR")} points 🗑️\nNiveau ${SORT_LEVELS[levelIndex]} · ${found}\nhttps://moriwords.com/jeux/tri`;
+}
+
 // Les trois faces d'un mot, pour expliquer une erreur.
 export function wordFaces(word: string, pool: SortPool): SortWord | null {
   for (const level of SORT_LEVELS) {

@@ -982,8 +982,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - 14 succes a debloquer (bonnes reponses, combos, sans-faute, lecons,
         mini-jeux, records), gardes dans le navigateur comme les records ;
         bandeau a chaque deblocage, page /jeux/succes et apercu sur /jeux.
-      - [IDEE] Les synchroniser avec le compte (table dediee) si les gens
-        changent souvent d'appareil.
+      - [TERMINE] Synchronises avec le compte (table game_progress, etape 152).
 
 151. Avant la demo : defi du jour, accueil, synchro, pieges, filtres [TERMINE]
       - Defi du jour (/defi) : 10 QCM des cours debutant a N3, identiques
@@ -1217,6 +1216,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         monter de niveau.
       - [TERMINE] Classement de la semaine (lundi 0 h UTC) a cote du classement
         general, affiche en premier : une place a prendre pour les nouveaux.
+      - [TERMINE] « Partager mon score » en fin de partie (score, niveau, mots
+        trouves et lien), comme le defi du jour.
 
 164. Glisser le doigt pour tourner les pages, partout [TERMINE]
       - Le geste n'existait que dans les lecons : hook commun useSwipe

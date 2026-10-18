@@ -23,6 +23,7 @@ import {
   pointsFor,
   refill,
   removeTiles,
+  shareSortText,
   shuffleBoard,
   wordFaces,
 } from "@/lib/games/sort-game";
@@ -50,6 +51,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
   const [secondsLeft, setSecondsLeft] = useState(GAME_SECONDS);
   const [flash, setFlash] = useState<Flash | null>(null);
   const [isRecord, setIsRecord] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [leaderboard, setLeaderboard] = useState<Leaderboard | null>(null);
   // Mots sur lesquels on s'est trompé, à revoir en fin de partie.
   const [mistakes, setMistakes] = useState<SortWord[]>([]);
@@ -94,6 +96,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
     setFlash(null);
     setIsRecord(false);
     setMistakes([]);
+    setCopied(false);
     setEndAt(Date.now() + GAME_SECONDS * 1000);
     setSecondsLeft(GAME_SECONDS);
     setPhase("play");
@@ -136,6 +139,20 @@ export function SortGame({ pool }: { pool: SortPool }) {
     setRound((value) => value + 1);
     setSelected([]);
     setFlash({ ok: true, text: `+${formatScore(points)}${multiplierFor(nextStreak) > 1 ? ` (x${multiplierFor(nextStreak)})` : ""}` });
+  }
+
+  async function share() {
+    const text = shareSortText(score, levelIndex, successes);
+    try {
+      if (navigator.share) {
+        await navigator.share({ text });
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      // Partage annulé ou presse-papier refusé : rien à faire.
+    }
   }
 
   function fail(text: string, words: string[]) {
@@ -204,7 +221,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
             {lives === 0 ? "Plus de vies" : "Temps écoulé"}&nbsp;: {formatScore(score)} points{isRecord ? " · nouveau record 🎉" : ""}
           </p>
           <p className="text-sm text-[var(--muted)]">
-            Niveau atteint&nbsp;: {SORT_LEVELS[levelIndex]} · {successes} bonne{successes > 1 ? "s" : ""} réponse{successes > 1 ? "s" : ""}
+            Niveau atteint&nbsp;: {SORT_LEVELS[levelIndex]} · {successes} mot{successes > 1 ? "s" : ""} trouvé{successes > 1 ? "s" : ""}
             {leaderboard?.me ? ` · ${leaderboard.me.rank}e du classement` : ""}
           </p>
           {mistakes.length > 0 ? (
@@ -219,9 +236,16 @@ export function SortGame({ pool }: { pool: SortPool }) {
               </ul>
             </div>
           ) : null}
-          <button type="button" onClick={start} className="primary-button self-start">
-            Rejouer
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={start} className="primary-button">
+              Rejouer
+            </button>
+            {score > 0 ? (
+              <button type="button" onClick={() => void share()} className="secondary-button">
+                {copied ? "Copié ✓" : "Partager mon score"}
+              </button>
+            ) : null}
+          </div>
         </div>
         <LeaderboardPanel leaderboard={leaderboard} isLoggedIn={Boolean(session)} />
       </div>
