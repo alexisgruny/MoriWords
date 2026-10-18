@@ -162,8 +162,9 @@ Points ouverts
   Anki des cartes "mures", garde) ; courbe sur 8 semaines dans "Aujourd'hui".
 - [PARTIEL] Colonnes VocabularyEntry.difficulty et TranslationCache.difficulty
   encore ecrites mais plus lues (niveau recalcule) : a supprimer un jour.
-- [PARTIEL] Jeu de grammaire (79 points) a etendre au fil de l'eau dans
-  src/lib/grammar/points.ts (id unique prefixe par le niveau, teste).
+- [PARTIEL] Jeu de grammaire (219 points : N5 35, N4 40, N3 45, N2 50, N1 49)
+  a etendre au fil de l'eau dans src/lib/grammar/points.ts (id unique
+  prefixe par le niveau ; detail, trou d'examen et orthographe testes).
 - [BLOQUE] Categorie de contenu "gaming" : aucune source propre validee.
 - [A FAIRE] Strategie CEFR si l'anglais est ajoute un jour.
 
@@ -1234,3 +1235,14 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Logs Vercel (72 h) : aucune erreur, seulement l'avertissement de pg
         sur sslmode=require. [A FAIRE cote Vercel] passer DATABASE_URL en
         sslmode=verify-full (comportement actuel, sans l'avertissement).
+
+166. Grammaire N5 et N4 etoffee (20 points) [TERMINE]
+      - N5 (+12) : や…など, だけ, ～に行く, でしょう, ～くて, ～くなる／～になる,
+        が « mais », じゃありません, ましょうか, 一番, あとで, まだ～ていません.
+      - N4 (+8) : しか～ない, ～てあげる, passif, potentiel, かどうか,
+        ～始める／～終わる, ～てくる／～ていく, ～にする.
+      - Fiche complete (couleurs, lecture, romaji, piege) et trou d'examen
+        par exemple ; けど et らしい ecartes (trous ambigus avec d'autres points).
+      - [A FAIRE] relecture humaine des exemples et des pieges.
+      - Le correcteur (nspell + dictionary-fr) prend trop de memoire quand la
+        machine est chargee : [IDEE] liste de mots precalculee, plus legere.

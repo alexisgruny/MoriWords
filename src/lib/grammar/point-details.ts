@@ -899,6 +899,166 @@ const HAND_WRITTEN_DETAILS: Record<string, GrammarPointDetails> = {
     ],
     tip: "Le tout se conjugue comme un adjectif en い : 書きやすかった, 覚えにくくない.",
   },
+  "n5-ya": {
+    formula: "Nom + [や] + Nom (+ など)",
+    examples: [
+      { ja: "机の上に本[や]ノートがあります。", reading: "つくえのうえにほん[や]ノートがあります。", romaji: "Tsukue no ue ni hon [ya] nooto ga arimasu.", fr: "Sur le bureau, il y a des livres, des cahiers, etc." },
+      { ja: "りんご[や]バナナなどを買いました。", reading: "りんご[や]バナナなどをかいました。", romaji: "Ringo [ya] banana nado o kaimashita.", fr: "J'ai acheté des pommes, des bananes, etc." },
+    ],
+    tip: "や laisse entendre que la liste continue ; と donne une liste complète.",
+  },
+  "n5-dake": {
+    formula: "Nom / quantité + [だけ]",
+    examples: [
+      { ja: "水[だけ]飲みます。", reading: "みず[だけ]のみます。", romaji: "Mizu [dake] nomimasu.", fr: "Je ne bois que de l'eau." },
+      { ja: "日本語は少し[だけ]分かります。", reading: "にほんごはすこし[だけ]わかります。", romaji: "Nihongo wa sukoshi [dake] wakarimasu.", fr: "Je comprends juste un peu le japonais." },
+    ],
+    tip: "だけ peut remplacer を ou が : on dit 水だけ飲みます.",
+  },
+  "n5-ni-iku": {
+    formula: "Verbe sans ます + [に行きます]",
+    examples: [
+      { ja: "映画を見[に行きます]。", reading: "えいがをみ[にいきます]。", romaji: "Eiga o mi [ni ikimasu].", fr: "Je vais voir un film." },
+      { ja: "図書館へ本を借り[に行きました]。", reading: "としょかんへほんをかり[にいきました]。", romaji: "Toshokan e hon o kari [ni ikimashita].", fr: "Je suis allé·e emprunter des livres à la bibliothèque." },
+    ],
+    tip: "Avec un nom d'action, le nom suffit : 買い物に行きます.",
+  },
+  "n5-deshou": {
+    formula: "Verbe / adjectif / nom + [でしょう]",
+    examples: [
+      { ja: "明日は雨[でしょう]。", reading: "あしたはあめ[でしょう]。", romaji: "Ashita wa ame [deshou].", fr: "Demain, il pleuvra sans doute." },
+      { ja: "たぶん、彼は来ない[でしょう]。", reading: "たぶん、かれはこない[でしょう]。", romaji: "Tabun, kare wa konai [deshou].", fr: "Il ne viendra sans doute pas." },
+    ],
+    tip: "Avec une montée de la voix, でしょう demande une confirmation : « n'est-ce pas ? ».",
+  },
+  "n5-kute": {
+    formula: "Adjectif en い sans い + [くて] + adjectif",
+    examples: [
+      { ja: "この部屋は広[くて]明るいです。", reading: "このへやはひろ[くて]あかるいです。", romaji: "Kono heya wa hiro[kute] akarui desu.", fr: "Cette pièce est grande et lumineuse." },
+      { ja: "このケーキは安[くて]おいしいです。", reading: "このケーキはやす[くて]おいしいです。", romaji: "Kono keeki wa yasu[kute] oishii desu.", fr: "Ce gâteau est bon marché et délicieux." },
+    ],
+    tip: "Pour un adjectif en な ou un nom, on emploie で : 静かできれいです.",
+  },
+  "n5-naru": {
+    formula: "Adjectif sans い + [くなる]　／　Nom + [になる]",
+    examples: [
+      { ja: "寒[くなりました]。", reading: "さむ[くなりました]。", romaji: "Samu[ku narimashita].", fr: "Il s'est mis à faire froid." },
+      { ja: "姉は先生[になりました]。", reading: "あねはせんせい[になりました]。", romaji: "Ane wa sensei [ni narimashita].", fr: "Ma grande sœur est devenue professeure." },
+    ],
+    tip: "Adjectif en い : い devient く (寒くなる). Adjectif en な ou nom : に (元気になる).",
+  },
+  "n5-ga-mais": {
+    formula: "Phrase + [が]、 + phrase",
+    examples: [
+      { ja: "日本語は難しいです[が]、おもしろいです。", reading: "にほんごはむずかしいです[が]、おもしろいです。", romaji: "Nihongo wa muzukashii desu [ga], omoshiroi desu.", fr: "Le japonais est difficile, mais intéressant." },
+      { ja: "肉は食べます[が]、魚は食べません。", reading: "にくはたべます[が]、さかなはたべません。", romaji: "Niku wa tabemasu [ga], sakana wa tabemasen.", fr: "Je mange de la viande, mais pas de poisson." },
+    ],
+    tip: "が « mais » suit la phrase entière, juste avant la virgule ; けど est plus familier.",
+  },
+  "n5-ja-arimasen": {
+    formula: "Nom + [じゃありません]",
+    examples: [
+      { ja: "私は先生[じゃありません]。", reading: "わたしはせんせい[じゃありません]。", romaji: "Watashi wa sensei [ja arimasen].", fr: "Je ne suis pas professeur." },
+      { ja: "今日は休み[ではありません]。", reading: "きょうはやすみ[ではありません]。", romaji: "Kyou wa yasumi [de wa arimasen].", fr: "Aujourd'hui, ce n'est pas un jour de congé." },
+    ],
+    tip: "じゃありません est la forme courante à l'oral ; ではありません est plus soignée.",
+  },
+  "n5-mashou-ka": {
+    formula: "Verbe sans ます + [ましょうか]",
+    examples: [
+      { ja: "窓を開け[ましょうか]。", reading: "まどをあけ[ましょうか]。", romaji: "Mado o ake[mashou ka].", fr: "Voulez-vous que j'ouvre la fenêtre ?" },
+      { ja: "荷物を持ち[ましょうか]。", reading: "にもつをもち[ましょうか]。", romaji: "Nimotsu o mochi[mashou ka].", fr: "Voulez-vous que je porte vos bagages ?" },
+    ],
+    tip: "ましょうか propose son aide ; ましょう invite à faire quelque chose ensemble.",
+  },
+  "n5-ichiban": {
+    formula: "Groupe + で + [一番] + adjectif",
+    examples: [
+      { ja: "家族の中で父が[一番]背が高いです。", reading: "かぞくのなかでちちが[いちばん]せがたかいです。", romaji: "Kazoku no naka de chichi ga [ichiban] se ga takai desu.", fr: "Dans ma famille, c'est mon père le plus grand." },
+      { ja: "富士山は日本で[一番]高い山です。", reading: "ふじさんはにほんで[いちばん]たかいやまです。", romaji: "Fujisan wa Nihon de [ichiban] takai yama desu.", fr: "Le mont Fuji est la plus haute montagne du Japon." },
+    ],
+    tip: "Pour comparer deux choses seulement, on emploie より et のほうが.",
+  },
+  "n5-ato-de": {
+    formula: "Verbe en た + [あとで]　／　Nom の + [あとで]",
+    examples: [
+      { ja: "宿題をした[あとで]、テレビを見ます。", reading: "しゅくだいをした[あとで]、テレビをみます。", romaji: "Shukudai o shita [ato de], terebi o mimasu.", fr: "Après avoir fait mes devoirs, je regarde la télé." },
+      { ja: "食事の[あとで]、散歩します。", reading: "しょくじの[あとで]、さんぽします。", romaji: "Shokuji no [ato de], sanpo shimasu.", fr: "Après le repas, je me promène." },
+    ],
+    tip: "Le verbe se met à la forme en た (食べたあとで). Après un nom, on ajoute の (食事のあとで).",
+  },
+  "n5-mada-te-imasen": {
+    formula: "まだ + Verbe en て + [いません]",
+    examples: [
+      { ja: "まだ手紙を書いて[いません]。", reading: "まだてがみをかいて[いません]。", romaji: "Mada tegami o kaite [imasen].", fr: "Je n'ai pas encore écrit la lettre." },
+      { ja: "宿題はまだ終わって[いません]。", reading: "しゅくだいはまだおわって[いません]。", romaji: "Shukudai wa mada owatte [imasen].", fr: "Mes devoirs ne sont pas encore finis." },
+    ],
+    tip: "Pour « pas encore », on dit ていません et non ませんでした (qui veut dire « je ne l'ai pas fait »).",
+  },
+  "n4-shika-nai": {
+    formula: "Nom + [しか] + Verbe négatif",
+    examples: [
+      { ja: "財布に百円[しか]ありません。", reading: "さいふにひゃくえん[しか]ありません。", romaji: "Saifu ni hyaku en [shika] arimasen.", fr: "Je n'ai que cent yens dans mon porte-monnaie." },
+      { ja: "朝はコーヒー[しか]飲みません。", reading: "あさはコーヒー[しか]のみません。", romaji: "Asa wa koohii [shika] nomimasen.", fr: "Le matin, je ne bois que du café." },
+    ],
+    tip: "しか va toujours avec un verbe négatif : しかありません, jamais しかあります.",
+  },
+  "n4-te-ageru": {
+    formula: "Verbe en て + [あげる]",
+    examples: [
+      { ja: "妹に本を読んで[あげました]。", reading: "いもうとにほんをよんで[あげました]。", romaji: "Imouto ni hon o yonde [agemashita].", fr: "J'ai lu un livre à ma petite sœur." },
+      { ja: "友達に駅までの道を教えて[あげました]。", reading: "ともだちにえきまでのみちをおしえて[あげました]。", romaji: "Tomodachi ni eki made no michi o oshiete [agemashita].", fr: "J'ai montré le chemin de la gare à un ami." },
+    ],
+    tip: "Envers un supérieur, てあげる paraît prétentieux ; on propose plutôt avec ましょうか.",
+  },
+  "n4-ukemi": {
+    formula: "Personne + に + Verbe [られる]",
+    examples: [
+      { ja: "先生にほめ[られました]。", reading: "せんせいにほめ[られました]。", romaji: "Sensei ni home[raremashita].", fr: "J'ai été félicité·e par le professeur." },
+      { ja: "弟にケーキを食べ[られました]。", reading: "おとうとにケーキをたべ[られました]。", romaji: "Otouto ni keeki o tabe[raremashita].", fr: "Mon petit frère a mangé mon gâteau (à mon grand regret)." },
+    ],
+    tip: "Pour les verbes en る, le passif ressemble au potentiel (食べられる) : le contexte permet de les distinguer.",
+  },
+  "n4-kanou": {
+    formula: "Verbe en [e] + る　(読む → 読[める])",
+    examples: [
+      { ja: "日本語の新聞が読[めます]。", reading: "にほんごのしんぶんがよ[めます]。", romaji: "Nihongo no shinbun ga yo[memasu].", fr: "Je sais lire le journal en japonais." },
+      { ja: "漢字が少し書[けます]。", reading: "かんじがすこしか[けます]。", romaji: "Kanji ga sukoshi ka[kemasu].", fr: "Je sais écrire quelques kanji." },
+    ],
+    tip: "Avec le potentiel, l'objet prend souvent が au lieu de を : 漢字が書けます.",
+  },
+  "n4-ka-dou-ka": {
+    formula: "Forme neutre + [かどうか] + 分かりません",
+    examples: [
+      { ja: "明日来られる[かどうか]分かりません。", reading: "あしたこられる[かどうか]わかりません。", romaji: "Ashita korareru [ka dou ka] wakarimasen.", fr: "Je ne sais pas si je pourrai venir demain." },
+      { ja: "この答えが正しい[かどうか]確かめてください。", reading: "このこたえがただしい[かどうか]たしかめてください。", romaji: "Kono kotae ga tadashii [ka dou ka] tashikamete kudasai.", fr: "Vérifie si cette réponse est juste ou non." },
+    ],
+    tip: "Avec un mot interrogatif (何, いつ, どこ), on garde seulement か : 何時に始まるか分かりません.",
+  },
+  "n4-hajimeru-owaru": {
+    formula: "Verbe sans ます + [始める]／[終わる]",
+    examples: [
+      { ja: "雨が降り[始めました]。", reading: "あめがふり[はじめました]。", romaji: "Ame ga furi[hajimemashita].", fr: "Il a commencé à pleuvoir." },
+      { ja: "この本はもう読み[終わりました]。", reading: "このほんはもうよみ[おわりました]。", romaji: "Kono hon wa mou yomi[owarimashita].", fr: "J'ai déjà fini de lire ce livre." },
+    ],
+    tip: "始める et 終わる se placent après le verbe sans ます : 読み始める, et non 読む始める.",
+  },
+  "n4-te-kuru-iku": {
+    formula: "Verbe en て + [くる]／[いく]",
+    examples: [
+      { ja: "寒くなって[きました]。", reading: "さむくなって[きました]。", romaji: "Samuku natte [kimashita].", fr: "Il commence à faire froid." },
+      { ja: "これからも日本語を勉強して[いきます]。", reading: "これからもにほんごをべんきょうして[いきます]。", romaji: "Korekara mo nihongo o benkyou shite [ikimasu].", fr: "Je vais continuer à étudier le japonais." },
+    ],
+    tip: "てくる regarde vers le présent (寒くなってきた) ; ていく regarde vers l'avenir (続けていく).",
+  },
+  "n4-ni-suru": {
+    formula: "Nom + [にする]",
+    examples: [
+      { ja: "飲み物はコーヒー[にします]。", reading: "のみものはコーヒー[にします]。", romaji: "Nomimono wa koohii [ni shimasu].", fr: "Comme boisson, je prends un café." },
+      { ja: "旅行は来月[にしました]。", reading: "りょこうはらいげつ[にしました]。", romaji: "Ryokou wa raigetsu [ni shimashita].", fr: "Nous avons fixé le voyage au mois prochain." },
+    ],
+    tip: "にする indique un choix qu'on fait ; になる indique un changement qui ne dépend pas de soi.",
+  },
 };
 
 // Avec ceux des points tirés des leçons (N3 à N1).
