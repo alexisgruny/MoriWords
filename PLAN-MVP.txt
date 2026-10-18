@@ -1254,3 +1254,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         venaient de la machine saturee (autres applications ouvertes).
       - Deux exemples remplaces (一番, まだ～ていません) : leur vocabulaire
         depassait le N5 (test fitsGrammarLevel).
+
+167. Sorties structurees pour les appels a Claude [TERMINE]
+      - generateJsonFromClaude envoie le schema Zod (zodOutputFormat du SDK)
+        dans output_config.format : JSON conforme garanti par l'API. Les
+        contraintes que JSON Schema ne porte pas (min, max) passent en
+        description et restent verifiees par safeParse.
+      - Verifie par un vrai appel par schema (6 appels Haiku, hors tests) :
+        citation, dialogue, extrait, actualite, exemples, correction.
+      - Citation d'anime : descriptions ajoutees au schema (une reponse etait
+        revenue en anglais). Exactitude des repliques toujours a verifier.

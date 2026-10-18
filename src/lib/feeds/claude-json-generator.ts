@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 
 import { CLAUDE_BUDGET_EXCEEDED_MESSAGE, consumeClaudeBudget } from "@/lib/security/claude-budget";
@@ -34,6 +35,7 @@ type GenerateJsonParams<T> = {
 
 // Extrait l'objet JSON contenu dans la réponse de Claude, même entouré de
 // texte ou d'un bloc de code markdown. Renvoie null si rien d'exploitable.
+// Filet de sécurité : la sortie structurée renvoie déjà du JSON pur.
 function extractJsonPayload(rawText: string): unknown | null {
   const normalized = rawText
     .trim()
@@ -94,6 +96,11 @@ export async function generateJsonFromClaude<T>({
         model: "claude-haiku-4-5-20251001",
         max_tokens: maxTokens,
         messages: [{ role: "user", content: prompt }],
+        // Sortie structurée : l'API garantit un JSON conforme au schéma (moins
+        // de réponses inexploitables, donc d'appels payés pour rien). Les
+        // règles que JSON Schema ne porte pas (min, refine) restent vérifiées
+        // par schema.safeParse plus bas.
+        output_config: { format: zodOutputFormat(schema) },
       },
       { timeout: timeoutMs },
     );
