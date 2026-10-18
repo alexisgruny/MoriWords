@@ -12,7 +12,7 @@ vi.mock("@/lib/security/rate-limit", () => ({ limitUserWrites: async () => null 
 import { GET, POST } from "@/app/api/classement/route";
 import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
 import { prisma } from "@/lib/db/prisma";
-import { displayName } from "./leaderboard";
+import { displayName, startOfWeek } from "./leaderboard";
 
 let alice = { id: "", email: "" };
 let bob = { id: "", email: "" };
@@ -55,6 +55,21 @@ describe("classement du grand tri", () => {
     const data = (await (await get()).json()) as { top: unknown[]; me: unknown };
     expect(data.top).toHaveLength(2);
     expect(data.me).toBeNull();
+  });
+
+  it("ranks the current week on its own", async () => {
+    // Un score d'il y a deux semaines compte au classement général seulement.
+    await prisma.gameScore.create({ data: { userId: alice.id, game: "tri", score: 9000, createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000) } });
+    current.user = alice;
+    const data = (await (await get()).json()) as { top: { score: number }[]; week: { top: { score: number }[]; me: { rank: number; score: number } } };
+    expect(data.top.map((row) => row.score)).toEqual([9000, 2500]);
+    expect(data.week.top.map((row) => row.score)).toEqual([2500, 1200]);
+    expect(data.week.me).toEqual({ rank: 2, score: 1200 });
+  });
+
+  it("starts the week on Monday", () => {
+    expect(startOfWeek(new Date("2026-10-18T22:00:00Z")).toISOString()).toBe("2026-10-12T00:00:00.000Z");
+    expect(startOfWeek(new Date("2026-10-12T00:00:00Z")).toISOString()).toBe("2026-10-12T00:00:00.000Z");
   });
 
   it("shows first names only", () => {
