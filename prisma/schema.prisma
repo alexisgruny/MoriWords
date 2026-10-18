@@ -343,6 +343,8 @@ model User {
   // "tester-pending" (code testeur saisi, adresse e-mail pas encore confirmée).
   // Le compte OWNER_EMAIL a toujours l'accès complet, quel que soit ce champ.
   access        String    @default("demo")
+  // Nouveaux mots qui entrent en révision chaque jour (réglable sur /compte).
+  newCardsPerDay Int      @default(10)
 
   sessions         Session[]
   accounts         Account[]

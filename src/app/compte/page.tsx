@@ -10,6 +10,7 @@ import { InstallAppSection, useInstallMode } from "@/components/install-app";
 import { useToast } from "@/components/toast-provider";
 import { readApiError } from "@/lib/api-error";
 import { forgetCourseStatus } from "@/lib/course/course-status";
+import { NEW_CARDS_CHOICES } from "@/lib/srs/new-cards";
 import { DELETE_ACCOUNT_CONFIRMATION } from "@/lib/auth/account";
 import { authClient } from "@/lib/auth/auth-client";
 
@@ -87,6 +88,11 @@ export default function AccountPage() {
               ),
             },
             {
+              key: "reviews",
+              title: "Révisions",
+              content: <NewCardsPreference />,
+            },
+            {
               key: "access",
               title: "Accès à l'IA",
               content: <AccessPanel />,
@@ -157,6 +163,81 @@ export default function AccountPage() {
         />
       </div>
     </main>
+  );
+}
+
+// Nouveaux mots par jour dans les decks : 10 par défaut, au choix.
+function NewCardsPreference() {
+  const [limit, setLimit] = useState<number | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const { showToast } = useToast();
+
+  useEffect(() => {
+    let isCancelled = false;
+    void fetch("/api/account/preferences")
+      .then((response) => (response.ok ? (response.json() as Promise<{ newCardsPerDay?: number }>) : null))
+      .then((data) => {
+        if (!isCancelled && typeof data?.newCardsPerDay === "number") setLimit(data.newCardsPerDay);
+      })
+      .catch(() => undefined);
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
+
+  async function choose(next: number) {
+    const previous = limit;
+    setLimit(next);
+    setIsSaving(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/account/preferences", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ newCardsPerDay: next }),
+      });
+      if (!response.ok) {
+        setLimit(previous);
+        setError(await readApiError(response, "Impossible d'enregistrer ta préférence."));
+        return;
+      }
+      showToast(`C'est noté\u00A0: ${next} nouveaux mots par jour.`);
+    } catch {
+      setLimit(previous);
+      setError("Impossible d'enregistrer ta préférence pour le moment.");
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  return (
+    <section className="panel">
+      <h2 className="text-[var(--ink)]">Révisions</h2>
+      <p className="mt-2 text-sm text-[var(--muted)]">
+        Nombre de nouveaux mots qui entrent en révision chaque jour, tous decks confondus. Les mots déjà vus reviennent toujours à leur date.
+      </p>
+      <div className="mt-3 grid max-w-sm grid-cols-5 gap-2" role="radiogroup" aria-label="Nouveaux mots par jour">
+        {NEW_CARDS_CHOICES.map((choice) => (
+          <button
+            key={choice}
+            type="button"
+            role="radio"
+            aria-checked={limit === choice}
+            disabled={limit === null || isSaving}
+            onClick={() => void choose(choice)}
+            className={limit === choice ? "primary-button px-0" : "secondary-button px-0"}
+          >
+            {choice}
+          </button>
+        ))}
+      </div>
+      {error ? (
+        <p className="error-banner mt-3" role="alert">
+          {error}
+        </p>
+      ) : null}
+    </section>
   );
 }
 

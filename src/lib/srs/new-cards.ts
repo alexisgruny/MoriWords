@@ -3,8 +3,14 @@
 // découvrir avant de les rappeler de mémoire. Logique pure, partagée par
 // l'API et les pages de révision.
 
-// Cartes jamais révisées qui entrent en révision chaque jour.
+// Cartes jamais révisées qui entrent en révision chaque jour : 10 par défaut,
+// réglable sur /compte parmi ces valeurs.
 export const NEW_CARDS_PER_DAY = 10;
+export const NEW_CARDS_CHOICES = [5, 10, 15, 20, 30] as const;
+
+export function isNewCardsChoice(value: unknown): value is (typeof NEW_CARDS_CHOICES)[number] {
+  return typeof value === "number" && (NEW_CARDS_CHOICES as readonly number[]).includes(value);
+}
 
 // Bonnes réponses d'affilée (répétitions SM-2) avant de passer du QCM au
 // rappel : le mot seul, le sens en français à retrouver de mémoire.

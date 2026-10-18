@@ -1183,7 +1183,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Un mot nouveau se revise en QCM (son sens parmi 4) jusqu'a deux bonnes
         reponses d'affilee, puis le mot seul et son sens a retrouver. QCM
         aussi sur « Reviser tout » (pieges : sens des autres cartes).
-      - [IDEE] Limite reglable dans Mon compte si des gens la trouvent basse.
+      - [TERMINE] Limite reglable dans Mon compte (5, 10, 15, 20 ou 30 ; 10 par
+        defaut) : colonne user.newCardsPerDay (migration additive),
+        /api/account/preferences, ecran « Revisions » du compte.
       - [TERMINE] Mot decouvert (apres le QCM) : un mot note en kana s'affiche
         dans son ecriture en kanji, les kana en lecture (わたし -> 私), quand
         elle est connue et sans ambiguite (src/lib/decks/written-form.ts).
