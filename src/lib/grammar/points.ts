@@ -319,6 +319,162 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
       { ja: "友達と映画を見ます。", fr: "Je regarde un film avec un ami." },
     ],
   },
+  {
+    id: "n5-ya",
+    level: "N5",
+    pattern: "～や～など",
+    meaning: "A, B, etc. (liste incomplète)",
+    formation: "Nom + や + Nom (+ など)",
+    explanation:
+      "や relie des noms comme と, mais la liste n'est pas complète : on cite quelques exemples parmi d'autres. など (« etc. ») vient souvent à la fin.",
+    examples: [
+      { ja: "机の上に本やノートがあります。", fr: "Sur le bureau, il y a des livres, des cahiers, etc." },
+      { ja: "りんごやバナナなどを買いました。", fr: "J'ai acheté des pommes, des bananes, etc." },
+    ],
+  },
+  {
+    id: "n5-dake",
+    level: "N5",
+    pattern: "～だけ",
+    meaning: "seulement, ne… que",
+    formation: "Nom / quantité + だけ",
+    explanation:
+      "だけ limite ce qui précède : rien d'autre que cela. Le verbe reste à la forme affirmative, contrairement à しか qui demande une négation.",
+    examples: [
+      { ja: "水だけ飲みます。", fr: "Je ne bois que de l'eau." },
+      { ja: "日本語は少しだけ分かります。", fr: "Je comprends juste un peu le japonais." },
+    ],
+  },
+  {
+    id: "n5-ni-iku",
+    level: "N5",
+    pattern: "～に行く／来る",
+    meaning: "aller / venir (pour) faire",
+    formation: "Verbe sans ます + に + 行く／来る／帰る",
+    explanation:
+      "Pour dire le but d'un déplacement, on met le verbe sans ます devant に, puis le verbe de déplacement : 見に行きます (aller voir).",
+    examples: [
+      { ja: "映画を見に行きます。", fr: "Je vais voir un film." },
+      { ja: "図書館へ本を借りに行きました。", fr: "Je suis allé·e emprunter des livres à la bibliothèque." },
+    ],
+  },
+  {
+    id: "n5-deshou",
+    level: "N5",
+    pattern: "～でしょう",
+    meaning: "sans doute, probablement",
+    formation: "Verbe / adjectif / nom + でしょう",
+    explanation:
+      "でしょう exprime une supposition : on pense que c'est vrai sans en être sûr. On l'entend beaucoup dans la météo. たぶん (« peut-être ») l'accompagne souvent.",
+    examples: [
+      { ja: "明日は雨でしょう。", fr: "Demain, il pleuvra sans doute." },
+      { ja: "たぶん、彼は来ないでしょう。", fr: "Il ne viendra sans doute pas." },
+    ],
+  },
+  {
+    id: "n5-kute",
+    level: "N5",
+    pattern: "～くて／～で",
+    meaning: "et (relier des adjectifs)",
+    formation: "Adjectif en い sans い + くて　／　adjectif en な ou nom + で",
+    explanation:
+      "Pour enchaîner deux qualités, le premier adjectif prend la forme en て : 広い devient 広くて. Seul le dernier adjectif porte です.",
+    examples: [
+      { ja: "この部屋は広くて明るいです。", fr: "Cette pièce est grande et lumineuse." },
+      { ja: "このケーキは安くておいしいです。", fr: "Ce gâteau est bon marché et délicieux." },
+    ],
+  },
+  {
+    id: "n5-naru",
+    level: "N5",
+    pattern: "～くなる／～になる",
+    meaning: "devenir",
+    formation: "Adjectif en い sans い + くなる　／　adjectif en な ou nom + になる",
+    explanation:
+      "なる décrit un changement d'état. Un adjectif en い remplace い par く (寒い devient 寒くなる) ; un adjectif en な ou un nom prend に.",
+    examples: [
+      { ja: "寒くなりました。", fr: "Il s'est mis à faire froid." },
+      { ja: "姉は先生になりました。", fr: "Ma grande sœur est devenue professeure." },
+    ],
+  },
+  {
+    id: "n5-ga-mais",
+    level: "N5",
+    pattern: "～が、～",
+    meaning: "mais",
+    formation: "Phrase + が、 + phrase",
+    explanation:
+      "Placé à la fin d'une phrase, が relie deux idées qui s'opposent, comme « mais ». La première phrase garde sa forme polie (ですが、ますが).",
+    examples: [
+      { ja: "日本語は難しいですが、おもしろいです。", fr: "Le japonais est difficile, mais intéressant." },
+      { ja: "肉は食べますが、魚は食べません。", fr: "Je mange de la viande, mais pas de poisson." },
+    ],
+  },
+  {
+    id: "n5-ja-arimasen",
+    level: "N5",
+    pattern: "～じゃありません",
+    meaning: "ne pas être",
+    formation: "Nom / adjectif en な + じゃありません（ではありません）",
+    explanation:
+      "C'est la forme négative de です après un nom ou un adjectif en な. じゃ est la contraction de では.",
+    examples: [
+      { ja: "私は先生じゃありません。", fr: "Je ne suis pas professeur." },
+      { ja: "今日は休みではありません。", fr: "Aujourd'hui, ce n'est pas un jour de congé." },
+    ],
+  },
+  {
+    id: "n5-mashou-ka",
+    level: "N5",
+    pattern: "～ましょうか",
+    meaning: "voulez-vous que je… ?",
+    formation: "Verbe sans ます + ましょうか",
+    explanation:
+      "ましょうか propose de faire quelque chose pour l'autre : « voulez-vous que je… ? ». Il sert aussi à demander l'avis de l'autre : 何時に会いましょうか.",
+    examples: [
+      { ja: "窓を開けましょうか。", fr: "Voulez-vous que j'ouvre la fenêtre ?" },
+      { ja: "荷物を持ちましょうか。", fr: "Voulez-vous que je porte vos bagages ?" },
+    ],
+  },
+  {
+    id: "n5-ichiban",
+    level: "N5",
+    pattern: "～で一番",
+    meaning: "le plus (superlatif)",
+    formation: "Groupe + で／の中で + 一番 + adjectif",
+    explanation:
+      "一番 (« numéro un ») devant un adjectif forme le superlatif. Le groupe de comparaison se marque avec で ou の中で.",
+    examples: [
+      { ja: "家族の中で父が一番背が高いです。", fr: "Dans ma famille, c'est mon père le plus grand." },
+      { ja: "富士山は日本で一番高い山です。", fr: "Le mont Fuji est la plus haute montagne du Japon." },
+    ],
+  },
+  {
+    id: "n5-ato-de",
+    level: "N5",
+    pattern: "～たあとで",
+    meaning: "après (avoir fait)",
+    formation: "Verbe en た + あとで　／　nom + の + あとで",
+    explanation:
+      "あとで place une action après une autre. Le verbe se met à la forme en た, même quand on parle du futur. Après un nom, on ajoute の.",
+    examples: [
+      { ja: "宿題をしたあとで、テレビを見ます。", fr: "Après avoir fait mes devoirs, je regarde la télé." },
+      { ja: "食事のあとで、散歩します。", fr: "Après le repas, je me promène." },
+    ],
+  },
+  {
+    id: "n5-mada-te-imasen",
+    level: "N5",
+    pattern: "まだ～ていません",
+    meaning: "pas encore",
+    formation: "まだ + Verbe en て + いません",
+    explanation:
+      "Pour une action qui n'a pas encore eu lieu mais qui est prévue, on emploie まだ avec la forme ていません.",
+    examples: [
+      { ja: "まだ手紙を書いていません。", fr: "Je n'ai pas encore écrit la lettre." },
+      { ja: "宿題はまだ終わっていません。", fr: "Mes devoirs ne sont pas encore finis." },
+    ],
+  },
   // ---------------------------------------------------------------- N4
   {
     id: "n4-koto-ga-aru",
@@ -734,6 +890,110 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     ],
   },
 
+  {
+    id: "n4-shika-nai",
+    level: "N4",
+    pattern: "～しか～ない",
+    meaning: "ne… que (moins que prévu)",
+    formation: "Nom / quantité + しか + Verbe négatif",
+    explanation:
+      "しか, toujours suivi d'une négation, veut dire « ne… que ». Il insiste sur le peu : c'est moins que ce qu'on voudrait ou attendait.",
+    examples: [
+      { ja: "財布に百円しかありません。", fr: "Je n'ai que cent yens dans mon porte-monnaie." },
+      { ja: "朝はコーヒーしか飲みません。", fr: "Le matin, je ne bois que du café." },
+    ],
+  },
+  {
+    id: "n4-te-ageru",
+    level: "N4",
+    pattern: "～てあげる",
+    meaning: "faire pour quelqu'un",
+    formation: "Verbe en て + あげる",
+    explanation:
+      "てあげる indique qu'on rend un service à quelqu'un d'autre. La personne qui en profite est marquée par に. C'est l'inverse de てもらう (recevoir un service).",
+    examples: [
+      { ja: "妹に本を読んであげました。", fr: "J'ai lu un livre à ma petite sœur." },
+      { ja: "友達に駅までの道を教えてあげました。", fr: "J'ai montré le chemin de la gare à un ami." },
+    ],
+  },
+  {
+    id: "n4-ukemi",
+    level: "N4",
+    pattern: "～られる (passif)",
+    meaning: "être + participe passé (forme passive)",
+    formation: "Verbe en る : る → られる　／　autres verbes : terminaison en a + れる (書く → 書かれる)",
+    explanation:
+      "Le passif met en avant celui qui subit l'action ; l'auteur de l'action est marqué par に. En japonais, il sert aussi à dire qu'on a subi quelque chose de désagréable.",
+    examples: [
+      { ja: "先生にほめられました。", fr: "J'ai été félicité·e par le professeur." },
+      { ja: "弟にケーキを食べられました。", fr: "Mon petit frère a mangé mon gâteau (à mon grand regret)." },
+    ],
+  },
+  {
+    id: "n4-kanou",
+    level: "N4",
+    pattern: "～える／～られる (potentiel)",
+    meaning: "pouvoir, savoir faire",
+    formation: "Terminaison en u → e + る (読む → 読める)　／　verbe en る : る → られる",
+    explanation:
+      "La forme potentielle dit qu'on est capable de faire quelque chose. Elle se conjugue comme un verbe en る : 読めます, 読めません.",
+    examples: [
+      { ja: "日本語の新聞が読めます。", fr: "Je sais lire le journal en japonais." },
+      { ja: "漢字が少し書けます。", fr: "Je sais écrire quelques kanji." },
+    ],
+  },
+  {
+    id: "n4-ka-dou-ka",
+    level: "N4",
+    pattern: "～かどうか",
+    meaning: "si… ou non",
+    formation: "Forme neutre + かどうか (nom, adjectif en な : sans だ)",
+    explanation:
+      "かどうか insère une question fermée dans une phrase : « je ne sais pas si… ». Les verbes 分かる, 聞く, 確かめる ou 考える suivent souvent.",
+    examples: [
+      { ja: "明日来られるかどうか分かりません。", fr: "Je ne sais pas si je pourrai venir demain." },
+      { ja: "この答えが正しいかどうか確かめてください。", fr: "Vérifie si cette réponse est juste ou non." },
+    ],
+  },
+  {
+    id: "n4-hajimeru-owaru",
+    level: "N4",
+    pattern: "～始める／～終わる",
+    meaning: "commencer à / finir de",
+    formation: "Verbe sans ます + 始める／終わる",
+    explanation:
+      "Collés au verbe sans ます, 始める marque le début d'une action et 終わる sa fin : 読み始める (commencer à lire), 読み終わる (finir de lire).",
+    examples: [
+      { ja: "雨が降り始めました。", fr: "Il a commencé à pleuvoir." },
+      { ja: "この本はもう読み終わりました。", fr: "J'ai déjà fini de lire ce livre." },
+    ],
+  },
+  {
+    id: "n4-te-kuru-iku",
+    level: "N4",
+    pattern: "～てくる／～ていく",
+    meaning: "changement progressif (jusqu'à maintenant / à partir de maintenant)",
+    formation: "Verbe en て + くる／いく",
+    explanation:
+      "てくる décrit un changement qui s'est fait peu à peu jusqu'à maintenant ; ていく, un changement ou une action qui va continuer à partir de maintenant.",
+    examples: [
+      { ja: "寒くなってきました。", fr: "Il commence à faire froid." },
+      { ja: "これからも日本語を勉強していきます。", fr: "Je vais continuer à étudier le japonais." },
+    ],
+  },
+  {
+    id: "n4-ni-suru",
+    level: "N4",
+    pattern: "～にする",
+    meaning: "choisir, se décider pour",
+    formation: "Nom + にする",
+    explanation:
+      "にする annonce un choix : au restaurant, pour une date, pour un cadeau. Au passé (にしました), la décision est prise.",
+    examples: [
+      { ja: "飲み物はコーヒーにします。", fr: "Comme boisson, je prends un café." },
+      { ja: "旅行は来月にしました。", fr: "Nous avons fixé le voyage au mois prochain." },
+    ],
+  },
   // ---------------------------------------------------------------- N3
   {
     id: "n3-bakari",
