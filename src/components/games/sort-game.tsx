@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { authClient } from "@/lib/auth/auth-client";
+// Type seul : le module (Prisma) reste côté serveur.
+import type { Leaderboard } from "@/lib/games/leaderboard";
 import { useRecord } from "@/lib/games/records";
 import {
   BOARD_SIZE,
@@ -25,7 +27,6 @@ import {
   wordFaces,
 } from "@/lib/games/sort-game";
 
-type Leaderboard = { top: { rank: number; name: string; score: number; isMe: boolean }[]; me: { rank: number; score: number } | null };
 type Flash = { ok: boolean; text: string };
 
 const emptyBoard = (): Board => Array.from({ length: BOARD_SIZE }, () => null);
@@ -272,12 +273,37 @@ export function SortGame({ pool }: { pool: SortPool }) {
   );
 }
 
-function LeaderboardPanel({ leaderboard, isLoggedIn }: { leaderboard: Leaderboard | null; isLoggedIn: boolean }) {
+function LeaderboardPanel({ leaderboard: both, isLoggedIn }: { leaderboard: Leaderboard | null; isLoggedIn: boolean }) {
+  // La semaine d'abord : le classement général se fige vite en haut.
+  const [period, setPeriod] = useState<"week" | "all">("week");
+  const leaderboard = both === null ? null : period === "week" ? both.week : both;
   return (
     <section className="panel" aria-labelledby="classement-titre">
-      <h2 id="classement-titre" className="text-lg font-bold text-[var(--ink)]">
-        🏆 Classement
-      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="classement-titre" className="text-lg font-bold text-[var(--ink)]">
+          🏆 Classement
+        </h2>
+        <div className="flex gap-1 text-sm" role="tablist" aria-label="Période du classement">
+          {(
+            [
+              ["week", "Cette semaine"],
+              ["all", "Tous les temps"],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={period === value}
+              onClick={() => setPeriod(value)}
+              className={`rounded-full px-3 py-1 font-semibold ${period === value ? "bg-[var(--accent)] text-white" : "text-[var(--muted)] hover:text-[var(--ink)]"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      {period === "week" ? <p className="mt-1 text-xs text-[var(--muted)]">Repart de zéro chaque lundi.</p> : null}
       {leaderboard === null ? (
         <p className="mt-2 text-sm text-[var(--muted)]">Chargement…</p>
       ) : leaderboard.top.length === 0 ? (

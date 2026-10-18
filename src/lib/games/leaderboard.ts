@@ -21,13 +21,29 @@ export function displayName(name: string | null | undefined): string {
 }
 
 export type LeaderboardRow = { rank: number; name: string; score: number; isMe: boolean };
-export type Leaderboard = { top: LeaderboardRow[]; me: { rank: number; score: number } | null };
+export type Ranking = { top: LeaderboardRow[]; me: { rank: number; score: number } | null };
+// Tous les temps, et la semaine en cours (une place à prendre pour les
+// nouveaux venus, même quand le haut du classement général est figé).
+export type Leaderboard = Ranking & { week: Ranking };
 
-// Classement : le meilleur score de chaque compte, du plus haut au plus bas.
-export async function getLeaderboard(game: LeaderboardGame, userId: string | null): Promise<Leaderboard> {
+// Lundi 0 h (UTC) de la semaine en cours : le classement de la semaine repart
+// de zéro chaque lundi.
+export function startOfWeek(now: Date): Date {
+  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() + 6) % 7));
+  return start;
+}
+
+export async function getLeaderboard(game: LeaderboardGame, userId: string | null, now: Date = new Date()): Promise<Leaderboard> {
+  const [allTime, week] = await Promise.all([ranking(game, userId), ranking(game, userId, startOfWeek(now))]);
+  return { ...allTime, week };
+}
+
+// Le meilleur score de chaque compte (depuis since), du plus haut au plus bas.
+async function ranking(game: LeaderboardGame, userId: string | null, since?: Date): Promise<Ranking> {
   const best = await prisma.gameScore.groupBy({
     by: ["userId"],
-    where: { game },
+    where: { game, ...(since ? { createdAt: { gte: since } } : {}) },
     _max: { score: true },
     orderBy: { _max: { score: "desc" } },
   });

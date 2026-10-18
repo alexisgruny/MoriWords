@@ -1216,6 +1216,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         intrus. Un intrus rapporte le quart d'un trio ; seuls les trios font
         monter de niveau.
 
+      - [TERMINE] Classement de la semaine (lundi 0 h UTC) a cote du classement
+        general, affiche en premier : une place a prendre pour les nouveaux.
+
 164. Glisser le doigt pour tourner les pages, partout [TERMINE]
       - Le geste n'existait que dans les lecons : hook commun useSwipe
         (paged-list.tsx) pour ScreenPager, les listes paginees et les lecons.
