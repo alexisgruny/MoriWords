@@ -1224,3 +1224,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         (paged-list.tsx) pour ScreenPager, les listes paginees et les lecons.
       - overscroll-behavior-x: none : Chrome faisait d'un glissement vers la
         droite un retour a la page precedente.
+
+165. Verifications du 18/10 [TERMINE]
+      - Partie jouee jusqu'au bout (script) : plateau entierement neuf apres
+        chaque trio (3/3), fin de partie et partage affiches ; « 1er du
+        classement » au lieu de « 1e ».
+      - Audit connecte (23 pages, clair et sombre) : 0 violation axe, aucun
+        debordement a 360 px.
+      - Logs Vercel (72 h) : aucune erreur, seulement l'avertissement de pg
+        sur sslmode=require. [A FAIRE cote Vercel] passer DATABASE_URL en
+        sslmode=verify-full (comportement actuel, sans l'avertissement).
