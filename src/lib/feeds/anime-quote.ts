@@ -9,11 +9,12 @@ type AnimeQuote = {
   character: string | null;
 };
 
-// Forme attendue du JSON renvoyé par Claude.
+// Forme attendue du JSON renvoyé par Claude. Les descriptions partent avec le
+// schéma (sortie structurée) : sans elles, la réplique revenait parfois en anglais.
 const quotePayloadSchema = z.object({
-  quote: z.string().min(1),
-  source: z.string().min(1),
-  character: z.string().nullable().optional(),
+  quote: z.string().min(1).describe("Texte original de la réplique, en japonais"),
+  source: z.string().min(1).describe("Titre de l'œuvre (année)"),
+  character: z.string().nullable().optional().describe("Nom du personnage, ou null"),
 });
 
 // Erreur levée quand la génération de citation échoue, avec un message

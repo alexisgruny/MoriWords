@@ -62,6 +62,17 @@ describe("generateAnimeQuote", () => {
     });
   });
 
+  it("asks Anthropic for a structured output matching the schema", async () => {
+    process.env.ANTHROPIC_API_KEY = "test-key";
+    messagesCreateMock.mockResolvedValue({ content: [{ type: "text", text: JSON.stringify({ quote: "生きろ。", source: "もののけ姫", character: null }) }] });
+
+    await generateAnimeQuote();
+
+    const format = messagesCreateMock.mock.calls[0][0].output_config.format;
+    expect(format.type).toBe("json_schema");
+    expect(Object.keys(format.schema.properties)).toEqual(expect.arrayContaining(["quote", "source"]));
+  });
+
   it("parses a markdown-wrapped JSON response", async () => {
     process.env.ANTHROPIC_API_KEY = "test-key";
     messagesCreateMock.mockResolvedValue({
