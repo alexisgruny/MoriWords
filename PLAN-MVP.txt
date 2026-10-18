@@ -1244,5 +1244,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Fiche complete (couleurs, lecture, romaji, piege) et trou d'examen
         par exemple ; けど et らしい ecartes (trous ambigus avec d'autres points).
       - [A FAIRE] relecture humaine des exemples et des pieges.
-      - Le correcteur (nspell + dictionary-fr) prend trop de memoire quand la
-        machine est chargee : [IDEE] liste de mots precalculee, plus legere.
+      - Correcteur (nspell + dictionary-fr) mesure : ~300 Mo de tas par worker,
+        4 s de chargement, 3 millions de formes (41 Mo de texte). Une liste
+        precalculee ne serait pas plus legere : idee abandonnee. Les plantages
+        venaient de la machine saturee (autres applications ouvertes).
+      - Deux exemples remplaces (一番, まだ～ていません) : leur vocabulaire
+        depassait le N5 (test fitsGrammarLevel).
