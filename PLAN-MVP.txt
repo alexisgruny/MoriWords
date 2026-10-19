@@ -1266,3 +1266,12 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         (repliques parfois inventees ou en anglais). Tiree des 32 repliques
         ecrites a la main (jeu « Repliques cultes »), pas encore vue par le
         compte ; traduction connue d'avance. Gratuit, et ouvert aux comptes demo.
+
+168. Ecrire les kanji en revisant un deck [TERMINE]
+      - 5e mode de revision (page d'un deck) : le sens et la lecture, puis le
+        mot a ecrire en kanji, un kanji apres l'autre (cases, kana gardes).
+        Corrige dans le navigateur (WritingCanvas), note comme un QCM : reussi
+        si chaque kanji a au plus une erreur sans le modele, a revoir sinon.
+      - Mot sans kanji : revision normale. « Passer l'ecriture » : reponse et
+        boutons de note habituels.
+      - [IDEE] Le proposer aussi dans « Reviser tout » (/decks/reviser).

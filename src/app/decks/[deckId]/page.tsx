@@ -6,6 +6,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
 import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard, limitNewCards } from "@/lib/srs/new-cards";
 import { SpeakButton } from "@/components/speak-button";
+import { type WordWritingResult, WriteWord, hasKanjiToWrite } from "@/components/write-word";
 import { useToast } from "@/components/toast-provider";
 import { buildQuizChoices } from "@/lib/decks/card-utils";
 import type { DeckCard, DeckCardWithOccurrences, DeckSummary } from "@/types/shared";
@@ -13,8 +14,9 @@ import type { DeckCard, DeckCardWithOccurrences, DeckSummary } from "@/types/sha
 // Les façons de présenter une carte pendant la révision : le mode standard
 // montre le kanji et sa lecture, le mode kanji ne montre que le kanji, le
 // mode contexte montre une phrase où le mot est apparu, et le mode quiz
-// propose 4 choix de sens au lieu d'une auto-évaluation.
-type ReviewMode = "standard" | "kanji" | "context" | "quiz";
+// propose 4 choix de sens au lieu d'une auto-évaluation. Le mode écriture
+// donne le sens et la lecture : on écrit le mot en kanji, trait par trait.
+type ReviewMode = "standard" | "kanji" | "context" | "quiz" | "write";
 
 // Les modes du sélecteur : un libellé qui dit ce qu'on voit (« Standard »
 // ou « Kanji » ne l'expliquaient pas) et une phrase sur ce qu'on doit trouver.
@@ -23,6 +25,7 @@ const reviewModes: Array<{ id: ReviewMode; label: string; description: string }>
   { id: "kanji", label: "Kanji seul", description: "Tu vois le mot sans sa lecture\u00A0: retrouve comment il se lit et ce qu'il veut dire." },
   { id: "context", label: "Dans la phrase", description: "Tu vois le mot dans une phrase où tu l'as rencontré\u00A0: comprends-le en contexte." },
   { id: "quiz", label: "QCM", description: "Choisis le bon sens parmi 4 propositions." },
+  { id: "write", label: "Écrire les kanji", description: "Tu vois le sens et la lecture\u00A0: écris le mot en kanji, trait par trait." },
 ];
 
 // Note de qualité SM-2 (0-5) envoyée automatiquement selon la réponse au
@@ -63,6 +66,8 @@ export default function DeckTrainingPage() {
   const [isReviewing, setIsReviewing] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
   const [reviewMode, setReviewMode] = useState<ReviewMode>("standard");
+  // Résultat de l'écriture de la carte active (mode écriture).
+  const [writeResult, setWriteResult] = useState<(WordWritingResult & { cardId: string }) | null>(null);
   // Nouveaux mots encore permis aujourd'hui (null : pas encore chargé).
   const [newLeft, setNewLeft] = useState<number | null>(null);
   // Carte en découverte sans QCM possible (pas assez de sens pour les pièges).
@@ -235,7 +240,11 @@ export default function DeckTrainingPage() {
     Boolean(activeCard) &&
     activeCard.id !== noQuizCardId &&
     isLearningCard({ repetitions: activeCard.repetitions ?? 0, meaning: activeCard.meaning });
-  const effectiveMode: ReviewMode = autoQuiz ? "quiz" : reviewMode;
+  // Mot à écrire : son écriture en kanji (un mot noté en kana mais connu en
+  // kanji s'écrit en kanji). Sans kanji, rien à dessiner : révision normale.
+  const writeTarget = activeCard ? (activeCard.written ?? activeCard.lemma) : "";
+  const effectiveMode: ReviewMode = autoQuiz ? "quiz" : reviewMode === "write" && !hasKanjiToWrite(writeTarget) ? "standard" : reviewMode;
+  const cardWriteResult = writeResult && activeCard && writeResult.cardId === activeCard.id ? writeResult : null;
 
   // N'affiche le bouton d'annulation que si la carte concernée appartient
   // encore au deck affiché (évite un bouton qui pointerait vers un autre deck
@@ -462,7 +471,27 @@ export default function DeckTrainingPage() {
               key={activeCard.id}
               className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-3 text-center sm:p-8"
             >
-              {effectiveMode === "context" ? (
+              {effectiveMode === "write" ? (
+                <>
+                  <p className="text-sm text-[var(--muted)]">Écris ce mot en kanji</p>
+                  <p className="mt-1 text-2xl font-bold text-[var(--ink)]">{activeCard.meaning ?? "Sens à compléter"}</p>
+                  {activeCard.reading ? (
+                    <p className="mt-1 text-sm text-[var(--muted)]" lang="ja">
+                      {activeCard.reading}
+                    </p>
+                  ) : null}
+                  {!showAnswer ? (
+                    <WriteWord
+                      key={activeCard.id}
+                      word={writeTarget}
+                      onDone={(result) => {
+                        setWriteResult({ ...result, cardId: activeCard.id });
+                        setShowAnswer(true);
+                      }}
+                    />
+                  ) : null}
+                </>
+              ) : effectiveMode === "context" ? (
                 activeCardContextSentence ? (
                   <>
                     <p className="text-sm text-[var(--muted)]">Phrase à comprendre</p>
@@ -503,14 +532,35 @@ export default function DeckTrainingPage() {
                     Réponse
                     <SpeakButton text={activeCard.reading ?? activeCard.lemma} label="Écouter le mot" size="sm" />
                   </p>
-                  {effectiveMode !== "standard" ? (
-                    <p className="mt-2 text-lg text-[var(--ink)]" lang="ja">
-                      {activeCard.lemma} · {activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}
-                    </p>
-                  ) : null}
-                  <p className="mt-1 text-lg font-medium text-[var(--ink)]">
-                    {activeCard.meaning ?? "Sens à compléter"}
-                  </p>
+                  {effectiveMode === "write" ? (
+                    <>
+                      <p className="mt-2 text-4xl font-bold text-[var(--ink)]" lang="ja">
+                        {writeTarget}
+                      </p>
+                      {cardWriteResult ? (
+                        <p className={`mt-2 text-sm font-semibold ${cardWriteResult.success ? "text-[var(--success-dark)]" : "text-[var(--accent-dark)]"}`} role="status">
+                          {cardWriteResult.assisted
+                            ? "Écrit avec le modèle\u00A0: à revoir."
+                            : cardWriteResult.success
+                              ? cardWriteResult.mistakes === 0
+                                ? "✓ Parfait\u202F!"
+                                : "✓ Réussi, avec une petite erreur."
+                              : `✗ ${cardWriteResult.mistakes} erreurs de trait\u00A0: à revoir.`}
+                        </p>
+                      ) : null}
+                    </>
+                  ) : (
+                    <>
+                      {effectiveMode !== "standard" ? (
+                        <p className="mt-2 text-lg text-[var(--ink)]" lang="ja">
+                          {activeCard.lemma} · {activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}
+                        </p>
+                      ) : null}
+                      <p className="mt-1 text-lg font-medium text-[var(--ink)]">
+                        {activeCard.meaning ?? "Sens à compléter"}
+                      </p>
+                    </>
+                  )}
                 </div>
               ) : null}
             </div>
@@ -588,6 +638,20 @@ export default function DeckTrainingPage() {
                     </p>
                   </>
                 )
+              ) : effectiveMode === "write" && !showAnswer ? (
+                <button type="button" onClick={() => setShowAnswer(true)} className="link-button">
+                  Passer l&apos;écriture (afficher la réponse)
+                </button>
+              ) : effectiveMode === "write" && cardWriteResult ? (
+                // Noté comme un QCM : réussi (au plus une erreur par kanji, sans le modèle) ou à revoir.
+                <button
+                  type="button"
+                  onClick={() => void submitReviewCard(activeCard.id, cardWriteResult.success && !cardWriteResult.assisted ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY)}
+                  disabled={isReviewing && reviewCardId === activeCard.id}
+                  className="primary-button w-full sm:w-auto"
+                >
+                  Carte suivante →
+                </button>
               ) : !showAnswer ? (
                 <button type="button" onClick={() => setShowAnswer(true)} className="primary-button w-full sm:w-auto">
                   Afficher la réponse <span className="kbd ml-1.5 border-white/40! bg-transparent! text-white">espace</span>
