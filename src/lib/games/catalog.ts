@@ -10,6 +10,7 @@ export const GAMES: GameInfo[] = [
   { id: "particules", title: "Particules à trous", icon: "🧩", skill: "Grammaire", summary: "Choisis la bonne particule : は, を, に, で…" },
   { id: "shiritori", title: "Shiritori", icon: "🔗", skill: "Vocabulaire et kana", summary: "Enchaîne les mots contre l'ordinateur, sans finir par ん." },
   { id: "mots-croises", title: "Mots croisés", icon: "✏️", skill: "Écriture en kana", summary: "Une petite grille en hiragana, avec le sens français comme indice." },
+  { id: "mots-meles", title: "Mots mêlés", icon: "🔍", skill: "Lecture des kana", summary: "Retrouve des mots en hiragana cachés dans une grille, avec leur sens comme indice." },
   { id: "anime", title: "Quel anime ?", icon: "📺", skill: "Lecture et vocabulaire", summary: "Retrouve un anime célèbre à partir de son titre japonais." },
   { id: "repliques", title: "Répliques cultes", icon: "💬", skill: "Lecture et expressions", summary: "« Omae wa mō shinde iru »… De quel anime vient cette réplique ?" },
 ];

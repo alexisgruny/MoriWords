@@ -1286,3 +1286,12 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         de l'accueil et demande d'indexation ; www -> racine en redirection
         permanente (308) dans Vercel (307 temporaire aujourd'hui) ; liens
         entrants (LinkedIn, Reddit, profils) pour faire connaitre le nom.
+
+170. Mini-jeu « Mots meles » [TERMINE]
+      - Grille 8x8 de hiragana, 6 mots N5 ou N4 caches en ligne, colonne ou
+        diagonale (sens de lecture) ; indice = le sens francais. On touche la
+        premiere puis la derniere case. Record : le temps le plus court.
+      - Logique pure et testee (src/lib/games/word-search.ts) ; partie jouee
+        par un script : 6 mots sur 6 trouves.
+      - [TERMINE] « Ecrire les kanji » de « Reviser tout » retenu dans le
+        navigateur.
