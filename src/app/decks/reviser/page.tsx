@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
+import { ContextExample } from "@/components/context-example";
 import { FollowOfficialDeck } from "@/components/follow-official-deck";
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
 import { SpeakButton } from "@/components/speak-button";
@@ -313,6 +314,7 @@ export default function ReviewAllDuePage() {
                                 : `✗ ${cardWriteResult.mistakes} erreurs de trait\u00A0: à revoir.`}
                           </p>
                         ) : null}
+                        {activeCard.context ? <ContextExample context={activeCard.context} /> : null}
                       </div>
                     ) : (
                       <WriteWord
@@ -348,6 +350,7 @@ export default function ReviewAllDuePage() {
                     <p className="mt-1 text-lg font-medium text-[var(--ink)]">
                       {activeCard.meaning ?? "Sens à compléter"}
                     </p>
+                    {activeCard.context ? <ContextExample context={activeCard.context} /> : null}
                   </div>
                 ) : null}
               </div>

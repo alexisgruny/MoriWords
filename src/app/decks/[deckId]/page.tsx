@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 
+import { ContextExample } from "@/components/context-example";
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
 import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard, limitNewCards } from "@/lib/srs/new-cards";
 import { SpeakButton } from "@/components/speak-button";
@@ -23,7 +24,7 @@ type ReviewMode = "standard" | "kanji" | "context" | "quiz" | "write";
 const reviewModes: Array<{ id: ReviewMode; label: string; description: string }> = [
   { id: "standard", label: "Mot + lecture", description: "Tu vois le mot et sa lecture\u00A0: retrouve son sens." },
   { id: "kanji", label: "Kanji seul", description: "Tu vois le mot sans sa lecture\u00A0: retrouve comment il se lit et ce qu'il veut dire." },
-  { id: "context", label: "Dans la phrase", description: "Tu vois le mot dans une phrase où tu l'as rencontré\u00A0: comprends-le en contexte." },
+  { id: "context", label: "Dans la phrase", description: "Tu vois le mot dans une phrase (de tes textes, ou des leçons)\u00A0: comprends-le en contexte." },
   { id: "quiz", label: "QCM", description: "Choisis le bon sens parmi 4 propositions." },
   { id: "write", label: "Écrire les kanji", description: "Tu vois le sens et la lecture\u00A0: écris le mot en kanji, trait par trait." },
 ];
@@ -258,6 +259,8 @@ export default function DeckTrainingPage() {
   const activeCardContextSentence = activeCardOccurrences.find(
     (occurrence) => occurrence.sourceText !== null,
   )?.sourceText?.content ?? null;
+  // Sinon, une phrase déjà traduite du site qui emploie le mot.
+  const activeCardSiteContext = activeCard ? (deckCards.find((card) => card.id === activeCard.id)?.context ?? null) : null;
 
   // Charge les choix du mode quiz dès qu'on l'active ou que la carte due change.
   useEffect(() => {
@@ -499,6 +502,8 @@ export default function DeckTrainingPage() {
                       {highlightLemma(activeCardContextSentence, activeCard.lemma)}
                     </p>
                   </>
+                ) : activeCardSiteContext ? (
+                  <ContextExample context={activeCardSiteContext} showTranslation={false} label="Phrase à comprendre" />
                 ) : (
                   <>
                     <p className="text-sm text-[var(--muted)]">
@@ -553,7 +558,8 @@ export default function DeckTrainingPage() {
                     <>
                       {effectiveMode !== "standard" ? (
                         <p className="mt-2 text-lg text-[var(--ink)]" lang="ja">
-                          {activeCard.lemma} · {activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")}
+                          {/* Écriture en kanji, puis lecture (わたし noté en kana : 私 · わたし). */}
+                          {[activeCard.written ?? activeCard.lemma, activeCard.reading ?? (activeCard.written ? activeCard.lemma : /[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")].filter(Boolean).join(" · ")}
                         </p>
                       ) : null}
                       <p className="mt-1 text-lg font-medium text-[var(--ink)]">
@@ -561,6 +567,14 @@ export default function DeckTrainingPage() {
                       </p>
                     </>
                   )}
+                  {/* La phrase : traduite en mode contexte, montrée en exemple sinon. */}
+                  {activeCardSiteContext && !(effectiveMode === "context" && activeCardContextSentence) ? (
+                    effectiveMode === "context" ? (
+                      <p className="mt-2 text-sm text-[var(--muted)]">« {activeCardSiteContext.fr} »</p>
+                    ) : (
+                      <ContextExample context={activeCardSiteContext} />
+                    )
+                  ) : null}
                 </div>
               ) : null}
             </div>
