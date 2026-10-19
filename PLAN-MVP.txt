@@ -1307,3 +1307,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Mot retrouve dans la phrase (la position kuromoji commence a 1) ;
         caractere touche trouve par son rectangle a l'ecran, furigana exclus.
       - Astuce affichee une fois par navigateur.
+      - Couverture des sens (exemples de grammaire) : 83 % -> 92 %. Mots N5-N3
+        des listes JLPT deja tous traduits (3 287) ; ajout de petits mots de
+        grammaire, ecritures en kana et noms propres ecrits a la main
+        (grammar-words.ts) et renvoi des formes potentielles (読める -> 読む).
