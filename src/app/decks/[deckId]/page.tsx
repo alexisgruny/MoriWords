@@ -475,9 +475,9 @@ export default function DeckTrainingPage() {
                 <>
                   <p className="text-sm text-[var(--muted)]">Écris ce mot en kanji</p>
                   <p className="mt-1 text-2xl font-bold text-[var(--ink)]">{activeCard.meaning ?? "Sens à compléter"}</p>
-                  {activeCard.reading ? (
+                  {(activeCard.reading ?? (activeCard.written ? activeCard.lemma : null)) ? (
                     <p className="mt-1 text-sm text-[var(--muted)]" lang="ja">
-                      {activeCard.reading}
+                      {activeCard.reading ?? activeCard.lemma}
                     </p>
                   ) : null}
                   {!showAnswer ? (
