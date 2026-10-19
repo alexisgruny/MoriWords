@@ -10,7 +10,8 @@ type DailyDialogue = {
 
 // Forme attendue du JSON renvoyé par Claude.
 const dialoguePayloadSchema = z.object({
-  dialogue: z.string().min(1),
+  // Description envoyée avec le schéma (sortie structurée) : la langue attendue.
+  dialogue: z.string().min(1).describe("Dialogue complet en japonais, une réplique par ligne"),
   scene: z.string().min(1),
 });
 

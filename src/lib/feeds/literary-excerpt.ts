@@ -10,7 +10,8 @@ type LiteraryExcerpt = {
 
 // Forme attendue du JSON renvoyé par Claude.
 const excerptPayloadSchema = z.object({
-  text: z.string().min(1),
+  // Description envoyée avec le schéma (sortie structurée) : la langue attendue.
+  text: z.string().min(1).describe("Paragraphe original en japonais (pastiche)"),
   styleReference: z.string().min(1),
 });
 
