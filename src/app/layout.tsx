@@ -12,6 +12,7 @@ import { ServiceWorker } from "@/components/service-worker";
 import { CelebrationLayer } from "@/components/celebration";
 import { Onboarding } from "@/components/onboarding";
 import { ProgressSync } from "@/components/progress-sync";
+import { TapDictionary } from "@/components/tap-dictionary";
 import { ToastProvider } from "@/components/toast-provider";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CelebrationLayer />
           <Onboarding />
           <ProgressSync />
+          <TapDictionary />
         </ToastProvider>
         {/* Mesure d'audience sans cookie (pages vues), active seulement sur Vercel. */}
         <Analytics />
