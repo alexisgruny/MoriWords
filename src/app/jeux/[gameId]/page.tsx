@@ -9,6 +9,7 @@ import { MemoryGame } from "@/components/games/memory-game";
 import { ParticlesGame } from "@/components/games/particles-game";
 import { ShiritoriGame } from "@/components/games/shiritori-game";
 import { SortGame } from "@/components/games/sort-game";
+import { WordSearchGame } from "@/components/games/word-search-game";
 import { GAMES, findGame } from "@/lib/games/catalog";
 import { buildSortPool } from "@/lib/games/sort-pool";
 import type { GameId } from "@/lib/games/records";
@@ -20,6 +21,7 @@ const COMPONENTS: Record<GameId, () => React.ReactNode> = {
   particules: ParticlesGame,
   shiritori: ShiritoriGame,
   "mots-croises": CrosswordGame,
+  "mots-meles": WordSearchGame,
   anime: function TitlesGame() {
     return <AnimeGame />;
   },
