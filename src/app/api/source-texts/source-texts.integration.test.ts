@@ -32,7 +32,7 @@ describe("POST /api/source-texts", () => {
         method: "POST",
         body: JSON.stringify({
           content: CONTENT,
-          origin: "anime-quote",
+          origin: "daily-dialogue",
           sourceUrl: "javascript:alert(1)",
           sourceLanguage: "xx",
         }),
@@ -47,7 +47,7 @@ describe("POST /api/source-texts", () => {
 
     const received: string[] = [];
     for (let i = 0; i < 60; i += 1) {
-      const copy = await reuseSharedText(otherUserId, "anime-quote");
+      const copy = await reuseSharedText(otherUserId, "daily-dialogue");
       if (!copy) break;
       received.push(copy.content);
     }

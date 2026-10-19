@@ -13,7 +13,7 @@ beforeAll(async () => {
   authorId = (await createTestUser("shared-author")).id;
   readerId = (await createTestUser("shared-reader")).id;
   await prisma.sourceText.create({
-    data: { userId: authorId, content: CONTENT, title: "Test", origin: "anime-quote", category: "anime" },
+    data: { userId: authorId, content: CONTENT, title: "Test", origin: "daily-dialogue", category: "dialogue" },
   });
   // Un texte collé à la main n'est jamais partagé.
   await prisma.sourceText.create({ data: { userId: authorId, content: `${CONTENT} privé`, origin: "manual" } });
@@ -31,7 +31,7 @@ describe("reuseSharedText", () => {
 
     // Le pool peut contenir d'autres textes récents : on le vide entièrement.
     for (let i = 0; i < 60; i += 1) {
-      const copy = await reuseSharedText(readerId, "anime-quote");
+      const copy = await reuseSharedText(readerId, "daily-dialogue");
       if (!copy) {
         break;
       }
@@ -42,11 +42,11 @@ describe("reuseSharedText", () => {
     expect(received).toContain(CONTENT);
     expect(new Set(received).size).toBe(received.length);
     expect(received).not.toContain(`${CONTENT} privé`);
-    await expect(reuseSharedText(readerId, "anime-quote")).resolves.toBeNull();
+    await expect(reuseSharedText(readerId, "daily-dialogue")).resolves.toBeNull();
   });
 
   it("never hands an account its own texts", async () => {
-    const copy = await reuseSharedText(authorId, "anime-quote");
+    const copy = await reuseSharedText(authorId, "daily-dialogue");
     expect(copy?.content).not.toBe(CONTENT);
     if (copy) {
       await prisma.sourceText.delete({ where: { id: copy.id } });
