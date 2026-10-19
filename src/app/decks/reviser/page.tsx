@@ -17,6 +17,8 @@ import type { DueCard } from "@/types/shared";
 // parmi quatre) jusqu'à deux bonnes réponses d'affilée ; ensuite, le mot seul
 // et son sens à retrouver de mémoire. Le mode contexte reste propre à chaque
 // deck (page /decks/[deckId]).
+const WRITE_MODE_KEY = "moriwords-ecrire-kanji";
+
 export default function ReviewAllDuePage() {
   const { showToast } = useToast();
 
@@ -34,6 +36,17 @@ export default function ReviewAllDuePage() {
   // « Écrire les kanji » : les mots déjà découverts s'écrivent trait par trait
   // au lieu d'être lus (les nouveaux passent d'abord par le QCM).
   const [writeMode, setWriteMode] = useState(false);
+  // Choix retenu dans le navigateur (lu après le premier rendu : le rendu
+  // serveur ne connaît pas le stockage local).
+  useEffect(() => {
+    let saved = false;
+    try {
+      saved = window.localStorage.getItem(WRITE_MODE_KEY) === "1";
+    } catch {
+      // Stockage indisponible : interrupteur éteint.
+    }
+    if (saved) queueMicrotask(() => setWriteMode(true));
+  }, []);
   const [writeResult, setWriteResult] = useState<(WordWritingResult & { cardId: string }) | null>(null);
 
   useEffect(() => {
@@ -217,7 +230,13 @@ export default function ReviewAllDuePage() {
                 type="button"
                 aria-pressed={writeMode}
                 onClick={() => {
-                  setWriteMode((value) => !value);
+                  const next = !writeMode;
+                  setWriteMode(next);
+                  try {
+                    window.localStorage.setItem(WRITE_MODE_KEY, next ? "1" : "0");
+                  } catch {
+                    // Stockage indisponible : le choix vaut pour cette visite.
+                  }
                   setShowAnswer(false);
                 }}
                 className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition ${
