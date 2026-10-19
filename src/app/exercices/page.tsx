@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ExerciseStatsPanel } from "@/components/exercise-stats";
-import { PagedBlocks, ScreenPager } from "@/components/paged-list";
+import { ScreenPager } from "@/components/paged-list";
 
 const EXERCISE_TYPES = [
   {
@@ -68,28 +68,26 @@ export default function ExercisesPage() {
               key: "exercices",
               title: "Exercices",
               content: (
-                // Téléphone : trois exercices par page (les six d'un coup dépassaient l'écran).
-                <PagedBlocks
-                  pageSize={3}
-                  label="exercices"
-                  className="grid gap-3 sm:grid-cols-2"
-                  blocks={EXERCISE_TYPES.map((type, index) => (
+                // Téléphone : les cinq sur un écran, en cartes plus serrées (tourner
+                // une page pour voir les deux derniers cachait Kanji et Vocabulaire).
+                <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
+                  {EXERCISE_TYPES.map((type, index) => (
                     <Link
                       key={type.href}
                       href={type.href}
-                      className="token-card group fade-in-up mb-0! flex items-center gap-4 max-md:py-2.5!"
+                      className="token-card group fade-in-up mb-0! flex items-center gap-4 max-md:gap-3 max-md:py-2!"
                       style={{ animationDelay: `${index * 60}ms` }}
                     >
                       <span
-                        className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-2xl font-bold text-[var(--accent-dark)]"
+                        className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-2xl font-bold text-[var(--accent-dark)] max-md:h-11 max-md:w-11 max-md:text-xl"
                         lang="ja"
                         aria-hidden="true"
                       >
                         {type.glyph}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-lg font-semibold text-[var(--ink)]">{type.title}</span>
-                        <span className="mt-1 block text-sm leading-6 text-[var(--muted)]">{type.description}</span>
+                        <span className="block text-lg font-semibold text-[var(--ink)] max-md:text-base">{type.title}</span>
+                        <span className="mt-1 block text-sm leading-6 text-[var(--muted)] max-md:mt-0 max-md:text-xs max-md:leading-5">{type.description}</span>
                       </span>
                       <span
                         className="shrink-0 text-xl text-[var(--muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent-dark)]"
@@ -99,7 +97,7 @@ export default function ExercisesPage() {
                       </span>
                     </Link>
                   ))}
-                />
+                </div>
               ),
             },
             {
