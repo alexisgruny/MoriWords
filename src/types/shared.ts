@@ -54,7 +54,13 @@ export type DeckCardWithOccurrences = {
   occurrences: Array<{ id: string; sourceText: { id: string; title: string | null; content: string } | null }>;
   // Phrases d'exemple simples générées à l'ajout du mot au deck.
   examples?: CardExampleSentence[];
+  // Phrase déjà traduite du site qui emploie le mot (voir context-sentences.ts).
+  context?: CardContext | null;
 };
+
+// Phrase de contexte d'une carte : japonais, traduction, et forme du mot dans
+// la phrase (à surligner).
+export type CardContext = { ja: string; fr: string; surface: string };
 
 // Une phrase d'exemple d'une carte : japonais, lecture en hiragana et traduction.
 export type CardExampleSentence = {
@@ -70,6 +76,7 @@ export type DueCard = {
   id: string;
   deckId: string;
   deck: { id: string; name: string };
+  context?: CardContext | null;
   lemma: string;
   reading?: string | null;
   meaning?: string | null;

@@ -6,6 +6,8 @@ import { rejectIfOfficialDeck } from "@/lib/decks/official-guard";
 import { normalizeCardPayload } from "@/lib/decks/card-utils";
 import { autoTranslateLemma } from "@/lib/decks/auto-translate";
 import { getCachedLemmaExamples, saveExamples } from "@/lib/decks/card-examples";
+import { contextSentenceFor } from "@/lib/decks/context-sentences";
+import { writtenFormOf } from "@/lib/decks/written-form";
 import { MAX_LEMMA_LENGTH, MAX_MEANING_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
 import { limitByIp } from "@/lib/security/rate-limit";
 
@@ -218,7 +220,8 @@ export async function GET(
       },
     });
 
-    return Response.json({ cards });
+    // context : phrase du site qui emploie le mot (une autre selon la révision).
+    return Response.json({ cards: cards.map((card) => ({ ...card, context: contextSentenceFor(card.lemma, writtenFormOf(card.lemma), card.repetitions) })) });
   } catch (error) {
     console.error("Failed to fetch deck cards:", error);
     return Response.json(
