@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { FollowOfficialDeck } from "@/components/follow-official-deck";
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
 import { SpeakButton } from "@/components/speak-button";
+import { type WordWritingResult, WriteWord, hasKanjiToWrite } from "@/components/write-word";
 import { useToast } from "@/components/toast-provider";
 import { buildQuizChoices } from "@/lib/decks/card-utils";
 import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard } from "@/lib/srs/new-cards";
@@ -30,6 +31,10 @@ export default function ReviewAllDuePage() {
   // Sens d'autres cartes du compte : les pièges du QCM.
   const [distractors, setDistractors] = useState<string[]>([]);
   const [quizChoice, setQuizChoice] = useState<string | null>(null);
+  // « Écrire les kanji » : les mots déjà découverts s'écrivent trait par trait
+  // au lieu d'être lus (les nouveaux passent d'abord par le QCM).
+  const [writeMode, setWriteMode] = useState(false);
+  const [writeResult, setWriteResult] = useState<(WordWritingResult & { cardId: string }) | null>(null);
 
   useEffect(() => {
     void loadDueCards();
@@ -62,6 +67,9 @@ export default function ReviewAllDuePage() {
     [activeCard?.id, distractors.length],
   );
   const isQuiz = quizChoices.length === 4;
+  const writeTarget = activeCard ? (activeCard.written ?? activeCard.lemma) : "";
+  const isWriting = writeMode && !isQuiz && Boolean(activeCard) && hasKanjiToWrite(writeTarget);
+  const cardWriteResult = writeResult && activeCard && writeResult.cardId === activeCard.id ? writeResult : null;
 
   function chooseQuiz(card: DueCard, choice: string) {
     if (quizChoice || isReviewing) return;
@@ -205,6 +213,21 @@ export default function ReviewAllDuePage() {
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-[var(--ink)]">Entraînement</h2>
             <div className="flex items-center gap-3">
+              <button
+                type="button"
+                aria-pressed={writeMode}
+                onClick={() => {
+                  setWriteMode((value) => !value);
+                  setShowAnswer(false);
+                }}
+                className={`rounded-sm border px-3 py-1.5 text-xs font-medium transition ${
+                  writeMode
+                    ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-dark)]"
+                    : "border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink)] hover:border-[var(--ink)]"
+                }`}
+              >
+                ✍️ Écrire les kanji
+              </button>
               {undoableCard ? (
                 <button
                   type="button"
@@ -243,17 +266,61 @@ export default function ReviewAllDuePage() {
                   {activeCard.deck.name}
                 </Link>
                 {isQuiz ? <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Nouveau mot · choisis son sens</p> : null}
-                {/* Mot découvert (après le QCM) : son écriture en kanji, les kana en lecture. */}
-                <p className="mt-3 text-5xl font-bold text-[var(--ink)]" lang="ja">
-                  {!isQuiz && activeCard.written ? activeCard.written : activeCard.lemma}
-                </p>
-                <p className="mt-2 text-sm text-[var(--muted)]">
-                  {!isQuiz && activeCard.written
-                    ? activeCard.lemma
-                    : (activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : ""))}
-                </p>
+                {isWriting ? (
+                  <>
+                    <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Écris ce mot en kanji</p>
+                    <p className="mt-2 text-2xl font-bold text-[var(--ink)]">{activeCard.meaning ?? "Sens à compléter"}</p>
+                    {(activeCard.reading ?? (activeCard.written ? activeCard.lemma : null)) ? (
+                      <p className="mt-1 text-sm text-[var(--muted)]" lang="ja">
+                        {activeCard.reading ?? activeCard.lemma}
+                      </p>
+                    ) : null}
+                    {showAnswer ? (
+                      <div className="fade-in-up mt-4 border-t border-dashed border-[var(--line-strong)] pt-4">
+                        <p className="text-4xl font-bold text-[var(--ink)]" lang="ja">
+                          {writeTarget}
+                        </p>
+                        {cardWriteResult ? (
+                          <p
+                            className={`mt-2 text-sm font-semibold ${cardWriteResult.success && !cardWriteResult.assisted ? "text-[var(--success-dark)]" : "text-[var(--accent-dark)]"}`}
+                            role="status"
+                          >
+                            {cardWriteResult.assisted
+                              ? "Écrit avec le modèle\u00A0: à revoir."
+                              : cardWriteResult.success
+                                ? cardWriteResult.mistakes === 0
+                                  ? "✓ Parfait\u202F!"
+                                  : "✓ Réussi, avec une petite erreur."
+                                : `✗ ${cardWriteResult.mistakes} erreurs de trait\u00A0: à revoir.`}
+                          </p>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <WriteWord
+                        key={activeCard.id}
+                        word={writeTarget}
+                        onDone={(result) => {
+                          setWriteResult({ ...result, cardId: activeCard.id });
+                          setShowAnswer(true);
+                        }}
+                      />
+                    )}
+                  </>
+                ) : (
+                  <>
+                    {/* Mot découvert (après le QCM) : son écriture en kanji, les kana en lecture. */}
+                    <p className="mt-3 text-5xl font-bold text-[var(--ink)]" lang="ja">
+                      {!isQuiz && activeCard.written ? activeCard.written : activeCard.lemma}
+                    </p>
+                    <p className="mt-2 text-sm text-[var(--muted)]">
+                      {!isQuiz && activeCard.written
+                        ? activeCard.lemma
+                        : (activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : ""))}
+                    </p>
+                  </>
+                )}
 
-                {showAnswer ? (
+                {showAnswer && !isWriting ? (
                   <div className="fade-in-up mt-5 border-t border-dashed border-[var(--line-strong)] pt-5">
                     <p className="flex items-center justify-center gap-2 text-sm font-semibold text-[var(--accent-dark)]">
                     Réponse
@@ -306,6 +373,20 @@ export default function ReviewAllDuePage() {
                       })}
                     </div>
                   </>
+                ) : isWriting && !showAnswer ? (
+                  <button type="button" onClick={() => setShowAnswer(true)} className="link-button">
+                    Passer l&apos;écriture (afficher la réponse)
+                  </button>
+                ) : isWriting && cardWriteResult ? (
+                  // Noté comme un QCM : réussi (au plus une erreur par kanji, sans le modèle) ou à revoir.
+                  <button
+                    type="button"
+                    onClick={() => void submitReview(activeCard, cardWriteResult.success && !cardWriteResult.assisted ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY)}
+                    disabled={isReviewing}
+                    className="primary-button w-full sm:w-auto"
+                  >
+                    Carte suivante →
+                  </button>
                 ) : !showAnswer ? (
                   <button type="button" onClick={() => setShowAnswer(true)} className="primary-button w-full sm:w-auto">
                     Afficher la réponse <span className="kbd ml-1.5 border-white/40! bg-transparent! text-white">espace</span>

@@ -1274,7 +1274,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         si chaque kanji a au plus une erreur sans le modele, a revoir sinon.
       - Mot sans kanji : revision normale. « Passer l'ecriture » : reponse et
         boutons de note habituels.
-      - [IDEE] Le proposer aussi dans « Reviser tout » (/decks/reviser).
+      - [TERMINE] Aussi dans « Reviser tout » : interrupteur « Ecrire les kanji »
+        (les nouveaux mots passent d'abord par le QCM). Lecture affichee meme
+        pour un mot note en kana et connu en kanji (わたし -> 私).
 
 169. Visibilite Google (site absent sur « moriword » apres 2 semaines)
       - Verifie : accueil en 200, sans noindex, canonique et plan du site OK.
