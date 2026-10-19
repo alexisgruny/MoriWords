@@ -1,11 +1,11 @@
 import { prisma } from "@/lib/db/prisma";
 
-// Textes générés (répliques, dialogues, extraits, actus simplifiées) : ils ne
+// Textes générés (dialogues, extraits, actus simplifiées) : ils ne
 // contiennent rien de personnel, donc un texte généré pour un compte peut
 // servir aux autres. Avant d'appeler Claude, on donne d'abord à l'utilisateur
 // un texte récent de la même source qu'il n'a pas encore vu : Claude n'est
 // appelé que quand il a déjà tout vu.
-type SharedOrigin = "anime-quote" | "daily-dialogue" | "literary-excerpt" | "news-summary";
+type SharedOrigin = "daily-dialogue" | "literary-excerpt" | "news-summary";
 
 const RECENT_DAYS = 30;
 const MAX_CANDIDATES = 50;

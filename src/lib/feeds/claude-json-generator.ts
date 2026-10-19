@@ -59,7 +59,7 @@ function extractJsonPayload(rawText: string): unknown | null {
 // Appelle Claude pour générer un contenu structuré en JSON, sans jamais
 // scraper de site externe (contourne ainsi les soucis de robots.txt/CGU,
 // voir PLAN-MVP.txt Priorite 11). Factorise la logique commune à toutes les
-// sources générées (anime-quote, news-summary, daily-dialogue, literary-excerpt) :
+// sources générées (news-summary, daily-dialogue, literary-excerpt, exemples, corrections) :
 // vérification de la clé API, timeout, gestion d'erreur réseau/HTTP, et
 // extraction+validation du JSON renvoyé.
 export async function generateJsonFromClaude<T>({

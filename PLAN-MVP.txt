@@ -1262,5 +1262,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         description et restent verifiees par safeParse.
       - Verifie par un vrai appel par schema (6 appels Haiku, hors tests) :
         citation, dialogue, extrait, actualite, exemples, correction.
-      - Citation d'anime : descriptions ajoutees au schema (une reponse etait
-        revenue en anglais). Exactitude des repliques toujours a verifier.
+      - [TERMINE] « Replique d'anime » de l'accueil : plus generee par Claude
+        (repliques parfois inventees ou en anglais). Tiree des 32 repliques
+        ecrites a la main (jeu « Repliques cultes »), pas encore vue par le
+        compte ; traduction connue d'avance. Gratuit, et ouvert aux comptes demo.
