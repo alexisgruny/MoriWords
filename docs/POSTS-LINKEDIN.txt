@@ -130,6 +130,38 @@ Faites une partie et dites-moi votre score en commentaire 👇
 https://moriwords.com/jeux/tri
 
 
+POST REDDIT · r/japon (ou groupes Facebook « Apprendre le japonais »)
+--------------------------------------------------------------------
+Objectif : avis honnêtes et premiers utilisateurs. Lien marqué utm_source=reddit.
+Le lien avec l'appli est annoncé en premier (règle « Affiliations Must Be
+Disclosed »). Répondre à chaque commentaire, surtout les premières heures.
+
+Titre : J'ai créé une appli pour apprendre le japonais directement en français, j'aimerais vos retours
+
+Transparence : je suis le créateur de MoriWords, l'appli dont parle ce post. Je ne suis payé par personne, c'est mon projet personnel.
+
+Bonjour à tous,
+
+J'apprends le japonais depuis que je vis au Japon, et j'ai vite remarqué un problème. Presque toutes les bonnes ressources sont en anglais : dictionnaires, explications de grammaire, outils de révision. Pour comprendre un mot japonais, je devais d'abord passer par l'anglais.
+
+Je suis développeur, alors j'ai construit l'outil qui me manquait.
+
+Avec MoriWords, vous pouvez :
+
+- coller une phrase en japonais (un manga, un panneau, un message) et voir chaque mot avec sa lecture, son sens en français et son niveau JLPT ;
+- transformer ces mots en fiches de révision espacée, comme avec Anki, sans rien saisir à la main ;
+- suivre des cours gratuits, des hiragana jusqu'au N1, avec des exercices corrigés ;
+- faire le défi du jour (10 questions, un peu comme Wordle) et quelques mini-jeux.
+
+L'appli est gratuite pendant cette phase de test. Les leçons, les jeux et le défi marchent même sans compte.
+
+Je cherche surtout des avis honnêtes. Dites-moi ce qui vous sert, ce qui manque ou ce qui est confus. Si vous repérez une erreur dans une explication, ça m'intéresse aussi beaucoup.
+
+👉 https://moriwords.com/?utm_source=reddit
+
+Merci d'avance pour vos retours 🙏
+
+
 COMMENTAIRE À PUBLIER SOUS LES POSTS 2 ET 4
 -------------------------------------------
 Pour celles et ceux qui veulent voir où en est l'appli, elle s'appelle MoriWords 👉 https://moriwords.com
