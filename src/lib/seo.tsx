@@ -50,6 +50,9 @@ export function websiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
+    // Variantes tapées dans Google (« moriword », « mori words ») : aident à
+    // reconnaître le nom du site.
+    alternateName: ["Mori Words", "moriwords.com"],
     url: SITE_URL,
     inLanguage: "fr",
     description: "Apprendre le japonais en français : cours du débutant au JLPT N1, kanji, grammaire, et analyse de répliques d'anime.",
