@@ -1295,3 +1295,15 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         par un script : 6 mots sur 6 trouves.
       - [TERMINE] « Ecrire les kanji » de « Reviser tout » retenu dans le
         navigateur.
+
+171. Dictionnaire au toucher [TERMINE]
+      - Sur les pages de contenu (lecons, parcours, grammaire, conjugaison,
+        kanji, kana, guides, repliques), toucher un mot japonais ouvre une
+        bulle : mot, lecture, forme de base, sens connu, niveau, ecoute.
+        Pas dans les revisions, examens ni jeux (ce serait donner la reponse),
+        ni sur les boutons, liens et cases d'ecriture.
+      - /api/mot : public, limite par IP (120 / 10 min), decoupage kuromoji et
+        sens deja connus (cache, dictionnaire local), jamais Claude.
+      - Mot retrouve dans la phrase (la position kuromoji commence a 1) ;
+        caractere touche trouve par son rectangle a l'ecran, furigana exclus.
+      - Astuce affichee une fois par navigateur.

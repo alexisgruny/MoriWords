@@ -65,13 +65,15 @@ export function getClientIp(request: Request): string | null {
 // par mot) ; "auth" : connexions et inscriptions (essais de mot de passe) ;
 // "feedback" : avis des testeurs, ouverts sans compte (anti-spam) ;
 // "essai" : analyse sans compte de la page d'accueil (calcul local, sans IA) ;
-// "erreur" : erreurs du navigateur relevées automatiquement.
+// "erreur" : erreurs du navigateur relevées automatiquement ;
+// "dictionnaire" : mots touchés dans les pages (calcul local, sans IA).
 const IP_LIMITS = {
   claude: { limit: 200, windowSeconds: 10 * 60 },
   auth: { limit: 20, windowSeconds: 15 * 60 },
   feedback: { limit: 10, windowSeconds: 60 * 60 },
   essai: { limit: 30, windowSeconds: 10 * 60 },
   erreur: { limit: 20, windowSeconds: 60 * 60 },
+  dictionnaire: { limit: 120, windowSeconds: 10 * 60 },
 } as const;
 
 type IpLimitBucket = keyof typeof IP_LIMITS;

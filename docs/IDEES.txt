@@ -207,7 +207,7 @@ plus délicate, mais aussi la plus différenciante pour une offre premium.
     Très motivant, et calculable avec les données existantes.
   - Phrase du jour ★ : une phrase courte par niveau, identique pour tout
     le monde (donc une seule génération par jour), idéale pour les rappels.
-  - Dictionnaire au toucher ★★ : toucher n'importe quel mot japonais du
+  - [FAIT] Dictionnaire au toucher ★★ : toucher n'importe quel mot japonais du
     site pour voir sa lecture et son sens.
   - Défis entre amis ★★★ : classement hebdomadaire des séries et des
     points. Motivant, mais à faire quand il y aura une communauté.
