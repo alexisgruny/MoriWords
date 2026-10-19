@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
+import { trackEvent } from "@/lib/analytics/track";
 import { type Achievement, type AchievementEvent, type AchievementState, EMPTY_STATE, applyEvent, parseState } from "@/lib/achievements/achievements";
 
 // Stockage navigateur des succès. Tout accès peut échouer (navigation privée,
@@ -21,8 +22,18 @@ function readRaw(): string | null {
   }
 }
 
+// Étapes du parcours mesurées (les réponses une à une, trop nombreuses, non).
+function trackProgress(event: AchievementEvent) {
+  if (event.type === "lesson-completed") trackEvent("lecon_terminee", { lecon: event.lessonId });
+  else if (event.type === "game-finished") trackEvent("jeu_termine", { jeu: event.game });
+  else if (event.type === "daily-challenge") trackEvent("defi_termine", { parfait: event.perfect });
+  else if (event.type === "review-session") trackEvent("revision_terminee", { cartes: event.cards });
+  else if (event.type === "exam-passed") trackEvent("palier_reussi", { niveau: event.level });
+}
+
 export function reportAchievement(event: AchievementEvent) {
   if (typeof window === "undefined") return;
+  trackProgress(event);
   const { state, newlyUnlocked } = applyEvent(parseState(readRaw()), event);
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
