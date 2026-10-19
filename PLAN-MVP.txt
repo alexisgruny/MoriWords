@@ -1275,3 +1275,12 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Mot sans kanji : revision normale. « Passer l'ecriture » : reponse et
         boutons de note habituels.
       - [IDEE] Le proposer aussi dans « Reviser tout » (/decks/reviser).
+
+169. Visibilite Google (site absent sur « moriword » apres 2 semaines)
+      - Verifie : accueil en 200, sans noindex, canonique et plan du site OK.
+      - [TERMINE] robots.txt bloquait les decks officiels listes dans le plan
+        du site ; variantes du nom (alternateName) dans les donnees WebSite.
+      - [A FAIRE cote utilisateur] Search Console : rapport Pages, inspection
+        de l'accueil et demande d'indexation ; www -> racine en redirection
+        permanente (308) dans Vercel (307 temporaire aujourd'hui) ; liens
+        entrants (LinkedIn, Reddit, profils) pour faire connaitre le nom.
