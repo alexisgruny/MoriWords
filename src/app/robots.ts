@@ -8,7 +8,9 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: ["/", "/exercices/kana"],
+      // Les decks officiels sont publics (et dans le plan du site) : la règle
+      // la plus précise (Allow) l'emporte sur Disallow: /decks.
+      allow: ["/", "/exercices/kana", "/decks/officiels"],
       disallow: ["/api/", "/admin", "/compte", "/decks", "/vocabulaire", "/historique", "/paliers", "/exercices"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
