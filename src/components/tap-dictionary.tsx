@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { AddWordsToDeck } from "@/components/add-words-to-deck";
 import { SpeakButton } from "@/components/speak-button";
 import { useToast } from "@/components/toast-provider";
 import { isJapaneseCharacter, isTapDictionaryPath, textWindow } from "@/lib/dictionary/tap";
@@ -160,6 +161,12 @@ export function TapDictionary() {
           ) : null}
           <p className="mt-1 text-sm text-[var(--ink)]">{word.meaning ?? <span className="text-[var(--muted)]">Sens pas encore connu.</span>}</p>
           <p className="mt-1 text-xs text-[var(--muted)]">{word.kind}</p>
+          {/* Sens connu seulement : l'ajout reste gratuit (pas de traduction par Claude). */}
+          {word.meaning ? (
+            <div className="mt-2">
+              <AddWordsToDeck key={word.lemma} words={[{ written: word.lemma, kana: word.reading ?? word.lemma, fr: word.meaning }]} />
+            </div>
+          ) : null}
         </>
       )}
     </div>
