@@ -1323,3 +1323,11 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Autres modes et « Reviser tout » : la phrase en exemple avec la reponse.
       - Bulle du dictionnaire : « Ajouter ce mot a un deck » (sens connu).
       - [A FAIRE] relancer le script quand des lecons ou exemples changent.
+
+173. Mesure du parcours des visiteurs [TERMINE]
+      - Evenements Vercel Analytics (sans cookie ni donnee personnelle,
+        src/lib/analytics/track.ts) : inscription, google_clic, essai_analyse,
+        lecon_terminee, jeu_termine, defi_termine, revision_terminee,
+        palier_reussi. Onglet « Events » de Vercel Analytics.
+      - Contexte : pub LinkedIn = ~5 visites ; posts Reddit (r/japonFR et 2
+        autres) le 19/10 avec liens utm_source=reddit.

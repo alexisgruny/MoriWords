@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
 
+import { trackEvent } from "@/lib/analytics/track";
 import { authClient } from "@/lib/auth/auth-client";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { MAX_TRIAL_TEXT_LENGTH } from "@/lib/security/input-limits";
@@ -66,6 +67,7 @@ export function LandingDemo() {
       }));
       setTokens(next);
       setIsExample(false);
+      trackEvent("essai_analyse");
       // Premier mot qui a un sens connu, sinon le premier mot.
       const firstWithMeaning = next.findIndex((entry) => entry.note && entry.meaning);
       setSelected(firstWithMeaning >= 0 ? firstWithMeaning : Math.max(0, next.findIndex((entry) => entry.note)));

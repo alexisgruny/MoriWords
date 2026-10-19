@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
+import { trackEvent } from "@/lib/analytics/track";
 import { authClient } from "@/lib/auth/auth-client";
 
 type Mode = "signin" | "signup";
@@ -64,6 +65,8 @@ export function AuthForm({
         return;
       }
 
+      if (isSignup) trackEvent("inscription", { methode: "email" });
+
       if (isSignup && hasBasics) {
         // Sans gravité si ça échoue : réglable ensuite sur la page Compte.
         await fetch("/api/course", {
@@ -87,6 +90,7 @@ export function AuthForm({
 
   async function handleGoogle() {
     setError(null);
+    trackEvent("google_clic", { page: isSignup ? "inscription" : "connexion" });
     const result = await authClient.signIn.social({ provider: "google", callbackURL: redirectTo });
 
     if (result?.error) {
