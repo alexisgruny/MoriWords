@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { FollowOfficialDeck } from "@/components/follow-official-deck";
-import { PagedBlocks } from "@/components/paged-list";
 import { OFFICIAL_DECKS, officialDeckCards } from "@/lib/decks/official-decks";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { pageMetadata } from "@/lib/seo";
@@ -37,31 +36,31 @@ export default function OfficialDecksPage() {
           </p>
         </header>
 
-        <PagedBlocks
-          pageSize={2}
-          label="decks officiels"
-          className="flex flex-col gap-3"
-          blocks={decks.map(({ deck, words, kanji }) => (
-            <div key={deck.id} className="panel flex flex-col gap-3 max-md:gap-2 max-md:py-3!">
-              <div className="flex items-start gap-3">
+        {/* Téléphone : un deck par ligne, les cinq sur un écran (deux par page
+            obligeaient à tourner trois pages). La ligne ouvre les cartes. */}
+        <div className="flex flex-col gap-3 max-md:gap-2">
+          {decks.map(({ deck, words, kanji }) => (
+            <div key={deck.id} className="panel flex flex-col gap-3 max-md:flex-row max-md:items-center max-md:py-2.5!">
+              <Link href={`/decks/officiels/${deck.id}`} className="flex min-w-0 flex-1 items-start gap-3 max-md:items-center">
                 <span className={jlptBadgeClass(deck.level)}>{deck.level}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-bold text-[var(--ink)]">{deck.name}</span>
+                  {/* Téléphone : le badge donne déjà le niveau, le nom (tronqué) n'apportait rien. */}
+                  <span className="block font-bold text-[var(--ink)] max-md:hidden">{deck.name}</span>
                   <span className="hidden text-sm text-[var(--muted)] sm:block">{deck.description}</span>
-                  <span className="mt-1 block text-sm text-[var(--ink)]">
+                  <span className="mt-1 block text-sm text-[var(--ink)] max-md:mt-0 max-md:font-semibold">
                     {words} mots · {kanji} kanji
                   </span>
                 </span>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <FollowOfficialDeck officialId={deck.id} />
-                <Link href={`/decks/officiels/${deck.id}`} className="secondary-button">
+              </Link>
+              <div className="flex flex-wrap items-center gap-3 max-md:shrink-0">
+                <FollowOfficialDeck officialId={deck.id} label="Réviser →" className="primary-button max-md:min-h-10! max-md:px-3! max-md:text-sm!" />
+                <Link href={`/decks/officiels/${deck.id}`} className="secondary-button max-md:hidden">
                   Voir les cartes
                 </Link>
               </div>
             </div>
           ))}
-        />
+        </div>
       </div>
     </main>
   );

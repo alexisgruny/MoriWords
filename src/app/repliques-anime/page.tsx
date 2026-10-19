@@ -39,7 +39,7 @@ export default function AnimeQuotesPage() {
             <Link
               key={quote.slug}
               href={`/repliques-anime/${quote.slug}`}
-              className="token-card mb-0! flex items-baseline justify-between gap-3 transition hover:border-[var(--accent)]"
+              className="token-card mb-0! flex items-baseline justify-between gap-3 transition hover:border-[var(--accent)] max-md:py-2!"
             >
               <span className="min-w-0">
                 <span className="block truncate font-bold text-[var(--ink)]" lang="ja">
