@@ -10,7 +10,8 @@ type NewsSummary = {
 
 // Forme attendue du JSON renvoyé par Claude.
 const newsPayloadSchema = z.object({
-  text: z.string().min(1),
+  // Description envoyée avec le schéma (sortie structurée) : la langue attendue.
+  text: z.string().min(1).describe("Paragraphe en japonais simplifié"),
   topic: z.string().min(1),
 });
 
