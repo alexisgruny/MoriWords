@@ -21,6 +21,13 @@ describe("lookupLocalMeaning", () => {
     expect(lookupLocalMeaning("擁")?.explanation).toEqual(expect.stringContaining("kanji"));
   });
 
+  it("explique les petits mots de grammaire et renvoie une forme potentielle à son verbe", () => {
+    expect(lookupLocalMeaning("こと")?.explanation).toEqual(expect.stringContaining("grammaire"));
+    expect(lookupLocalMeaning("読める")?.translation).toBe("pouvoir : forme potentielle de 読む (lire)");
+    // Un verbe en える qui n'est pas une forme potentielle connue : rien d'inventé.
+    expect(lookupLocalMeaning("ほげれる")).toBeNull();
+  });
+
   it("ne devine rien pour un mot inconnu ou vide", () => {
     expect(lookupLocalMeaning("鬱蒼とした")).toBeNull();
     expect(lookupLocalMeaning("  ")).toBeNull();

@@ -4,6 +4,7 @@ import { ANIME_TITLES } from "@/lib/games/anime";
 import { ANIME_QUOTES } from "@/lib/games/anime-quotes";
 import { GAME_WORDS, GAME_WORDS_N4 } from "@/lib/games/words";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
+import { GRAMMAR_WORDS, potentialBase } from "@/lib/translation/grammar-words";
 
 // Sens généré une fois par IA pour le vocabulaire JLPT N5 à N3 (voir
 // scripts/generate-jlpt-meanings.mjs) : ne sert qu'après le contenu écrit à la main.
@@ -14,12 +15,13 @@ import JLPT_MEANINGS from "./data/jlpt-meanings.json";
 // vocabulaire JLPT N5 à N3 et sens des 2 211 kanji. Consulté avant
 // Claude : un mot courant reçoit son sens sans appel payant, y compris pour
 // les comptes démo (qui n'ont pas accès à Claude).
-type LocalMeaning = { meaning: string; source: "cours" | "jeux" | "anime" | "jlpt" | "kanji" };
+type LocalMeaning = { meaning: string; source: "cours" | "jeux" | "anime" | "grammaire" | "jlpt" | "kanji" };
 
 const SOURCE_LABELS: Record<LocalMeaning["source"], string> = {
   cours: "Sens tiré du vocabulaire des cours MoriWords.",
   jeux: "Sens tiré du vocabulaire des mini-jeux MoriWords.",
   anime: "Sens tiré des titres et répliques d'animes expliqués sur MoriWords.",
+  grammaire: "Mot de grammaire ou nom courant, expliqué par MoriWords.",
   jlpt: "Sens général du mot (vocabulaire JLPT, traduit une fois par IA).",
   kanji: "Sens du kanji (référentiel des kanji JLPT).",
 };
@@ -53,6 +55,8 @@ function buildDictionary(): Map<string, LocalMeaning> {
     add(part.ja, part.fr.replace(/\s*\([^)]*\)/g, "").trim(), "anime");
   }
 
+  for (const [word, meaning] of Object.entries(GRAMMAR_WORDS)) add(word, meaning, "grammaire");
+
   for (const [word, meaning] of Object.entries(JLPT_MEANINGS as Record<string, string>)) add(word, meaning, "jlpt");
 
   for (const entry of JLPT_KANJI) add(entry.kanji, entry.meaning, "kanji");
@@ -64,5 +68,11 @@ function buildDictionary(): Map<string, LocalMeaning> {
 export function lookupLocalMeaning(lemma: string): { translation: string; explanation: string } | null {
   dictionary ??= buildDictionary();
   const entry = dictionary.get(lemma.trim());
-  return entry ? { translation: entry.meaning, explanation: SOURCE_LABELS[entry.source] } : null;
+  if (entry) return { translation: entry.meaning, explanation: SOURCE_LABELS[entry.source] };
+  // Forme potentielle (読める) : renvoyée au verbe de base, s'il est connu.
+  const base = potentialBase(lemma.trim());
+  const baseEntry = base ? dictionary.get(base) : undefined;
+  return base && baseEntry
+    ? { translation: `pouvoir : forme potentielle de ${base} (${baseEntry.meaning})`, explanation: SOURCE_LABELS[baseEntry.source] }
+    : null;
 }
