@@ -1331,3 +1331,10 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         palier_reussi. Onglet « Events » de Vercel Analytics.
       - Contexte : pub LinkedIn = ~5 visites ; posts Reddit (r/japonFR et 2
         autres) le 19/10 avec liens utm_source=reddit.
+
+174. Inviter a creer un compte juste apres une reussite [TERMINE]
+      - Encart commun (signup-invite.tsx), sans compte seulement : defi du jour,
+        « Lecon validee » (le texte n'avait pas de lien), fin de partie du grand
+        tri, du memory, de contre la montre et des mots meles. Raison adaptee,
+        retour a la meme page apres l'inscription. Mesure : invitation_compte_clic.
+      - Prochaine etape produit : rappels quotidiens (notifications ou e-mail).

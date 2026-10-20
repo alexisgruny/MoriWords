@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { AddWordsToDeck } from "@/components/add-words-to-deck";
+import { SignupInvite } from "@/components/signup-invite";
 import { authClient } from "@/lib/auth/auth-client";
 // Type seul : le module (Prisma) reste côté serveur.
 import type { Leaderboard } from "@/lib/games/leaderboard";
@@ -250,6 +251,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
               </button>
             ) : null}
           </div>
+          <SignupInvite place="tri" reason="Crée un compte pour entrer dans le classement de la semaine et garder tes records." />
         </div>
         <LeaderboardPanel leaderboard={leaderboard} isLoggedIn={Boolean(session)} />
       </div>

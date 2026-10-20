@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { GameWordLabel, RecordLine } from "@/components/games/game-word";
+import { SignupInvite } from "@/components/signup-invite";
 import { useWordSource } from "@/components/games/word-source";
 import { pickWords, useRecord } from "@/lib/games/records";
 import type { GameWord } from "@/lib/games/words";
@@ -144,6 +145,9 @@ export function MemoryGame() {
           <button type="button" onClick={start} className="primary-button ml-auto">
             Rejouer
           </button>
+          <div className="w-full">
+            <SignupInvite place="memory" reason="Bien joué ! Crée un compte pour garder tes records et tes succès sur tous tes appareils." />
+          </div>
         </div>
       ) : null}
     </div>
