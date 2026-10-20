@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
 import { StrokeAnimation } from "@/components/character-dialog";
 import { PagedBlocks, ScreenPager } from "@/components/paged-list";
+import { SignupInvite } from "@/components/signup-invite";
 import { SpeakButton } from "@/components/speak-button";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { KANJI_WITH_PAGE, cleanReading, findKanjiPage, kanjiPageContent, kanjiPagePath } from "@/lib/kanji/kanji-pages";
@@ -207,6 +209,9 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
                     <Link href="/decks/officiels" className="link-button text-sm!">
                       🗂️ Réviser les kanji du JLPT en répétition espacée
                     </Link>
+                    {/* Avec un compte : garder ce kanji ; sans compte : l'invitation. */}
+                    <AddKanjiToDeck kanji={entry.kanji} inline />
+                    <SignupInvite compact place="kanji" reason={`Réviser ${entry.kanji} en répétition espacée ?`} />
                   </section>
                   <nav className="flex flex-wrap justify-between gap-3" aria-label={`Autres kanji ${entry.level}`}>
                     {previous ? (

@@ -1337,6 +1337,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         « Lecon validee » (le texte n'avait pas de lien), fin de partie du grand
         tri, du memory, de contre la montre et des mots meles. Raison adaptee,
         retour a la meme page apres l'inscription. Mesure : invitation_compte_clic.
+      - [TERMINE] Fiches kanji et grammaire (pages publiques, trafic Google) :
+        « + Dans un deck » avec un compte, invitation compacte sans compte (la
+        page tient toujours sur un ecran de telephone).
 
 175. Rappel quotidien par e-mail [TERMINE, a activer]
       - Case « Rappel par e-mail » dans Mon compte (Revisions), decochee par
