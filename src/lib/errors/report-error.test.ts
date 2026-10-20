@@ -14,6 +14,10 @@ describe("relevé des erreurs du navigateur", () => {
     expect(shouldReport("ResizeObserver loop completed with undelivered notifications.")).toBe(false);
     expect(shouldReport("Script error.")).toBe(false);
     expect(shouldReport("TypeError: Failed to fetch")).toBe(false);
+    // Navigateur intégré d'une appli (HelloTalk) qui appelle ses propres fonctions.
+    expect(shouldReport("ReferenceError: Can't find variable: onHide")).toBe(false);
+    expect(shouldReport("ReferenceError: Can't find variable: onUnload")).toBe(false);
+    expect(shouldReport("ReferenceError: Can't find variable: lessonData")).toBe(true);
     expect(shouldReport("TypeError: Cannot read properties of undefined (reading 'map')")).toBe(true);
   });
 });
