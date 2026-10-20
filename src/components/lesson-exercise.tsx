@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SignupInvite } from "@/components/signup-invite";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { JapaneseText } from "@/components/japanese-text";
@@ -185,9 +186,10 @@ export function LessonExercise({
       {isCompleted && isDialogOpen ? (
         <CompletedDialog onClose={() => setIsDialogOpen(false)}>
           <p className="text-lg font-bold text-[var(--ink)]">{nextLesson ? "Leçon validée ✓" : `🎉 ${course.title} terminé\u202F!`}</p>
-          <p className="mt-1 text-sm text-[var(--muted)]">
-            {isLoggedIn ? "Elle est cochée dans ton parcours." : "Crée un compte pour garder ta progression d'une fois sur l'autre."}
-          </p>
+          {isLoggedIn ? <p className="mt-1 text-sm text-[var(--muted)]">Elle est cochée dans ton parcours.</p> : null}
+          <div className="mt-3">
+            <SignupInvite place="lecon" reason="Crée un compte pour garder les leçons validées et reprendre là où tu t'es arrêté, sur tous tes appareils." />
+          </div>
           {nextLesson ? (
             <div className="mt-4 flex flex-col gap-2">
               {/* Fin d'une partie : vérifier qu'on a compris avant d'aller plus loin. */}

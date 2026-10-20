@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { RecordLine } from "@/components/games/game-word";
+import { SignupInvite } from "@/components/signup-invite";
 import { FilterChips } from "@/components/reference-toolbar";
 import { useRecord } from "@/lib/games/records";
 import { type Cell, type WordSearch, buildWordSearch, cellsBetween, findWord } from "@/lib/games/word-search";
@@ -160,6 +161,7 @@ export function WordSearchGame() {
           <button type="button" onClick={begin} className="primary-button self-start">
             Nouvelle grille
           </button>
+          <SignupInvite place="mots-meles" reason="Crée un compte pour garder ton meilleur temps et tes succès sur tous tes appareils." />
         </div>
       ) : null}
 

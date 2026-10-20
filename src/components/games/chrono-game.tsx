@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { AddWordsToDeck } from "@/components/add-words-to-deck";
+import { SignupInvite } from "@/components/signup-invite";
 import { ComboBadge, useCombo } from "@/components/combo";
 import { GameWordLabel, RecordLine } from "@/components/games/game-word";
 import { useWordSource } from "@/components/games/word-source";
@@ -120,6 +121,7 @@ export function ChronoGame() {
         <button type="button" onClick={start} className="primary-button self-start">
           Rejouer
         </button>
+        <SignupInvite place="chrono" reason="Crée un compte pour garder tes records, tes succès et les mots à revoir sur tous tes appareils." />
       </div>
     );
   }

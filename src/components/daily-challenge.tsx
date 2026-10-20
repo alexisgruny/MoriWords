@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SignupInvite } from "@/components/signup-invite";
 import { useEffect, useRef, useState } from "react";
 
 import { AnswerDiff } from "@/components/answer-diff";
@@ -9,7 +10,6 @@ import { InstallAppHint } from "@/components/install-app";
 import { SpeakButton } from "@/components/speak-button";
 import { useChoiceKeys } from "@/components/use-choice-keys";
 import { celebrate, reportAchievement, useAchievementState } from "@/lib/achievements/achievement-store";
-import { authClient } from "@/lib/auth/auth-client";
 import { type ChallengeItem, FIRST_CHALLENGE_DAY, challengeStreak, shareText } from "@/lib/daily-challenge/challenge-share";
 import { dayNumber } from "@/lib/daily/day-number";
 
@@ -52,7 +52,6 @@ export function DailyChallenge() {
   const [copied, setCopied] = useState(false);
   const { combo, register } = useCombo();
   const { stats } = useAchievementState();
-  const { data: session } = authClient.useSession();
   const panelRef = useRef<HTMLElement>(null);
   const currentChoices = items && picks.length < items.length ? items[picks.length].choices : [];
   useChoiceKeys({ ref: panelRef, choices: currentChoices, answered: false, onChoose: (choice) => choose(choice) });
@@ -156,14 +155,7 @@ export function DailyChallenge() {
 
         {/* Suite pour un visiteur venu d'un lien partagé : garder sa série, ou apprendre. */}
         <div className="mt-4 flex flex-col gap-2 rounded-xl border border-[var(--line)] p-3 text-left">
-          {session ? null : (
-            <p className="text-sm text-[var(--ink)]">
-              <Link href="/inscription?suivant=%2Fdefi" className="link-button text-sm!">
-                Crée un compte
-              </Link>{" "}
-              pour garder ta série et tes succès sur tous tes appareils.
-            </p>
-          )}
+          <SignupInvite place="defi" reason="Crée un compte pour garder ta série de défis et tes succès sur tous tes appareils." />
           <p className="text-sm text-[var(--ink)]">
             Envie d&apos;aller plus loin&#8239;?{" "}
             <Link href="/parcours" className="link-button text-sm!">

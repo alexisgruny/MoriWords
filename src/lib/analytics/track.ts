@@ -12,7 +12,8 @@ export type TrackedEvent =
   | "jeu_termine"
   | "defi_termine"
   | "revision_terminee"
-  | "palier_reussi";
+  | "palier_reussi"
+  | "invitation_compte_clic";
 
 export function trackEvent(name: TrackedEvent, properties?: Record<string, string | number | boolean>) {
   try {
