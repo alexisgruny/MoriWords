@@ -57,7 +57,12 @@ export function StrokeAnimation({ character, size }: { character: string; size: 
 
     return () => {
       cancelled = true;
-      void writerRef.current?.pauseAnimation();
+      // Tracé jamais chargé : la pause lèverait « Failed to load character data ».
+      try {
+        void writerRef.current?.pauseAnimation()?.catch(() => undefined);
+      } catch {
+        // Rien à mettre en pause.
+      }
       writerRef.current = null;
       remove?.();
     };

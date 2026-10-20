@@ -5,8 +5,10 @@
 const MAX_REPORTS_PER_TAB = 5;
 const reported = new Set<string>();
 
-// Bruit sans rapport avec le site : extensions, avertissements bénins.
-const IGNORED = [/ResizeObserver loop/i, /extension:\/\//i, /^Script error\.?$/i, /Non-Error promise rejection/i, /AbortError/i, /Load failed|Failed to fetch|NetworkError/i];
+// Bruit sans rapport avec le site : extensions, avertissements bénins,
+// fonctions appelées par le navigateur intégré d'une appli (HelloTalk :
+// « Can't find variable: onHide »).
+const IGNORED = [/Can't find variable: on[A-Z]\w*/, /ResizeObserver loop/i, /extension:\/\//i, /^Script error\.?$/i, /Non-Error promise rejection/i, /AbortError/i, /Load failed|Failed to fetch|NetworkError/i];
 
 export function describeError(error: unknown): string {
   if (error instanceof Error) {
