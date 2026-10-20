@@ -1337,4 +1337,13 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         « Lecon validee » (le texte n'avait pas de lien), fin de partie du grand
         tri, du memory, de contre la montre et des mots meles. Raison adaptee,
         retour a la meme page apres l'inscription. Mesure : invitation_compte_clic.
-      - Prochaine etape produit : rappels quotidiens (notifications ou e-mail).
+
+175. Rappel quotidien par e-mail [TERMINE, a activer]
+      - Case « Rappel par e-mail » dans Mon compte (Revisions), decochee par
+        defaut (colonne user.dailyReminder, migration additive).
+      - Cron /api/cron/rappels a 16 h UTC (vercel.json) : comptes inscrits,
+        adresse confirmee, cartes dues, pas encore revise dans la journee.
+        E-mail Resend « 12 cartes t'attendent », lien signe de desinscription
+        en un clic (/api/rappel/desinscription, en-tete List-Unsubscribe).
+      - [A FAIRE cote Vercel] definir CRON_SECRET (sans lui, le cron refuse
+        de tourner ; active aussi l'import nippon.com).

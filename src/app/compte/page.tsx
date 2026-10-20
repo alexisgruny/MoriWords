@@ -169,6 +169,8 @@ export default function AccountPage() {
 // Nouveaux mots par jour dans les decks : 10 par défaut, au choix.
 function NewCardsPreference() {
   const [limit, setLimit] = useState<number | null>(null);
+  // Rappel quotidien par e-mail (null : pas encore chargé).
+  const [reminder, setReminder] = useState<boolean | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { showToast } = useToast();
@@ -176,9 +178,11 @@ function NewCardsPreference() {
   useEffect(() => {
     let isCancelled = false;
     void fetch("/api/account/preferences")
-      .then((response) => (response.ok ? (response.json() as Promise<{ newCardsPerDay?: number }>) : null))
+      .then((response) => (response.ok ? (response.json() as Promise<{ newCardsPerDay?: number; dailyReminder?: boolean }>) : null))
       .then((data) => {
-        if (!isCancelled && typeof data?.newCardsPerDay === "number") setLimit(data.newCardsPerDay);
+        if (isCancelled || !data) return;
+        if (typeof data.newCardsPerDay === "number") setLimit(data.newCardsPerDay);
+        setReminder(data.dailyReminder === true);
       })
       .catch(() => undefined);
     return () => {
@@ -211,6 +215,30 @@ function NewCardsPreference() {
     }
   }
 
+  async function toggleReminder(next: boolean) {
+    setReminder(next);
+    setIsSaving(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/account/preferences", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ dailyReminder: next }),
+      });
+      if (!response.ok) {
+        setReminder(!next);
+        setError(await readApiError(response, "Impossible d'enregistrer ta préférence."));
+        return;
+      }
+      showToast(next ? "C'est noté\u00A0: un rappel par e-mail quand des cartes t'attendent." : "C'est noté\u00A0: plus de rappel par e-mail.");
+    } catch {
+      setReminder(!next);
+      setError("Impossible d'enregistrer ta préférence pour le moment.");
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
   return (
     <section className="panel">
       <h2 className="text-[var(--ink)]">Révisions</h2>
@@ -232,6 +260,21 @@ function NewCardsPreference() {
           </button>
         ))}
       </div>
+      <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm text-[var(--ink)]">
+        <input
+          type="checkbox"
+          checked={reminder === true}
+          disabled={reminder === null || isSaving}
+          onChange={(event) => void toggleReminder(event.target.checked)}
+          className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
+        />
+        <span>
+          <span className="font-semibold">Rappel par e-mail</span>
+          <span className="block text-[var(--muted)]">
+            Un e-mail vers 18 h quand des cartes t&apos;attendent et que tu n&apos;as pas encore révisé dans la journée. Adresse confirmée nécessaire.
+          </span>
+        </span>
+      </label>
       {error ? (
         <p className="error-banner mt-3" role="alert">
           {error}
