@@ -64,10 +64,18 @@ describe("quota de nouveaux mots", () => {
     expect((await patch({ newCardsPerDay: 7 })).status).toBe(400);
     expect((await patch({ newCardsPerDay: "20" })).status).toBe(400);
     expect((await patch({ newCardsPerDay: 5 })).status).toBe(200);
-    expect(await (await getPreferences(new Request("http://localhost/api/account/preferences"))).json()).toEqual({ newCardsPerDay: 5 });
+    expect(await (await getPreferences(new Request("http://localhost/api/account/preferences"))).json()).toEqual({ newCardsPerDay: 5, dailyReminder: false });
     // 3 mots déjà découverts aujourd'hui : il en reste 2.
     expect(await newCardsLeftToday(testUser.id)).toBe(2);
     expect((await patch({ newCardsPerDay: 20 })).status).toBe(200);
     expect(await newCardsLeftToday(testUser.id)).toBe(17);
+  });
+
+  it("saves the daily e-mail reminder choice, and refuses anything else", async () => {
+    const patch = (body: unknown) => PATCH(new Request("http://localhost/api/account/preferences", { method: "PATCH", body: JSON.stringify(body) }));
+    expect((await patch({ dailyReminder: "oui" })).status).toBe(400);
+    expect((await patch({})).status).toBe(400);
+    expect(await (await patch({ dailyReminder: true })).json()).toMatchObject({ dailyReminder: true });
+    expect((await prisma.user.findUniqueOrThrow({ where: { id: testUser.id } })).dailyReminder).toBe(true);
   });
 });

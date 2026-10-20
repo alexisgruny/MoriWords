@@ -345,6 +345,8 @@ model User {
   access        String    @default("demo")
   // Nouveaux mots qui entrent en révision chaque jour (réglable sur /compte).
   newCardsPerDay Int      @default(10)
+  // Rappel quotidien par e-mail quand des cartes attendent (choisi sur /compte).
+  dailyReminder Boolean   @default(false)
 
   sessions         Session[]
   accounts         Account[]
