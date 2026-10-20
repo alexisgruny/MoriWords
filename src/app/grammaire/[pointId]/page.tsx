@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SectionTip } from "@/components/lesson-view";
 import { exampleScreens, ruleScreens } from "@/components/section-screens";
 import { ScreenPager } from "@/components/paged-list";
+import { SignupInvite } from "@/components/signup-invite";
 import { COURSES } from "@/lib/course/courses";
 import { stripMarks } from "@/lib/course/lessons";
 import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
@@ -128,6 +129,7 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
                         🧭 Le guide des particules japonaises
                       </Link>
                     ) : null}
+                    <SignupInvite compact place="grammaire" reason={"T'entraîner avec des phrases corrigées et suivre ta progression ?"} />
                   </section>
                 </>
               ),
