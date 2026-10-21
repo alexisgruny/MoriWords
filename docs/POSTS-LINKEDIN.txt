@@ -130,6 +130,27 @@ Faites une partie et dites-moi votre score en commentaire 👇
 https://moriwords.com/jeux/tri
 
 
+POST 7 · Le bug du mot voisin
+-----------------------------
+Objectif : parler aux développeurs (récit de débogage).
+Lien de l'appli dans le premier commentaire (voir en bas).
+Image conseillée : capture de la bulle du dictionnaire sur 学生.
+
+J'ai touché le mot 学生 (« étudiant »). Mon appli m'a répondu は.
+
+Sur MoriWords, on peut toucher n'importe quel mot japonais d'une leçon pour voir sa lecture et son sens. Le principe est simple. Le navigateur repère le caractère touché, puis le serveur découpe la phrase en mots et renvoie celui qui se trouve à cette position.
+
+Au premier test, chaque réponse tombait sur le mot d'avant. J'ai d'abord soupçonné le navigateur, qui place parfois le curseur entre deux caractères. J'ai donc réécrit la détection pour mesurer la position exacte de chaque caractère à l'écran. Le bug était toujours là.
+
+J'ai fini par regarder ce qui partait vraiment vers le serveur. La position envoyée était juste. C'est le découpeur de phrases japonais qui comptait à partir de 1, alors que JavaScript compte à partir de 0.
+
+Plutôt que d'ajouter un « -1 » fragile, j'ai changé d'approche. Le serveur retrouve maintenant chaque mot directement dans la phrase, dans l'ordre. Il ne dépend plus de la façon dont la bibliothèque compte.
+
+J'en retiens une règle. Avant de corriger un bug, je regarde les données qui circulent vraiment. Ce jour-là, j'avais réécrit une partie qui fonctionnait déjà.
+
+Et vous, quel bug vous a fait chercher au mauvais endroit ? Racontez-le en commentaire 👇
+
+
 POST REDDIT · r/japon (ou groupes Facebook « Apprendre le japonais »)
 --------------------------------------------------------------------
 Objectif : avis honnêtes et premiers utilisateurs. Lien marqué utm_source=reddit.
