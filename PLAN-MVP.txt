@@ -1362,3 +1362,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         TranslationCache.difficulty : arreter de les ecrire, puis les supprimer
         par une migration sur master seulement (la preview partage la base de
         production).
+
+177. Polissage UX/UI, dans le style actuel [EN COURS]
+      - [TERMINE] Accueil visiteur sur telephone : apercu de la demo sous
+        l'accroche (le premier ecran etait presque vide).
+      - [TERMINE] Accueil connecte : bandeau du jour sous l'analyse (cartes a
+        revoir et duree, sinon serie ou point de depart vers les decks).
