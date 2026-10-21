@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { AddWordsToDeck } from "@/components/add-words-to-deck";
+import { ScoreHeadline } from "@/components/games/score-headline";
 import { SignupInvite } from "@/components/signup-invite";
 import { authClient } from "@/lib/auth/auth-client";
 // Type seul : le module (Prisma) reste côté serveur.
@@ -219,9 +220,7 @@ export function SortGame({ pool }: { pool: SortPool }) {
     return (
       <div className="flex flex-col gap-4">
         <div className="fade-in-up panel flex flex-col gap-2" role="status">
-          <p className="text-xl font-bold text-[var(--ink)]">
-            {lives === 0 ? "Plus de vies" : "Temps écoulé"}&nbsp;: {formatScore(score)} points{isRecord ? " · nouveau record 🎉" : ""}
-          </p>
+          <ScoreHeadline label={lives === 0 ? "Plus de vies" : "Temps écoulé"} value={formatScore(score)} unit="points" isRecord={isRecord} />
           <p className="text-sm text-[var(--muted)]">
             Niveau atteint&nbsp;: {SORT_LEVELS[levelIndex]} · {successes} mot{successes > 1 ? "s" : ""} trouvé{successes > 1 ? "s" : ""}
             {leaderboard?.me ? ` · ${leaderboard.me.rank === 1 ? "1er" : `${leaderboard.me.rank}e`} du classement` : ""}

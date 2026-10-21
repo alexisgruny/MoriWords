@@ -205,7 +205,7 @@ a {
   border-radius: 16px;
   background: var(--paper);
   padding: 1.25rem 1.1rem 1rem;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 6px 20px -12px rgb(0 0 0 / 0.08);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.12);
 }
 
 @media (min-width: 640px) {
@@ -229,13 +229,24 @@ a {
   font-weight: 700;
   line-height: 1.2;
   padding: 0.75rem 1.3rem;
-  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease, transform 80ms ease, box-shadow 120ms ease;
 }
 
 .primary-button {
   border: 1px solid var(--accent);
   background: var(--accent);
   color: #fff;
+  /* Un léger relief : le bouton principal se détache du reste de la page. */
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.08), 0 4px 10px -6px rgb(205 45 28 / 0.45);
+}
+
+/* Appui (souris ou doigt) : le bouton s'enfonce un peu. Sur téléphone, sans
+   survol, c'était le seul retour visuel manquant. */
+.primary-button:active:not(:disabled),
+.secondary-button:active:not(:disabled),
+.danger-button:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
 .primary-button:hover:not(:disabled) {
@@ -443,6 +454,14 @@ textarea:focus {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+
+  .primary-button:active,
+  .secondary-button:active,
+  .danger-button:active,
+  .token-card:active,
+  .token-card:hover {
+    transform: none !important;
+  }
 }
 
 /* Une entrée de liste : petite carte blanche, qui se soulève légèrement au
@@ -454,7 +473,14 @@ textarea:focus {
   border-radius: 12px;
   background: var(--paper);
   padding: 0.9rem 1rem;
+  /* Un relief à peine visible au repos : la carte se détache du fond beige
+     même sans survol (rare sur téléphone). */
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
   transition: background 140ms ease, border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.token-card:active {
+  transform: scale(0.99);
 }
 
 .token-card:hover {
