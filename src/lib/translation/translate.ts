@@ -129,6 +129,19 @@ function parseAnthropicResponse(content: Anthropic.ContentBlock[], fallbackLemma
   throw new TranslationServiceError("Le service de traduction n'a pas renvoyé de résultat exploitable.");
 }
 
+// Clé du cache : sans espaces superflus, guillemets ni ponctuation finale.
+// 「私は学生です」 et 私は学生です。 ne coûtent ainsi qu'un appel. Le texte
+// envoyé à Claude, lui, garde sa ponctuation.
+export function translationCacheKey(text: string): string {
+  const trimmed = text.trim();
+  const key = trimmed
+    .replace(/\s+/g, " ")
+    .replace(/^[「『"“]+/, "")
+    .replace(/[」』"”。．.！!？?…、,\s]+$/, "")
+    .trim();
+  return key || trimmed;
+}
+
 // Cherche une traduction déjà calculée en base pour éviter d'appeler
 // l'API à chaque fois pour le même mot ou la même phrase.
 async function getCachedTranslation(
@@ -160,6 +173,8 @@ async function getCachedTranslation(
 }
 
 // Enregistre une traduction en base pour pouvoir la réutiliser la prochaine fois.
+// Le niveau JLPT n'est plus écrit : il est recalculé à la lecture (la colonne
+// difficulty garde sa valeur par défaut, en attendant d'être supprimée).
 async function saveTranslation(
   lemma: string,
   sourceLanguage: string,
@@ -177,7 +192,6 @@ async function saveTranslation(
     update: {
       translation: result.translation,
       explanation: result.explanation,
-      difficulty: result.difficulty,
     },
     create: {
       lemma,
@@ -185,7 +199,6 @@ async function saveTranslation(
       targetLanguage,
       translation: result.translation,
       explanation: result.explanation,
-      difficulty: result.difficulty,
     },
   });
 }
@@ -209,7 +222,7 @@ export async function translateText(
   context?: string,
 ): Promise<TranslationResult> {
   const cleanedText = text.trim();
-  const cacheKey = cleanedText || text;
+  const cacheKey = translationCacheKey(cleanedText) || text;
   const cleanedContext = context?.trim() || null;
   // Une traduction contextualisée peut différer du sens générique du mot :
   // on ne la lit ni ne l'écrit dans le cache pour ne pas polluer les futures
@@ -225,7 +238,11 @@ export async function translateText(
   }
 
   if (useCache) {
-    const cached = await getCachedTranslation(cacheKey, sourceLanguage, targetLanguage);
+    // Clé normalisée, puis le texte tel quel (entrées enregistrées avant la
+    // normalisation, avec leur ponctuation).
+    const cached =
+      (await getCachedTranslation(cacheKey, sourceLanguage, targetLanguage)) ??
+      (cacheKey !== cleanedText ? await getCachedTranslation(cleanedText, sourceLanguage, targetLanguage) : null);
 
     if (cached) {
       return cached;
