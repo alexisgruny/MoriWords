@@ -39,6 +39,40 @@ const SERIOUS_FEATURES = [
   "Export Anki si tu veux garder tes habitudes",
 ];
 
+// Aperçu de la démo sous l'accroche, sur téléphone seulement (la vraie démo
+// est à l'écran suivant ; sans lui, le premier écran restait presque vide).
+function HeroPreview() {
+  const words = [
+    { surface: "明日", reading: "あした" },
+    { surface: "も", reading: "も" },
+    { surface: "一緒に", reading: "いっしょに" },
+    { surface: "頑張ろう", reading: "がんばろう", selected: true },
+  ];
+  return (
+    <figure className="panel mt-5 md:hidden" aria-label="Exemple : chaque mot d'une phrase japonaise expliqué en français">
+      <p className="flex flex-wrap items-end gap-1.5" lang="ja">
+        {words.map((word) => (
+          <span
+            key={word.surface}
+            className={`token-card mb-0! flex w-auto! flex-col items-center px-2 py-1 ${word.selected ? "border-[var(--accent)]!" : ""}`}
+          >
+            <span className="text-xs text-[var(--muted)]">{word.reading}</span>
+            <span className="text-xl text-[var(--ink)]">{word.surface}</span>
+          </span>
+        ))}
+        <span className="pb-1.5 text-xl text-[var(--ink)]">！</span>
+      </p>
+      <figcaption className="mt-3 rounded-xl bg-[var(--tint)] p-3">
+        <span className="font-bold text-[var(--ink)]" lang="ja">
+          頑張ろう
+        </span>
+        <span className="text-[var(--ink)]">{" : donnons-nous à fond !"}</span>
+        <span className="mt-0.5 block text-xs text-[var(--muted)]">Verbe 頑張る à la forme volitive, niveau N4</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 // Page d'accueil publique (visiteurs sans compte, voir src/proxy.ts) : le
 // premier contact, pensé mobile d'abord.
 export default function WelcomePage() {
@@ -63,6 +97,7 @@ export default function WelcomePage() {
                       est prête en moins d&apos;une minute.
                     </p>
                     <AccountCtas variant="hero" />
+                    <HeroPreview />
                   </div>
                   <div className="max-md:hidden md:grid">
                     <LandingDemo />

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
+import { DueTodayStrip } from "@/components/due-today-strip";
 import { AiQuota } from "@/components/ai-quota";
 import { FuriganaSentence } from "@/components/furigana-sentence";
 import { KanaHint } from "@/components/kana-hint";
@@ -1195,6 +1196,9 @@ export default function Home() {
               </p>
             ) : null}
           </form>
+
+          {/* Sans analyse affichée : l'action du jour (réviser), sous le formulaire. */}
+          {tokens.length === 0 && !isLoading ? <DueTodayStrip /> : null}
 
           {tokens.length > 0 || isLoading ? (
           <section
