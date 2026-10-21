@@ -66,10 +66,10 @@ export default function ConjugationPage() {
 
           {results.length > 0 ? (
             <ScrollList
-              items={results}
+              items={results}
               resetKey={`${level}|${query}`}
               label="formes"
-              className="grid grid-cols-1 gap-2 sm:gap-3"
+              className="grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-2"
               render={(form) => (
                 <details
                   key={form.id}
