@@ -84,7 +84,6 @@ export async function POST(request: Request) {
             surface: entry.lemma,
             reading: entry.reading ?? null,
             partOfSpeech: entry.partOfSpeech,
-            difficulty: entry.difficulty,
           },
           create: {
             userId: user.id,
@@ -92,7 +91,6 @@ export async function POST(request: Request) {
             surface: entry.lemma,
             reading: entry.reading ?? null,
             partOfSpeech: entry.partOfSpeech,
-            difficulty: entry.difficulty,
             sourceLanguage,
             targetLanguage,
             occurrenceCount: entry.count,

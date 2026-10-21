@@ -60,7 +60,7 @@ vi.mock("@/lib/db/prisma", () => ({
 import Anthropic from "@anthropic-ai/sdk";
 
 import { prisma } from "@/lib/db/prisma";
-import { TranslationServiceError, getDistractorTranslations, translateText } from "./translate";
+import { TranslationServiceError, getDistractorTranslations, translateText, translationCacheKey } from "./translate";
 
 afterEach(() => {
   delete process.env.ANTHROPIC_API_KEY;
@@ -80,7 +80,31 @@ beforeEach(() => {
   alertMock.mockReset();
 });
 
+describe("translationCacheKey", () => {
+  it("ignores quotes, final punctuation and extra spaces", () => {
+    expect(translationCacheKey("私は学生です。")).toBe("私は学生です");
+    expect(translationCacheKey("「私は学生です」")).toBe("私は学生です");
+    expect(translationCacheKey("  本当？！ ")).toBe("本当");
+    expect(translationCacheKey("食べる")).toBe("食べる");
+    // Rien que de la ponctuation : gardée telle quelle plutôt qu'une clé vide.
+    expect(translationCacheKey("？")).toBe("？");
+  });
+});
+
 describe("translateText", () => {
+  it("reads and writes the cache under the normalized key, and still finds older entries", async () => {
+    process.env.ANTHROPIC_API_KEY = "test-key";
+    lookupLocalMeaningMock.mockReturnValue(null);
+    vi.mocked(prisma.translationCache.findUnique).mockImplementation((async (args: { where: { lemma_sourceLanguage_targetLanguage: { lemma: string } } }) =>
+      args.where.lemma_sourceLanguage_targetLanguage.lemma === "ありがとう。" ? { lemma: "ありがとう。", translation: "merci", explanation: "" } : null) as never);
+
+    // Entrée ancienne, enregistrée avec son 。 : retrouvée sans appel.
+    await expect(translateText("ありがとう。", "ja", "fr")).resolves.toMatchObject({ translation: "merci" });
+    expect(vi.mocked(prisma.translationCache.findUnique).mock.calls[0][0]).toMatchObject({ where: { lemma_sourceLanguage_targetLanguage: { lemma: "ありがとう" } } });
+    expect(messagesCreateMock).not.toHaveBeenCalled();
+    vi.mocked(prisma.translationCache.findUnique).mockReset();
+  });
+
   it("uses the local dictionary before Claude, without writing to the cache", async () => {
     process.env.ANTHROPIC_API_KEY = "test-key";
     lookupLocalMeaningMock.mockReturnValue({ translation: "je, moi", explanation: "Sens tiré du vocabulaire des cours MoriWords." });

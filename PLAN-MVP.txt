@@ -1358,6 +1358,8 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         le mot-cle export de 4 elements utilises seulement dans leur fichier.
       - [A FAIRE cote Vercel] supprimer UNSPLASH_ACCESS_KEY et OWNER_SECRET,
         plus lues par le code.
+      - [TERMINE, etape 1] colonnes difficulty plus ecrites (valeur par defaut
+        N5, niveau recalcule a la lecture). Etape 2 : les supprimer.
       - [A FAIRE plus tard] colonnes VocabularyEntry.difficulty et
         TranslationCache.difficulty : arreter de les ecrire, puis les supprimer
         par une migration sur master seulement (la preview partage la base de
@@ -1381,3 +1383,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Verifie : analyse d'un texte (rien a changer), mode sombre, audit axe
         (0 violation, 0 debordement, connecte et public). Petites cibles
         signalees = liens deja agrandis par ::after (28 px), faux positifs.
+
+178. Cache des traductions : une phrase = une entree [TERMINE]
+      - Cle normalisee (translationCacheKey) : sans espaces superflus,
+        guillemets ni ponctuation finale. 「私は学生です」 et 私は学生です。
+        ne coutent plus qu'un appel. Le texte envoye a Claude garde sa
+        ponctuation ; les anciennes entrees restent trouvees (seconde recherche).
