@@ -63,7 +63,7 @@ export type DeckCardWithOccurrences = {
 export type CardContext = { ja: string; fr: string; surface: string };
 
 // Une phrase d'exemple d'une carte : japonais, lecture en hiragana et traduction.
-export type CardExampleSentence = {
+type CardExampleSentence = {
   id: string;
   japanese: string;
   reading: string | null;

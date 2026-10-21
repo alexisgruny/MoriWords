@@ -1350,3 +1350,15 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         en un clic (/api/rappel/desinscription, en-tete List-Unsubscribe).
       - [A FAIRE cote Vercel] definir CRON_SECRET (sans lui, le cron refuse
         de tourner ; active aussi l'import nippon.com).
+
+176. Nettoyage du projet [TERMINE]
+      - Analyse : aucun fichier orphelin dans src/ (469 fichiers), aucune
+        dependance inutile, tout public/ est utilise.
+      - Supprime : la route /api/streak (remplacee par /api/today) et son test ;
+        le mot-cle export de 4 elements utilises seulement dans leur fichier.
+      - [A FAIRE cote Vercel] supprimer UNSPLASH_ACCESS_KEY et OWNER_SECRET,
+        plus lues par le code.
+      - [A FAIRE plus tard] colonnes VocabularyEntry.difficulty et
+        TranslationCache.difficulty : arreter de les ecrire, puis les supprimer
+        par une migration sur master seulement (la preview partage la base de
+        production).

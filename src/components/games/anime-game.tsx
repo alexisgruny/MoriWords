@@ -26,7 +26,7 @@ type Riddle = {
 
 type Round = { riddle: Riddle; choices: string[] };
 
-export type AnimeGameMode = "titres" | "repliques";
+type AnimeGameMode = "titres" | "repliques";
 
 const RIDDLES: Record<AnimeGameMode, Riddle[]> = {
   titres: ANIME_TITLES.map((anime) => ({ ...anime, answer: anime.fr, meaning: anime.literal })),
