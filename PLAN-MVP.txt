@@ -1363,7 +1363,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         par une migration sur master seulement (la preview partage la base de
         production).
 
-177. Polissage UX/UI, dans le style actuel [EN COURS]
+177. Polissage UX/UI, dans le style actuel [TERMINE]
       - [TERMINE] Accueil visiteur sur telephone : apercu de la demo sous
         l'accroche (le premier ecran etait presque vide).
       - [TERMINE] Accueil connecte : bandeau du jour sous l'analyse (cartes a
@@ -1372,3 +1372,12 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         colonnes (10 points visibles au lieu de 5).
       - [TERMINE] « Reviser tout » : « 45 a revoir aujourd'hui » au lieu du titre
         « Entrainement » et d'un compteur sans libelle.
+      - [TERMINE] Relief : ombre legere des cartes au repos, panneaux un peu
+        plus detaches, bouton principal en relief, enfoncement a l'appui (retour
+        tactile sur telephone) ; mouvements coupes si moins d'animations.
+      - [TERMINE] Fin de partie (grand tri, memory, contre la montre, mots
+        meles) : score en grand et badge « Nouveau record » ; mots meles : la
+        page descend jusqu'au panneau de fin.
+      - Verifie : analyse d'un texte (rien a changer), mode sombre, audit axe
+        (0 violation, 0 debordement, connecte et public). Petites cibles
+        signalees = liens deja agrandis par ::after (28 px), faux positifs.

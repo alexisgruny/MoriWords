@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { AddWordsToDeck } from "@/components/add-words-to-deck";
 import { SignupInvite } from "@/components/signup-invite";
 import { ComboBadge, useCombo } from "@/components/combo";
+import { ScoreHeadline } from "@/components/games/score-headline";
 import { GameWordLabel, RecordLine } from "@/components/games/game-word";
 import { useWordSource } from "@/components/games/word-source";
 import { meaningChoices, pickWords, useRecord } from "@/lib/games/records";
@@ -96,10 +97,7 @@ export function ChronoGame() {
   if (isOver) {
     return (
       <div className="fade-in-up panel flex flex-col gap-3" role="status">
-        <p className="text-xl font-bold text-[var(--ink)]">
-          Temps écoulé&nbsp;: {score} bonne{score > 1 ? "s" : ""} réponse{score > 1 ? "s" : ""}.
-          {isRecord ? " Nouveau record 🎉" : ""}
-        </p>
+        <ScoreHeadline label="Temps écoulé" value={String(score)} unit={`bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} en 60 secondes`} isRecord={isRecord} />
         <RecordLine record={record} unit="bonnes réponses" />
         {mistakes.length > 0 ? (
           <div>

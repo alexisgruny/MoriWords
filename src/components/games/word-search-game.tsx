@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { RecordLine } from "@/components/games/game-word";
+import { ScoreHeadline } from "@/components/games/score-headline";
 import { SignupInvite } from "@/components/signup-invite";
 import { FilterChips } from "@/components/reference-toolbar";
 import { useRecord } from "@/lib/games/records";
@@ -29,6 +30,13 @@ export function WordSearchGame() {
   const [isRecord, setIsRecord] = useState(false);
 
   const isDone = search !== null && found.length === search.words.length;
+  const donePanelRef = useRef<HTMLDivElement>(null);
+
+  // Grille finie : le panneau de fin, sous la grille, sort de l'écran du
+  // téléphone. On le fait venir pour que le joueur voie son temps.
+  useEffect(() => {
+    if (isDone) donePanelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [isDone]);
 
   // Chronomètre, arrêté une fois la grille finie.
   useEffect(() => {
@@ -152,11 +160,8 @@ export function WordSearchGame() {
       </p>
 
       {isDone ? (
-        <div className="fade-in-up panel flex flex-col gap-2" role="status">
-          <p className="text-xl font-bold text-[var(--ink)]">
-            Grille terminée en {formatTime(seconds)}
-            {isRecord ? " · nouveau record 🎉" : ""}
-          </p>
+        <div ref={donePanelRef} className="fade-in-up panel flex flex-col gap-2" role="status">
+          <ScoreHeadline label="Grille terminée" value={formatTime(seconds)} unit="pour trouver tous les mots" isRecord={isRecord} />
           <RecordLine record={record} unit="secondes" />
           <button type="button" onClick={begin} className="primary-button self-start">
             Nouvelle grille

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { GameWordLabel, RecordLine } from "@/components/games/game-word";
+import { ScoreHeadline } from "@/components/games/score-headline";
 import { SignupInvite } from "@/components/signup-invite";
 import { useWordSource } from "@/components/games/word-source";
 import { pickWords, useRecord } from "@/lib/games/records";
@@ -139,9 +140,9 @@ export function MemoryGame() {
       </div>
       {isDone ? (
         <div className="fade-in-up panel flex flex-wrap items-center gap-3" role="status">
-          <p className="font-bold text-[var(--ink)]">
-            Bravo, toutes les paires en {moves} coups&#8239;!{isRecord ? " Nouveau record 🎉" : ""}
-          </p>
+          <div className="w-full">
+            <ScoreHeadline label="Toutes les paires trouvées" value={String(moves)} unit="coups" isRecord={isRecord} />
+          </div>
           <button type="button" onClick={start} className="primary-button ml-auto">
             Rejouer
           </button>
