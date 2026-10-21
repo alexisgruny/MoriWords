@@ -92,7 +92,7 @@ export function spaceBelow(element: HTMLElement): number {
 // Sur téléphone, étire la zone des écrans jusqu'à la barre Précédent / Suivant :
 // le contenu (marge auto) y est centré, quelle que soit sa hauteur.
 // exact : hauteur imposée (liste qui défile à l'intérieur de sa carte).
-export function useFillScreen(ref: RefObject<HTMLElement | null>, enabled: boolean, key: unknown, exact = false) {
+function useFillScreen(ref: RefObject<HTMLElement | null>, enabled: boolean, key: unknown, exact = false) {
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;

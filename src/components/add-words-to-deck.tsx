@@ -25,7 +25,7 @@ function rememberDeck(deckId: string) {
   }
 }
 
-export type WordToAdd = { written: string; kana: string; fr: string };
+type WordToAdd = { written: string; kana: string; fr: string };
 type State = "idle" | "loading" | "choosing" | "added" | "error";
 
 // Bouton « Ajouter ces mots à un deck » en fin de jeu (les mots ratés). Le
