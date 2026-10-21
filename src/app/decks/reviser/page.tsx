@@ -225,7 +225,10 @@ export default function ReviewAllDuePage() {
 
         <section className="panel">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-[var(--ink)]">Entraînement</h2>
+            {/* Le titre de la page dit déjà « Réviser tout » : ici, ce qui reste à faire. */}
+            <p className="text-sm text-[var(--muted)]">
+              <strong className="text-lg text-[var(--ink)]">{dueCards.length}</strong> à revoir aujourd&apos;hui
+            </p>
             <div className="flex items-center gap-3">
               <button
                 type="button"
@@ -266,9 +269,6 @@ export default function ReviewAllDuePage() {
                   )}
                 </button>
               ) : null}
-              <span className="count-badge" aria-label={`${dueCards.length} carte(s) à réviser`}>
-                {dueCards.length}
-              </span>
             </div>
           </div>
 

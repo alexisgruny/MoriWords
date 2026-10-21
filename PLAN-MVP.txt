@@ -1368,3 +1368,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         l'accroche (le premier ecran etait presque vide).
       - [TERMINE] Accueil connecte : bandeau du jour sous l'analyse (cartes a
         revoir et duree, sinon serie ou point de depart vers les decks).
+      - [TERMINE] Grammaire et conjugaison sur ordinateur : liste sur deux
+        colonnes (10 points visibles au lieu de 5).
+      - [TERMINE] « Reviser tout » : « 45 a revoir aujourd'hui » au lieu du titre
+        « Entrainement » et d'un compteur sans libelle.
