@@ -44,7 +44,7 @@
     "nspell": "^2.1.5",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "allowScripts": {
     "@prisma/engines@7.10.0": true,
