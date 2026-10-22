@@ -1389,3 +1389,19 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
         guillemets ni ponctuation finale. 「私は学生です」 et 私は学生です。
         ne coutent plus qu'un appel. Le texte envoye a Claude garde sa
         ponctuation ; les anciennes entrees restent trouvees (seconde recherche).
+
+179. Page d'exercice des kana qui sautait [TERMINE]
+      - Cause : la correction (et le bouton Suivant du QCM) changeait la hauteur
+        de la page a chaque reponse ; clavier ouvert, le contenu depasse l'ecran
+        et le navigateur faisait defiler. Le badge de serie agrandissait aussi
+        l'en-tete, et le champ en lecture seule refermait le clavier.
+      - Correctif : zone de correction a hauteur reservee (QCM sur une ligne avec
+        Suivant), en-tete a hauteur fixe, plus de lecture seule. Mesure : carte et
+        hauteur identiques entre question et correction (390x844, 360x640,
+        390x480, 320x568) ; 360x640 tient sans defilement.
+
+180. Next.js 16.4.0 -> 16.4.2 [TERMINE]
+      - Faille critique (execution de code a distance via l'optimisation des
+        images SVG, GHSA-2464-fhr4-w9xw) et deni de service (Server Actions).
+        Le build refusait de se terminer. Mise a jour de correctif, avec
+        eslint-config-next ; types, lint, tests, build et pages verifies.
