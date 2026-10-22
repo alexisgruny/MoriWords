@@ -1408,5 +1408,7 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - Vitest 4.1.11 -> 4.1.12 (alertes @vitest/mocker, outil de test).
       - Alertes restantes, sans risque pour le site : braces et esbuild (outils
         de developpement), deepmerge-ts (CLI Prisma). Le correctif automatique
-        melangeait Prisma 7.10.1 (CLI) et 7.10.0 (client) : ecarte. [A FAIRE]
-        mettre Prisma (CLI et client ensemble) a jour quand un correctif sort.
+        melangeait Prisma 7.10.1 (CLI) et 7.10.0 (client) : ecarte.
+      - [TERMINE] Prisma, client et adaptateur pg ensemble en 7.10.1 (allowScripts
+        mis a jour) : deepmerge-ts 8.0.2, alerte corrigee. Reste braces (outil
+        de developpement seulement).
