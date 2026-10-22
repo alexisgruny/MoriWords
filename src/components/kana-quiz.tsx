@@ -250,14 +250,15 @@ export function KanaQuiz({
         </div>
       ) : current ? (
         <div>
-          <div className="mb-3 flex items-baseline justify-between text-xs text-[var(--muted)]">
+          {/* Hauteur fixe : le badge de série, en apparaissant, faisait bouger la carte. */}
+          <div className="mb-3 flex h-6 items-center justify-between text-xs text-[var(--muted)]">
             <span>
               {position + 1} / {queue.length}
             </span>
             <ComboBadge combo={combo} />
             <span className="mono">{correctCount} bonne{correctCount > 1 ? "s" : ""} réponse{correctCount > 1 ? "s" : ""}</span>
           </div>
-          <div className="mb-4">
+          <div className="mb-3">
             <ProgressBar rate={position / queue.length} />
           </div>
 
@@ -267,7 +268,7 @@ export function KanaQuiz({
           >
             {/* Taille liée à la hauteur de l'écran : la carte, les 4 choix et la
                 barre du bas tiennent ensemble même sur un petit téléphone. */}
-            <span className="text-[clamp(2.75rem,9dvh,4.5rem)] leading-tight font-bold text-[var(--ink)]" lang="ja">
+            <span className="text-[clamp(2.75rem,8dvh,4.5rem)] leading-tight font-bold text-[var(--ink)]" lang="ja">
               {current.kana}
             </span>
           </div>
@@ -301,19 +302,15 @@ export function KanaQuiz({
                   );
                 })}
               </div>
-              {lastResult ? (
-                <button type="button" onClick={goNext} className="primary-button mt-3">
-                  Suivant →
-                </button>
-              ) : null}
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-4 flex flex-wrap gap-3">
               <input
                 ref={inputRef}
                 value={answer}
-                onChange={(event) => setAnswer(event.target.value)}
-                readOnly={lastResult !== null}
+                onChange={(event) => {
+                  if (!lastResult) setAnswer(event.target.value);
+                }}
                 placeholder="romaji (ex. ka)"
                 aria-label="Prononciation en romaji"
                 autoComplete="off"
@@ -327,28 +324,43 @@ export function KanaQuiz({
             </form>
           )}
 
-          {lastResult ? (
-            <p
-              role="status"
-              className={`fade-in-up mt-3 rounded-xl border px-4 py-3 text-sm font-semibold ${
-                lastResult.correct
-                  ? "border-[var(--success)] bg-[var(--success-soft)] text-[var(--success-dark)]"
-                  : "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-dark)]"
-              }`}
-            >
-              {lastResult.correct ? "✓ Bonne réponse\u00A0: " : "✗ C'était\u00A0: "}
-              <span lang="ja">{lastResult.entry.kana}</span> = {lastResult.entry.romaji}
-              <span className="ml-2 font-normal opacity-80">
-                (<span lang="ja">{lastResult.entry.counterpart}</span> en{" "}
-                {lastResult.entry.script === "hiragana" ? "katakana" : "hiragana"})
-              </span>
-              <SpeakButton text={lastResult.entry.kana} label="Écouter" size="sm" className="ml-2 align-middle" />
-            </p>
-          ) : format === "type" ? (
-            <p className="mt-2 text-xs text-[var(--muted)]">
-              <span className="kbd">Entrée</span> pour vérifier, puis encore pour passer au suivant.
-            </p>
-          ) : null}
+          {/* Zone de hauteur fixe : la correction prend la place de la consigne.
+              Sans elle, la page changeait de hauteur à chaque réponse et sautait
+              (surtout clavier ouvert, quand le contenu dépasse l'écran). */}
+          <div className={`mt-2 ${format === "choice" ? "min-h-[3.75rem]" : "min-h-[5.5rem]"}`} aria-live="polite">
+            {lastResult ? (
+              <div
+                role="status"
+                className={`fade-in-up flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold ${
+                  lastResult.correct
+                    ? "border-[var(--success)] bg-[var(--success-soft)] text-[var(--success-dark)]"
+                    : "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-dark)]"
+                }`}
+              >
+                <p>
+                  {/* QCM : une seule ligne avec le bouton (la couleur dit déjà juste ou faux). */}
+                  {format === "choice" ? (lastResult.correct ? "✓ " : "✗ ") : lastResult.correct ? "✓ Bonne réponse\u00A0: " : "✗ C'était\u00A0: "}
+                  <span lang="ja">{lastResult.entry.kana}</span> = {lastResult.entry.romaji}
+                  <span className={`ml-2 font-normal opacity-80 ${format === "choice" ? "hidden" : ""}`}>
+                    (<span lang="ja">{lastResult.entry.counterpart}</span> en{" "}
+                    {lastResult.entry.script === "hiragana" ? "katakana" : "hiragana"})
+                  </span>
+                  <SpeakButton text={lastResult.entry.kana} label="Écouter" size="sm" className="ml-2 align-middle" />
+                </p>
+                {format === "choice" ? (
+                  <button type="button" onClick={goNext} className="primary-button shrink-0 px-4! py-2!">
+                    Suivant →
+                  </button>
+                ) : null}
+              </div>
+            ) : format === "type" ? (
+              <p className="text-xs text-[var(--muted)]">
+                <span className="kbd">Entrée</span> pour vérifier, puis encore pour passer au suivant.
+              </p>
+            ) : (
+              <p className="text-xs text-[var(--muted)]">Choisis la bonne prononciation.</p>
+            )}
+          </div>
         </div>
       ) : null}
     </section>
