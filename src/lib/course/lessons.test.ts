@@ -4,7 +4,6 @@ import { conjugationForms } from "@/lib/conjugation/forms";
 import { WORD_LEVELS } from "@/lib/difficulty/classify";
 import { grammarPoints } from "@/lib/grammar/points";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
-import { findUnknownWords } from "@/lib/spellcheck/check-french";
 import { LESSONS, romajiOf } from "./lessons";
 
 // Écriture du dictionnaire des mots donnés en kana (がくせい -> 学生), pour
@@ -92,30 +91,7 @@ describe("parcours débutant", () => {
     }
   });
 
-  it("is written in correct French", () => {
-    const texts = LESSONS.flatMap((lesson) => [
-      lesson.title,
-      lesson.summary,
-      ...lesson.sections.flatMap((section) => [section.title, section.tip ?? "", ...section.paragraphs, ...(section.examples ?? []).map((example) => example.fr)]),
-      ...(lesson.exercise.kind === "reading"
-        ? [
-            lesson.exercise.translation,
-            ...(lesson.exercise.questions ?? []).flatMap((question) => [question.fr, question.answer, ...question.wrong]),
-          ]
-        : []),
-      ...(lesson.keyPoints ?? []),
-      ...(lesson.exercise.kind === "lesson-qcm" ? lesson.exercise.questions.map((question) => question.fr) : []),
-      ...(lesson.writing?.questions ?? []).map((question) => question.fr),
-      ...(lesson.vocabulary ?? []).map((word) => word.fr),
-      ...(lesson.morePractice ? [lesson.morePractice.label] : []),
-    ]);
-    // Un mot à trait d'union (Lis-les, su-shi) est bon si chacune de ses
-    // parties l'est : le vérificateur le prend d'un seul bloc.
-    const unknown = texts
-      .flatMap((text) => findUnknownWords(text))
-      .filter((word) => !(word.includes("-") && word.split("-").every((part) => findUnknownWords(part).length === 0)));
-    expect(unknown).toEqual([]);
-  });
+  // Orthographe : voir src/lib/spellcheck/content-spelling.test.ts.
 });
 
 describe("romaji des leçons", () => {

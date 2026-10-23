@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { ALL_LESSON_IDS } from "@/lib/course/courses";
 import { stripMarks } from "@/lib/course/lessons";
-import { findUnknownWords } from "@/lib/spellcheck/check-french";
 import { GRAMMAR_POINT_DETAILS } from "./point-details";
 import { GRAMMAR_LEVELS, filterGrammarPoints, grammarPoints } from "./points";
 
@@ -87,11 +86,9 @@ describe("pages de grammaire au format des leçons", () => {
     }
   });
 
-  it("links to lessons that exist, and is written in correct French", () => {
+  it("links to lessons that exist", () => {
     for (const details of Object.values(GRAMMAR_POINT_DETAILS)) {
       if (details.lessonId) expect(ALL_LESSON_IDS).toContain(details.lessonId);
     }
-    const unknown = Object.values(GRAMMAR_POINT_DETAILS).flatMap((details) => findUnknownWords(stripMarks(details.tip)));
-    expect(unknown).toEqual([]);
   });
 });

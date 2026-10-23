@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import { WORD_LEVELS } from "@/lib/difficulty/classify";
-import { findUnknownWords } from "@/lib/spellcheck/check-french";
 import { ANIME_TITLES, animePoints } from "./anime";
 import { conjugationForms } from "@/lib/conjugation/forms";
 import { ANIME_QUOTES } from "./anime-quotes";
@@ -18,10 +17,6 @@ describe("mots des mini-jeux", () => {
     const notN5 = GAME_WORDS.filter((word) => !isN5(word));
     expect(notN5.map((word) => `${word.written} (${word.kana})`)).toEqual([]);
     expect(new Set(GAME_WORDS.map((word) => word.kana)).size).toBe(GAME_WORDS.length);
-  });
-
-  it("have French meanings without spelling mistakes", () => {
-    expect(GAME_WORDS.flatMap((word) => findUnknownWords(word.fr))).toEqual([]);
   });
 });
 
@@ -85,11 +80,6 @@ describe("quel anime", () => {
     expect(animePoints(0, false)).toBe(0);
   });
 
-  it("has French explanations without spelling mistakes (names and quoted English words apart)", () => {
-    const names = new Set(["Naruto", "Chihiro", "Sen", "Totoro", "Conan", "Seiya", "Tsubasa", "Hauru", "Laputa", "Nausicaä", "Tokyo", "Peter", "Pan", "Frieren", "JoJo", "seinto", "gūru", "slime", "ramen", "one", "piece", "death", "slam", "dunk", "smashé"]);
-    const texts = ANIME_TITLES.flatMap((anime) => [anime.literal, ...anime.parts.map((part) => part.fr)]);
-    expect(texts.flatMap((text) => findUnknownWords(text)).filter((word) => !names.has(word))).toEqual([]);
-  });
 });
 
 describe("répliques cultes", () => {
@@ -102,11 +92,6 @@ describe("répliques cultes", () => {
     }
   });
 
-  it("have French texts without spelling mistakes (names apart)", () => {
-    const names = new Set(["Kenshiro", "Eren", "Erwin", "Luffy", "Naruto", "Gojo", "Tanjiro", "Giyu", "Goku", "Kamehameha", "Hawaï", "Conan", "Bunny", "Light", "Shinji", "Elric", "Pazu", "Sheeta", "Muska", "Laputa", "Moro", "Sacha", "Pikachu", "Jotaro", "Seiya", "Olive", "Kagome", "Anzai", "Kirito", "kosumo", "dōri", "ha", "turn", "draw", "nani", "qu'Eren", "jutsu", "saikyō", "Rei", "Ashitaka", "pfff", ...ANIME_TITLES.flatMap((anime) => anime.fr.split(/[\s,]+/))]);
-    const texts = ANIME_QUOTES.flatMap((quote) => [quote.fr, quote.speaker, quote.context, ...quote.parts.map((part) => part.fr)]);
-    expect(texts.flatMap((text) => findUnknownWords(text)).filter((word) => !names.has(word))).toEqual([]);
-  });
 });
 
 describe("pages des répliques", () => {
@@ -126,7 +111,6 @@ describe("particules", () => {
       expect(sentence.wrong).not.toContain(sentence.answer);
       expect(new Set(sentence.wrong).size).toBe(3);
     }
-    expect(PARTICLE_SENTENCES.flatMap((sentence) => findUnknownWords(sentence.fr))).toEqual([]);
   });
 });
 
@@ -143,7 +127,6 @@ describe("mots N4 du jeu", () => {
     expect(notN4.map((word) => word.written)).toEqual([]);
     expect(new Set(GAME_WORDS_N4.map((word) => word.written)).size).toBe(GAME_WORDS_N4.length);
     expect(new Set(GAME_WORDS_N4.map((word) => word.fr)).size).toBe(GAME_WORDS_N4.length);
-    expect(GAME_WORDS_N4.flatMap((word) => findUnknownWords(word.fr))).toEqual([]);
   });
 });
 

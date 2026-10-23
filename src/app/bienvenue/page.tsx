@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AccountCtas } from "@/components/account-ctas";
 import { LandingDemo } from "@/components/landing-demo";
 import { ScreenPager } from "@/components/paged-list";
-import { JsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo";
+import { JsonLd, pageMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "MoriWords · Apprendre le japonais en français, mot par mot",
@@ -78,7 +78,7 @@ function HeroPreview() {
 export default function WelcomePage() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-12 lg:px-12">
-      <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={[websiteJsonLd(), organizationJsonLd()]} />
       <div className="mx-auto max-w-5xl">
         <ScreenPager
           label="Découvrir MoriWords"

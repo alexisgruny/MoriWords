@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { WORD_LEVELS } from "@/lib/difficulty/classify";
 import { grammarPoints } from "@/lib/grammar/points";
 import { INDEXABLE_PATHS } from "@/lib/site";
-import { findUnknownWords } from "@/lib/spellcheck/check-french";
 import { ALL_LESSON_IDS, COURSES } from "./courses";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 import { romajiOf, stripMarks } from "./lessons";
@@ -123,12 +122,5 @@ describe.each(ENRICHED_COURSES)("cours $name (format enrichi)", ({ name, lessons
     }
   });
 
-  it("is written in correct French", () => {
-    const unknown = lessons
-      .flatMap(frenchTexts)
-      .map(stripMarks)
-      .flatMap((text) => findUnknownWords(text))
-      .filter((word) => !(word.includes("-") && word.split("-").every((part) => findUnknownWords(part).length === 0)));
-    expect(unknown).toEqual([]);
-  });
+  // Orthographe : voir src/lib/spellcheck/content-spelling.test.ts.
 });
