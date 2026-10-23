@@ -1277,6 +1277,9 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - [TERMINE] Aussi dans « Reviser tout » : interrupteur « Ecrire les kanji »
         (les nouveaux mots passent d'abord par le QCM). Lecture affichee meme
         pour un mot note en kana et connu en kanji (わたし -> 私).
+      - [TERMINE] Telephone : la carte d'ecriture est amenee en haut de l'ecran
+        (consigne, case, aides et « Passer » visibles ensemble, 360x640 compris) ;
+        sens et lecture sur une ligne.
 
 169. Visibilite Google (site absent sur « moriword » apres 2 semaines)
       - Verifie : accueil en 200, sans noindex, canonique et plan du site OK.
