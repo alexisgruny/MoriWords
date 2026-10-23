@@ -280,7 +280,8 @@ export default function ReviewAllDuePage() {
             <>
               <div
                 key={activeCard.id}
-                className="fade-in-up rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-6 text-center sm:p-8"
+                data-write-card=""
+                className="fade-in-up scroll-mt-2 rounded-2xl border border-[var(--line)] bg-[var(--paper)] p-6 text-center max-md:p-4 sm:p-8"
               >
                 <Link href={`/decks/${activeCard.deckId}`} className="link-button text-sm!">
                   {activeCard.deck.name}
@@ -289,12 +290,15 @@ export default function ReviewAllDuePage() {
                 {isWriting ? (
                   <>
                     <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Écris ce mot en kanji</p>
-                    <p className="mt-2 text-2xl font-bold text-[var(--ink)]">{activeCard.meaning ?? "Sens à compléter"}</p>
-                    {(activeCard.reading ?? (activeCard.written ? activeCard.lemma : null)) ? (
-                      <p className="mt-1 text-sm text-[var(--muted)]" lang="ja">
-                        {activeCard.reading ?? activeCard.lemma}
-                      </p>
-                    ) : null}
+                    {/* Sens et lecture sur une ligne : la case d'écriture tient mieux sur téléphone. */}
+                    <p className="mt-2 text-2xl font-bold text-[var(--ink)]">
+                      {activeCard.meaning ?? "Sens à compléter"}
+                      {(activeCard.reading ?? (activeCard.written ? activeCard.lemma : null)) ? (
+                        <span className="ml-2 text-sm font-normal text-[var(--muted)]" lang="ja">
+                          {activeCard.reading ?? activeCard.lemma}
+                        </span>
+                      ) : null}
+                    </p>
                     {showAnswer ? (
                       <div className="fade-in-up mt-4 border-t border-dashed border-[var(--line-strong)] pt-4">
                         <p className="text-4xl font-bold text-[var(--ink)]" lang="ja">
