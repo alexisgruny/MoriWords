@@ -1,20 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { INDEXABLE_PATHS } from "@/lib/site";
-import { findUnknownWords } from "@/lib/spellcheck/check-french";
 
 import { GUIDES } from "./guides";
 
 describe("guides", () => {
-  it("n'a pas de faute d'orthographe", () => {
-    for (const guide of GUIDES) {
-      const texts = [guide.title, guide.description, guide.intro, ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.list ?? [])]), ...guide.links.map((link) => link.label)];
-      for (const text of texts) {
-        expect(findUnknownWords(text), `${guide.slug} : « ${text.slice(0, 50)} »`).toEqual([]);
-      }
-    }
-  });
-
   it("renvoie vers des pages qui existent", () => {
     const known = new Set([...INDEXABLE_PATHS, ...GUIDES.map((guide) => `/guides/${guide.slug}`)]);
     for (const guide of GUIDES) {

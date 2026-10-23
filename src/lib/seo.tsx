@@ -59,6 +59,18 @@ export function websiteJsonLd() {
   };
 }
 
+// L'éditeur du site, avec son logo : Google peut l'afficher dans les résultats
+// et relier le nom « MoriWords » au site.
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/icons/icon-512.png`,
+  };
+}
+
 export function courseJsonLd(course: Course) {
   return {
     "@context": "https://schema.org",

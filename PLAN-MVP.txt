@@ -1415,3 +1415,11 @@ Historique des priorites (detail : git show a8675ff:PLAN-MVP.txt)
       - [TERMINE] Prisma, client et adaptateur pg ensemble en 7.10.1 (allowScripts
         mis a jour) : deepmerge-ts 8.0.2, alerte corrigee. Reste braces (outil
         de developpement seulement).
+
+181. Tests plus legers et marque pour Google [TERMINE]
+      - Orthographe de tout le contenu dans un seul fichier de test
+        (src/lib/spellcheck/content-spelling.test.ts) : le dictionnaire (~300 Mo)
+        etait charge par 9 fichiers, il ne l'est plus que par 3. Fichiers
+        concernes : 60 s -> 42 s, moins de plantages par manque de memoire.
+      - Accueil : donnees structurees Organization avec le logo (en plus de
+        WebSite), pour le nom et le logo dans les resultats Google.
