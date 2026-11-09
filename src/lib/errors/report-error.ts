@@ -19,8 +19,16 @@ export function describeError(error: unknown): string {
   return String(error).slice(0, 1800);
 }
 
+// Pile sans aucun fichier : code injecté par le navigateur intégré d'une appli
+// Android (« at <anonymous>:1:1 »). Nos scripts ont toujours une URL, donc un
+// vrai « onClose is not defined » du site reste signalé.
+function comesFromInjectedScript(description: string): boolean {
+  const frames = description.split("\n").filter((line) => /^\s*at\s/.test(line));
+  return frames.length > 0 && frames.every((line) => /^\s*at\s(?:.*\()?<anonymous>:\d+:\d+\)?\s*$/.test(line));
+}
+
 export function shouldReport(description: string): boolean {
-  return description.trim().length >= 3 && !IGNORED.some((pattern) => pattern.test(description));
+  return description.trim().length >= 3 && !comesFromInjectedScript(description) && !IGNORED.some((pattern) => pattern.test(description));
 }
 
 export function reportClientError(error: unknown, source: "page" | "global") {
