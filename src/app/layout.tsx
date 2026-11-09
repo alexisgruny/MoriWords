@@ -65,8 +65,11 @@ const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(
 // navigation en haut, puis le contenu propre à chaque page.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // translate="no" : la traduction du navigateur remplace des nœuds gérés par
+    // React (NotFoundError sur removeChild) et abîmerait le japonais étudié.
     <html
       lang="fr"
+      translate="no"
       className={`${nunito.variable} h-full antialiased`}
     >
       <head>
