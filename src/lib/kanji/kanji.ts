@@ -30,6 +30,13 @@ export const JLPT_KANJI: KanjiEntry[] = Object.entries(KANJI_DATA)
   }))
   .sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
 
+// Une carte de deck pour un kanji : toutes ses lectures, sans le point ni le
+// tiret du dictionnaire (た.べる → たべる).
+export function kanjiCardFields(entry: KanjiEntry): { lemma: string; reading: string | null; meaning: string } {
+  const readings = [...entry.onReadings, ...entry.kunReadings.map((reading) => reading.replace(/[.-]/g, ""))];
+  return { lemma: entry.kanji, reading: [...new Set(readings)].join("、") || null, meaning: entry.meaning };
+}
+
 // Filtre les kanji par niveau JLPT (ou tous) et par texte libre, cherché dans
 // le kanji lui-même, ses lectures et son sens (sans accents ni casse).
 export function filterKanji(entries: KanjiEntry[], level: GrammarLevel | "all", query: string): KanjiEntry[] {

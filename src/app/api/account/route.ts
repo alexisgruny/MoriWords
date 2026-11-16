@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const [account, decks, sourceTexts, vocabulary, exerciseAttempts, lessonProgress, examAttempts, feedback] = await Promise.all([
+    const [account, decks, sourceTexts, vocabulary, exerciseAttempts, lessonProgress, examAttempts, feedback, kanjiMarks] = await Promise.all([
       prisma.user.findUnique({
         where: { id: user.id },
         select: { name: true, email: true, createdAt: true, hideCourse: true, newCardsPerDay: true, access: true, accounts: { select: { providerId: true } } },
@@ -72,6 +72,11 @@ export async function GET(request: Request) {
         orderBy: { createdAt: "asc" },
         select: { message: true, page: true, createdAt: true },
       }),
+      prisma.kanjiMark.findMany({
+        where: { userId: user.id },
+        orderBy: { updatedAt: "asc" },
+        select: { kanji: true, known: true, updatedAt: true },
+      }),
     ]);
 
     const payload = {
@@ -91,6 +96,7 @@ export async function GET(request: Request) {
       lessonProgress,
       examAttempts,
       feedback,
+      kanjiMarks,
     };
 
     return new Response(JSON.stringify(payload, null, 2), {

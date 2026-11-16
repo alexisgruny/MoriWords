@@ -9,7 +9,7 @@ import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard, limitNewCards }
 import { SpeakButton } from "@/components/speak-button";
 import { type WordWritingResult, WriteWord, hasKanjiToWrite } from "@/components/write-word";
 import { useToast } from "@/components/toast-provider";
-import { buildQuizChoices } from "@/lib/decks/card-utils";
+import { buildQuizChoices, completeLures } from "@/lib/decks/card-utils";
 import type { DeckCard, DeckCardWithOccurrences, DeckSummary } from "@/types/shared";
 
 // Les façons de présenter une carte pendant la révision : le mode standard
@@ -334,9 +334,9 @@ export default function DeckTrainingPage() {
   }, [activeCard, effectiveMode, showAnswer, quizChoices, selectedQuizChoice, isReviewing, reviewCardId]);
 
   // Charge les choix du mode quiz pour une carte : la bonne réponse et
-  // jusqu'à 3 leurres, d'abord pris parmi les autres mots déjà traduits du
-  // deck, complétés si besoin depuis le cache de traduction global (jamais
-  // d'appel à Claude, donc jamais bloquant ni coûteux).
+  // jusqu'à 3 leurres, d'abord des mots ou kanji qui lui ressemblent, puis les
+  // autres mots déjà traduits du deck, complétés si besoin depuis le cache de
+  // traduction global (jamais d'appel à Claude, donc jamais bloquant ni coûteux).
   async function loadQuizChoices(card: DeckCard) {
     setSelectedQuizChoice(null);
     // Vide tout de suite les anciens choix pour ne jamais afficher les
@@ -358,7 +358,18 @@ export default function DeckTrainingPage() {
         ),
       );
 
-      if (pool.length < 3) {
+      let lures: string[] = [];
+      try {
+        const lureResponse = await fetch(
+          `/api/decks/quiz-lures?lemma=${encodeURIComponent(card.lemma)}&meaning=${encodeURIComponent(card.meaning)}`,
+        );
+        const lureData = (await lureResponse.json()) as { lures?: string[] };
+        if (lureResponse.ok && lureData.lures) lures = lureData.lures;
+      } catch {
+        // Sans leurres proches, ceux du deck font l'affaire.
+      }
+
+      if (lures.length + pool.length < 3) {
         const exclude = [card.meaning, ...pool].join("|");
         const response = await fetch(
           `/api/translate/distractors?exclude=${encodeURIComponent(exclude)}&count=${3 - pool.length}`,
@@ -376,7 +387,7 @@ export default function DeckTrainingPage() {
         }
       }
 
-      setQuizChoices(buildQuizChoices(card.meaning, pool));
+      setQuizChoices(buildQuizChoices(card.meaning, completeLures(lures, pool, card.meaning)));
     } catch {
       // Le quiz reste vide ; l'utilisateur peut changer de mode de révision.
       setQuizChoices([]);

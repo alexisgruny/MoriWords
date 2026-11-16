@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { AddWordsToDeck } from "@/components/add-words-to-deck";
 import { LessonExercise, type LessonCourseInfo } from "@/components/lesson-exercise";
 import { LessonKanaTable } from "@/components/lesson-kana-table";
 import { LessonKanji } from "@/components/lesson-kanji";
@@ -14,7 +15,7 @@ import { sectionQuiz, vocabularyQuiz } from "@/lib/course/module-quiz";
 import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
 import { grammarPoints } from "@/lib/grammar/points";
 import { KANA, type KanaGroup, kanaRowLengths } from "@/lib/kana/kana";
-import { JLPT_KANJI } from "@/lib/kanji/kanji";
+import { JLPT_KANJI, kanjiCardFields } from "@/lib/kanji/kanji";
 import { kanjiWords } from "@/lib/kanji/kanji-pages";
 
 // Tailles des écrans de téléphone (tout doit tenir sans défiler).
@@ -55,6 +56,9 @@ function kanaRanges(script: "hiragana" | "katakana", groups: KanaGroup[]): [numb
   return end === countKana(script, groups) ? ranges : [[0, countKana(script, groups)]];
 }
 
+// Le deck créé pour un élève qui n'en a pas encore, à son premier ajout depuis une leçon.
+const LESSON_DECK = { name: "Mes leçons", description: "Le vocabulaire et les kanji ajoutés depuis les leçons." };
+
 // Une leçon d'un cours (parcours débutant, cours N5, N4…), module par module :
 // chaque partie (règle, exemples, piège, exercice de fin de module), les
 // kanji, le vocabulaire, puis « À retenir » et l'exercice qui la valide. Sur
@@ -89,6 +93,19 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
       // Le kanji dans de vrais mots : on le retient mieux qu'isolé.
       words: kanjiWords(entry.kanji, 3),
     }));
+  const kanjiToAdd = (lesson.kanji ?? [])
+    .map((char) => JLPT_KANJI.find((entry) => entry.kanji === char))
+    .filter((entry) => entry !== undefined)
+    .map((entry) => {
+      const card = kanjiCardFields(entry);
+      return { written: card.lemma, kana: card.reading, fr: card.meaning };
+    });
+  // Un mot noté en kana : pas de lecture à part, comme dans les decks officiels.
+  const wordsToAdd = (lesson.vocabulary ?? []).map((word) => {
+    const written = stripMarks(word.ja);
+    const kana = word.reading ? stripMarks(word.reading) : null;
+    return { written, kana: kana === written ? null : kana, fr: stripMarks(word.fr) };
+  });
   // Fiches de grammaire qui renvoient à cette leçon : lien dans l'autre sens.
   const grammarLinks = grammarPoints.filter((point) => GRAMMAR_POINT_DETAILS[point.id]?.lessonId === lesson.id);
   // Numéros de partie seulement pour les leçons à plusieurs parties.
@@ -116,7 +133,13 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
             id: "kanji",
             title: "Les kanji de la leçon",
             screens: chunk(lessonKanji, KANJI_PER_SCREEN).map((part, index, all) => (
-              <LessonKanji key={index} kanji={part} part={all.length > 1 ? `${index + 1}/${all.length}` : undefined} />
+              <LessonKanji
+                key={index}
+                kanji={part}
+                part={all.length > 1 ? `${index + 1}/${all.length}` : undefined}
+                // Une seule fois, sur le premier écran : le bouton vaut pour toute la leçon.
+                addAll={index === 0 ? <AddWordsToDeck words={kanjiToAdd} newDeck={LESSON_DECK} label={`＋ Ajouter ${kanjiToAdd.length > 1 ? `les ${kanjiToAdd.length} kanji` : "ce kanji"} à un deck`} /> : null}
+              />
             )),
           },
         ]
@@ -139,7 +162,13 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
             title: "Le vocabulaire",
             screens: [
               ...chunk(lesson.vocabulary, WORDS_PER_SCREEN).map((words, index, all) => (
-                <VocabularyPanel key={index} words={words} part={all.length > 1 ? `${index + 1}/${all.length}` : undefined} isBeginner={courseInfo.isBeginner} />
+                <VocabularyPanel
+                  key={index}
+                  words={words}
+                  part={all.length > 1 ? `${index + 1}/${all.length}` : undefined}
+                  isBeginner={courseInfo.isBeginner}
+                  addAll={index === 0 ? <AddWordsToDeck words={wordsToAdd} newDeck={LESSON_DECK} label={`＋ Ajouter ${wordsToAdd.length > 1 ? `les ${wordsToAdd.length} mots` : "ce mot"} à un deck`} /> : null}
+                />
               )),
               ...(vocabularyQuiz(lesson).length > 0
                 ? [<ModuleQuiz key="quiz" title="Vérifie le vocabulaire" items={vocabularyQuiz(lesson)} />]
@@ -433,7 +462,7 @@ function TipBox({ tip }: { tip: string }) {
   );
 }
 
-function VocabularyPanel({ words, part, isBeginner }: { words: LessonExample[]; part?: string; isBeginner: boolean }) {
+function VocabularyPanel({ words, part, isBeginner, addAll }: { words: LessonExample[]; part?: string; isBeginner: boolean; addAll: ReactNode }) {
   return (
     <section className="panel" aria-label="Le vocabulaire de la leçon">
       <h2 className="text-lg font-bold text-[var(--ink)]">
@@ -457,6 +486,7 @@ function VocabularyPanel({ words, part, isBeginner }: { words: LessonExample[]; 
           </li>
         ))}
       </ul>
+      {addAll ? <div className="mt-3">{addAll}</div> : null}
     </section>
   );
 }

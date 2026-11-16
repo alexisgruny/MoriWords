@@ -55,16 +55,12 @@ export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inlin
       return;
     }
     try {
-      const { JLPT_KANJI } = await import("@/lib/kanji/kanji");
+      const { JLPT_KANJI, kanjiCardFields } = await import("@/lib/kanji/kanji");
       const entry = JLPT_KANJI.find((candidate) => candidate.kanji === kanji);
       const response = await fetch(`/api/decks/${targetId}/cards`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          lemma: kanji,
-          reading: entry ? (entry.kunReadings[0] ?? entry.onReadings[0]) : undefined,
-          meaning: entry?.meaning,
-        }),
+        body: JSON.stringify(entry ? kanjiCardFields(entry) : { lemma: kanji }),
       });
       setState(response.ok ? "added" : "error");
     } catch {

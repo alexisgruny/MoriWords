@@ -48,6 +48,37 @@ export function buildQuizChoices(
   return shuffle([correctMeaning, ...chosenDistractors]);
 }
 
+// Deux sens qui partagent un mot (« voir, regarder » et « regarder ») feraient
+// deux bonnes réponses dans un QCM.
+function meaningParts(meaning: string): string[] {
+  return meaning
+    .toLowerCase()
+    .split(/[,;/()]/)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0);
+}
+
+export function meaningsOverlap(a: string, b: string): boolean {
+  const parts = new Set(meaningParts(a));
+  return meaningParts(b).some((part) => parts.has(part));
+}
+
+// Garde dans l'ordre des sens distincts entre eux et de la bonne réponse.
+export function pickDistinctMeanings(candidates: string[], answer: string, count: number): string[] {
+  const picked: string[] = [];
+  for (const candidate of candidates) {
+    if (picked.length === count) break;
+    if (!meaningsOverlap(candidate, answer) && !picked.some((other) => meaningsOverlap(candidate, other))) picked.push(candidate);
+  }
+  return picked;
+}
+
+// Les 3 leurres d'un QCM : ceux qui ressemblent à la réponse (quiz-lures), puis
+// d'autres sens du deck ou du compte si ça ne suffit pas.
+export function completeLures(lures: string[], pool: string[], answer: string, count = 3): string[] {
+  return pickDistinctMeanings([...lures, ...shuffle(pool)], answer, count);
+}
+
 // Où en est une carte dans l'apprentissage : jamais révisée, en cours, ou
 // "maîtrisée" (intervalle de révision d'au moins 3 semaines).
 export type CardStatus = "new" | "learning" | "mature";

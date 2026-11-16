@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
+import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
 import { CharacterDialog } from "@/components/character-dialog";
+import { KanjiMarkPanel } from "@/components/mastery";
 import { kanjiPageHref } from "@/lib/kanji/kanji-page-path";
 import { readingsToSpeak } from "@/lib/speech";
 
@@ -17,7 +19,8 @@ const readingsOf = (entry: LessonKanjiEntry) => [...new Set([...entry.kunReading
 // Kanji à apprendre dans une leçon : une carte par kanji, et au toucher la
 // fenêtre habituelle (ordre des traits animé, puis tracé à la main).
 // part : « 1/3 » quand les kanji sont répartis sur plusieurs écrans.
-export function LessonKanji({ kanji, part }: { kanji: LessonKanjiEntry[]; part?: string }) {
+// addAll : bouton pour ajouter tous les kanji de la leçon à un deck.
+export function LessonKanji({ kanji, part, addAll }: { kanji: LessonKanjiEntry[]; part?: string; addAll?: ReactNode }) {
   const [opened, setOpened] = useState<LessonKanjiEntry | null>(null);
 
   return (
@@ -55,6 +58,7 @@ export function LessonKanji({ kanji, part }: { kanji: LessonKanjiEntry[]; part?:
           </li>
         ))}
       </ul>
+      {addAll ? <div className="mt-3">{addAll}</div> : null}
 
       <CharacterDialog
         character={opened?.kanji ?? null}
@@ -89,6 +93,10 @@ export function LessonKanji({ kanji, part }: { kanji: LessonKanjiEntry[]; part?:
                   Fiche complète&nbsp;: mots et exemples →
                 </Link>
               ) : null}
+              <span className="mt-2 flex flex-wrap items-center gap-2">
+                <KanjiMarkPanel key={`marque-${opened.kanji}`} kanji={opened.kanji} />
+                <AddKanjiToDeck key={opened.kanji} kanji={opened.kanji} inline />
+              </span>
             </>
           ) : null
         }

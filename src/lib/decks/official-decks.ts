@@ -1,6 +1,6 @@
 import { COURSES } from "@/lib/course/courses";
 import { stripMarks } from "@/lib/course/lessons";
-import { JLPT_KANJI } from "@/lib/kanji/kanji";
+import { JLPT_KANJI, kanjiCardFields } from "@/lib/kanji/kanji";
 
 // Decks officiels JLPT N5 à N1 : le vocabulaire et les kanji des leçons de
 // chaque niveau. Le contenu vient du code (les leçons) : personne ne peut le
@@ -49,8 +49,7 @@ export function officialDeckCards(deck: OfficialDeck): OfficialCard[] {
   for (const char of kanjiCards) {
     const entry = JLPT_KANJI.find((candidate) => candidate.kanji === char);
     if (!entry || cards.has(char)) continue;
-    const readings = [...entry.onReadings, ...entry.kunReadings.map((reading) => reading.replace(/[.-]/g, ""))];
-    cards.set(char, { lemma: char, reading: [...new Set(readings)].join("、") || null, meaning: entry.meaning, kind: "kanji" });
+    cards.set(char, { ...kanjiCardFields(entry), kind: "kanji" });
   }
 
   return [...cards.values()];

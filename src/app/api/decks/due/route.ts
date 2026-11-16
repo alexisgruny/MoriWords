@@ -2,8 +2,9 @@ import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 import { officialLemmas } from "@/lib/decks/official-sync";
 import { contextSentenceFor } from "@/lib/decks/context-sentences";
+import { quizLures } from "@/lib/decks/quiz-lures";
 import { writtenFormOf } from "@/lib/decks/written-form";
-import { limitNewCards } from "@/lib/srs/new-cards";
+import { isLearningCard, limitNewCards } from "@/lib/srs/new-cards";
 import { newCardsLeftToday } from "@/lib/srs/new-cards-server";
 
 // Sens servant de pièges au QCM des nouveaux mots.
@@ -46,7 +47,9 @@ export async function GET(request: Request) {
     const cards = limitNewCards(current, (card) => card._count.reviewLogs === 0, newLeft).map((card) => {
       const written = writtenFormOf(card.lemma);
       // context : phrase du site qui emploie le mot (une autre selon la révision).
-      return { ...card, written, context: contextSentenceFor(card.lemma, written, card.repetitions) };
+      // lures : pièges du QCM, seulement pour les mots qui passent par le QCM.
+      const lures = isLearningCard(card) && card.meaning ? quizLures(card.lemma, card.meaning) : [];
+      return { ...card, written, lures, context: contextSentenceFor(card.lemma, written, card.repetitions) };
     });
     const distractors = meanings.map((card) => card.meaning).filter((meaning): meaning is string => Boolean(meaning));
 

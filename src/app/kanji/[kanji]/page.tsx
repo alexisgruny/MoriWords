@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
+import { KanjiMarkPanel } from "@/components/mastery";
 import { StrokeAnimation } from "@/components/character-dialog";
 import { PagedBlocks, ScreenPager } from "@/components/paged-list";
 import { SignupInvite } from "@/components/signup-invite";
@@ -210,6 +211,7 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
                       🗂️ Réviser les kanji du JLPT en répétition espacée
                     </Link>
                     {/* Avec un compte : garder ce kanji ; sans compte : l'invitation. */}
+                    <KanjiMarkPanel kanji={entry.kanji} />
                     <AddKanjiToDeck kanji={entry.kanji} inline />
                     <SignupInvite compact place="kanji" reason={`Réviser ${entry.kanji} en répétition espacée ?`} />
                   </section>

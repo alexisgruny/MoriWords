@@ -9,7 +9,7 @@ import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/comp
 import { SpeakButton } from "@/components/speak-button";
 import { type WordWritingResult, WriteWord, hasKanjiToWrite } from "@/components/write-word";
 import { useToast } from "@/components/toast-provider";
-import { buildQuizChoices } from "@/lib/decks/card-utils";
+import { buildQuizChoices, completeLures } from "@/lib/decks/card-utils";
 import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard } from "@/lib/srs/new-cards";
 import type { DueCard } from "@/types/shared";
 
@@ -75,7 +75,7 @@ export default function ReviewAllDuePage() {
   const activeCard = dueCards[0];
   // QCM pour un mot en découverte, s'il y a assez de sens pour les pièges.
   const quizChoices = useMemo(
-    () => (activeCard && isLearningCard(activeCard) && activeCard.meaning ? buildQuizChoices(activeCard.meaning, distractors) : []),
+    () => (activeCard && isLearningCard(activeCard) && activeCard.meaning ? buildQuizChoices(activeCard.meaning, completeLures(activeCard.lures ?? [], distractors, activeCard.meaning)) : []),
     // Une fois par carte : les choix ne se mélangent pas à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeCard?.id, distractors.length],
