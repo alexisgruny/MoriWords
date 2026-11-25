@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isNonLexicalToken, mapJapaneseToken, toHiragana } from "./japanese-tokenizer";
-
-describe("toHiragana", () => {
-  it("convertit une lecture katakana en hiragana", () => {
-    expect(toHiragana("タベマシタ")).toBe("たべました");
-  });
-});
+import { isNonLexicalToken, mapJapaneseToken } from "./japanese-tokenizer";
 
 describe("isNonLexicalToken", () => {
   it("rejetter les ponctuations et symboles isolés comme / ? ; !", () => {

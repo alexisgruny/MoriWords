@@ -1,21 +1,13 @@
 import path from "node:path";
 import kuromoji from "kuromoji";
 import type { IpadicFeatures, Tokenizer as KuromojiTokenizer } from "kuromoji";
+import { katakanaToHiragana } from "@/lib/japanese/script";
+
 import type { TokenResult, Tokenizer } from "./types";
 import { classifyDifficulty } from "../difficulty/classify";
 
 // Les champs de kuromoji dont on a besoin pour construire un TokenResult.
 type JapaneseTokenData = Pick<IpadicFeatures, "surface_form" | "basic_form" | "reading" | "pos" | "word_position">;
-
-// Convertit une lecture en katakana (format de kuromoji) en hiragana, plus
-// naturel à lire pour un texte japonais courant.
-export function toHiragana(reading: string): string {
-  return reading.replace(/[ァ-ヶ]/g, (character) => {
-    const codePoint = character.codePointAt(0);
-
-    return codePoint === undefined ? character : String.fromCodePoint(codePoint - 0x60);
-  });
-}
 
 // Repère les tokens qui ne sont pas de vrais mots (ponctuation, symboles,
 // texte vide) pour pouvoir les filtrer de l'analyse.
@@ -27,7 +19,9 @@ export function isNonLexicalToken(token: Pick<IpadicFeatures, "surface_form" | "
 // reste de l'application, en ajoutant le niveau JLPT.
 export function mapJapaneseToken(token: JapaneseTokenData): TokenResult {
   const baseForm = token.basic_form === "*" ? token.surface_form : token.basic_form;
-  const reading = token.reading === undefined || token.reading === "*" ? undefined : toHiragana(token.reading);
+  // Lecture en katakana (format de kuromoji) affichée en hiragana, plus
+  // naturel à lire pour un texte japonais courant.
+  const reading = token.reading === undefined || token.reading === "*" ? undefined : katakanaToHiragana(token.reading);
 
   return {
     surface: token.surface_form,

@@ -1,9 +1,6 @@
+import { hasKanji, katakanaToHiragana } from "@/lib/japanese/script";
+
 import type { TokenResult } from "./types";
-
-const HAS_KANJI = /\p{Script=Han}/u;
-
-const toHiragana = (value: string) =>
-  value.replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60));
 
 type TextSegment = { text: string; token?: TokenResult };
 
@@ -40,19 +37,19 @@ type FuriganaPart = { text: string; ruby?: string };
 // 食[た]べる, pas たべる au-dessus de tout le mot). Les kana en tête et en fin
 // de mot, identiques dans l'écriture et la lecture, restent sans furigana.
 export function furiganaParts(surface: string, reading?: string | null): FuriganaPart[] {
-  if (!reading || !HAS_KANJI.test(surface)) {
+  if (!reading || !hasKanji(surface)) {
     return [{ text: surface }];
   }
 
   const written = [...surface];
   const heard = [...reading];
-  const writtenKana = written.map(toHiragana);
+  const writtenKana = written.map((char) => katakanaToHiragana(char));
 
   let start = 0;
   while (
     start < written.length &&
     start < heard.length &&
-    !HAS_KANJI.test(written[start]) &&
+    !hasKanji(written[start]) &&
     writtenKana[start] === heard[start]
   ) {
     start += 1;
@@ -63,7 +60,7 @@ export function furiganaParts(surface: string, reading?: string | null): Furigan
   while (
     writtenEnd > start &&
     heardEnd > start &&
-    !HAS_KANJI.test(written[writtenEnd - 1]) &&
+    !hasKanji(written[writtenEnd - 1]) &&
     writtenKana[writtenEnd - 1] === heard[heardEnd - 1]
   ) {
     writtenEnd -= 1;

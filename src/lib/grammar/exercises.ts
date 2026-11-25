@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/db/prisma";
 import { WORD_LEVELS, classifyDifficulty } from "@/lib/difficulty/classify";
+import { hasKanji, katakanaToHiragana } from "@/lib/japanese/script";
 import { getJapaneseTokenizer } from "@/lib/tokenizer/japanese-tokenizer";
 import { isNoiseToken } from "@/lib/tokenizer/token-filters";
 import { generateJsonFromClaude } from "@/lib/feeds/claude-json-generator";
@@ -151,7 +152,7 @@ async function checkGrammarLevel(japanese: string, level: GrammarLevel): Promise
     return (
       isListedSpelling ||
       [...token.surface]
-        .filter((char) => /\p{Script=Han}/u.test(char))
+        .filter((char) => hasKanji(char))
         .every((char) => {
           const kanjiLevel = KANJI_LEVELS.get(char);
           return kanjiLevel !== undefined && LEVEL_ORDER.indexOf(kanjiLevel) <= levelIndex + 1;
@@ -552,12 +553,7 @@ export function isKanjiReadingExerciseId(id: string): boolean {
   return id.startsWith(KANJI_READING_PREFIX);
 }
 
-// Katakana -> hiragana (même décalage Unicode que toKatakana, en sens inverse).
-function toHiragana(value: string): string {
-  return value.replace(/[\u30a1-\u30f6]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60));
-}
-
-const normalizeReading = (value: string) => toHiragana(value.normalize("NFKC").replace(/[\s.\-・]/g, ""));
+const normalizeReading = (value: string) => katakanaToHiragana(value.normalize("NFKC").replace(/[\s.\-・]/g, ""));
 
 // Lecture d'un kanji : on (katakana) ou kun (hiragana, "." avant l'okurigana,
 // "-" pour un préfixe/suffixe). Acceptées en hiragana ou katakana, en entier
