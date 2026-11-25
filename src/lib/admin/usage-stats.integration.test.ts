@@ -1,7 +1,7 @@
 // Vraie DB Postgres (table ClaudeUsage), aucun appel à Claude.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { USAGE_WINDOW_DAYS, costUsd, getUsageStats, isAdminEmail } from "./usage-stats";
 

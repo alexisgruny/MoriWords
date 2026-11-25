@@ -1,7 +1,7 @@
 // Vraie DB Postgres : réutilisation des textes générés entre comptes, sans Claude.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { reuseSharedText } from "./shared-texts";
 

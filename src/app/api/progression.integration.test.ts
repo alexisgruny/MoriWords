@@ -8,7 +8,7 @@ vi.mock("@/lib/security/rate-limit", () => ({ limitUserWrites: async () => null 
 
 import { GET, PUT } from "@/app/api/progression/route";
 import { EMPTY_STATE } from "@/lib/achievements/achievements";
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 
 beforeAll(async () => {

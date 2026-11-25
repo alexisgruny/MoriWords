@@ -10,7 +10,7 @@ vi.mock("@/lib/auth/session", () => ({
 vi.mock("@/lib/security/rate-limit", () => ({ limitUserWrites: async () => null }));
 
 import { GET, POST } from "@/app/api/classement/route";
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { displayName, startOfWeek } from "./leaderboard";
 

@@ -7,7 +7,7 @@ vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
 import { GET as getPreferences, PATCH } from "@/app/api/account/preferences/route";
 import { GET } from "@/app/api/decks/due/route";
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { NEW_CARDS_PER_DAY } from "./new-cards";
 import { newCardsLeftToday } from "./new-cards-server";

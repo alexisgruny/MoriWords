@@ -7,7 +7,7 @@ vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
 import { POST as bulkAdd } from "@/app/api/decks/[deckId]/cards/bulk/route";
 import { PUT as putMark } from "@/app/api/kanji-marks/route";
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { getMastery } from "@/lib/grammar/mastery";
 

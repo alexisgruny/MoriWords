@@ -12,7 +12,7 @@ vi.mock("@/lib/translation/translate", async (importOriginal) => {
   return { ...actual, translateText: translateTextMock };
 });
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { POST as translateMissing } from "@/app/api/decks/[deckId]/cards/translate-missing/route";
 import { POST as translateMissingAll } from "@/app/api/decks/translate-missing/route";

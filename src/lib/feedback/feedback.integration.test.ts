@@ -1,7 +1,7 @@
 // Vraie DB Postgres : avis d'un compte jetable, et effacement avec le compte.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { listRecentFeedback, saveFeedback, setFeedbackHandled } from "./feedback";
 

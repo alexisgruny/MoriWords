@@ -8,7 +8,7 @@ vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
 import { GET as getDeck } from "@/app/api/decks/[deckId]/route";
 import { GET as getDue } from "@/app/api/decks/due/route";
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 
 let deckId = "";

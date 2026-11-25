@@ -5,7 +5,7 @@ const { testUser } = vi.hoisted(() => ({ testUser: { id: "", email: "" } }));
 
 vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 import { POST as recordKanaAttempt } from "@/app/api/exercise-attempts/route";

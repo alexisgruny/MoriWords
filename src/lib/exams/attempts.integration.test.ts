@@ -1,7 +1,7 @@
 // Vraie DB Postgres : examens de palier d'un compte jetable.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { buildExam, buildPartExam } from "./build-exam";
 import { getExamStatuses, parseExam, startExam, submitExam } from "./attempts";

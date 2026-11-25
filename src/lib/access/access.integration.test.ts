@@ -1,7 +1,7 @@
 // Vraie DB Postgres : accès démo / testeur d'un compte jetable.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { getAccessStatus, listAccounts, setAccess } from "./access";
 

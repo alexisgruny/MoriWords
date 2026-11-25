@@ -2,7 +2,7 @@
 // visite ne tombe dans la fenêtre mesurée.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { getPlatformStats, recordPlatformVisit } from "./visits";
 

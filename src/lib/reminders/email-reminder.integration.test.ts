@@ -1,7 +1,7 @@
 // Vraie DB Postgres : qui reçoit le rappel quotidien, comptes jetables.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { findReminderTargets, isValidReminderToken, reminderToken } from "./email-reminder";
 
