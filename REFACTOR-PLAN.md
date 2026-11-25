@@ -26,8 +26,10 @@ Avant chaque commit : `npm run lint`, `npm test`, `npx next build`.
 - `npm install` signale des vulnérabilités (`npm audit`) dans les dépendances existantes, sans lien avec Prettier. Non examinées.
 - Sous Git Bash (`/d/...`, lecteur en minuscule), `npm test` échoue sur les 108 fichiers (« Cannot read properties of undefined (reading 'config') ») : Vitest est chargé deux fois à cause de la casse du lecteur. Depuis PowerShell (`D:\`), tout passe. Lancer les tests depuis PowerShell, ou documenter ce piège.
 - ~~`npx next build` s'arrête : vulnérabilité connue de Next.js 16.4.2~~ → corrigé à l'étape 2b (16.4.6).
-- `npm audit` signale encore 1 faille critique et 4 hautes, hors Next.js :
-  - **better-auth** 1.7.6 (critique, dépendance directe) : avis sur le flux OAuth et sur `@better-auth/drizzle-adapter` (dépassement de limite de débit). `npm audit` indique un correctif sans changement majeur. À traiter en priorité : c'est la bibliothèque d'authentification.
-  - **zod** (haute, directe) : épuisement mémoire sur des collections contraintes surdimensionnées. Correctif sans changement majeur disponible.
-  - **prisma / @prisma/config / effect** (hautes, transitives via `effect`) : ReDoS dans `Schema.TemplateLiteral`. `npm audit` propose un retour à prisma 6 (incohérent avec Prisma 7) : attendre un correctif 7.x. C'est un outil de CLI et de build, pas du code exécuté en production.
+- ~~better-auth (critique), zod (haute), effect via @prisma/config (haute)~~ → corrigés à l'étape 2c (better-auth 1.7.20, zod 4.6.7, override `effect` 3.22.4).
+  - Retirer l'override `@prisma/config > effect` de `package.json` quand une version de Prisma 7.x embarquera effect >= 3.22.1.
+- `npm audit` signale encore 9 failles (8 moyennes, 1 basse), toutes corrigeables sans changement majeur :
+  - **fast-xml-parser** (basse, directe, utilisée en production par `src/lib/feeds/news-rss.ts`) : consommation CPU quadratique sur des balises non fermées.
+  - **fast-uri** (moyenne, transitive) : usurpation de schéma d'URI.
+  - **typescript-eslint / minimatch** (moyennes, outillage de lint uniquement, pas en production).
 - AGENTS.md (« Avant de terminer ») liste encore lint et test séparément : on pourrait y mentionner `npm run check`.
