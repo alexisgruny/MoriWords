@@ -23,6 +23,15 @@ Avant chaque commit : `npm run lint`, `npm test`, `npx next build`.
 
 ## À voir plus tard
 
+- **Étape 4, définitions de « kanji » non unifiées** (comportements différents, laissés en place) : `hasKanji` (`src/lib/japanese/script.ts`) suit l'écriture Han d'Unicode. Deux autres définitions par plage restent :
+  - `/[一-龯]/` (U+4E00–9FAF) : exclut **々**, 〇, U+9FB0–9FFF, l'Extension A, la compatibilité et les kanji hors BMP. Utilisée caractère par caractère dans `src/lib/kanji/kanji-pages.ts:75` (index des kanji) et `src/lib/decks/quiz-lures.ts:11` (leurres), et sur le mot entier pour « lecture inconnue » dans `decks/[deckId]/page.tsx` (×2), `decks/[deckId]/mots/page.tsx` et `decks/reviser/page.tsx`. Passer à `hasKanji` ferait de 々 un kanji (nouvelle entrée d'index, nouveaux leurres).
+  - `/[一-鿿々]/` (U+4E00–9FFF + 々) : exclut 〇, l'Extension A et la compatibilité. Utilisée dans `src/components/tap-dictionary.tsx:22` et `src/components/write-word.tsx:10` (case d'écriture par caractère : 〇 en deviendrait une).
+  - `src/lib/translation/jlpt-word-variants.ts:14` garde sa plage : le fichier doit rester sans import (utilisé par `scripts/generate-jlpt-meanings.mjs`).
+  - `src/lib/exams/build-exam.ts:373` teste seulement le premier caractère (`/^\p{Script=Han}/u`) : même définition, laissé tel quel.
+  - À décider : faut-il compter 々 comme un kanji (index, leurres, écriture) ?
+- **Étape 4, `toHiragana` de wanakana conservé** : il est utilisé à 5 endroits (shiritori, writing-check, build-exam, my-words) avec un comportement différent de `katakanaToHiragana` (ー → voyelle, romaji converti). Les deux coexistent volontairement ; le plan prévoyait wanakana pour tout, ce qui aurait changé les lectures.
+- **Définitions « kana seulement » divergentes** (hors périmètre de l'étape 4) : `/^[぀-ゟ゠-ヿー]+$/` (`src/lib/difficulty/classify.ts:12`, `scripts/generate-jlpt-vocabulary.mjs:144`) accepte ・ et ゠ mais pas les katakana demi-chasse ; `/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u` (`src/lib/decks/official-decks.ts:49`, `src/lib/decks/written-form.ts:8`) fait l'inverse. Autres tests de kana par plage : `vocabulaire/page.tsx:16`, `dictionary/tap.ts:30`, `subtitles/parse-subtitles.ts:6`, `games/word-search.ts:34`, `games/words.ts:319`, `grammar/choices.ts:32`, `translation/local-dictionary.ts:54`, et la conversion inverse `kana/kana.ts:135`.
+
 - `npm install` signale des vulnérabilités (`npm audit`) dans les dépendances existantes, sans lien avec Prettier. Non examinées.
 - Sous Git Bash (`/d/...`, lecteur en minuscule), `npm test` échoue sur les 108 fichiers (« Cannot read properties of undefined (reading 'config') ») : Vitest est chargé deux fois à cause de la casse du lecteur. Depuis PowerShell (`D:\`), tout passe. Lancer les tests depuis PowerShell, ou documenter ce piège.
 - ~~`npx next build` s'arrête : vulnérabilité connue de Next.js 16.4.2~~ → corrigé à l'étape 2b (16.4.6).
