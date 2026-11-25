@@ -22,7 +22,7 @@
     "@prisma/client": "^7.10.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "better-auth": "^1.7.6",
+    "better-auth": "^1.7.20",
     "fast-xml-parser": "^5.11.1",
     "hanzi-writer": "^3.7.3",
     "kuromoji": "^0.1.2",
