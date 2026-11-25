@@ -12,10 +12,6 @@ const EXAM_DURATION_MS = 3 * HOUR;
 // Délai avant de repasser un palier raté (évite le « par cœur »).
 const RETRY_DELAY_MS = 24 * HOUR;
 
-export function isExamLevel(value: unknown): value is GrammarLevel {
-  return typeof value === "string" && (EXAM_LEVELS as string[]).includes(value);
-}
-
 // Palier complet (« N5 ») ou examen d'une partie du cours (« N5-p2 ») qui existe.
 export function parseExam(value: unknown): ExamRef | null {
   const ref = parseExamId(value);
