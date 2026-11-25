@@ -4,10 +4,7 @@ import { findOwnedDeck } from "@/lib/decks/ownership";
 
 // Calcule les statistiques d'un deck : nombre total de cartes, cartes dues,
 // nombre de révisions, taux de réussite et les 20 dernières révisions.
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string }> },
-) {
+export async function GET(request: Request, { params }: { params: Promise<{ deckId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
@@ -50,9 +47,6 @@ export async function GET(
     });
   } catch (error) {
     console.error("Failed to fetch deck stats:", error);
-    return Response.json(
-      { error: "Impossible de récupérer les statistiques du deck." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de récupérer les statistiques du deck." }, { status: 500 });
   }
 }

@@ -20,7 +20,10 @@ afterAll(async () => {
 });
 
 async function status() {
-  return (await (await GET(new Request("http://localhost/api/course"))).json()) as { completed: string[]; finished: boolean };
+  return (await (await GET(new Request("http://localhost/api/course"))).json()) as {
+    completed: string[];
+    finished: boolean;
+  };
 }
 
 describe("GET /api/course", () => {

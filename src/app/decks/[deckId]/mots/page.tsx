@@ -186,9 +186,8 @@ export default function DeckWordsPage() {
     setError(null);
 
     try {
-      const { translated, failed } = await runTranslateMissing(
-        `/api/decks/${deckId}/cards/translate-missing`,
-        (done) => setTranslateProgress({ done, total }),
+      const { translated, failed } = await runTranslateMissing(`/api/decks/${deckId}/cards/translate-missing`, (done) =>
+        setTranslateProgress({ done, total }),
       );
 
       if (translated > 0) {
@@ -308,7 +307,7 @@ export default function DeckWordsPage() {
 
           if (!response.ok) {
             const data = (await response.json().catch(() => ({}))) as { error?: string };
-            throw new Error(response.status === 409 ? "conflict" : data.error ?? "move failed");
+            throw new Error(response.status === 409 ? "conflict" : (data.error ?? "move failed"));
           }
         }),
       );
@@ -454,9 +453,7 @@ export default function DeckWordsPage() {
           />
         </div>
 
-        {error ? (
-          <p className="error-banner mb-4">{error}</p>
-        ) : null}
+        {error ? <p className="error-banner mb-4">{error}</p> : null}
 
         {isLoading ? (
           <div className="grid gap-3 md:grid-cols-2">
@@ -478,7 +475,10 @@ export default function DeckWordsPage() {
               const contexts = card.occurrences.filter((occurrence) => occurrence.sourceText !== null);
 
               return (
-                <div key={card.id} className="token-card mb-0! max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:p-3!">
+                <div
+                  key={card.id}
+                  className="token-card mb-0! max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:p-3!"
+                >
                   <div className="flex items-start justify-between gap-3 max-md:shrink-0">
                     <div className="flex items-start gap-2">
                       {isSelectionMode ? (
@@ -561,11 +561,7 @@ export default function DeckWordsPage() {
                         >
                           {isSavingMeaning ? "..." : "Enregistrer"}
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingCardId(null)}
-                          className="link-button text-sm!"
-                        >
+                        <button type="button" onClick={() => setEditingCardId(null)} className="link-button text-sm!">
                           Annuler
                         </button>
                       </div>
@@ -587,8 +583,8 @@ export default function DeckWordsPage() {
                   </button>
 
                   <p className="mt-3 text-xs text-[var(--muted)] max-md:hidden">
-                    {describeNextReview(card)} · {card._count?.reviewLogs ?? 0} révision(s) ·{" "}
-                    {card.occurrences.length} texte(s)
+                    {describeNextReview(card)} · {card._count?.reviewLogs ?? 0} révision(s) · {card.occurrences.length}{" "}
+                    texte(s)
                   </p>
 
                   {isExpanded ? (
@@ -643,7 +639,9 @@ export default function DeckWordsPage() {
                     </div>
                   ) : null}
 
-                  <div className={`mt-2 flex-wrap items-center gap-1.5 max-md:basis-full sm:mt-3 ${isExpanded ? "flex" : "hidden md:flex"}`}>
+                  <div
+                    className={`mt-2 flex-wrap items-center gap-1.5 max-md:basis-full sm:mt-3 ${isExpanded ? "flex" : "hidden md:flex"}`}
+                  >
                     {editingCardId !== card.id ? (
                       <button
                         type="button"
@@ -684,7 +682,15 @@ export default function DeckWordsPage() {
               {cards.length === 0 ? (
                 <span lang="ja">語</span>
               ) : (
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
                   <circle cx="11" cy="11" r="6.5" />
                   <path d="m20 20-4.2-4.2" />
                 </svg>

@@ -72,7 +72,9 @@ function pickDistractors(answer: string, near: string[], far: string[], count: n
 
 export function sectionQuiz(lesson: Lesson, sectionIndex: number): ModuleQuizItem[] {
   const marksOf = (index: number) =>
-    (lesson.sections[index]?.examples ?? []).map((example) => firstMark(example.ja)).filter((mark): mark is string => Boolean(mark));
+    (lesson.sections[index]?.examples ?? [])
+      .map((example) => firstMark(example.ja))
+      .filter((mark): mark is string => Boolean(mark));
   const near = marksOf(sectionIndex);
   const far = lesson.sections.flatMap((_, index) => (index === sectionIndex ? [] : marksOf(index)));
 
@@ -90,7 +92,11 @@ export function sectionQuiz(lesson: Lesson, sectionIndex: number): ModuleQuizIte
         answer,
         choices: [answer, ...distractors].sort((a, b) => a.localeCompare(b, "ja")),
         choicesLang: "ja" as const,
-        solution: { ja: stripMarks(example.ja), reading: example.reading ? stripMarks(example.reading) : undefined, romaji: stripMarks(romajiOf(example)) },
+        solution: {
+          ja: stripMarks(example.ja),
+          reading: example.reading ? stripMarks(example.reading) : undefined,
+          romaji: stripMarks(romajiOf(example)),
+        },
         rule: lesson.sections[sectionIndex]?.formula ?? lesson.sections[sectionIndex]?.tip,
       },
     ];
@@ -102,7 +108,9 @@ export function vocabularyQuiz(lesson: Lesson): ModuleQuizItem[] {
   if (words.length < 3) return [];
   return words.map((word, index) => {
     // Pièges : les mots suivants de la liste (ordre fixe).
-    const distractors = [1, 2, 3].map((offset) => words[(index + offset) % words.length].fr).filter((fr) => fr !== word.fr);
+    const distractors = [1, 2, 3]
+      .map((offset) => words[(index + offset) % words.length].fr)
+      .filter((fr) => fr !== word.fr);
     return {
       id: `${lesson.id}-vocabulaire-${index}`,
       prompt: word.ja,

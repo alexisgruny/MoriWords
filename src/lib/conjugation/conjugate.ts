@@ -20,7 +20,24 @@ const ROWS: Record<string, [string, string, string, string]> = {
 const I_OR_E_ROW = "いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ";
 
 // Verbes en -iru / -eru qui se conjuguent pourtant comme des godan.
-const GODAN_EXCEPTIONS = new Set(["知る", "帰る", "入る", "走る", "切る", "要る", "減る", "滑る", "喋る", "限る", "握る", "参る", "散る", "蹴る", "焦る", "混じる"]);
+const GODAN_EXCEPTIONS = new Set([
+  "知る",
+  "帰る",
+  "入る",
+  "走る",
+  "切る",
+  "要る",
+  "減る",
+  "滑る",
+  "喋る",
+  "限る",
+  "握る",
+  "参る",
+  "散る",
+  "蹴る",
+  "焦る",
+  "混じる",
+]);
 
 function teForm(stem: string, last: string, base: string): [string, string] {
   if (base === "行く" || base === "いく") {
@@ -38,25 +55,55 @@ function godanForms(base: string): string[] {
   const [a, i, e, o] = ROWS[base.slice(-1)];
   const [te, ta] = teForm(stem, base.slice(-1), base);
   return [
-    `${stem}${i}ます`, `${stem}${i}ません`, `${stem}${i}ました`, te, ta,
-    `${stem}${a}ない`, `${stem}${a}なかった`, `${stem}${o}う`, `${stem}${e}る`,
-    `${stem}${a}れる`, `${stem}${a}せる`, `${stem}${e}ば`, `${ta}ら`,
+    `${stem}${i}ます`,
+    `${stem}${i}ません`,
+    `${stem}${i}ました`,
+    te,
+    ta,
+    `${stem}${a}ない`,
+    `${stem}${a}なかった`,
+    `${stem}${o}う`,
+    `${stem}${e}る`,
+    `${stem}${a}れる`,
+    `${stem}${a}せる`,
+    `${stem}${e}ば`,
+    `${ta}ら`,
   ];
 }
 
 function ichidanForms(base: string): string[] {
   const stem = base.slice(0, -1);
   return [
-    `${stem}ます`, `${stem}ません`, `${stem}ました`, `${stem}て`, `${stem}た`,
-    `${stem}ない`, `${stem}なかった`, `${stem}よう`, `${stem}られる`,
-    `${stem}させる`, `${stem}れば`, `${stem}たら`,
+    `${stem}ます`,
+    `${stem}ません`,
+    `${stem}ました`,
+    `${stem}て`,
+    `${stem}た`,
+    `${stem}ない`,
+    `${stem}なかった`,
+    `${stem}よう`,
+    `${stem}られる`,
+    `${stem}させる`,
+    `${stem}れば`,
+    `${stem}たら`,
   ];
 }
 
 function suruForms(prefix: string): string[] {
-  return ["します", "しません", "しました", "して", "した", "しない", "しなかった", "しよう", "される", "させる", "すれば", "したら"].map(
-    (ending) => `${prefix}${ending}`,
-  );
+  return [
+    "します",
+    "しません",
+    "しました",
+    "して",
+    "した",
+    "しない",
+    "しなかった",
+    "しよう",
+    "される",
+    "させる",
+    "すれば",
+    "したら",
+  ].map((ending) => `${prefix}${ending}`);
 }
 
 function kuruForms(prefix: string): string[] {
@@ -67,11 +114,29 @@ function kuruForms(prefix: string): string[] {
 
 function iAdjectiveForms(base: string): string[] {
   const stem = base === "いい" ? "よ" : base.slice(0, -1);
-  return [`${base}です`, `${stem}くない`, `${stem}かった`, `${stem}くなかった`, `${stem}くて`, `${stem}ければ`, `${stem}かったら`, `${stem}く`];
+  return [
+    `${base}です`,
+    `${stem}くない`,
+    `${stem}かった`,
+    `${stem}くなかった`,
+    `${stem}くて`,
+    `${stem}ければ`,
+    `${stem}かったら`,
+    `${stem}く`,
+  ];
 }
 
 function naAdjectiveForms(base: string): string[] {
-  return [`${base}だ`, `${base}です`, `${base}じゃない`, `${base}だった`, `${base}でした`, `${base}で`, `${base}なら`, `${base}な`];
+  return [
+    `${base}だ`,
+    `${base}です`,
+    `${base}じゃない`,
+    `${base}だった`,
+    `${base}でした`,
+    `${base}で`,
+    `${base}なら`,
+    `${base}な`,
+  ];
 }
 
 // Formes courantes d'un mot (reading : sa lecture en kana, pour distinguer
@@ -114,7 +179,8 @@ export function verbForm(base: string, reading: string | undefined, key: VerbFor
   const kana = reading ?? base;
   const isSuru = base.endsWith("する");
   const isKuru = base === "来る" || base === "くる";
-  const isIchidan = !isSuru && !isKuru && base.endsWith("る") && I_OR_E_ROW.includes(kana.slice(-2, -1)) && !GODAN_EXCEPTIONS.has(base);
+  const isIchidan =
+    !isSuru && !isKuru && base.endsWith("る") && I_OR_E_ROW.includes(kana.slice(-2, -1)) && !GODAN_EXCEPTIONS.has(base);
 
   // Base -i (ます), base -a (ない), te / ta, puis les formes dérivées.
   let masuStem: string;
@@ -136,7 +202,9 @@ export function verbForm(base: string, reading: string | undefined, key: VerbFor
   } else if (isKuru) {
     const k = base === "来る" ? "来" : null;
     [masuStem, naiStem, te, ta] = k ? ["来", "来", "来て", "来た"] : ["き", "こ", "きて", "きた"];
-    [volitional, ba, potential, passive] = k ? ["来よう", "来れば", "来られる", "来られる"] : ["こよう", "くれば", "こられる", "こられる"];
+    [volitional, ba, potential, passive] = k
+      ? ["来よう", "来れば", "来られる", "来られる"]
+      : ["こよう", "くれば", "こられる", "こられる"];
     [causative, causativePassive] = k ? ["来させる", "来させられる"] : ["こさせる", "こさせられる"];
   } else if (isIchidan) {
     const stem = base.slice(0, -1);

@@ -25,7 +25,14 @@ export async function POST(request: Request) {
   const text = typeof candidate.text === "string" ? candidate.text : "";
   const offset = candidate.offset;
 
-  if (!text.trim() || text.length > MAX_TAP_TEXT || typeof offset !== "number" || !Number.isInteger(offset) || offset < 0 || offset >= text.length) {
+  if (
+    !text.trim() ||
+    text.length > MAX_TAP_TEXT ||
+    typeof offset !== "number" ||
+    !Number.isInteger(offset) ||
+    offset < 0 ||
+    offset >= text.length
+  ) {
     return Response.json({ error: "Mot introuvable." }, { status: 400 });
   }
 

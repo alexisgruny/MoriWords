@@ -17,8 +17,26 @@ beforeAll(async () => {
   await prisma.user.update({ where: { id: silent.id }, data: { dailyReminder: false, emailVerified: true } });
   for (const user of [reader, silent]) {
     const deck = await prisma.deck.create({ data: { userId: user.id, name: "Deck jetable" } });
-    const card = await prisma.card.create({ data: { deckId: deck.id, lemma: "既知", meaning: "connu", repetitions: 1, interval: 1, dueAt: new Date(Date.now() - 1000) } });
-    await prisma.reviewLog.create({ data: { cardId: card.id, quality: 4, interval: 1, easeFactor: 2.5, repetitions: 1, reviewedAt: new Date(Date.now() - 2 * DAY_MS) } });
+    const card = await prisma.card.create({
+      data: {
+        deckId: deck.id,
+        lemma: "既知",
+        meaning: "connu",
+        repetitions: 1,
+        interval: 1,
+        dueAt: new Date(Date.now() - 1000),
+      },
+    });
+    await prisma.reviewLog.create({
+      data: {
+        cardId: card.id,
+        quality: 4,
+        interval: 1,
+        easeFactor: 2.5,
+        repetitions: 1,
+        reviewedAt: new Date(Date.now() - 2 * DAY_MS),
+      },
+    });
     if (user === reader) cardId = card.id;
   }
 });
@@ -31,12 +49,16 @@ afterAll(async () => {
 
 describe("rappel quotidien par e-mail", () => {
   it("reminds only the accounts that asked for it, with cards waiting", async () => {
-    const targets = (await findReminderTargets(new Date(), 10_000)).filter((target) => [reader.id, silent.id].includes(target.userId));
+    const targets = (await findReminderTargets(new Date(), 10_000)).filter((target) =>
+      [reader.id, silent.id].includes(target.userId),
+    );
     expect(targets).toEqual([expect.objectContaining({ userId: reader.id, dueCards: 1 })]);
   });
 
   it("stays quiet once the account has reviewed today", async () => {
-    await prisma.reviewLog.create({ data: { cardId, quality: 4, interval: 3, easeFactor: 2.5, repetitions: 2, reviewedAt: new Date() } });
+    await prisma.reviewLog.create({
+      data: { cardId, quality: 4, interval: 3, easeFactor: 2.5, repetitions: 2, reviewedAt: new Date() },
+    });
     const targets = await findReminderTargets(new Date(), 10_000);
     expect(targets.some((target) => target.userId === reader.id)).toBe(false);
   });

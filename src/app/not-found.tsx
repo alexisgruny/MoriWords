@@ -10,7 +10,8 @@ export default function NotFound() {
         </p>
         <h1 className="mt-3 text-2xl! text-[var(--ink)]">Page introuvable</h1>
         <p className="mt-2 text-[var(--muted)]">
-          Cette page n&apos;existe pas (ou plus). 迷子 (maigo) veut dire «&nbsp;perdu&nbsp;»&nbsp;: ça arrive à tout le monde.
+          Cette page n&apos;existe pas (ou plus). 迷子 (maigo) veut dire «&nbsp;perdu&nbsp;»&nbsp;: ça arrive à tout le
+          monde.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Link href="/" className="primary-button">

@@ -10,11 +10,20 @@ import { kanjiPageHref } from "@/lib/kanji/kanji-page-path";
 import { readingsToSpeak } from "@/lib/speech";
 
 type KanjiWord = { word: string; reading: string | null; meaning: string };
-type LessonKanjiEntry = { kanji: string; meaning: string; onReadings: string[]; kunReadings: string[]; level?: string; words?: KanjiWord[] };
+type LessonKanjiEntry = {
+  kanji: string;
+  meaning: string;
+  onReadings: string[];
+  kunReadings: string[];
+  level?: string;
+  words?: KanjiWord[];
+};
 
 // Lectures lisibles : sans le tiret (préfixe/suffixe) ni le point (okurigana)
 // du dictionnaire (-あ.がり → あがり), sans doublon.
-const readingsOf = (entry: LessonKanjiEntry) => [...new Set([...entry.kunReadings, ...entry.onReadings].map((reading) => reading.replace(/[.-]/g, "")))];
+const readingsOf = (entry: LessonKanjiEntry) => [
+  ...new Set([...entry.kunReadings, ...entry.onReadings].map((reading) => reading.replace(/[.-]/g, ""))),
+];
 
 // Kanji à apprendre dans une leçon : une carte par kanji, et au toucher la
 // fenêtre habituelle (ordre des traits animé, puis tracé à la main).
@@ -26,7 +35,8 @@ export function LessonKanji({ kanji, part, addAll }: { kanji: LessonKanjiEntry[]
   return (
     <section className="panel" aria-label="Les kanji de la leçon">
       <h2 className="text-lg font-bold text-[var(--ink)]">
-        Les kanji de la leçon{part ? <span className="ml-1 text-sm font-normal text-[var(--muted)]">({part})</span> : null}
+        Les kanji de la leçon
+        {part ? <span className="ml-1 text-sm font-normal text-[var(--muted)]">({part})</span> : null}
       </h2>
       <p className="mt-1 text-sm text-[var(--muted)]">
         Touche un kanji pour voir l&apos;ordre des traits, puis entraîne-toi à le tracer.

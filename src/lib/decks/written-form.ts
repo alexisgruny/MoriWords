@@ -23,10 +23,16 @@ function uniqueByReading(pairs: [reading: string, written: string][]): Map<strin
 function buildIndex(): Map<string, string | null> {
   // Mots des mini-jeux (écrits à la main) d'abord, puis le vocabulaire JLPT.
   const games = uniqueByReading([...GAME_WORDS, ...GAME_WORDS_N4].map((word) => [word.kana, word.written]));
-  const jlpt = uniqueByReading(Object.values(KANJI_WORDS as Record<string, string[][]>).flatMap((words) => words.map(([written, reading]) => [reading, written] as [string, string])));
+  const jlpt = uniqueByReading(
+    Object.values(KANJI_WORDS as Record<string, string[][]>).flatMap((words) =>
+      words.map(([written, reading]) => [reading, written] as [string, string]),
+    ),
+  );
   // Un mot des jeux écrit en kana (おいしい) s'écrit d'habitude ainsi : pas de
   // kanji tiré de la liste JLPT (美味しい).
-  const kanaWords = [...GAME_WORDS, ...GAME_WORDS_N4].filter((word) => word.written === word.kana).map((word) => [word.kana, null] as const);
+  const kanaWords = [...GAME_WORDS, ...GAME_WORDS_N4]
+    .filter((word) => word.written === word.kana)
+    .map((word) => [word.kana, null] as const);
   return new Map<string, string | null>([...jlpt, ...kanaWords, ...games]);
 }
 

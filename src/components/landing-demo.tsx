@@ -13,7 +13,13 @@ type DemoToken = { surface: string; reading: string | null; meaning: string | nu
 // Exemple affiché d'emblée (aucune requête), pour montrer le principe en un clic.
 const EXAMPLE_TOKENS: DemoToken[] = [
   { surface: "明日", reading: "あした", meaning: "demain", note: "Nom", level: "N5" },
-  { surface: "も", reading: "も", meaning: "aussi", note: "Particule qui ajoute «\u00A0aussi\u00A0», «\u00A0même\u00A0»", level: "N5" },
+  {
+    surface: "も",
+    reading: "も",
+    meaning: "aussi",
+    note: "Particule qui ajoute «\u00A0aussi\u00A0», «\u00A0même\u00A0»",
+    level: "N5",
+  },
   { surface: "一緒に", reading: "いっしょに", meaning: "ensemble", note: "Adverbe", level: "N5" },
   {
     surface: "頑張ろう",
@@ -25,7 +31,15 @@ const EXAMPLE_TOKENS: DemoToken[] = [
   { surface: "！", reading: null, meaning: null, note: "", level: "" },
 ];
 
-type TrialToken = { surface: string; reading: string | null; lemma: string; kind: string; level: string; meaning: string | null; grammatical: boolean };
+type TrialToken = {
+  surface: string;
+  reading: string | null;
+  lemma: string;
+  kind: string;
+  level: string;
+  meaning: string | null;
+  grammatical: boolean;
+};
 
 // Démo de la page d'accueil : l'exemple ci-dessus, puis l'essai sur sa propre
 // réplique, sans compte (POST /api/essai : découpage et sens déjà connus,
@@ -62,7 +76,11 @@ export function LandingDemo() {
         reading: entry.reading && entry.reading !== entry.surface ? entry.reading : null,
         meaning: entry.meaning,
         // Sans note, le mot s'affiche en texte simple (particules, terminaisons).
-        note: entry.grammatical ? "" : entry.lemma !== entry.surface ? `${entry.kind} · forme de base\u00A0: ${entry.lemma}` : entry.kind,
+        note: entry.grammatical
+          ? ""
+          : entry.lemma !== entry.surface
+            ? `${entry.kind} · forme de base\u00A0: ${entry.lemma}`
+            : entry.kind,
         level: entry.level === "unknown" ? "" : entry.level,
       }));
       setTokens(next);
@@ -70,7 +88,14 @@ export function LandingDemo() {
       trackEvent("essai_analyse");
       // Premier mot qui a un sens connu, sinon le premier mot.
       const firstWithMeaning = next.findIndex((entry) => entry.note && entry.meaning);
-      setSelected(firstWithMeaning >= 0 ? firstWithMeaning : Math.max(0, next.findIndex((entry) => entry.note)));
+      setSelected(
+        firstWithMeaning >= 0
+          ? firstWithMeaning
+          : Math.max(
+              0,
+              next.findIndex((entry) => entry.note),
+            ),
+      );
     } catch {
       setError("L'analyse a échoué\u00A0: vérifie ta connexion.");
     } finally {
@@ -155,7 +180,10 @@ export function LandingDemo() {
 
       {isExample ? (
         <p className="mt-3 text-sm text-[var(--muted)] sm:mt-4">
-          Toute la phrase&nbsp;: <span className="font-semibold text-[var(--ink)]">«&nbsp;Demain aussi, on se donne à fond ensemble&#8239;!&nbsp;»</span>
+          Toute la phrase&nbsp;:{" "}
+          <span className="font-semibold text-[var(--ink)]">
+            «&nbsp;Demain aussi, on se donne à fond ensemble&#8239;!&nbsp;»
+          </span>
         </p>
       ) : null}
 

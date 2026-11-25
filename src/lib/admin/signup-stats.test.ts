@@ -23,8 +23,18 @@ describe("computeSignupStats", () => {
   it("only counts a first action within 24 hours as an activation", () => {
     const stats = computeSignupStats(
       [
-        { id: "a", createdAt: new Date("2026-10-10T08:00:00Z"), firstActionAt: new Date("2026-10-10T08:05:00Z"), visitDays: [] },
-        { id: "b", createdAt: new Date("2026-10-10T08:00:00Z"), firstActionAt: new Date("2026-10-12T08:00:00Z"), visitDays: [] },
+        {
+          id: "a",
+          createdAt: new Date("2026-10-10T08:00:00Z"),
+          firstActionAt: new Date("2026-10-10T08:05:00Z"),
+          visitDays: [],
+        },
+        {
+          id: "b",
+          createdAt: new Date("2026-10-10T08:00:00Z"),
+          firstActionAt: new Date("2026-10-12T08:00:00Z"),
+          visitDays: [],
+        },
         { id: "c", createdAt: new Date("2026-10-10T08:00:00Z"), firstActionAt: null, visitDays: [] },
       ],
       now,
@@ -37,7 +47,12 @@ describe("computeSignupStats", () => {
     const stats = computeSignupStats(
       [
         // Inscrit le 10, revenu le 11 et le 18 (J+8).
-        { id: "a", createdAt: new Date("2026-10-10T08:00:00Z"), firstActionAt: null, visitDays: ["2026-10-10", "2026-10-11", "2026-10-18"] },
+        {
+          id: "a",
+          createdAt: new Date("2026-10-10T08:00:00Z"),
+          firstActionAt: null,
+          visitDays: ["2026-10-10", "2026-10-11", "2026-10-18"],
+        },
         // Inscrit le 10, jamais revenu.
         { id: "b", createdAt: new Date("2026-10-10T08:00:00Z"), firstActionAt: null, visitDays: ["2026-10-10"] },
         // Inscrit le 19, revenu le 20 : trop récent pour J+7.

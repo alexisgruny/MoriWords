@@ -73,11 +73,17 @@ export function MobileTabBar() {
                     active ? "text-[var(--accent-dark)]" : "text-[var(--muted)] hover:text-[var(--ink)]"
                   }`}
                 >
-                  <span className={`text-lg leading-none ${active ? "" : "opacity-80 grayscale-[40%]"}`} aria-hidden="true">
+                  <span
+                    className={`text-lg leading-none ${active ? "" : "opacity-80 grayscale-[40%]"}`}
+                    aria-hidden="true"
+                  >
                     {tab.icon}
                   </span>
                   {tab.label}
-                  <span className={`h-0.5 w-6 rounded-full ${active ? "bg-[var(--accent)]" : "bg-transparent"}`} aria-hidden="true" />
+                  <span
+                    className={`h-0.5 w-6 rounded-full ${active ? "bg-[var(--accent)]" : "bg-transparent"}`}
+                    aria-hidden="true"
+                  />
                 </Link>
               </li>
             );

@@ -14,7 +14,10 @@ describe("phrases de contexte des cartes", () => {
   });
 
   it("keeps an index whose highlighted words are really in their sentences", () => {
-    const data = CONTEXT as unknown as { sentences: Array<[string, string]>; index: Record<string, Array<[number, string]>> };
+    const data = CONTEXT as unknown as {
+      sentences: Array<[string, string]>;
+      index: Record<string, Array<[number, string]>>;
+    };
     for (const entries of Object.values(data.index)) {
       for (const [position, surface] of entries) expect(data.sentences[position][0]).toContain(surface);
     }

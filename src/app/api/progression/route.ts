@@ -64,7 +64,11 @@ export async function PUT(request: Request) {
       achievements: merged.achievements as unknown as Prisma.InputJsonValue,
       records: merged.records as Prisma.InputJsonValue,
     };
-    await prisma.gameProgress.upsert({ where: { userId: user.id }, create: { userId: user.id, ...data }, update: data });
+    await prisma.gameProgress.upsert({
+      where: { userId: user.id },
+      create: { userId: user.id, ...data },
+      update: data,
+    });
     return Response.json(merged);
   } catch (error) {
     console.error("Failed to save game progress:", error);

@@ -150,8 +150,8 @@ export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inlin
   if (state === "added" || state === "already") {
     return (
       <p className={box} role="status">
-        ✓ <span lang="ja">{kanji}</span> {state === "added" ? "ajouté au deck" : "est déjà dans le deck"} «{" "}
-        {deckName} ».
+        ✓ <span lang="ja">{kanji}</span> {state === "added" ? "ajouté au deck" : "est déjà dans le deck"} « {deckName}{" "}
+        ».
         <Link href={`/decks/${deckId}`} className="link-button text-sm!">
           Voir le deck
         </Link>
@@ -161,8 +161,15 @@ export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inlin
 
   return (
     <div className={box}>
-      <button type="button" onClick={() => void open()} disabled={state === "loading"} className="secondary-button text-sm!">
-        {state === "loading" ? "Ajout…" : (
+      <button
+        type="button"
+        onClick={() => void open()}
+        disabled={state === "loading"}
+        className="secondary-button text-sm!"
+      >
+        {state === "loading" ? (
+          "Ajout…"
+        ) : (
           <>
             {/* Téléphone : libellé court, pour tenir à côté de « Suivant ». */}
             <span className="md:hidden">＋ Dans un deck</span>

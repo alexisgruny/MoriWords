@@ -92,7 +92,11 @@ describe("card lifecycle (integration, real DB)", () => {
       }),
       { params },
     );
-    const add2 = (await add2Response.json()) as { card: { id: string }; alreadyExisted: boolean; occurrenceCount: number };
+    const add2 = (await add2Response.json()) as {
+      card: { id: string };
+      alreadyExisted: boolean;
+      occurrenceCount: number;
+    };
     expect(add2.alreadyExisted).toBe(true);
     expect(add2.card.id).toBe(cardId);
     expect(add2.occurrenceCount).toBe(2);
@@ -127,15 +131,17 @@ describe("card lifecycle (integration, real DB)", () => {
     expect(stats.totalReviews).toBe(1);
     expect(stats.successRate).toBe(1);
 
-    const deleteResponse = await deleteCard(new Request(`http://localhost/api/decks/${deckId}/cards/${cardId}`, {
-      method: "DELETE",
-    }), { params: reviewParams });
+    const deleteResponse = await deleteCard(
+      new Request(`http://localhost/api/decks/${deckId}/cards/${cardId}`, {
+        method: "DELETE",
+      }),
+      { params: reviewParams },
+    );
     expect(deleteResponse.status).toBe(200);
 
-    const cardsAfterDeleteResponse = await getDeckCards(
-      new Request(`http://localhost/api/decks/${deckId}/cards`),
-      { params },
-    );
+    const cardsAfterDeleteResponse = await getDeckCards(new Request(`http://localhost/api/decks/${deckId}/cards`), {
+      params,
+    });
     const cardsAfterDelete = (await cardsAfterDeleteResponse.json()) as { cards: unknown[] };
     expect(cardsAfterDelete.cards).toHaveLength(0);
   });

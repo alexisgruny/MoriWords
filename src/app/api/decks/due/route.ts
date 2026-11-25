@@ -25,7 +25,10 @@ export async function GET(request: Request) {
       prisma.card.findMany({
         where: { dueAt: { lte: new Date() }, deck: { userId: user.id } },
         orderBy: { dueAt: "asc" },
-        include: { deck: { select: { id: true, name: true, officialId: true } }, _count: { select: { reviewLogs: true } } },
+        include: {
+          deck: { select: { id: true, name: true, officialId: true } },
+          _count: { select: { reviewLogs: true } },
+        },
       }),
       newCardsLeftToday(user.id),
       prisma.card.findMany({

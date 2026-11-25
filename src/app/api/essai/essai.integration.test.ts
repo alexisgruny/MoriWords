@@ -6,7 +6,13 @@ import { prisma } from "@/lib/db/prisma";
 import { POST } from "./route";
 
 const post = (body: unknown) =>
-  POST(new Request("http://localhost/api/essai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
+  POST(
+    new Request("http://localhost/api/essai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+  );
 
 type TrialToken = { surface: string; lemma: string; meaning: string | null; grammatical: boolean };
 

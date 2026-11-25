@@ -89,7 +89,8 @@ export async function getExerciseStats(userId: string): Promise<ExerciseStats> {
     };
   });
 
-  const focusKey = (source: string, focus: string, level: string | null) => `${source}\u0000${focus}\u0000${level ?? ""}`;
+  const focusKey = (source: string, focus: string, level: string | null) =>
+    `${source}\u0000${focus}\u0000${level ?? ""}`;
   const focusCounts = mergeCounts(
     totalsByFocus.map((row) => ({ key: focusKey(row.source, row.focus, row.level), count: row._count._all })),
     correctsByFocus.map((row) => ({ key: focusKey(row.source, row.focus, row.level), count: row._count._all })),

@@ -25,8 +25,19 @@ afterEach(() => {
 
 describe("isCreditExhaustedError", () => {
   it("recognizes the low credit balance error and the billing error", () => {
-    expect(isCreditExhaustedError(new Anthropic.APIError(400, undefined, "Your credit balance is too low to access the Anthropic API.", undefined))).toBe(true);
-    expect(isCreditExhaustedError(new Anthropic.APIError(402, undefined, "Payment required", undefined, "billing_error"))).toBe(true);
+    expect(
+      isCreditExhaustedError(
+        new Anthropic.APIError(
+          400,
+          undefined,
+          "Your credit balance is too low to access the Anthropic API.",
+          undefined,
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      isCreditExhaustedError(new Anthropic.APIError(402, undefined, "Payment required", undefined, "billing_error")),
+    ).toBe(true);
   });
 
   it("ignores other errors", () => {

@@ -39,7 +39,10 @@ export async function POST(request: Request) {
 
     const result = await startExam(user.id, ref);
     if (!result.ok) {
-      return Response.json({ error: "Tu pourras repasser ce palier un peu plus tard.", retryAt: result.retryAt }, { status: 429 });
+      return Response.json(
+        { error: "Tu pourras repasser ce palier un peu plus tard.", retryAt: result.retryAt },
+        { status: 429 },
+      );
     }
     return Response.json({ attemptId: result.attemptId, questions: result.questions }, { status: 201 });
   } catch (error) {

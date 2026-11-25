@@ -35,14 +35,8 @@ function normalizeNullable(value: string | null | undefined) {
 // (optionCount - 1) leurres distincts pris dans distractorPool. Peut renvoyer
 // moins de optionCount choix si le pool de leurres est insuffisant (jamais
 // de doublon ni de leurre identique à la bonne réponse).
-export function buildQuizChoices(
-  correctMeaning: string,
-  distractorPool: string[],
-  optionCount = 4,
-): string[] {
-  const uniqueDistractors = Array.from(
-    new Set(distractorPool.filter((meaning) => meaning !== correctMeaning)),
-  );
+export function buildQuizChoices(correctMeaning: string, distractorPool: string[], optionCount = 4): string[] {
+  const uniqueDistractors = Array.from(new Set(distractorPool.filter((meaning) => meaning !== correctMeaning)));
   const chosenDistractors = shuffle(uniqueDistractors).slice(0, optionCount - 1);
 
   return shuffle([correctMeaning, ...chosenDistractors]);
@@ -68,7 +62,8 @@ export function pickDistinctMeanings(candidates: string[], answer: string, count
   const picked: string[] = [];
   for (const candidate of candidates) {
     if (picked.length === count) break;
-    if (!meaningsOverlap(candidate, answer) && !picked.some((other) => meaningsOverlap(candidate, other))) picked.push(candidate);
+    if (!meaningsOverlap(candidate, answer) && !picked.some((other) => meaningsOverlap(candidate, other)))
+      picked.push(candidate);
   }
   return picked;
 }
@@ -104,10 +99,9 @@ export function getCardStatus(card: {
 // Les mots qui posent le plus de problèmes : cartes déjà révisées dont le
 // facteur de facilité SM-2 est le plus bas (il baisse à chaque mauvaise
 // réponse), du plus difficile au moins difficile.
-export function pickHardestCards<T extends { repetitions?: number | null; easeFactor?: number | null; _count?: { reviewLogs: number } }>(
-  cards: T[],
-  limit: number,
-): T[] {
+export function pickHardestCards<
+  T extends { repetitions?: number | null; easeFactor?: number | null; _count?: { reviewLogs: number } },
+>(cards: T[], limit: number): T[] {
   return cards
     .filter((card) => (card._count?.reviewLogs ?? 0) > 0 && typeof card.easeFactor === "number")
     .sort((a, b) => (a.easeFactor as number) - (b.easeFactor as number))

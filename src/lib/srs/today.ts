@@ -31,7 +31,10 @@ export async function getTodaySummary(userId: string, now: Date = new Date()): P
     prisma.card.count({ where: ownCards }),
     prisma.card.count({ where: { ...ownCards, interval: { gte: MATURE_INTERVAL_DAYS } } }),
     prisma.reviewLog.count({ where: { card: ownCards, reviewedAt: { gte: startOfDay } } }),
-    prisma.reviewLog.findMany({ where: { card: ownCards }, select: { cardId: true, interval: true, reviewedAt: true } }),
+    prisma.reviewLog.findMany({
+      where: { card: ownCards },
+      select: { cardId: true, interval: true, reviewedAt: true },
+    }),
   ]);
 
   return {

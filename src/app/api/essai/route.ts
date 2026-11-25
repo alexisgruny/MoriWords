@@ -21,7 +21,8 @@ export async function POST(request: Request) {
   }
 
   const body: unknown = await request.json().catch(() => null);
-  const text = body && typeof body === "object" && "text" in body && typeof body.text === "string" ? body.text.trim() : "";
+  const text =
+    body && typeof body === "object" && "text" in body && typeof body.text === "string" ? body.text.trim() : "";
 
   if (!text) {
     return Response.json({ error: "Colle une phrase en japonais." }, { status: 400 });

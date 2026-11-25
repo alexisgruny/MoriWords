@@ -11,11 +11,18 @@ function localStamp(date: Date): string {
 }
 
 function utcStamp(date: Date): string {
-  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  return date
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}/, "");
 }
 
 // Texte d'un champ iCalendar : virgules, points-virgules et retours échappés.
-const escapeText = (text: string) => text.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+const escapeText = (text: string) =>
+  text
+    .replace(/\\/g, "\\\\")
+    .replace(/([,;])/g, "\\$1")
+    .replace(/\n/g, "\\n");
 
 // Premier rappel : aujourd'hui si l'heure n'est pas passée, sinon demain.
 export function firstReminder(hour: number, minute: number, now: Date): Date {

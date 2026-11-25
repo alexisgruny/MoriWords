@@ -34,13 +34,17 @@ afterAll(async () => {
 
 describe("copie d'un deck officiel", () => {
   it("leaves the outdated card out of the review queue", async () => {
-    const data = (await (await getDue(new Request("http://localhost/api/decks/due"))).json()) as { cards: { lemma: string }[] };
+    const data = (await (await getDue(new Request("http://localhost/api/decks/due"))).json()) as {
+      cards: { lemma: string }[];
+    };
     expect(data.cards.map((card) => card.lemma)).toContain("友達");
     expect(data.cards.map((card) => card.lemma)).not.toContain("ともだち");
   });
 
   it("removes the outdated card when the deck is opened", async () => {
-    const response = await getDeck(new Request(`http://localhost/api/decks/${deckId}`), { params: Promise.resolve({ deckId }) });
+    const response = await getDeck(new Request(`http://localhost/api/decks/${deckId}`), {
+      params: Promise.resolve({ deckId }),
+    });
     const data = (await response.json()) as { deck: { cards: { lemma: string }[] } };
     expect(data.deck.cards.map((card) => card.lemma)).toEqual(["友達"]);
     expect(await prisma.card.count({ where: { deckId, lemma: "ともだち" } })).toBe(0);

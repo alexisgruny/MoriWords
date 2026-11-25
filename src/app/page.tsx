@@ -98,7 +98,9 @@ export default function Home() {
   const [textTranslation, setTextTranslation] = useState<TranslationResult | null>(null);
   // Erreur de traduction (accès démo, quota…) montrée dans la fiche du mot ou
   // sous la phrase, plutôt qu'en haut de la page, hors de vue.
-  const [translationError, setTranslationError] = useState<{ scope: "word" | "sentence"; message: string } | null>(null);
+  const [translationError, setTranslationError] = useState<{ scope: "word" | "sentence"; message: string } | null>(
+    null,
+  );
   // Change après chaque traduction : le compteur d'IA du jour se relit.
   const [quotaRefresh, setQuotaRefresh] = useState(0);
   const [isTranslating, setIsTranslating] = useState(false);
@@ -141,7 +143,9 @@ export default function Home() {
   }
   const frequencyOf = (token: TokenResult) => frequency.get(token.baseForm || token.surface) ?? 1;
   const seenLemmas = new Set<string>();
-  const listedTokens = (showParticles ? tokens : tokens.filter((token) => !GRAMMAR_WORD_CATEGORIES.has(token.partOfSpeech)))
+  const listedTokens = (
+    showParticles ? tokens : tokens.filter((token) => !GRAMMAR_WORD_CATEGORIES.has(token.partOfSpeech))
+  )
     .filter((token) => !isNoiseToken(token))
     .filter((token) => {
       const lemma = token.baseForm || token.surface;
@@ -155,10 +159,12 @@ export default function Home() {
   }, {});
   // Niveau choisi absent du texte affiché (nouveau texte…) : retour à « Tous ».
   const activeLevel = levelFilter !== "all" && levelCounts[levelFilter] ? levelFilter : "all";
-  const filteredTokens = activeLevel === "all" ? listedTokens : listedTokens.filter((token) => token.difficulty === activeLevel);
+  const filteredTokens =
+    activeLevel === "all" ? listedTokens : listedTokens.filter((token) => token.difficulty === activeLevel);
   // Tri stable : à fréquence égale, l'ordre du texte.
-  const visibleTokens = sortByFrequency ? [...filteredTokens].sort((a, b) => frequencyOf(b) - frequencyOf(a)) : filteredTokens;
-
+  const visibleTokens = sortByFrequency
+    ? [...filteredTokens].sort((a, b) => frequencyOf(b) - frequencyOf(a))
+    : filteredTokens;
 
   // Étape du parcours mise en avant dans le guide sous le titre (1 : pas
   // encore de texte analysé, 2 : des mots à choisir, 3 : un mot choisi).
@@ -172,13 +178,7 @@ export default function Home() {
         const response = await fetch("/api/decks?editable=1");
         const data: unknown = await response.json();
 
-        if (
-          response.ok &&
-          typeof data === "object" &&
-          data !== null &&
-          "decks" in data &&
-          Array.isArray(data.decks)
-        ) {
+        if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
           const loadedDecks = data.decks as DeckSummary[];
           setDecks(loadedDecks);
 
@@ -237,9 +237,7 @@ export default function Home() {
       setTokens(tokensData.tokens as TokenResult[]);
     } catch (loadError) {
       setError(
-        loadError instanceof Error
-          ? loadError.message
-          : "Une erreur est survenue lors du chargement des tokens.",
+        loadError instanceof Error ? loadError.message : "Une erreur est survenue lors du chargement des tokens.",
       );
     }
   }
@@ -269,13 +267,7 @@ export default function Home() {
       const response = await fetch("/api/decks?editable=1");
       const data: unknown = await response.json();
 
-      if (
-        response.ok &&
-        typeof data === "object" &&
-        data !== null &&
-        "decks" in data &&
-        Array.isArray(data.decks)
-      ) {
+      if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
         setDecks(data.decks as DeckSummary[]);
       }
     } catch {
@@ -324,9 +316,7 @@ export default function Home() {
       showToast(`Deck «\u00A0${createdDeck.name}\u00A0» créé.`);
     } catch (requestError) {
       setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Une erreur est survenue pendant la création du deck.",
+        requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la création du deck.",
       );
     } finally {
       setIsCreatingDeck(false);
@@ -345,11 +335,7 @@ export default function Home() {
     });
     const tokenizeData: unknown = await tokenizeResponse.json();
 
-    if (
-      !tokenizeResponse.ok ||
-      typeof tokenizeData !== "object" ||
-      tokenizeData === null
-    ) {
+    if (!tokenizeResponse.ok || typeof tokenizeData !== "object" || tokenizeData === null) {
       throw new Error("Analyse impossible");
     }
 
@@ -463,7 +449,11 @@ export default function Home() {
         throw new Error(sourceData.error);
       }
 
-      if (!("sourceText" in sourceData) || typeof sourceData.sourceText !== "object" || sourceData.sourceText === null) {
+      if (
+        !("sourceText" in sourceData) ||
+        typeof sourceData.sourceText !== "object" ||
+        sourceData.sourceText === null
+      ) {
         throw new Error("Réponse inattendue lors de la sauvegarde");
       }
 
@@ -474,11 +464,7 @@ export default function Home() {
       await analyzeSourceText(createdSourceText.id, text);
     } catch (requestError) {
       setTokens([]);
-      setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Une erreur est survenue.",
-      );
+      setError(requestError instanceof Error ? requestError.message : "Une erreur est survenue.");
     } finally {
       setIsLoading(false);
     }
@@ -578,7 +564,8 @@ export default function Home() {
       setTranslation(null);
       setTranslationError({
         scope: "word",
-        message: requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la traduction.",
+        message:
+          requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la traduction.",
       });
     } finally {
       setIsTranslating(false);
@@ -625,7 +612,10 @@ export default function Home() {
       setTextTranslation(null);
       setTranslationError({
         scope: "sentence",
-        message: requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la traduction de la phrase.",
+        message:
+          requestError instanceof Error
+            ? requestError.message
+            : "Une erreur est survenue pendant la traduction de la phrase.",
       });
     } finally {
       setIsTranslating(false);
@@ -705,9 +695,7 @@ export default function Home() {
       showToast(`« ${selectedToken.baseForm || selectedToken.surface}\u00A0» ajouté au deck.`);
     } catch (requestError) {
       setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Une erreur est survenue pendant l'ajout au deck.",
+        requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant l'ajout au deck.",
       );
     } finally {
       setIsSavingCard(false);
@@ -766,8 +754,7 @@ export default function Home() {
       }
 
       const succeeded = results.filter(
-        (result): result is PromiseFulfilledResult<{ alreadyExisted: boolean }> =>
-          result.status === "fulfilled",
+        (result): result is PromiseFulfilledResult<{ alreadyExisted: boolean }> => result.status === "fulfilled",
       );
       const newCount = succeeded.filter((result) => !result.value.alreadyExisted).length;
       const alreadyCount = succeeded.length - newCount;
@@ -792,9 +779,7 @@ export default function Home() {
       }
     } catch (requestError) {
       setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Une erreur est survenue pendant l'ajout en masse.",
+        requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant l'ajout en masse.",
       );
     } finally {
       setIsBulkAdding(false);
@@ -931,9 +916,7 @@ export default function Home() {
       }
     } catch (requestError) {
       setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Une erreur est survenue pendant la traduction groupée.",
+        requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la traduction groupée.",
       );
     } finally {
       setIsBulkTranslating(false);
@@ -992,8 +975,7 @@ export default function Home() {
       );
 
       const succeeded = results.filter(
-        (result): result is PromiseFulfilledResult<{ alreadyExisted: boolean }> =>
-          result.status === "fulfilled",
+        (result): result is PromiseFulfilledResult<{ alreadyExisted: boolean }> => result.status === "fulfilled",
       );
       const newCount = succeeded.filter((result) => !result.value.alreadyExisted).length;
       const alreadyCount = succeeded.length - newCount;
@@ -1063,7 +1045,9 @@ export default function Home() {
       </button>
     </div>
   ) : decks.length === 0 ? (
-    <p className="text-sm text-[var(--muted)]">Ton premier deck, «&nbsp;Mon deck japonais&nbsp;», sera créé automatiquement.</p>
+    <p className="text-sm text-[var(--muted)]">
+      Ton premier deck, «&nbsp;Mon deck japonais&nbsp;», sera créé automatiquement.
+    </p>
   ) : (
     <label className="flex items-center gap-2 text-sm text-[var(--muted)]">
       Ajouter dans
@@ -1091,7 +1075,6 @@ export default function Home() {
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
-
         <header className="mb-4 fade-in-up sm:mb-8">
           <h1 className="text-2xl! text-[var(--ink)] sm:text-[2.1rem]!">Colle une réplique, comprends chaque mot</h1>
           <KanaHint />
@@ -1171,17 +1154,19 @@ export default function Home() {
             <div className="mt-5 border-t border-dashed border-[var(--line-strong)] pt-4">
               <p className="mb-2.5 text-sm text-[var(--muted)]">Pas de texte sous la main&#8239;? Essaie&nbsp;:</p>
               <div className="flex flex-wrap gap-2">
-                {GENERATED_SOURCES.slice(0, showMoreSources ? GENERATED_SOURCES.length : FEATURED_SOURCE_COUNT).map((source) => (
-                  <button
-                    key={source.key}
-                    type="button"
-                    onClick={() => void handleGenerateSource(source.key)}
-                    disabled={loadingSourceKey !== null || isLoading}
-                    className="chip"
-                  >
-                    {loadingSourceKey === source.key ? "Génération..." : source.label}
-                  </button>
-                ))}
+                {GENERATED_SOURCES.slice(0, showMoreSources ? GENERATED_SOURCES.length : FEATURED_SOURCE_COUNT).map(
+                  (source) => (
+                    <button
+                      key={source.key}
+                      type="button"
+                      onClick={() => void handleGenerateSource(source.key)}
+                      disabled={loadingSourceKey !== null || isLoading}
+                      className="chip"
+                    >
+                      {loadingSourceKey === source.key ? "Génération..." : source.label}
+                    </button>
+                  ),
+                )}
                 {showMoreSources ? null : (
                   <button type="button" onClick={() => setShowMoreSources(true)} className="link-button text-sm!">
                     Plus d&apos;idées
@@ -1190,361 +1175,368 @@ export default function Home() {
               </div>
             </div>
 
-            {error ? (
-              <p className="error-banner mt-4">
-                {error}
-              </p>
-            ) : null}
+            {error ? <p className="error-banner mt-4">{error}</p> : null}
           </form>
 
           {/* Sans analyse affichée : l'action du jour (réviser), sous le formulaire. */}
           {tokens.length === 0 && !isLoading ? <DueTodayStrip /> : null}
 
           {tokens.length > 0 || isLoading ? (
-          <section
-            ref={wordsSectionRef}
-            className="panel fade-in-up scroll-mt-4"
-            style={{ animationDelay: "80ms" }}
-            aria-live="polite"
-          >
-            <div className="mb-4 flex flex-col gap-2">
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="text-[var(--ink)]">Mots détectés</h2>
-                <span className="count-badge">{visibleTokens.length}</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--muted)]">
-                  <input
-                    type="checkbox"
-                    checked={showParticles}
-                    onChange={(event) => setShowParticles(event.target.checked)}
-                    className="accent-[var(--accent)]"
-                  />
-                  Voir は, を, ます…
-                </label>
-                {addedLemmas.size > 0 ? (
+            <section
+              ref={wordsSectionRef}
+              className="panel fade-in-up scroll-mt-4"
+              style={{ animationDelay: "80ms" }}
+              aria-live="polite"
+            >
+              <div className="mb-4 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-4">
+                  <h2 className="text-[var(--ink)]">Mots détectés</h2>
+                  <span className="count-badge">{visibleTokens.length}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                   <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--muted)]">
                     <input
                       type="checkbox"
-                      checked={hideKnown}
-                      onChange={(event) => setHideKnown(event.target.checked)}
+                      checked={showParticles}
+                      onChange={(event) => setShowParticles(event.target.checked)}
                       className="accent-[var(--accent)]"
                     />
-                    Cacher les mots déjà dans mes decks
+                    Voir は, を, ます…
                   </label>
-                ) : null}
-                {listedTokens.length >= 15 ? (
-                  <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--muted)]">
-                    <input
-                      type="checkbox"
-                      checked={sortByFrequency}
-                      onChange={(event) => setSortByFrequency(event.target.checked)}
-                      className="accent-[var(--accent)]"
-                    />
-                    Plus fréquents d&apos;abord
-                  </label>
-                ) : null}
-              </div>
-              {listedTokens.length >= 15 ? (
-                <FilterChips
-                  options={[
-                    { value: "all" as const, label: "Tous", count: listedTokens.length },
-                    ...JLPT_FILTER_LEVELS.filter((level) => levelCounts[level]).map((level) => ({
-                      value: level,
-                      label: level === "unknown" ? "Autres" : level,
-                      count: levelCounts[level],
-                    })),
-                  ]}
-                  value={activeLevel}
-                  onChange={setLevelFilter}
-                  label="Niveau des mots"
-                />
-              ) : null}
-            </div>
-
-            {lastAddedDeckId ? (
-              <p className="mb-4 text-sm text-[var(--muted)]">
-                Mots ajoutés à «&nbsp;{decks.find((deck) => deck.id === lastAddedDeckId)?.name ?? "ton deck"} ».{" "}
-                <Link href={`/decks/${lastAddedDeckId}`} className="link-button text-sm!">
-                  Réviser maintenant →
-                </Link>
-              </p>
-            ) : null}
-
-            {tokens.length > 0 ? (
-              <div className="mb-6 rounded-2xl bg-[var(--tint)] p-4">
-                <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-                  <p className="eyebrow">Touche un mot pour le comprendre</p>
-                  <div className="flex items-center gap-2">
-                    <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[var(--muted)]">
+                  {addedLemmas.size > 0 ? (
+                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--muted)]">
                       <input
                         type="checkbox"
-                        checked={showFurigana}
-                        onChange={(event) => setShowFurigana(event.target.checked)}
+                        checked={hideKnown}
+                        onChange={(event) => setHideKnown(event.target.checked)}
                         className="accent-[var(--accent)]"
                       />
-                      Lectures
+                      Cacher les mots déjà dans mes decks
                     </label>
-                    <SpeakButton text={text} label="Écouter la phrase" size="sm" />
-                  </div>
+                  ) : null}
+                  {listedTokens.length >= 15 ? (
+                    <label className="flex cursor-pointer items-center gap-2 text-xs text-[var(--muted)]">
+                      <input
+                        type="checkbox"
+                        checked={sortByFrequency}
+                        onChange={(event) => setSortByFrequency(event.target.checked)}
+                        className="accent-[var(--accent)]"
+                      />
+                      Plus fréquents d&apos;abord
+                    </label>
+                  ) : null}
                 </div>
-                <FuriganaSentence
-                  text={text}
-                  tokens={tokens}
-                  selectedPosition={selectedTokenPositions.size === 1 ? (selectedToken?.position ?? null) : null}
-                  showFurigana={showFurigana}
-                  onWordClick={handleSentenceWordClick}
-                />
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  <button type="button" onClick={() => void handleTranslateText()} disabled={isTranslating} className="link-button">
-                    {isTranslating ? "Traduction..." : "Traduire la phrase"}
-                  </button>
-                  <AiQuota refreshKey={quotaRefresh} />
-                </div>
-                {translationError?.scope === "sentence" ? <TranslationNotice message={translationError.message} /> : null}
-                {textTranslation ? (
-                  <div className="mt-3">
-                    <p className="text-sm text-[var(--muted)]">Traduction de la phrase</p>
-                    <p className="mt-1 text-lg font-semibold text-[var(--ink)]">
-                      {textTranslation.translation}
-                    </p>
-                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                      {textTranslation.explanation}
-                    </p>
-                  </div>
+                {listedTokens.length >= 15 ? (
+                  <FilterChips
+                    options={[
+                      { value: "all" as const, label: "Tous", count: listedTokens.length },
+                      ...JLPT_FILTER_LEVELS.filter((level) => levelCounts[level]).map((level) => ({
+                        value: level,
+                        label: level === "unknown" ? "Autres" : level,
+                        count: levelCounts[level],
+                      })),
+                    ]}
+                    value={activeLevel}
+                    onChange={setLevelFilter}
+                    label="Niveau des mots"
+                  />
                 ) : null}
               </div>
-            ) : null}
 
-            {visibleTokens.length > 0 ? (
-              <div className="mb-6 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => void handleAddAllTokensToDeck()}
-                  disabled={isBulkAdding}
-                  className="secondary-button"
-                >
-                  {isBulkAdding
-                    ? `Ajout en cours... ${bulkProgress ? `${bulkProgress.done}/${bulkProgress.total}` : ""}`
-                    : `Tout ajouter au deck (${visibleTokens.length})`}
-                </button>
-              </div>
-            ) : null}
-
-            {tokens.length === 0 ? (
-              <div className="empty-state">
-                <span className="mb-3 text-5xl text-[var(--line)]" lang="ja" aria-hidden="true">あ</span>
-                <p className="font-medium text-[var(--ink)]">Les mots apparaîtront ici.</p>
-                <p className="mt-1 max-w-md text-sm text-[var(--muted)]">
-                  Chacun avec sa lecture, sa forme du dictionnaire, sa catégorie grammaticale et son niveau JLPT.
+              {lastAddedDeckId ? (
+                <p className="mb-4 text-sm text-[var(--muted)]">
+                  Mots ajoutés à «&nbsp;{decks.find((deck) => deck.id === lastAddedDeckId)?.name ?? "ton deck"} ».{" "}
+                  <Link href={`/decks/${lastAddedDeckId}`} className="link-button text-sm!">
+                    Réviser maintenant →
+                  </Link>
                 </p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-x-2.5 sm:gap-x-10">
-                {visibleTokens.map((token) => {
-                  const isSelected = selectedToken?.position === token.position;
-                  const isChecked = selectedTokenPositions.has(token.position);
-                  const tokenTranslation = tokenTranslations[token.position];
+              ) : null}
 
-                  return (
-                    <div
-                      key={`${token.position}-${token.surface}`}
-                      className={`token-card ${isSelected || isChecked ? "token-card-selected" : ""}`}
-                    >
-                      <button
-                        type="button"
-                        aria-pressed={isChecked}
-                        onClick={(event) => handleTokenClick(token, event.shiftKey)}
-                        className="flex w-full flex-col gap-0.5 text-left"
-                      >
-                        <span className="flex items-center gap-2">
-                          <span
-                            aria-hidden="true"
-                            className={`grid h-4 w-4 shrink-0 place-items-center rounded-[5px] border text-xs font-bold leading-none transition-colors ${
-                              isChecked
-                                ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                                : "border-[var(--ink)] bg-[var(--paper)] text-transparent"
-                            }`}
-                          >
-                            ✓
-                          </span>
-                          {frequencyOf(token) > 1 ? (
-                            <span className="ml-auto shrink-0 text-xs font-semibold text-[var(--muted)]" title="Nombre d'apparitions dans le texte">
-                              ×{frequencyOf(token)}
-                            </span>
-                          ) : null}
-                          <span className={`${frequencyOf(token) > 1 ? "" : "ml-auto "}shrink-0 ${jlptBadgeClass(token.difficulty)}`}>
-                            {token.difficulty === "unknown" ? "—" : token.difficulty}
-                          </span>
-                        </span>
-                        {/* Lecture jamais tronquée : c'est elle qui aide à lire le mot. */}
-                        <span className="text-sm break-all text-[var(--muted)]" lang="ja">
-                          {token.reading ?? "lecture inconnue"}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-2xl font-bold leading-tight text-[var(--ink)]" lang="ja">
-                            {token.surface}
-                          </span>
-                          <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
-                            {token.baseForm && token.baseForm !== token.surface ? (
-                              <span lang="ja">→ {token.baseForm}</span>
-                            ) : null}
-                            <span className="part-of-speech">{translatePartOfSpeech(token.partOfSpeech)}</span>
-                            {addedLemmas.has(token.baseForm || token.surface) ? (
-                              <span className="font-semibold text-[var(--accent-dark)]">déjà dans un deck</span>
-                            ) : null}
-                          </span>
-                          {tokenTranslation ? (
-                            <span className="mt-1 block text-sm font-medium text-[var(--ink)]">
-                              {tokenTranslation.translation}
-                            </span>
-                          ) : null}
-                        </span>
-                      </button>
+              {tokens.length > 0 ? (
+                <div className="mb-6 rounded-2xl bg-[var(--tint)] p-4">
+                  <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                    <p className="eyebrow">Touche un mot pour le comprendre</p>
+                    <div className="flex items-center gap-2">
+                      <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[var(--muted)]">
+                        <input
+                          type="checkbox"
+                          checked={showFurigana}
+                          onChange={(event) => setShowFurigana(event.target.checked)}
+                          className="accent-[var(--accent)]"
+                        />
+                        Lectures
+                      </label>
+                      <SpeakButton text={text} label="Écouter la phrase" size="sm" />
                     </div>
-                  );
-                })}
-              </div>
-            )}
+                  </div>
+                  <FuriganaSentence
+                    text={text}
+                    tokens={tokens}
+                    selectedPosition={selectedTokenPositions.size === 1 ? (selectedToken?.position ?? null) : null}
+                    showFurigana={showFurigana}
+                    onWordClick={handleSentenceWordClick}
+                  />
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <button
+                      type="button"
+                      onClick={() => void handleTranslateText()}
+                      disabled={isTranslating}
+                      className="link-button"
+                    >
+                      {isTranslating ? "Traduction..." : "Traduire la phrase"}
+                    </button>
+                    <AiQuota refreshKey={quotaRefresh} />
+                  </div>
+                  {translationError?.scope === "sentence" ? (
+                    <TranslationNotice message={translationError.message} />
+                  ) : null}
+                  {textTranslation ? (
+                    <div className="mt-3">
+                      <p className="text-sm text-[var(--muted)]">Traduction de la phrase</p>
+                      <p className="mt-1 text-lg font-semibold text-[var(--ink)]">{textTranslation.translation}</p>
+                      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{textTranslation.explanation}</p>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
 
-            {selectedToken ? (
-              // Collé en bas de l'écran : avant, ce panneau apparaissait sous
-              // toute la grille de mots, souvent hors de vue sur un long texte,
-              // et il fallait défiler pour trouver "Traduire"/"Ajouter au deck".
-              <div
-                className="fade-in-up sticky bottom-3 z-20 mt-8 max-md:bottom-[calc(4.75rem+env(safe-area-inset-bottom))] max-h-[70vh] overflow-y-auto rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)] p-5 shadow-[0_12px_40px_-12px_rgb(0_0_0_/_0.35)]"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <p className="eyebrow">
-                    {selectedTokenPositions.size > 1
-                      ? `${selectedTokenPositions.size} mots sélectionnés`
-                      : "Mot sélectionné"}
-                  </p>
+              {visibleTokens.length > 0 ? (
+                <div className="mb-6 flex justify-end">
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedTokenPositions(new Set());
-                      setSelectedToken(null);
-                    }}
-                    aria-label="Fermer et tout désélectionner"
-                    className="-mt-1 -mr-1 grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--muted)] hover:bg-[var(--tint)] hover:text-[var(--ink)]"
+                    onClick={() => void handleAddAllTokensToDeck()}
+                    disabled={isBulkAdding}
+                    className="secondary-button"
                   >
-                    ✕
+                    {isBulkAdding
+                      ? `Ajout en cours... ${bulkProgress ? `${bulkProgress.done}/${bulkProgress.total}` : ""}`
+                      : `Tout ajouter au deck (${visibleTokens.length})`}
                   </button>
                 </div>
-                <p className="mt-1 flex flex-wrap items-center gap-x-3 text-3xl font-bold text-[var(--ink)]" lang="ja">
-                  <SpeakButton text={selectedToken.surface} label="Écouter le mot" size="sm" />
-                  {selectedToken.surface}
-                  {selectedToken.baseForm && selectedToken.baseForm !== selectedToken.surface ? (
-                    <span className="ml-3 text-lg font-medium text-[var(--muted)]">→ {selectedToken.baseForm}</span>
-                  ) : null}
-                </p>
+              ) : null}
 
-                <div className="mt-2 flex items-center gap-3 text-sm text-[var(--muted)]">
-                  <span>
-                    Niveau JLPT{" "}
-                    <span className={jlptBadgeClass(selectedToken.difficulty)}>
-                      {selectedToken.difficulty === "unknown" ? "—" : selectedToken.difficulty}
-                    </span>
+              {tokens.length === 0 ? (
+                <div className="empty-state">
+                  <span className="mb-3 text-5xl text-[var(--line)]" lang="ja" aria-hidden="true">
+                    あ
                   </span>
-                  {addedLemmas.has(selectedToken.baseForm || selectedToken.surface) ? (
-                    <span className="font-semibold text-[var(--accent-dark)]">déjà dans un deck</span>
-                  ) : null}
+                  <p className="font-medium text-[var(--ink)]">Les mots apparaîtront ici.</p>
+                  <p className="mt-1 max-w-md text-sm text-[var(--muted)]">
+                    Chacun avec sa lecture, sa forme du dictionnaire, sa catégorie grammaticale et son niveau JLPT.
+                  </p>
                 </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-x-2.5 sm:gap-x-10">
+                  {visibleTokens.map((token) => {
+                    const isSelected = selectedToken?.position === token.position;
+                    const isChecked = selectedTokenPositions.has(token.position);
+                    const tokenTranslation = tokenTranslations[token.position];
 
-                {selectedTokenPositions.size <= 1 ? (
-                  translation ? (
-                    <div className="fade-in-up mt-3 border-l-4 border-[var(--accent)] pl-4">
-                      <p className="text-xl font-semibold text-[var(--ink)]">{translation.translation}</p>
-                      {/* Explication repliée : dépliée, le panneau couvrait tout l'écran du téléphone. */}
-                      <details className="mt-1 text-sm text-[var(--muted)]">
-                        <summary className="cursor-pointer hover:text-[var(--ink)]">Pourquoi ce sens&#8239;?</summary>
-                        <p className="mt-1 leading-6">{translation.explanation}</p>
-                      </details>
-                    </div>
-                  ) : isTranslating ? (
-                    <div className="skeleton mt-3 h-12 w-2/3"><span className="sr-only">Traduction en cours</span></div>
-                  ) : translationError?.scope === "word" ? (
-                    <TranslationNotice message={translationError.message} />
-                  ) : null
-                ) : null}
+                    return (
+                      <div
+                        key={`${token.position}-${token.surface}`}
+                        className={`token-card ${isSelected || isChecked ? "token-card-selected" : ""}`}
+                      >
+                        <button
+                          type="button"
+                          aria-pressed={isChecked}
+                          onClick={(event) => handleTokenClick(token, event.shiftKey)}
+                          className="flex w-full flex-col gap-0.5 text-left"
+                        >
+                          <span className="flex items-center gap-2">
+                            <span
+                              aria-hidden="true"
+                              className={`grid h-4 w-4 shrink-0 place-items-center rounded-[5px] border text-xs font-bold leading-none transition-colors ${
+                                isChecked
+                                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                                  : "border-[var(--ink)] bg-[var(--paper)] text-transparent"
+                              }`}
+                            >
+                              ✓
+                            </span>
+                            {frequencyOf(token) > 1 ? (
+                              <span
+                                className="ml-auto shrink-0 text-xs font-semibold text-[var(--muted)]"
+                                title="Nombre d'apparitions dans le texte"
+                              >
+                                ×{frequencyOf(token)}
+                              </span>
+                            ) : null}
+                            <span
+                              className={`${frequencyOf(token) > 1 ? "" : "ml-auto "}shrink-0 ${jlptBadgeClass(token.difficulty)}`}
+                            >
+                              {token.difficulty === "unknown" ? "—" : token.difficulty}
+                            </span>
+                          </span>
+                          {/* Lecture jamais tronquée : c'est elle qui aide à lire le mot. */}
+                          <span className="text-sm break-all text-[var(--muted)]" lang="ja">
+                            {token.reading ?? "lecture inconnue"}
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-2xl font-bold leading-tight text-[var(--ink)]" lang="ja">
+                              {token.surface}
+                            </span>
+                            <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
+                              {token.baseForm && token.baseForm !== token.surface ? (
+                                <span lang="ja">→ {token.baseForm}</span>
+                              ) : null}
+                              <span className="part-of-speech">{translatePartOfSpeech(token.partOfSpeech)}</span>
+                              {addedLemmas.has(token.baseForm || token.surface) ? (
+                                <span className="font-semibold text-[var(--accent-dark)]">déjà dans un deck</span>
+                              ) : null}
+                            </span>
+                            {tokenTranslation ? (
+                              <span className="mt-1 block text-sm font-medium text-[var(--ink)]">
+                                {tokenTranslation.translation}
+                              </span>
+                            ) : null}
+                          </span>
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
 
-                <div className="mt-3">{deckPicker}</div>
-
-                {/* Avec plusieurs mots cochés, les boutons agissent sur TOUTE la
-                    sélection (et pas seulement sur le mot affiché ici). */}
-                <div className="mt-4 flex flex-wrap items-center gap-3">
-                  {selectedTokenPositions.size > 1 ? (
-                    <button
-                      type="button"
-                      onClick={() => void handleTranslateSelection()}
-                      disabled={isBulkTranslating || isAddingSelectionToDeck}
-                      className="primary-button"
-                    >
-                      {isBulkTranslating
-                        ? `Traduction... ${bulkProgress ? `${bulkProgress.done}/${bulkProgress.total}` : ""}`
-                        : `Traduire les ${selectedTokenPositions.size} mots`}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => void handleTranslateToken(selectedToken)}
-                      disabled={isTranslating}
-                      className="secondary-button"
-                    >
-                      {isTranslating ? "Traduction..." : "Sens dans cette phrase"}
-                    </button>
-                  )}
-
-                  {selectedTokenPositions.size > 1 ? (
-                    <button
-                      type="button"
-                      onClick={() => void handleAddSelectionToDeck()}
-                      disabled={isBulkTranslating || isAddingSelectionToDeck}
-                      className="primary-button"
-                    >
-                      {isAddingSelectionToDeck
-                        ? `Ajout... ${bulkProgress ? `${bulkProgress.done}/${bulkProgress.total}` : ""}`
-                        : `Ajouter les ${selectedTokenPositions.size} mots au deck`}
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsSavingCard(true);
-                        void handleAddCardToDeck();
-                      }}
-                      disabled={isSavingCard}
-                      className="primary-button"
-                    >
-                      {isSavingCard
-                        ? "Ajout..."
-                        : addedLemmas.has(selectedToken.baseForm || selectedToken.surface)
-                          ? "Ajouter une occurrence"
-                          : "Ajouter au deck"}
-                    </button>
-                  )}
-
-                  {selectedTokenPositions.size > 1 ? (
+              {selectedToken ? (
+                // Collé en bas de l'écran : avant, ce panneau apparaissait sous
+                // toute la grille de mots, souvent hors de vue sur un long texte,
+                // et il fallait défiler pour trouver "Traduire"/"Ajouter au deck".
+                <div className="fade-in-up sticky bottom-3 z-20 mt-8 max-md:bottom-[calc(4.75rem+env(safe-area-inset-bottom))] max-h-[70vh] overflow-y-auto rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)] p-5 shadow-[0_12px_40px_-12px_rgb(0_0_0_/_0.35)]">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="eyebrow">
+                      {selectedTokenPositions.size > 1
+                        ? `${selectedTokenPositions.size} mots sélectionnés`
+                        : "Mot sélectionné"}
+                    </p>
                     <button
                       type="button"
                       onClick={() => {
                         setSelectedTokenPositions(new Set());
                         setSelectedToken(null);
                       }}
-                      className="link-button"
+                      aria-label="Fermer et tout désélectionner"
+                      className="-mt-1 -mr-1 grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--muted)] hover:bg-[var(--tint)] hover:text-[var(--ink)]"
                     >
-                      Désélectionner tout
+                      ✕
                     </button>
-                  ) : null}
-                </div>
+                  </div>
+                  <p
+                    className="mt-1 flex flex-wrap items-center gap-x-3 text-3xl font-bold text-[var(--ink)]"
+                    lang="ja"
+                  >
+                    <SpeakButton text={selectedToken.surface} label="Écouter le mot" size="sm" />
+                    {selectedToken.surface}
+                    {selectedToken.baseForm && selectedToken.baseForm !== selectedToken.surface ? (
+                      <span className="ml-3 text-lg font-medium text-[var(--muted)]">→ {selectedToken.baseForm}</span>
+                    ) : null}
+                  </p>
 
-              </div>
-            ) : null}
-          </section>
+                  <div className="mt-2 flex items-center gap-3 text-sm text-[var(--muted)]">
+                    <span>
+                      Niveau JLPT{" "}
+                      <span className={jlptBadgeClass(selectedToken.difficulty)}>
+                        {selectedToken.difficulty === "unknown" ? "—" : selectedToken.difficulty}
+                      </span>
+                    </span>
+                    {addedLemmas.has(selectedToken.baseForm || selectedToken.surface) ? (
+                      <span className="font-semibold text-[var(--accent-dark)]">déjà dans un deck</span>
+                    ) : null}
+                  </div>
+
+                  {selectedTokenPositions.size <= 1 ? (
+                    translation ? (
+                      <div className="fade-in-up mt-3 border-l-4 border-[var(--accent)] pl-4">
+                        <p className="text-xl font-semibold text-[var(--ink)]">{translation.translation}</p>
+                        {/* Explication repliée : dépliée, le panneau couvrait tout l'écran du téléphone. */}
+                        <details className="mt-1 text-sm text-[var(--muted)]">
+                          <summary className="cursor-pointer hover:text-[var(--ink)]">Pourquoi ce sens&#8239;?</summary>
+                          <p className="mt-1 leading-6">{translation.explanation}</p>
+                        </details>
+                      </div>
+                    ) : isTranslating ? (
+                      <div className="skeleton mt-3 h-12 w-2/3">
+                        <span className="sr-only">Traduction en cours</span>
+                      </div>
+                    ) : translationError?.scope === "word" ? (
+                      <TranslationNotice message={translationError.message} />
+                    ) : null
+                  ) : null}
+
+                  <div className="mt-3">{deckPicker}</div>
+
+                  {/* Avec plusieurs mots cochés, les boutons agissent sur TOUTE la
+                    sélection (et pas seulement sur le mot affiché ici). */}
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    {selectedTokenPositions.size > 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => void handleTranslateSelection()}
+                        disabled={isBulkTranslating || isAddingSelectionToDeck}
+                        className="primary-button"
+                      >
+                        {isBulkTranslating
+                          ? `Traduction... ${bulkProgress ? `${bulkProgress.done}/${bulkProgress.total}` : ""}`
+                          : `Traduire les ${selectedTokenPositions.size} mots`}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => void handleTranslateToken(selectedToken)}
+                        disabled={isTranslating}
+                        className="secondary-button"
+                      >
+                        {isTranslating ? "Traduction..." : "Sens dans cette phrase"}
+                      </button>
+                    )}
+
+                    {selectedTokenPositions.size > 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => void handleAddSelectionToDeck()}
+                        disabled={isBulkTranslating || isAddingSelectionToDeck}
+                        className="primary-button"
+                      >
+                        {isAddingSelectionToDeck
+                          ? `Ajout... ${bulkProgress ? `${bulkProgress.done}/${bulkProgress.total}` : ""}`
+                          : `Ajouter les ${selectedTokenPositions.size} mots au deck`}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsSavingCard(true);
+                          void handleAddCardToDeck();
+                        }}
+                        disabled={isSavingCard}
+                        className="primary-button"
+                      >
+                        {isSavingCard
+                          ? "Ajout..."
+                          : addedLemmas.has(selectedToken.baseForm || selectedToken.surface)
+                            ? "Ajouter une occurrence"
+                            : "Ajouter au deck"}
+                      </button>
+                    )}
+
+                    {selectedTokenPositions.size > 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedTokenPositions(new Set());
+                          setSelectedToken(null);
+                        }}
+                        className="link-button"
+                      >
+                        Désélectionner tout
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
+            </section>
           ) : null}
         </section>
-
       </div>
     </main>
   );
@@ -1554,7 +1546,10 @@ export default function Home() {
 // testeur quand c'est la raison (compte démo).
 function TranslationNotice({ message }: { message: string }) {
   return (
-    <p className="fade-in-up mt-3 rounded-xl border border-[var(--line)] bg-[var(--tint)] px-3 py-2 text-sm text-[var(--muted)]" role="status">
+    <p
+      className="fade-in-up mt-3 rounded-xl border border-[var(--line)] bg-[var(--tint)] px-3 py-2 text-sm text-[var(--muted)]"
+      role="status"
+    >
       {message}
       {message.includes("testeur") ? (
         <>

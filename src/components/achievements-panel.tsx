@@ -30,8 +30,8 @@ export function AchievementsPanel({ compact = false }: { compact?: boolean }) {
       </div>
       {!compact ? (
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Meilleur combo&nbsp;: <strong className="text-[var(--ink)]">{stats.bestCombo}</strong> · Bonnes réponses&nbsp;:{" "}
-          <strong className="text-[var(--ink)]">{stats.correct}</strong> · Leçons validées&nbsp;:{" "}
+          Meilleur combo&nbsp;: <strong className="text-[var(--ink)]">{stats.bestCombo}</strong> · Bonnes
+          réponses&nbsp;: <strong className="text-[var(--ink)]">{stats.correct}</strong> · Leçons validées&nbsp;:{" "}
           <strong className="text-[var(--ink)]">{stats.lessons.length}</strong>
         </p>
       ) : null}
@@ -62,7 +62,10 @@ export function AchievementsPanel({ compact = false }: { compact?: boolean }) {
                 ) : achievement.goal > 1 ? (
                   <span className="mt-1 flex items-center gap-2 text-xs text-[var(--muted)]">
                     <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--tint)]" aria-hidden="true">
-                      <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${(progress / achievement.goal) * 100}%` }} />
+                      <span
+                        className="block h-full rounded-full bg-[var(--accent)]"
+                        style={{ width: `${(progress / achievement.goal) * 100}%` }}
+                      />
                     </span>
                     <span className="mono">
                       {progress} / {achievement.goal}

@@ -4,7 +4,10 @@ import { lookupLocalMeaning } from "./local-dictionary";
 
 describe("lookupLocalMeaning", () => {
   it("trouve un mot du vocabulaire des cours", () => {
-    expect(lookupLocalMeaning("旅館")).toEqual({ translation: "auberge japonaise", explanation: expect.stringContaining("cours") });
+    expect(lookupLocalMeaning("旅館")).toEqual({
+      translation: "auberge japonaise",
+      explanation: expect.stringContaining("cours"),
+    });
   });
 
   it("trouve un mot des mini-jeux, écrit en kanji ou en kana", () => {

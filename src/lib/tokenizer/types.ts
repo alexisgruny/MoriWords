@@ -16,7 +16,7 @@ export type TokenResult = {
 // Interface générique qu'une implémentation de tokenizer doit respecter,
 // pour pouvoir ajouter d'autres langues que le japonais plus tard.
 export interface Tokenizer {
-    readonly language: string;
+  readonly language: string;
 
-    tokenize(text: string): Promise<TokenResult[]>;
+  tokenize(text: string): Promise<TokenResult[]>;
 }

@@ -12,7 +12,7 @@ export type GameRecords = Record<string, number>;
 // Jeux où un score plus bas est meilleur (le memory compte les coups).
 export const LOWER_IS_BETTER = new Set(["memory"]);
 
-const union = <T,>(a: T[], b: T[]) => [...new Set([...a, ...b])];
+const union = <T>(a: T[], b: T[]) => [...new Set([...a, ...b])];
 
 export function mergeAchievements(a: AchievementState, b: AchievementState, now: Date = new Date()): AchievementState {
   const stats = {
@@ -35,7 +35,8 @@ export function mergeAchievements(a: AchievementState, b: AchievementState, now:
   }
   // Les listes unies peuvent atteindre un nouveau palier (10 leçons, 7 jours…).
   for (const achievement of ACHIEVEMENTS) {
-    if (!unlocked[achievement.id] && achievement.progress(stats) >= achievement.goal) unlocked[achievement.id] = now.toISOString();
+    if (!unlocked[achievement.id] && achievement.progress(stats) >= achievement.goal)
+      unlocked[achievement.id] = now.toISOString();
   }
   return { stats, unlocked };
 }
@@ -44,7 +45,8 @@ export function mergeRecords(a: GameRecords, b: GameRecords): GameRecords {
   const merged: GameRecords = { ...a };
   for (const [game, score] of Object.entries(b)) {
     const current = merged[game];
-    merged[game] = current === undefined ? score : LOWER_IS_BETTER.has(game) ? Math.min(current, score) : Math.max(current, score);
+    merged[game] =
+      current === undefined ? score : LOWER_IS_BETTER.has(game) ? Math.min(current, score) : Math.max(current, score);
   }
   return merged;
 }
@@ -69,13 +71,18 @@ export const progressSchema = z.object({
       // Champs ajoutés après coup : absents des copies plus anciennes.
       reviewDays: z.array(z.number().int().min(0).max(100_000)).max(5_000).default([]),
       cardsReviewed: count.default(0),
-      examsPassed: z.array(z.string().regex(/^N[1-5]$/)).max(5).default([]),
+      examsPassed: z
+        .array(z.string().regex(/^N[1-5]$/))
+        .max(5)
+        .default([]),
     }),
     unlocked: z
       .record(z.string().max(40), z.string().max(40))
       .refine((value) => Object.keys(value).every((id) => KNOWN_IDS.has(id)), "Succès inconnu."),
   }),
-  records: z.record(z.string().max(30), z.number().finite().min(0).max(1_000_000)).refine((value) => Object.keys(value).length <= 30),
+  records: z
+    .record(z.string().max(30), z.number().finite().min(0).max(1_000_000))
+    .refine((value) => Object.keys(value).length <= 30),
 });
 
 export type SyncedProgress = z.infer<typeof progressSchema>;

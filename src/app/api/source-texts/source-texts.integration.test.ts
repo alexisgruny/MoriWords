@@ -56,7 +56,10 @@ describe("POST /api/source-texts", () => {
 
   it("refuses a title that is not text", async () => {
     const response = await createSourceText(
-      new Request("http://localhost/api/source-texts", { method: "POST", body: JSON.stringify({ content: "猫", title: 42 }) }),
+      new Request("http://localhost/api/source-texts", {
+        method: "POST",
+        body: JSON.stringify({ content: "猫", title: 42 }),
+      }),
     );
     expect(response.status).toBe(400);
   });

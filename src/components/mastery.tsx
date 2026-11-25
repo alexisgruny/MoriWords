@@ -150,7 +150,9 @@ export function KanjiMarkButtons({
 // sans compte.
 export function KanjiMarkPanel({ kanji }: { kanji: string }) {
   const { items, signedIn, setMark } = useKanjiMastery();
-  return signedIn ? <KanjiMarkButtons kanji={kanji} stat={items[kanji]} onChange={(target, mark) => void setMark(target, mark)} /> : null;
+  return signedIn ? (
+    <KanjiMarkButtons kanji={kanji} stat={items[kanji]} onChange={(target, mark) => void setMark(target, mark)} />
+  ) : null;
 }
 
 // Légende, affichée seulement quand au moins un élément a été essayé.

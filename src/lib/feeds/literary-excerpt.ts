@@ -34,9 +34,10 @@ export class LiteraryExcerptServiceError extends Error {
 // externe, seul Claude est appelé. recentStyles permet de varier les
 // auteurs/styles utilisés.
 export async function generateLiteraryExcerpt(recentStyles: string[] = []): Promise<LiteraryExcerpt> {
-  const exclusionText = recentStyles.length > 0
-    ? `\n\nN'utilise aucun de ces styles/auteurs déjà utilisés récemment :\n${recentStyles.map((style) => `- ${style}`).join("\n")}`
-    : "";
+  const exclusionText =
+    recentStyles.length > 0
+      ? `\n\nN'utilise aucun de ces styles/auteurs déjà utilisés récemment :\n${recentStyles.map((style) => `- ${style}`).join("\n")}`
+      : "";
 
   const payload = await generateJsonFromClaude({
     prompt: `Écris un court paragraphe ORIGINAL en japonais (pas une citation réelle, un pastiche que tu inventes), inspiré du style d'écriture d'un auteur japonais classique du domaine public (par exemple Natsume Sōseki, Akutagawa Ryūnosuke, Miyazawa Kenji). Indique clairement dans ta réponse qu'il s'agit d'un pastiche et non d'une citation exacte. Réponds uniquement en JSON avec la structure suivante : {"text":"...paragraphe original en japonais...","styleReference":"Style de : Nom de l'auteur"}.${exclusionText}`,

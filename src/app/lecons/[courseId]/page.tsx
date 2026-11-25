@@ -22,7 +22,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/lecons/[courseId]">): Promise<Metadata> {
   const course = findCourse((await params).courseId);
   return course
-    ? pageMetadata({ title: `${course.title} de japonais\u00A0: ${course.lessons.length} leçons gratuites · MoriWords`, description: course.summary, path: course.basePath })
+    ? pageMetadata({
+        title: `${course.title} de japonais\u00A0: ${course.lessons.length} leçons gratuites · MoriWords`,
+        description: course.summary,
+        path: course.basePath,
+      })
     : { title: "Leçons · MoriWords" };
 }
 
@@ -37,7 +41,15 @@ export default async function CoursePage({ params }: PageProps<"/lecons/[courseI
 
   return (
     <main className="flex-1 px-4 py-3 sm:px-8 sm:py-8 lg:px-12">
-      <JsonLd data={[courseJsonLd(course), breadcrumbJsonLd([{ name: "Leçons", path: "/lecons" }, { name: course.title, path: course.basePath }])]} />
+      <JsonLd
+        data={[
+          courseJsonLd(course),
+          breadcrumbJsonLd([
+            { name: "Leçons", path: "/lecons" },
+            { name: course.title, path: course.basePath },
+          ]),
+        ]}
+      />
       <div className="mx-auto flex max-w-3xl flex-col gap-5">
         <CourseOverview
           intro={
@@ -104,8 +116,8 @@ function CourseProgram({ course }: { course: Course }) {
         ))}
       </dl>
       <p className="mt-3 hidden text-sm text-[var(--muted)] sm:block">
-        Chaque leçon&nbsp;: la règle en encadré, des exemples où la partie importante est en couleur, les pièges à éviter, ses kanji à tracer, puis un QCM et des
-        phrases à écrire en japonais. À la fin,{" "}
+        Chaque leçon&nbsp;: la règle en encadré, des exemples où la partie importante est en couleur, les pièges à
+        éviter, ses kanji à tracer, puis un QCM et des phrases à écrire en japonais. À la fin,{" "}
         <Link href="/paliers" className="link-button text-sm!">
           l’examen blanc {course.examLevel}
         </Link>{" "}

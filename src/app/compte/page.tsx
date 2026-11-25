@@ -108,8 +108,9 @@ export default function AccountPage() {
                 <section className="panel">
                   <h2 className="text-[var(--ink)]">Mes données</h2>
                   <p className="mt-2 text-sm text-[var(--muted)]">
-                    Télécharge tout ce que MoriWords garde pour ton compte (decks, cartes et révisions, textes, vocabulaire, exercices) dans un fichier JSON.
-                    Pour un deck seul au format Anki, passe par la page du deck.
+                    Télécharge tout ce que MoriWords garde pour ton compte (decks, cartes et révisions, textes,
+                    vocabulaire, exercices) dans un fichier JSON. Pour un deck seul au format Anki, passe par la page du
+                    deck.
                   </p>
                   <a href="/api/account" download className="secondary-button mt-4 inline-flex">
                     Télécharger mes données
@@ -131,8 +132,8 @@ export default function AccountPage() {
                 <section className="panel border-[color-mix(in_srgb,var(--danger)_45%,var(--line))]">
                   <h2 className="text-[var(--ink)]">Supprimer mon compte</h2>
                   <p className="mt-2 text-sm text-[var(--muted)]">
-                    Supprime définitivement ton compte et toutes ses données&nbsp;: decks, cartes, historique de révision, textes, vocabulaire et exercices.
-                    Impossible à annuler.
+                    Supprime définitivement ton compte et toutes ses données&nbsp;: decks, cartes, historique de
+                    révision, textes, vocabulaire et exercices. Impossible à annuler.
                   </p>
                   <form onSubmit={(event) => void handleDelete(event)} className="mt-4 flex flex-col gap-3">
                     <label className="flex flex-col gap-1.5 text-sm font-semibold text-[var(--ink)]">
@@ -152,7 +153,11 @@ export default function AccountPage() {
                       </p>
                     ) : null}
 
-                    <button type="submit" disabled={confirmation !== DELETE_ACCOUNT_CONFIRMATION || isDeleting} className="danger-button self-start">
+                    <button
+                      type="submit"
+                      disabled={confirmation !== DELETE_ACCOUNT_CONFIRMATION || isDeleting}
+                      className="danger-button self-start"
+                    >
                       {isDeleting ? "Suppression..." : "Supprimer définitivement"}
                     </button>
                   </form>
@@ -178,7 +183,9 @@ function NewCardsPreference() {
   useEffect(() => {
     let isCancelled = false;
     void fetch("/api/account/preferences")
-      .then((response) => (response.ok ? (response.json() as Promise<{ newCardsPerDay?: number; dailyReminder?: boolean }>) : null))
+      .then((response) =>
+        response.ok ? (response.json() as Promise<{ newCardsPerDay?: number; dailyReminder?: boolean }>) : null,
+      )
       .then((data) => {
         if (isCancelled || !data) return;
         if (typeof data.newCardsPerDay === "number") setLimit(data.newCardsPerDay);
@@ -230,7 +237,11 @@ function NewCardsPreference() {
         setError(await readApiError(response, "Impossible d'enregistrer ta préférence."));
         return;
       }
-      showToast(next ? "C'est noté\u00A0: un rappel par e-mail quand des cartes t'attendent." : "C'est noté\u00A0: plus de rappel par e-mail.");
+      showToast(
+        next
+          ? "C'est noté\u00A0: un rappel par e-mail quand des cartes t'attendent."
+          : "C'est noté\u00A0: plus de rappel par e-mail.",
+      );
     } catch {
       setReminder(!next);
       setError("Impossible d'enregistrer ta préférence pour le moment.");
@@ -243,7 +254,8 @@ function NewCardsPreference() {
     <section className="panel">
       <h2 className="text-[var(--ink)]">Révisions</h2>
       <p className="mt-2 text-sm text-[var(--muted)]">
-        Nombre de nouveaux mots qui entrent en révision chaque jour, tous decks confondus. Les mots déjà vus reviennent toujours à leur date.
+        Nombre de nouveaux mots qui entrent en révision chaque jour, tous decks confondus. Les mots déjà vus reviennent
+        toujours à leur date.
       </p>
       <div className="mt-3 grid max-w-sm grid-cols-5 gap-2" role="radiogroup" aria-label="Nouveaux mots par jour">
         {NEW_CARDS_CHOICES.map((choice) => (
@@ -271,7 +283,8 @@ function NewCardsPreference() {
         <span>
           <span className="font-semibold">Rappel par e-mail</span>
           <span className="block text-[var(--muted)]">
-            Un e-mail vers 18 h quand des cartes t&apos;attendent et que tu n&apos;as pas encore révisé dans la journée. Adresse confirmée nécessaire.
+            Un e-mail vers 18 h quand des cartes t&apos;attendent et que tu n&apos;as pas encore révisé dans la journée.
+            Adresse confirmée nécessaire.
           </span>
         </span>
       </label>

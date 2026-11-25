@@ -57,7 +57,9 @@ export function WriteWord({ word, onDone }: { word: string; onDone: (result: Wor
             <span
               key={index}
               className={`mx-0.5 inline-block h-[1.1em] w-[1.1em] rounded-md border-2 align-middle ${
-                index === current ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-dashed border-[var(--line-strong)]"
+                index === current
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                  : "border-dashed border-[var(--line-strong)]"
               }`}
               aria-hidden="true"
             />
@@ -71,7 +73,12 @@ export function WriteWord({ word, onDone }: { word: string; onDone: (result: Wor
               Kanji {results.length + 1} sur {kanjiPositions.length}
             </p>
           ) : null}
-          <WritingCanvas key={`${current}-${characters[current]}`} character={characters[current]} size={isPhone ? 186 : 240} onComplete={handleComplete} />
+          <WritingCanvas
+            key={`${current}-${characters[current]}`}
+            character={characters[current]}
+            size={isPhone ? 186 : 240}
+            onComplete={handleComplete}
+          />
         </>
       ) : null}
     </div>

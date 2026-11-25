@@ -10,8 +10,14 @@ const withStats = (stats: Partial<typeof EMPTY_STATE.stats>, unlocked: Record<st
 
 describe("mergeAchievements", () => {
   it("keeps the best of both copies", () => {
-    const phone = withStats({ correct: 40, bestCombo: 12, lessons: ["a", "b"] }, { "premier-pas": "2026-10-01T00:00:00.000Z" });
-    const laptop = withStats({ correct: 90, bestCombo: 4, lessons: ["b", "c"] }, { "premier-pas": "2026-09-01T00:00:00.000Z" });
+    const phone = withStats(
+      { correct: 40, bestCombo: 12, lessons: ["a", "b"] },
+      { "premier-pas": "2026-10-01T00:00:00.000Z" },
+    );
+    const laptop = withStats(
+      { correct: 90, bestCombo: 4, lessons: ["b", "c"] },
+      { "premier-pas": "2026-09-01T00:00:00.000Z" },
+    );
     const merged = mergeAchievements(phone, laptop);
     expect(merged.stats).toMatchObject({ correct: 90, bestCombo: 12, lessons: ["a", "b", "c"] });
     expect(merged.unlocked["premier-pas"]).toBe("2026-09-01T00:00:00.000Z");
@@ -28,7 +34,11 @@ describe("mergeAchievements", () => {
 
 describe("mergeRecords", () => {
   it("keeps the best score, lower being better for memory", () => {
-    expect(mergeRecords({ chrono: 12, memory: 20 }, { chrono: 15, memory: 18, shiritori: 4 })).toEqual({ chrono: 15, memory: 18, shiritori: 4 });
+    expect(mergeRecords({ chrono: 12, memory: 20 }, { chrono: 15, memory: 18, shiritori: 4 })).toEqual({
+      chrono: 15,
+      memory: 18,
+      shiritori: 4,
+    });
   });
 });
 
@@ -36,7 +46,9 @@ describe("progressSchema", () => {
   it("rejects unknown achievements and oversized lists", () => {
     const valid = { achievements: EMPTY_STATE, records: { chrono: 3 } };
     expect(progressSchema.safeParse(valid).success).toBe(true);
-    expect(progressSchema.safeParse({ ...valid, achievements: { ...EMPTY_STATE, unlocked: { pirate: "x" } } }).success).toBe(false);
+    expect(
+      progressSchema.safeParse({ ...valid, achievements: { ...EMPTY_STATE, unlocked: { pirate: "x" } } }).success,
+    ).toBe(false);
     const huge = withStats({ lessons: Array.from({ length: 600 }, (_, i) => `l${i}`) });
     expect(progressSchema.safeParse({ ...valid, achievements: huge }).success).toBe(false);
   });

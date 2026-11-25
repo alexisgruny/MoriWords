@@ -37,8 +37,8 @@ export function InstallAppSection() {
     <section className="panel">
       <h2 className="text-[var(--ink)]">L&apos;app sur ton téléphone</h2>
       <p className="mt-2 text-sm text-[var(--muted)]">
-        Ajoute MoriWords à ton écran d&apos;accueil&nbsp;: elle s&apos;ouvre en plein écran, comme une app, pour réviser en
-        deux secondes.
+        Ajoute MoriWords à ton écran d&apos;accueil&nbsp;: elle s&apos;ouvre en plein écran, comme une app, pour réviser
+        en deux secondes.
       </p>
       {mode === "prompt" ? (
         <button type="button" onClick={() => void promptInstall()} className="primary-button mt-4">
@@ -124,9 +124,7 @@ export function InstallAppHint({ reason }: { reason: string }) {
 
   return (
     <div className="rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] p-3 text-left text-sm text-[var(--ink)]">
-      <p>
-        📲 {reason} Installée, MoriWords s&apos;ouvre en plein écran, sans les barres du navigateur.
-      </p>
+      <p>📲 {reason} Installée, MoriWords s&apos;ouvre en plein écran, sans les barres du navigateur.</p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         {mode === "prompt" ? (
           <button type="button" onClick={() => void promptInstall()} className="primary-button text-sm!">

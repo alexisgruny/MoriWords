@@ -9,7 +9,17 @@ describe("safeRedirectPath", () => {
   });
 
   it("falls back to the home page for anything else", () => {
-    for (const value of [undefined, "", "decks", "https://evil.example", "//evil.example", "/\\evil.example", "/\t/evil.example", "/\n/evil.example", "/a\\b"]) {
+    for (const value of [
+      undefined,
+      "",
+      "decks",
+      "https://evil.example",
+      "//evil.example",
+      "/\\evil.example",
+      "/\t/evil.example",
+      "/\n/evil.example",
+      "/a\\b",
+    ]) {
       expect(safeRedirectPath(value)).toBe("/");
     }
   });

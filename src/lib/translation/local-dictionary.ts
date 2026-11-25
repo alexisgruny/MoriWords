@@ -73,6 +73,9 @@ export function lookupLocalMeaning(lemma: string): { translation: string; explan
   const base = potentialBase(lemma.trim());
   const baseEntry = base ? dictionary.get(base) : undefined;
   return base && baseEntry
-    ? { translation: `pouvoir : forme potentielle de ${base} (${baseEntry.meaning})`, explanation: SOURCE_LABELS[baseEntry.source] }
+    ? {
+        translation: `pouvoir : forme potentielle de ${base} (${baseEntry.meaning})`,
+        explanation: SOURCE_LABELS[baseEntry.source],
+      }
     : null;
 }

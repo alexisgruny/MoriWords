@@ -29,7 +29,12 @@ export function useChoiceKeys({
       const element = ref.current;
       if (!element || element.offsetParent === null || event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target;
-      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement
+      )
+        return;
       const { choices: current, answered: isAnswered, onChoose: choose, onNext: next } = latest.current;
       if (!isAnswered) {
         const index = Number(event.key) - 1;
@@ -37,7 +42,11 @@ export function useChoiceKeys({
           event.preventDefault();
           choose(current[index]);
         }
-      } else if (event.key === "Enter" && next && !(target instanceof HTMLButtonElement || target instanceof HTMLAnchorElement)) {
+      } else if (
+        event.key === "Enter" &&
+        next &&
+        !(target instanceof HTMLButtonElement || target instanceof HTMLAnchorElement)
+      ) {
         event.preventDefault();
         next();
       }

@@ -10,10 +10,23 @@ import { SITE_URL } from "@/lib/site";
 
 const SITE_NAME = "MoriWords";
 // Image d'aperçu commune (src/app/opengraph-image.tsx).
-const SITE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "MoriWords, comprends chaque mot de japonais, en français" };
+const SITE_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "MoriWords, comprends chaque mot de japonais, en français",
+};
 
 // path : chemin de la page (« /kana »), rendu absolu grâce à metadataBase.
-export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+export function pageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
   return {
     title,
     description,
@@ -21,7 +34,15 @@ export function pageMetadata({ title, description, path }: { title: string; desc
     // Remplace l'aperçu du layout racine : on y remet le nom du site, la langue
     // et l'image (sans elle, un lien partagé s'affichait sans visuel). Une
     // page qui a sa propre image (opengraph-image.tsx, ex. /defi) garde la sienne.
-    openGraph: { type: "website", locale: "fr_FR", siteName: SITE_NAME, title, description, url: path, images: [SITE_IMAGE] },
+    openGraph: {
+      type: "website",
+      locale: "fr_FR",
+      siteName: SITE_NAME,
+      title,
+      description,
+      url: path,
+      images: [SITE_IMAGE],
+    },
     twitter: { card: "summary_large_image", title, description, images: [SITE_IMAGE.url] },
   };
 }
@@ -33,7 +54,12 @@ const PROVIDER = { "@type": "Organization", name: SITE_NAME, url: SITE_URL } as 
 // Données structurées dans la page. « < » est échappé : un texte du contenu ne
 // peut pas fermer la balise script (recommandation de Next pour le JSON-LD).
 export function JsonLd({ data }: { data: Record<string, unknown> | Array<Record<string, unknown>> }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
 }
 
 // Fil d'Ariane (Accueil › Leçons › Cours N5 › leçon), affiché par Google sous le titre.
@@ -41,7 +67,12 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: absolute(item.path) })),
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absolute(item.path),
+    })),
   };
 }
 
@@ -55,7 +86,8 @@ export function websiteJsonLd() {
     alternateName: ["Mori Words", "moriwords.com"],
     url: SITE_URL,
     inLanguage: "fr",
-    description: "Apprendre le japonais en français : cours du débutant au JLPT N1, kanji, grammaire, et analyse de répliques d'anime.",
+    description:
+      "Apprendre le japonais en français : cours du débutant au JLPT N1, kanji, grammaire, et analyse de répliques d'anime.",
   };
 }
 
@@ -83,7 +115,11 @@ export function courseJsonLd(course: Course) {
     isAccessibleForFree: true,
     provider: PROVIDER,
     numberOfLessons: course.lessons.length,
-    hasPart: course.lessons.map((lesson) => ({ "@type": "LearningResource", name: lesson.title, url: absolute(`${course.basePath}/${lesson.id}`) })),
+    hasPart: course.lessons.map((lesson) => ({
+      "@type": "LearningResource",
+      name: lesson.title,
+      url: absolute(`${course.basePath}/${lesson.id}`),
+    })),
   };
 }
 
@@ -104,7 +140,13 @@ export function lessonJsonLd(course: Course, lesson: Lesson) {
   };
 }
 
-export function grammarPointJsonLd(point: { id: string; pattern: string; meaning: string; level: string; explanation: string }) {
+export function grammarPointJsonLd(point: {
+  id: string;
+  pattern: string;
+  meaning: string;
+  level: string;
+  explanation: string;
+}) {
   return {
     "@context": "https://schema.org",
     "@type": "LearningResource",

@@ -47,7 +47,15 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
 
         const data: unknown = await response.json();
 
-        if (!cancelled && response.ok && typeof data === "object" && data !== null && "deck" in data && typeof data.deck === "object" && data.deck !== null) {
+        if (
+          !cancelled &&
+          response.ok &&
+          typeof data === "object" &&
+          data !== null &&
+          "deck" in data &&
+          typeof data.deck === "object" &&
+          data.deck !== null
+        ) {
           const loaded = data.deck as { name: string; cards: unknown[]; officialId?: string | null };
           setDeck({ name: loaded.name, cardCount: loaded.cards.length, officialId: loaded.officialId ?? null });
         }
@@ -167,7 +175,9 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
   // Deck officiel : la liste des cartes (non modifiable) remplace l'onglet Mots.
   const tabs = [
     { href: base, label: "Entraînement" },
-    deck?.officialId ? { href: `/decks/officiels/${deck.officialId}`, label: "Cartes" } : { href: `${base}/mots`, label: "Mots" },
+    deck?.officialId
+      ? { href: `/decks/officiels/${deck.officialId}`, label: "Cartes" }
+      : { href: `${base}/mots`, label: "Mots" },
     { href: `${base}/stats`, label: "Statistiques" },
   ];
 
@@ -213,14 +223,21 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
                 {deck ? (
                   <h1 className="fade-in-up text-[var(--ink)] max-md:text-xl!">{deck.name}</h1>
                 ) : (
-                  <div className="skeleton mt-1 h-10 w-56"><span className="sr-only">Chargement du deck</span></div>
+                  <div className="skeleton mt-1 h-10 w-56">
+                    <span className="sr-only">Chargement du deck</span>
+                  </div>
                 )}
               </div>
             )}
             {deck ? (
               <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden sm:mt-2">
                 {deck.cardCount} carte(s)
-                {deck.officialId ? <span className="max-md:hidden"> · deck officiel&nbsp;: son contenu suit les leçons et ne se modifie pas</span> : null}
+                {deck.officialId ? (
+                  <span className="max-md:hidden">
+                    {" "}
+                    · deck officiel&nbsp;: son contenu suit les leçons et ne se modifie pas
+                  </span>
+                ) : null}
               </p>
             ) : null}
           </div>
@@ -251,7 +268,9 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
             suppression) passaient avant la carte à réviser. */}
         {deck ? (
           <details className="mt-4 border-t sm:mt-10 border-[var(--line)] pt-4 text-sm">
-            <summary className="cursor-pointer font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Gérer le deck</summary>
+            <summary className="cursor-pointer font-semibold text-[var(--muted)] hover:text-[var(--ink)]">
+              Gérer le deck
+            </summary>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               {deck.officialId ? null : (
                 <button
@@ -266,7 +285,12 @@ export default function DeckLayout({ children }: { children: ReactNode }) {
                   Renommer
                 </button>
               )}
-              <button type="button" onClick={() => void handleExportAnki()} disabled={isExporting} className="secondary-button px-4! py-2! text-xs!">
+              <button
+                type="button"
+                onClick={() => void handleExportAnki()}
+                disabled={isExporting}
+                className="secondary-button px-4! py-2! text-xs!"
+              >
                 {isExporting ? "Export..." : "Exporter vers Anki"}
               </button>
               <button

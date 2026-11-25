@@ -28,9 +28,9 @@ const GROUPS: KanaGroup[] = ["base", "dakuten", "combo"];
 function buildChoices(entry: KanaEntry): string[] {
   const others = [
     ...new Set(
-      KANA.filter((other) => other.script === entry.script && other.group === entry.group && other.romaji !== entry.romaji).map(
-        (other) => other.romaji,
-      ),
+      KANA.filter(
+        (other) => other.script === entry.script && other.group === entry.group && other.romaji !== entry.romaji,
+      ).map((other) => other.romaji),
     ),
   ];
   return shuffle([entry.romaji, ...shuffle(others).slice(0, 3)]);
@@ -176,37 +176,37 @@ export function KanaQuiz({
       {preset ? null : running ? (
         <SessionSummary summary={summary} onChangeOptions={resetSession} />
       ) : (
-      <>
-      <div className="mr-3 mb-2 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Écriture">
-        {SCRIPT_CHOICES.map((choice) => (
-          <button
-            key={choice.value}
-            type="button"
-            aria-pressed={scriptChoice === choice.value}
-            onClick={() => {
-              setScriptChoice(choice.value);
-              resetSession();
-            }}
-            className={chipClass(scriptChoice === choice.value)}
-          >
-            {choice.label}
-          </button>
-        ))}
-      </div>
-      <div className="mb-4 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Groupes de kana">
-        {GROUPS.map((group) => (
-          <button
-            key={group}
-            type="button"
-            aria-pressed={groups.has(group)}
-            onClick={() => toggleGroup(group)}
-            className={chipClass(groups.has(group))}
-          >
-            {KANA_GROUP_LABELS[group]}
-          </button>
-        ))}
-      </div>
-      </>
+        <>
+          <div className="mr-3 mb-2 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Écriture">
+            {SCRIPT_CHOICES.map((choice) => (
+              <button
+                key={choice.value}
+                type="button"
+                aria-pressed={scriptChoice === choice.value}
+                onClick={() => {
+                  setScriptChoice(choice.value);
+                  resetSession();
+                }}
+                className={chipClass(scriptChoice === choice.value)}
+              >
+                {choice.label}
+              </button>
+            ))}
+          </div>
+          <div className="mb-4 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Groupes de kana">
+            {GROUPS.map((group) => (
+              <button
+                key={group}
+                type="button"
+                aria-pressed={groups.has(group)}
+                onClick={() => toggleGroup(group)}
+                className={chipClass(groups.has(group))}
+              >
+                {KANA_GROUP_LABELS[group]}
+              </button>
+            ))}
+          </div>
+        </>
       )}
 
       {queue.length === 0 ? (
@@ -229,7 +229,9 @@ export function KanaQuiz({
               <p className="mt-2 flex flex-wrap justify-center gap-2">
                 {missed.map((entry) => (
                   <span key={entry.kana} className="rounded-lg bg-[var(--paper)] px-2.5 py-1 text-sm">
-                    <span lang="ja" className="text-lg font-bold">{entry.kana}</span>{" "}
+                    <span lang="ja" className="text-lg font-bold">
+                      {entry.kana}
+                    </span>{" "}
                     <span className="text-[var(--accent-dark)]">{entry.romaji}</span>
                   </span>
                 ))}
@@ -256,7 +258,9 @@ export function KanaQuiz({
               {position + 1} / {queue.length}
             </span>
             <ComboBadge combo={combo} />
-            <span className="mono">{correctCount} bonne{correctCount > 1 ? "s" : ""} réponse{correctCount > 1 ? "s" : ""}</span>
+            <span className="mono">
+              {correctCount} bonne{correctCount > 1 ? "s" : ""} réponse{correctCount > 1 ? "s" : ""}
+            </span>
           </div>
           <div className="mb-3">
             <ProgressBar rate={position / queue.length} />
@@ -339,7 +343,13 @@ export function KanaQuiz({
               >
                 <p>
                   {/* QCM : une seule ligne avec le bouton (la couleur dit déjà juste ou faux). */}
-                  {format === "choice" ? (lastResult.correct ? "✓ " : "✗ ") : lastResult.correct ? "✓ Bonne réponse\u00A0: " : "✗ C'était\u00A0: "}
+                  {format === "choice"
+                    ? lastResult.correct
+                      ? "✓ "
+                      : "✗ "
+                    : lastResult.correct
+                      ? "✓ Bonne réponse\u00A0: "
+                      : "✗ C'était\u00A0: "}
                   <span lang="ja">{lastResult.entry.kana}</span> = {lastResult.entry.romaji}
                   <span className={`ml-2 font-normal opacity-80 ${format === "choice" ? "hidden" : ""}`}>
                     (<span lang="ja">{lastResult.entry.counterpart}</span> en{" "}

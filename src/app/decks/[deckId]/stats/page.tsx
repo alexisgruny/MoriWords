@@ -22,7 +22,10 @@ export default function DeckStatsPage() {
 
     async function load() {
       try {
-        const [statsResponse, cardsResponse] = await Promise.all([fetch(`/api/decks/${deckId}/stats`), fetch(`/api/decks/${deckId}/cards`)]);
+        const [statsResponse, cardsResponse] = await Promise.all([
+          fetch(`/api/decks/${deckId}/stats`),
+          fetch(`/api/decks/${deckId}/cards`),
+        ]);
         const statsData: unknown = await statsResponse.json();
         const cardsData: unknown = await cardsResponse.json();
 
@@ -36,7 +39,13 @@ export default function DeckStatsPage() {
           setError("Impossible de charger les statistiques.");
         }
 
-        if (cardsResponse.ok && typeof cardsData === "object" && cardsData !== null && "cards" in cardsData && Array.isArray(cardsData.cards)) {
+        if (
+          cardsResponse.ok &&
+          typeof cardsData === "object" &&
+          cardsData !== null &&
+          "cards" in cardsData &&
+          Array.isArray(cardsData.cards)
+        ) {
           setCards(cardsData.cards as DeckCardWithOccurrences[]);
         }
       } catch {
@@ -122,7 +131,9 @@ export default function DeckStatsPage() {
                       <p className="text-sm text-[var(--muted)]">{item.label}</p>
                       <p
                         className={`font-display mono mt-1 text-3xl font-bold sm:text-4xl ${
-                          item.label === "À revoir" && item.value !== "0" ? "text-[var(--accent-dark)]" : "text-[var(--ink)]"
+                          item.label === "À revoir" && item.value !== "0"
+                            ? "text-[var(--accent-dark)]"
+                            : "text-[var(--ink)]"
                         }`}
                       >
                         {item.value}
@@ -140,7 +151,13 @@ export default function DeckStatsPage() {
                       aria-label={`${breakdown.new} nouveaux, ${breakdown.learning} en cours, ${breakdown.mature} maîtrisés`}
                     >
                       {breakdownRows.map((row) =>
-                        row.value > 0 ? <div key={row.label} className={row.color} style={{ width: `${(row.value / cards.length) * 100}%` }} /> : null,
+                        row.value > 0 ? (
+                          <div
+                            key={row.label}
+                            className={row.color}
+                            style={{ width: `${(row.value / cards.length) * 100}%` }}
+                          />
+                        ) : null,
                       )}
                     </div>
                     <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--muted)]">
@@ -161,7 +178,9 @@ export default function DeckStatsPage() {
                         </li>
                       ) : null}
                     </ul>
-                    <p className="mt-2 text-xs text-[var(--muted)] max-md:hidden">«&nbsp;Maîtrisé&nbsp;» = prochaine révision dans 21 jours ou plus.</p>
+                    <p className="mt-2 text-xs text-[var(--muted)] max-md:hidden">
+                      «&nbsp;Maîtrisé&nbsp;» = prochaine révision dans 21 jours ou plus.
+                    </p>
                   </div>
                 ) : null}
               </section>
@@ -181,7 +200,10 @@ export default function DeckStatsPage() {
                     label="mots"
                     className="mt-4 flex flex-col gap-2"
                     blocks={hardestCards.map((card) => (
-                      <div key={card.id} className="flex flex-wrap items-center justify-between gap-x-3 border-b border-[var(--line)] px-1 py-3 max-md:py-2">
+                      <div
+                        key={card.id}
+                        className="flex flex-wrap items-center justify-between gap-x-3 border-b border-[var(--line)] px-1 py-3 max-md:py-2"
+                      >
                         <span>
                           <span className="text-lg font-semibold text-[var(--ink)]" lang="ja">
                             {card.lemma}
@@ -200,7 +222,9 @@ export default function DeckStatsPage() {
                     ))}
                   />
                 ) : (
-                  <p className="mt-4 text-sm text-[var(--muted)]">Pas encore assez de révisions pour repérer les mots difficiles.</p>
+                  <p className="mt-4 text-sm text-[var(--muted)]">
+                    Pas encore assez de révisions pour repérer les mots difficiles.
+                  </p>
                 )}
               </section>
             ),
@@ -218,14 +242,21 @@ export default function DeckStatsPage() {
                     label="révisions"
                     className="mt-4 flex flex-col gap-2"
                     blocks={stats.recentReviews.map((review) => (
-                      <div key={review.id} className="flex items-center justify-between gap-3 border-b border-[var(--line)] px-1 py-2 text-sm">
+                      <div
+                        key={review.id}
+                        className="flex items-center justify-between gap-3 border-b border-[var(--line)] px-1 py-2 text-sm"
+                      >
                         <span className="text-[var(--ink)]" lang="ja">
                           {review.lemma}
                         </span>
-                        <span className="text-xs text-[var(--muted)]">{new Date(review.reviewedAt).toLocaleString("fr-FR")}</span>
+                        <span className="text-xs text-[var(--muted)]">
+                          {new Date(review.reviewedAt).toLocaleString("fr-FR")}
+                        </span>
                         <span
                           className={`rounded-sm px-2 py-0.5 text-xs font-medium ${
-                            review.quality >= 3 ? "bg-[var(--accent-soft)] text-[var(--ink)]" : "bg-[var(--warning-soft)] text-[var(--warning-dark)]"
+                            review.quality >= 3
+                              ? "bg-[var(--accent-soft)] text-[var(--ink)]"
+                              : "bg-[var(--warning-soft)] text-[var(--warning-dark)]"
                           }`}
                         >
                           {review.quality}/5
@@ -234,7 +265,9 @@ export default function DeckStatsPage() {
                     ))}
                   />
                 ) : (
-                  <p className="mt-4 text-sm text-[var(--muted)]">Aucune révision enregistrée pour ce deck pour le moment.</p>
+                  <p className="mt-4 text-sm text-[var(--muted)]">
+                    Aucune révision enregistrée pour ce deck pour le moment.
+                  </p>
                 )}
               </section>
             ),

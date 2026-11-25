@@ -25,8 +25,14 @@ export const CONJUGATION_FORM_SECTIONS: Record<string, LessonSectionRef> = {
   "n3-causative": { lessonId: "n4-causatif", section: "Fabriquer le causatif" },
   "n3-causative-passive": { lessonId: "n3-causatif-passif", section: "Fabriquer le causatif-passif" },
   "n3-sou-looks-like": { lessonId: "n4-avis", section: "« Ça a l'air… » : ～そうです" },
-  "n2-sonkeigo-regular": { lessonId: "n4-politesse", section: "Les formes régulières : お～になる, お～する, お～ください" },
-  "n2-kenjougo-regular": { lessonId: "n4-politesse", section: "Les formes régulières : お～になる, お～する, お～ください" },
+  "n2-sonkeigo-regular": {
+    lessonId: "n4-politesse",
+    section: "Les formes régulières : お～になる, お～する, お～ください",
+  },
+  "n2-kenjougo-regular": {
+    lessonId: "n4-politesse",
+    section: "Les formes régulières : お～になる, お～する, お～ください",
+  },
   "n2-sonkeigo-irregular": { lessonId: "n4-politesse", section: "Les verbes spéciaux" },
   "n2-kenjougo-irregular": { lessonId: "n4-politesse", section: "Les verbes spéciaux" },
   "n1-tsutsu-aru": { lessonId: "n2-evolution", section: "En train de changer : つつある" },

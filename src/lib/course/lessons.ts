@@ -14,7 +14,13 @@ export type LessonExample = { ja: string; reading?: string; romaji?: string; fr:
 // Mise en forme légère dans les textes des leçons (cours N5…) :
 // [は] = partie grammaticale en couleur, **mot** = mot clé en gras.
 // formula : la règle en une ligne (encadré), tip : piège à éviter.
-export type LessonSection = { title: string; paragraphs: string[]; examples?: LessonExample[]; formula?: string; tip?: string };
+export type LessonSection = {
+  title: string;
+  paragraphs: string[];
+  examples?: LessonExample[];
+  formula?: string;
+  tip?: string;
+};
 
 // Exercice écrit : la phrase française, à taper en japonais (kana ou kanji).
 // answers : formes acceptées (au moins une en kana, tapable au clavier).
@@ -199,7 +205,10 @@ export const LESSONS: Lesson[] = [
         { fr: "C'est un chat ?", answers: ["これはねこですか。"] },
         { fr: "Ça, c'est un livre.", answers: ["それはほんです。"] },
         { fr: "Tu es étudiant(e) ?", answers: ["あなたはがくせいですか。"] },
-        { fr: "Oui, c'est un chien.", answers: ["はい、いぬです。", "はい、これはいぬです。", "はい、それはいぬです。"] },
+        {
+          fr: "Oui, c'est un chien.",
+          answers: ["はい、いぬです。", "はい、これはいぬです。", "はい、それはいぬです。"],
+        },
       ],
     },
     number: 4,
@@ -215,8 +224,18 @@ export const LESSONS: Lesson[] = [
           "Le japonais n'a ni article (le, un) ni pluriel à marquer : 学生 veut dire « étudiant », « un étudiant » ou « des étudiants » selon le contexte.",
         ],
         examples: [
-          { ja: "わたしは学生です。", reading: "わたしはがくせいです。", romaji: "watashi wa gakusei desu.", fr: "Je suis étudiant(e)." },
-          { ja: "わたしはフランス人です。", reading: "わたしはフランスじんです。", romaji: "watashi wa furansujin desu.", fr: "Je suis français(e)." },
+          {
+            ja: "わたしは学生です。",
+            reading: "わたしはがくせいです。",
+            romaji: "watashi wa gakusei desu.",
+            fr: "Je suis étudiant(e).",
+          },
+          {
+            ja: "わたしはフランス人です。",
+            reading: "わたしはフランスじんです。",
+            romaji: "watashi wa furansujin desu.",
+            fr: "Je suis français(e).",
+          },
         ],
       },
       {
@@ -252,16 +271,56 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "Je suis étudiant(e).", answer: "わたしはがくせいです。", wrong: ["わたしはせんせいです。","わたしをがくせいです。", "わたしはがくせいですか。"] },
-      { fr: "Je suis professeur.", answer: "わたしはせんせいです。", wrong: ["わたしはがくせいです。","あなたはせんせいです。", "わたしをせんせいです。"] },
-      { fr: "Je suis français(e).", answer: "わたしはフランス人です。", wrong: ["わたしは日本人です。","わたしがフランス人ですか。", "わたしはフランス人ですか。"] },
-      { fr: "Tu es japonais(e) ?", answer: "あなたは日本人ですか。", wrong: ["あなたは日本人です。","わたしは日本人ですか。", "あなたを日本人ですか。"] },
-      { fr: "C'est un livre.", answer: "これはほんです。", wrong: ["これはねこです。","それはほんですか。", "これをほんです。"] },
-      { fr: "Ça, c'est un chat.", answer: "それはねこです。", wrong: ["それはいぬです。","これはねこですか。", "それをねこです。"] },
-      { fr: "C'est un chien ?", answer: "これはいぬですか。", wrong: ["これはいぬです。","これはねこですか。", "これをいぬですか。"] },
-      { fr: "Le professeur est japonais.", answer: "せんせいは日本人です。", wrong: ["せんせいはフランス人です。","がくせいは日本人です。", "せんせいを日本人です。"] },
-      { fr: "Mon ami est étudiant.", answer: "ともだちはがくせいです。", wrong: ["ともだちはせんせいです。","わたしはがくせいです。", "ともだちはがくせいですか。"] },
-      { fr: "Oui, je suis étudiant(e).", answer: "はい、がくせいです。", wrong: ["いいえ、がくせいです。","はい、せんせいです。", "はい、がくせいですか。"] },
+        {
+          fr: "Je suis étudiant(e).",
+          answer: "わたしはがくせいです。",
+          wrong: ["わたしはせんせいです。", "わたしをがくせいです。", "わたしはがくせいですか。"],
+        },
+        {
+          fr: "Je suis professeur.",
+          answer: "わたしはせんせいです。",
+          wrong: ["わたしはがくせいです。", "あなたはせんせいです。", "わたしをせんせいです。"],
+        },
+        {
+          fr: "Je suis français(e).",
+          answer: "わたしはフランス人です。",
+          wrong: ["わたしは日本人です。", "わたしがフランス人ですか。", "わたしはフランス人ですか。"],
+        },
+        {
+          fr: "Tu es japonais(e) ?",
+          answer: "あなたは日本人ですか。",
+          wrong: ["あなたは日本人です。", "わたしは日本人ですか。", "あなたを日本人ですか。"],
+        },
+        {
+          fr: "C'est un livre.",
+          answer: "これはほんです。",
+          wrong: ["これはねこです。", "それはほんですか。", "これをほんです。"],
+        },
+        {
+          fr: "Ça, c'est un chat.",
+          answer: "それはねこです。",
+          wrong: ["それはいぬです。", "これはねこですか。", "それをねこです。"],
+        },
+        {
+          fr: "C'est un chien ?",
+          answer: "これはいぬですか。",
+          wrong: ["これはいぬです。", "これはねこですか。", "これをいぬですか。"],
+        },
+        {
+          fr: "Le professeur est japonais.",
+          answer: "せんせいは日本人です。",
+          wrong: ["せんせいはフランス人です。", "がくせいは日本人です。", "せんせいを日本人です。"],
+        },
+        {
+          fr: "Mon ami est étudiant.",
+          answer: "ともだちはがくせいです。",
+          wrong: ["ともだちはせんせいです。", "わたしはがくせいです。", "ともだちはがくせいですか。"],
+        },
+        {
+          fr: "Oui, je suis étudiant(e).",
+          answer: "はい、がくせいです。",
+          wrong: ["いいえ、がくせいです。", "はい、せんせいです。", "はい、がくせいですか。"],
+        },
       ],
     },
     morePractice: { href: "/exercices/grammaire?point=n5-wa-desu", label: "Plus de phrases sur AはBです" },
@@ -299,8 +358,18 @@ export const LESSONS: Lesson[] = [
           "Pour dire que tu n'aimes pas, 好きです devient 好きじゃないです. Pour poser la question : いぬがすきですか (tu aimes les chiens ?).",
         ],
         examples: [
-          { ja: "アニメが好きです。", reading: "アニメがすきです。", romaji: "anime ga suki desu.", fr: "J'aime les anime." },
-          { ja: "ねこが好きです。", reading: "ねこがすきです。", romaji: "neko ga suki desu.", fr: "J'aime les chats." },
+          {
+            ja: "アニメが好きです。",
+            reading: "アニメがすきです。",
+            romaji: "anime ga suki desu.",
+            fr: "J'aime les anime.",
+          },
+          {
+            ja: "ねこが好きです。",
+            reading: "ねこがすきです。",
+            romaji: "neko ga suki desu.",
+            fr: "J'aime les chats.",
+          },
         ],
       },
       {
@@ -311,8 +380,18 @@ export const LESSONS: Lesson[] = [
           "たい parle de ta propre envie. Au négatif, たい devient たくない : いきたくないです (je ne veux pas y aller).",
         ],
         examples: [
-          { ja: "日本に行きたいです。", reading: "にほんにいきたいです。", romaji: "nihon ni ikitai desu.", fr: "Je veux aller au Japon." },
-          { ja: "すしを食べたいです。", reading: "すしをたべたいです。", romaji: "sushi o tabetai desu.", fr: "Je veux manger des sushis." },
+          {
+            ja: "日本に行きたいです。",
+            reading: "にほんにいきたいです。",
+            romaji: "nihon ni ikitai desu.",
+            fr: "Je veux aller au Japon.",
+          },
+          {
+            ja: "すしを食べたいです。",
+            reading: "すしをたべたいです。",
+            romaji: "sushi o tabetai desu.",
+            fr: "Je veux manger des sushis.",
+          },
         ],
       },
     ],
@@ -333,16 +412,56 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "J'aime les chats.", answer: "ねこがすきです。", wrong: ["ねこをすきです。","いぬがすきです。", "ねこがすきですか。"] },
-      { fr: "J'aime les anime.", answer: "アニメがすきです。", wrong: ["アニメをすきです。","アニメがみたいです。", "アニメがすきですか。"] },
-      { fr: "J'aime le café.", answer: "コーヒーがすきです。", wrong: ["コーヒーをのみたいです。","おちゃがすきです。", "コーヒーをすきです。"] },
-      { fr: "Tu aimes les chiens ?", answer: "いぬがすきですか。", wrong: ["いぬがすきです。","いぬをみたいですか。", "いぬをすきですか。"] },
-      { fr: "Je veux manger des sushis.", answer: "すしをたべたいです。", wrong: ["すしがすきです。","すしをのみたいです。", "すしをたべます。"] },
-      { fr: "Je veux boire un café.", answer: "コーヒーをのみたいです。", wrong: ["コーヒーをたべたいです。","コーヒーがすきです。", "コーヒーをのみます。"] },
-      { fr: "Je veux boire de l'eau.", answer: "みずをのみたいです。", wrong: ["みずをのみます。","みずがすきです。", "みずをたべたいです。"] },
-      { fr: "Je veux voir un film.", answer: "えいがをみたいです。", wrong: ["えいがをたべたいです。","えいがをみます。", "えいががすきです。"] },
-      { fr: "Je veux aller au Japon.", answer: "日本にいきたいです。", wrong: ["日本をいきたいです。","日本がすきです。", "日本にいきます。"] },
-      { fr: "J'aime le thé.", answer: "おちゃがすきです。", wrong: ["おちゃをすきです。","おちゃをのみたいです。", "おちゃがすきですか。"] },
+        {
+          fr: "J'aime les chats.",
+          answer: "ねこがすきです。",
+          wrong: ["ねこをすきです。", "いぬがすきです。", "ねこがすきですか。"],
+        },
+        {
+          fr: "J'aime les anime.",
+          answer: "アニメがすきです。",
+          wrong: ["アニメをすきです。", "アニメがみたいです。", "アニメがすきですか。"],
+        },
+        {
+          fr: "J'aime le café.",
+          answer: "コーヒーがすきです。",
+          wrong: ["コーヒーをのみたいです。", "おちゃがすきです。", "コーヒーをすきです。"],
+        },
+        {
+          fr: "Tu aimes les chiens ?",
+          answer: "いぬがすきですか。",
+          wrong: ["いぬがすきです。", "いぬをみたいですか。", "いぬをすきですか。"],
+        },
+        {
+          fr: "Je veux manger des sushis.",
+          answer: "すしをたべたいです。",
+          wrong: ["すしがすきです。", "すしをのみたいです。", "すしをたべます。"],
+        },
+        {
+          fr: "Je veux boire un café.",
+          answer: "コーヒーをのみたいです。",
+          wrong: ["コーヒーをたべたいです。", "コーヒーがすきです。", "コーヒーをのみます。"],
+        },
+        {
+          fr: "Je veux boire de l'eau.",
+          answer: "みずをのみたいです。",
+          wrong: ["みずをのみます。", "みずがすきです。", "みずをたべたいです。"],
+        },
+        {
+          fr: "Je veux voir un film.",
+          answer: "えいがをみたいです。",
+          wrong: ["えいがをたべたいです。", "えいがをみます。", "えいががすきです。"],
+        },
+        {
+          fr: "Je veux aller au Japon.",
+          answer: "日本にいきたいです。",
+          wrong: ["日本をいきたいです。", "日本がすきです。", "日本にいきます。"],
+        },
+        {
+          fr: "J'aime le thé.",
+          answer: "おちゃがすきです。",
+          wrong: ["おちゃをすきです。", "おちゃをのみたいです。", "おちゃがすきですか。"],
+        },
       ],
     },
     morePractice: { href: "/exercices/grammaire?point=n5-ga-suki", label: "Plus de phrases sur ～が好きです" },
@@ -360,10 +479,20 @@ export const LESSONS: Lesson[] = [
       questions: [
         { fr: "Je bois de l'eau.", answers: ["みずをのみます。"] },
         { fr: "Je vais à la bibliothèque.", answers: ["としょかんにいきます。", "としょかんへいきます。"] },
-        { fr: "Je rentre à la maison en bus.", answers: ["バスでいえにかえります。", "バスでいえへかえります。", "いえにバスでかえります。"] },
+        {
+          fr: "Je rentre à la maison en bus.",
+          answers: ["バスでいえにかえります。", "バスでいえへかえります。", "いえにバスでかえります。"],
+        },
         { fr: "Je mange du pain au parc.", answers: ["こうえんでパンをたべます。", "パンをこうえんでたべます。"] },
         { fr: "Je lis un livre à la maison.", answers: ["いえでほんをよみます。", "ほんをいえでよみます。"] },
-        { fr: "Je vais au restaurant en train.", answers: ["でんしゃでレストランにいきます。", "でんしゃでレストランへいきます。", "レストランにでんしゃでいきます。"] },
+        {
+          fr: "Je vais au restaurant en train.",
+          answers: [
+            "でんしゃでレストランにいきます。",
+            "でんしゃでレストランへいきます。",
+            "レストランにでんしゃでいきます。",
+          ],
+        },
       ],
     },
     number: 6,
@@ -386,8 +515,18 @@ export const LESSONS: Lesson[] = [
         ],
         examples: [
           { ja: "パンを食べます。", reading: "パンをたべます。", romaji: "pan o tabemasu.", fr: "Je mange du pain." },
-          { ja: "学校に行きます。", reading: "がっこうにいきます。", romaji: "gakkou ni ikimasu.", fr: "Je vais à l'école." },
-          { ja: "家で本を読みます。", reading: "いえでほんをよみます。", romaji: "ie de hon o yomimasu.", fr: "Je lis un livre à la maison." },
+          {
+            ja: "学校に行きます。",
+            reading: "がっこうにいきます。",
+            romaji: "gakkou ni ikimasu.",
+            fr: "Je vais à l'école.",
+          },
+          {
+            ja: "家で本を読みます。",
+            reading: "いえでほんをよみます。",
+            romaji: "ie de hon o yomimasu.",
+            fr: "Je lis un livre à la maison.",
+          },
           { ja: "バスで行きます。", reading: "バスでいきます。", romaji: "basu de ikimasu.", fr: "J'y vais en bus." },
         ],
       },
@@ -412,16 +551,56 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "Je mange du pain.", answer: "パンをたべます。", wrong: ["パンでたべます。","パンにたべます。", "パンへたべます。"] },
-      { fr: "Je lis un livre.", answer: "ほんをよみます。", wrong: ["ほんによみます。","ほんでよみます。", "ほんへよみます。"] },
-      { fr: "Je vais à l'école.", answer: "がっこうにいきます。", wrong: ["がっこうをいきます。","がっこうでいきます。", "がっこうがいきます。"] },
-      { fr: "Je rentre à la maison.", answer: "いえにかえります。", wrong: ["いえをかえります。","いえでかえります。", "いえがかえります。"] },
-      { fr: "Je vais au parc.", answer: "こうえんへいきます。", wrong: ["こうえんをいきます。","こうえんでいきます。", "こうえんがいきます。"] },
-      { fr: "Je mange au restaurant.", answer: "レストランでたべます。", wrong: ["レストランをたべます。","レストランにたべます。", "レストランへたべます。"] },
-      { fr: "J'y vais en bus.", answer: "バスでいきます。", wrong: ["バスをいきます。","バスはいきます。", "バスにいきます。"] },
-      { fr: "Je lis un livre à la bibliothèque.", answer: "としょかんでほんをよみます。", wrong: ["としょかんにほんをよみます。","としょかんでほんによみます。", "としょかんをほんでよみます。"] },
-      { fr: "Je bois de l'eau à l'école.", answer: "がっこうでみずをのみます。", wrong: ["がっこうにみずをのみます。","がっこうでみずにのみます。", "がっこうをみずでのみます。"] },
-      { fr: "Je vais à l'école en train.", answer: "でんしゃでがっこうにいきます。", wrong: ["でんしゃをがっこうにいきます。","でんしゃでがっこうをいきます。", "でんしゃにがっこうでいきます。"] },
+        {
+          fr: "Je mange du pain.",
+          answer: "パンをたべます。",
+          wrong: ["パンでたべます。", "パンにたべます。", "パンへたべます。"],
+        },
+        {
+          fr: "Je lis un livre.",
+          answer: "ほんをよみます。",
+          wrong: ["ほんによみます。", "ほんでよみます。", "ほんへよみます。"],
+        },
+        {
+          fr: "Je vais à l'école.",
+          answer: "がっこうにいきます。",
+          wrong: ["がっこうをいきます。", "がっこうでいきます。", "がっこうがいきます。"],
+        },
+        {
+          fr: "Je rentre à la maison.",
+          answer: "いえにかえります。",
+          wrong: ["いえをかえります。", "いえでかえります。", "いえがかえります。"],
+        },
+        {
+          fr: "Je vais au parc.",
+          answer: "こうえんへいきます。",
+          wrong: ["こうえんをいきます。", "こうえんでいきます。", "こうえんがいきます。"],
+        },
+        {
+          fr: "Je mange au restaurant.",
+          answer: "レストランでたべます。",
+          wrong: ["レストランをたべます。", "レストランにたべます。", "レストランへたべます。"],
+        },
+        {
+          fr: "J'y vais en bus.",
+          answer: "バスでいきます。",
+          wrong: ["バスをいきます。", "バスはいきます。", "バスにいきます。"],
+        },
+        {
+          fr: "Je lis un livre à la bibliothèque.",
+          answer: "としょかんでほんをよみます。",
+          wrong: ["としょかんにほんをよみます。", "としょかんでほんによみます。", "としょかんをほんでよみます。"],
+        },
+        {
+          fr: "Je bois de l'eau à l'école.",
+          answer: "がっこうでみずをのみます。",
+          wrong: ["がっこうにみずをのみます。", "がっこうでみずにのみます。", "がっこうをみずでのみます。"],
+        },
+        {
+          fr: "Je vais à l'école en train.",
+          answer: "でんしゃでがっこうにいきます。",
+          wrong: ["でんしゃをがっこうにいきます。", "でんしゃでがっこうをいきます。", "でんしゃにがっこうでいきます。"],
+        },
       ],
     },
     morePractice: { href: "/exercices/grammaire?point=n5-wo", label: "Plus de phrases sur les particules" },
@@ -443,7 +622,10 @@ export const LESSONS: Lesson[] = [
         { fr: "Je me suis levé(e).", answers: ["おきました。"] },
         { fr: "Je n'ai pas dormi.", answers: ["ねませんでした。"] },
         { fr: "Hier, j'ai lu un livre.", answers: ["きのうほんをよみました。", "きのう、ほんをよみました。"] },
-        { fr: "Demain, je ne vais pas à l'école.", answers: ["あしたはがっこうにいきません。", "あしたがっこうにいきません。", "あした、がっこうにいきません。"] },
+        {
+          fr: "Demain, je ne vais pas à l'école.",
+          answers: ["あしたはがっこうにいきません。", "あしたがっこうにいきません。", "あした、がっこうにいきません。"],
+        },
       ],
     },
     number: 7,
@@ -488,16 +670,32 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "Je mange.", answer: "たべます。", wrong: ["たべません。","たべました。", "たべませんでした。"] },
-      { fr: "Je ne bois pas.", answer: "のみません。", wrong: ["のみます。","のみませんでした。", "のみました。"] },
-      { fr: "Je suis allé(e).", answer: "いきました。", wrong: ["いきます。","いきませんでした。", "いきません。"] },
-      { fr: "Je n'ai pas regardé.", answer: "みませんでした。", wrong: ["みません。","みました。", "みます。"] },
-      { fr: "J'écris.", answer: "かきます。", wrong: ["かきません。","かきました。", "かきませんでした。"] },
-      { fr: "Je n'ai pas lu.", answer: "よみませんでした。", wrong: ["よみました。","よみません。", "よみます。"] },
-      { fr: "Je me couche.", answer: "ねます。", wrong: ["おきます。","ねません。", "ねました。"] },
-      { fr: "Hier, j'ai mangé du pain.", answer: "きのうパンをたべました。", wrong: ["きのうパンをたべます。","きのうパンをたべませんでした。", "きのうパンをたべません。"] },
-      { fr: "Demain, je vais à l'école.", answer: "あしたがっこうにいきます。", wrong: ["あしたがっこうにいきました。","あしたがっこうにいきません。", "あしたがっこうにいきませんでした。"] },
-      { fr: "Aujourd'hui, je ne bois pas de café.", answer: "きょうはコーヒーをのみません。", wrong: ["きょうはコーヒーをのみます。","きょうはコーヒーをのみませんでした。", "きょうはコーヒーをのみました。"] },
+        { fr: "Je mange.", answer: "たべます。", wrong: ["たべません。", "たべました。", "たべませんでした。"] },
+        { fr: "Je ne bois pas.", answer: "のみません。", wrong: ["のみます。", "のみませんでした。", "のみました。"] },
+        { fr: "Je suis allé(e).", answer: "いきました。", wrong: ["いきます。", "いきませんでした。", "いきません。"] },
+        { fr: "Je n'ai pas regardé.", answer: "みませんでした。", wrong: ["みません。", "みました。", "みます。"] },
+        { fr: "J'écris.", answer: "かきます。", wrong: ["かきません。", "かきました。", "かきませんでした。"] },
+        { fr: "Je n'ai pas lu.", answer: "よみませんでした。", wrong: ["よみました。", "よみません。", "よみます。"] },
+        { fr: "Je me couche.", answer: "ねます。", wrong: ["おきます。", "ねません。", "ねました。"] },
+        {
+          fr: "Hier, j'ai mangé du pain.",
+          answer: "きのうパンをたべました。",
+          wrong: ["きのうパンをたべます。", "きのうパンをたべませんでした。", "きのうパンをたべません。"],
+        },
+        {
+          fr: "Demain, je vais à l'école.",
+          answer: "あしたがっこうにいきます。",
+          wrong: ["あしたがっこうにいきました。", "あしたがっこうにいきません。", "あしたがっこうにいきませんでした。"],
+        },
+        {
+          fr: "Aujourd'hui, je ne bois pas de café.",
+          answer: "きょうはコーヒーをのみません。",
+          wrong: [
+            "きょうはコーヒーをのみます。",
+            "きょうはコーヒーをのみませんでした。",
+            "きょうはコーヒーをのみました。",
+          ],
+        },
       ],
     },
     morePractice: { href: "/exercices/conjugaison?forme=n5-masu", label: "Plus d'exercices sur la forme en ます" },
@@ -548,7 +746,12 @@ export const LESSONS: Lesson[] = [
         ],
         examples: [
           { ja: "静かです", reading: "しずかです", romaji: "shizuka desu", fr: "c'est calme" },
-          { ja: "静かじゃないです", reading: "しずかじゃないです", romaji: "shizuka ja nai desu", fr: "ce n'est pas calme" },
+          {
+            ja: "静かじゃないです",
+            reading: "しずかじゃないです",
+            romaji: "shizuka ja nai desu",
+            fr: "ce n'est pas calme",
+          },
           { ja: "静かでした", reading: "しずかでした", romaji: "shizuka deshita", fr: "c'était calme" },
         ],
       },
@@ -568,16 +771,48 @@ export const LESSONS: Lesson[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-      { fr: "C'est cher.", answer: "たかいです。", wrong: ["たかくないです。","たかかったです。", "たかいでした。"] },
-      { fr: "Ce n'est pas cher.", answer: "たかくないです。", wrong: ["たかいじゃないです。","たかかったです。", "たかくなかったです。"] },
-      { fr: "C'était bon (délicieux).", answer: "おいしかったです。", wrong: ["おいしいでした。","おいしくないです。", "おいしいです。"] },
-      { fr: "Ce n'était pas grand.", answer: "おおきくなかったです。", wrong: ["おおきくないです。","おおきいじゃなかったです。", "おおきかったです。"] },
-      { fr: "C'était bien.", answer: "よかったです。", wrong: ["いかったです。","いいでした。", "いいです。"] },
-      { fr: "C'est calme.", answer: "しずかです。", wrong: ["しずかいです。","しずかでした。", "しずかなです。"] },
-      { fr: "Ce n'est pas calme.", answer: "しずかじゃないです。", wrong: ["しずかくないです。","しずかです。", "しずかじゃなかったです。"] },
-      { fr: "C'était joli.", answer: "きれいでした。", wrong: ["きれかったです。","きれいです。", "きれいかったです。"] },
-      { fr: "Je suis en forme.", answer: "げんきです。", wrong: ["げんきいです。","げんきでした。", "げんきじゃないです。"] },
-      { fr: "Ce chat est petit.", answer: "このねこはちいさいです。", wrong: ["このねこはおおきいです。","このねこはちいさかったです。", "このねこはちいさいでした。"] },
+        {
+          fr: "C'est cher.",
+          answer: "たかいです。",
+          wrong: ["たかくないです。", "たかかったです。", "たかいでした。"],
+        },
+        {
+          fr: "Ce n'est pas cher.",
+          answer: "たかくないです。",
+          wrong: ["たかいじゃないです。", "たかかったです。", "たかくなかったです。"],
+        },
+        {
+          fr: "C'était bon (délicieux).",
+          answer: "おいしかったです。",
+          wrong: ["おいしいでした。", "おいしくないです。", "おいしいです。"],
+        },
+        {
+          fr: "Ce n'était pas grand.",
+          answer: "おおきくなかったです。",
+          wrong: ["おおきくないです。", "おおきいじゃなかったです。", "おおきかったです。"],
+        },
+        { fr: "C'était bien.", answer: "よかったです。", wrong: ["いかったです。", "いいでした。", "いいです。"] },
+        { fr: "C'est calme.", answer: "しずかです。", wrong: ["しずかいです。", "しずかでした。", "しずかなです。"] },
+        {
+          fr: "Ce n'est pas calme.",
+          answer: "しずかじゃないです。",
+          wrong: ["しずかくないです。", "しずかです。", "しずかじゃなかったです。"],
+        },
+        {
+          fr: "C'était joli.",
+          answer: "きれいでした。",
+          wrong: ["きれかったです。", "きれいです。", "きれいかったです。"],
+        },
+        {
+          fr: "Je suis en forme.",
+          answer: "げんきです。",
+          wrong: ["げんきいです。", "げんきでした。", "げんきじゃないです。"],
+        },
+        {
+          fr: "Ce chat est petit.",
+          answer: "このねこはちいさいです。",
+          wrong: ["このねこはおおきいです。", "このねこはちいさかったです。", "このねこはちいさいでした。"],
+        },
       ],
     },
     morePractice: { href: "/exercices/conjugaison?forme=n5-i-adjective", label: "Plus d'exercices sur les adjectifs" },
@@ -605,7 +840,10 @@ export const LESSONS: Lesson[] = [
       {
         title: "Les chiffres",
         tip: "Pas de « un » devant cent et mille : 百 (hyaku), 千 (sen). Mais dix mille se dit 一万 (ichiman).",
-        paragraphs: ["Les chiffres de un à dix, puis cent et mille, se combinent comme des briques : 二十 = deux-dix = vingt.", "Au-delà de dix, on combine : 十一 = dix-un = onze, 三十五 = trois-dix-cinq = trente-cinq. Quatre se dit souvent よん et sept なな, plus faciles à distinguer à l'oral."],
+        paragraphs: [
+          "Les chiffres de un à dix, puis cent et mille, se combinent comme des briques : 二十 = deux-dix = vingt.",
+          "Au-delà de dix, on combine : 十一 = dix-un = onze, 三十五 = trois-dix-cinq = trente-cinq. Quatre se dit souvent よん et sept なな, plus faciles à distinguer à l'oral.",
+        ],
         examples: [
           { ja: "一 二 三 四 五", reading: "いち に さん よん ご", fr: "1 2 3 4 5" },
           { ja: "六 七 八 九 十", reading: "ろく なな はち きゅう じゅう", fr: "6 7 8 9 10" },
@@ -626,7 +864,28 @@ export const LESSONS: Lesson[] = [
       },
     ],
     // Les 20 kanji de la leçon (fenêtre : sens, lectures, tracé, mots d'exemple).
-    kanji: ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千", "日", "月", "火", "水", "木", "金", "土", "人"],
+    kanji: [
+      "一",
+      "二",
+      "三",
+      "四",
+      "五",
+      "六",
+      "七",
+      "八",
+      "九",
+      "十",
+      "百",
+      "千",
+      "日",
+      "月",
+      "火",
+      "水",
+      "木",
+      "金",
+      "土",
+      "人",
+    ],
     // QCM écrit à la main (comme les autres leçons) : sans compte et sans
     // Claude, la leçon reste jouable dans le parcours gratuit.
     exercise: {
@@ -645,7 +904,11 @@ export const LESSONS: Lesson[] = [
         { fr: "mercredi", answer: "水曜日", wrong: ["木曜日", "水", "火曜日"] },
         { fr: "vendredi", answer: "金曜日", wrong: ["土曜日", "金", "木曜日"] },
         { fr: "dimanche", answer: "日曜日", wrong: ["月曜日", "日本", "日曜"] },
-        { fr: "Je suis français(e).", answer: "わたしはフランス人です。", wrong: ["わたしはフランス入です。", "わたしはフランス日です。", "わたしは人フランスです。"] },
+        {
+          fr: "Je suis français(e).",
+          answer: "わたしはフランス人です。",
+          wrong: ["わたしはフランス入です。", "わたしはフランス日です。", "わたしは人フランスです。"],
+        },
       ],
     },
     writing: {
@@ -656,7 +919,10 @@ export const LESSONS: Lesson[] = [
         { fr: "dix", answers: ["十", "じゅう"] },
         { fr: "cent", answers: ["百", "ひゃく"] },
         { fr: "sept", answers: ["七", "なな", "しち"] },
-        { fr: "Je suis japonais(e).", answers: ["わたしは日本人です。", "わたしはにほんじんです。", "日本人です。", "にほんじんです。"] },
+        {
+          fr: "Je suis japonais(e).",
+          answers: ["わたしは日本人です。", "わたしはにほんじんです。", "日本人です。", "にほんじんです。"],
+        },
       ],
     },
     keyPoints: [
@@ -691,9 +957,17 @@ export const LESSONS: Lesson[] = [
         {
           fr: "Qu'a-t-elle fait dimanche ?",
           answer: "Elle a vu un film avec des amis.",
-          wrong: ["Elle a mangé des sushis avec des amis.", "Elle a lu un livre à la maison.", "Elle est allée au Japon."],
+          wrong: [
+            "Elle a mangé des sushis avec des amis.",
+            "Elle a lu un livre à la maison.",
+            "Elle est allée au Japon.",
+          ],
         },
-        { fr: "Comment était le film ?", answer: "Très intéressant", wrong: ["Un peu ennuyeux", "Trop long", "Très triste"] },
+        {
+          fr: "Comment était le film ?",
+          answer: "Très intéressant",
+          wrong: ["Un peu ennuyeux", "Trop long", "Très triste"],
+        },
         {
           fr: "Que veut-elle faire l'année prochaine ?",
           answer: "Aller au Japon",

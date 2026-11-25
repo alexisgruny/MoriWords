@@ -34,7 +34,9 @@ describe("buildChoices", () => {
     expect(choices).toHaveLength(4);
     expect(new Set(choices).size).toBe(4);
     expect(choices).toContain(point.examples[0].ja);
-    const sameLevel = new Set(grammarPoints.filter((p) => p.level === "N5").flatMap((p) => p.examples.map((e) => e.ja)));
+    const sameLevel = new Set(
+      grammarPoints.filter((p) => p.level === "N5").flatMap((p) => p.examples.map((e) => e.ja)),
+    );
     expect(choices.every((choice) => sameLevel.has(choice))).toBe(true);
   });
 
@@ -46,7 +48,10 @@ describe("buildChoices", () => {
       const choices = (await buildChoices(`conj:${form.id}:${index}`, testUser.id))!;
       expect(choices).toContain(form.examples[index].conjugated);
       expect(choices).toHaveLength(4);
-      expect(choices.every((choice) => choice.startsWith("食べ")), choices.join(" / ")).toBe(true);
+      expect(
+        choices.every((choice) => choice.startsWith("食べ")),
+        choices.join(" / "),
+      ).toBe(true);
     }
   });
 
@@ -106,7 +111,11 @@ describe("choice correction", () => {
   });
 
   it("accepts any displayed reading for a kanji reading question", () => {
-    expect(correctChoice({ exerciseId: "kanji-yomi:食", reference: "ショク・た.べる", answer: "たべる" }).verdict).toBe("correct");
-    expect(correctChoice({ exerciseId: "kanji-yomi:食", reference: "ショク・た.べる", answer: "のむ" }).verdict).toBe("incorrect");
+    expect(correctChoice({ exerciseId: "kanji-yomi:食", reference: "ショク・た.べる", answer: "たべる" }).verdict).toBe(
+      "correct",
+    );
+    expect(correctChoice({ exerciseId: "kanji-yomi:食", reference: "ショク・た.べる", answer: "のむ" }).verdict).toBe(
+      "incorrect",
+    );
   });
 });

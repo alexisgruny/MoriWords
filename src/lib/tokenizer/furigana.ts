@@ -49,7 +49,12 @@ export function furiganaParts(surface: string, reading?: string | null): Furigan
   const writtenKana = written.map(toHiragana);
 
   let start = 0;
-  while (start < written.length && start < heard.length && !HAS_KANJI.test(written[start]) && writtenKana[start] === heard[start]) {
+  while (
+    start < written.length &&
+    start < heard.length &&
+    !HAS_KANJI.test(written[start]) &&
+    writtenKana[start] === heard[start]
+  ) {
     start += 1;
   }
 

@@ -4,7 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
-import { KanjiMarkButtons, MasteryLegend, MasteryNote, masteryClass, masteryLabel, useKanjiMastery } from "@/components/mastery";
+import {
+  KanjiMarkButtons,
+  MasteryLegend,
+  MasteryNote,
+  masteryClass,
+  masteryLabel,
+  useKanjiMastery,
+} from "@/components/mastery";
 import { NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
 import { ScrollList } from "@/components/paged-list";
 import { useToast } from "@/components/toast-provider";
@@ -91,7 +98,9 @@ export default function KanjiPage() {
           const loaded = data.decks as DeckSummary[];
           setDecks(loaded);
           const remembered = rememberedDeck();
-          setSelectedDeckId((current) => current || loaded.find((deck) => deck.id === remembered)?.id || loaded[0]?.id || "");
+          setSelectedDeckId(
+            (current) => current || loaded.find((deck) => deck.id === remembered)?.id || loaded[0]?.id || "",
+          );
         }
       } catch {
         // Le sélecteur de deck restera vide ; l'utilisateur peut recharger la page.
@@ -115,7 +124,14 @@ export default function KanjiPage() {
         const response = await fetch(`/api/decks/${selectedDeckId}/cards`);
         const data: unknown = await response.json();
 
-        if (!cancelled && response.ok && typeof data === "object" && data !== null && "cards" in data && Array.isArray(data.cards)) {
+        if (
+          !cancelled &&
+          response.ok &&
+          typeof data === "object" &&
+          data !== null &&
+          "cards" in data &&
+          Array.isArray(data.cards)
+        ) {
           setExistingLemmas(new Set(data.cards.map((card) => (card as { lemma: string }).lemma)));
         }
       } catch {
@@ -238,10 +254,17 @@ export default function KanjiPage() {
           </select>
         </label>
       ) : (
-        <p className="text-sm text-[var(--muted)]">Tes ajouts iront dans un nouveau deck «&nbsp;{NEW_DECK.name}&nbsp;».</p>
+        <p className="text-sm text-[var(--muted)]">
+          Tes ajouts iront dans un nouveau deck «&nbsp;{NEW_DECK.name}&nbsp;».
+        </p>
       )}
       {nextBatch.length > 1 ? (
-        <button type="button" onClick={() => setConfirmingBulk(true)} disabled={isAddingBulk} className="chip px-3! py-1! text-xs!">
+        <button
+          type="button"
+          onClick={() => setConfirmingBulk(true)}
+          disabled={isAddingBulk}
+          className="chip px-3! py-1! text-xs!"
+        >
           {isAddingBulk ? "Ajout..." : `＋ Ajouter ces ${nextBatch.length} kanji`}
         </button>
       ) : null}
@@ -258,10 +281,12 @@ export default function KanjiPage() {
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)] max-md:text-xl!">Kanji par niveau JLPT</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
-              Les kanji à connaître de N5 à N1, avec leurs lectures on&apos;yomi et
-              kun&apos;yomi et leur sens. Choisis un niveau ou cherche un kanji, une
-              lecture ou un sens. Le <Link href="/guides/apprendre-les-kanji" className="link-button text-sm!">guide des kanji</Link> donne une
-              méthode pour les retenir.
+              Les kanji à connaître de N5 à N1, avec leurs lectures on&apos;yomi et kun&apos;yomi et leur sens. Choisis
+              un niveau ou cherche un kanji, une lecture ou un sens. Le{" "}
+              <Link href="/guides/apprendre-les-kanji" className="link-button text-sm!">
+                guide des kanji
+              </Link>{" "}
+              donne une méthode pour les retenir.
             </p>
             {/* Listes complètes par niveau (pages statiques, lues par Google). */}
             <p className="mt-1 text-sm text-[var(--muted)] max-md:hidden">
@@ -276,7 +301,10 @@ export default function KanjiPage() {
               ))}
             </p>
           </div>
-          <Link href="/exercices/kanji" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">
+          <Link
+            href="/exercices/kanji"
+            className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!"
+          >
             S&apos;exercer →
           </Link>
         </header>
@@ -300,142 +328,151 @@ export default function KanjiPage() {
 
           {visibleResults.length > 0 ? (
             <>
-            {/* Téléphone : des tuiles dans une carte qui défile ; le détail s'ouvre
+              {/* Téléphone : des tuiles dans une carte qui défile ; le détail s'ouvre
                 au toucher. Ordinateur : fiches détaillées. Choix en CSS, dès le
                 rendu serveur. */}
-            <div className="md:hidden">
-            <ScrollList
-              items={results}
-              resetKey={`${level}|${query}`}
-              label="kanji"
-              className="grid grid-cols-3 gap-2"
-              render={(entry) => (
-                <div key={entry.kanji} className="relative min-w-0">
-                  <button
-                    type="button"
-                    onClick={() => setOpened(entry)}
-                    title={masteryLabel(mastery[entry.kanji])}
-                    className={`token-card mb-0! flex w-full min-w-0 cursor-pointer flex-col items-center gap-0.5 px-1! py-2! ${masteryClass(mastery[entry.kanji])}`}
-                  >
-                    <span className="text-3xl font-bold text-[var(--ink)]" lang="ja">
-                      {entry.kanji}
-                    </span>
-                    <span className="w-full truncate text-center text-xs text-[var(--muted)]">{entry.meaning}</span>
-                  </button>
-                  {/* Ajout en un geste, sans ouvrir la fenêtre du kanji. */}
-                  {session ? (
-                    existingLemmas.has(entry.kanji) ? (
-                      <span className="absolute top-1 right-1.5 text-xs font-semibold text-[var(--success-dark)]" aria-label="Dans ce deck" title="Dans ce deck">
-                        ✓
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => void handleAddToDeck(entry)}
-                        disabled={addingKanji === entry.kanji}
-                        aria-label={`Ajouter ${entry.kanji} au deck`}
-                        className="absolute top-0 right-0 grid h-9 w-9 cursor-pointer place-items-center text-lg font-semibold text-[var(--accent-dark)] disabled:opacity-40"
-                      >
-                        ＋
-                      </button>
-                    )
-                  ) : null}
-                </div>
-              )}
-            />
-            </div>
-            <div className="max-md:hidden">
-              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                {visibleResults.map((entry) => {
-                  const isAdded = existingLemmas.has(entry.kanji);
-
-                  return (
-                    <div
-                      key={entry.kanji}
-                      title={masteryLabel(mastery[entry.kanji])}
-                      className={`token-card mb-0! flex gap-4 ${masteryClass(mastery[entry.kanji])}`}
-                    >
-                      <MasteryNote stat={mastery[entry.kanji]} />
+              <div className="md:hidden">
+                <ScrollList
+                  items={results}
+                  resetKey={`${level}|${query}`}
+                  label="kanji"
+                  className="grid grid-cols-3 gap-2"
+                  render={(entry) => (
+                    <div key={entry.kanji} className="relative min-w-0">
                       <button
                         type="button"
                         onClick={() => setOpened(entry)}
-                        aria-label={`${entry.kanji}\u00A0: voir l'ordre des traits`}
-                        title="Voir l'ordre des traits"
-                        className="grid h-20 w-20 shrink-0 cursor-pointer place-items-center rounded-xl border border-[var(--line)] bg-[var(--tint)] text-5xl font-bold text-[var(--ink)] transition hover:border-[var(--accent)]"
-                        lang="ja"
+                        title={masteryLabel(mastery[entry.kanji])}
+                        className={`token-card mb-0! flex w-full min-w-0 cursor-pointer flex-col items-center gap-0.5 px-1! py-2! ${masteryClass(mastery[entry.kanji])}`}
                       >
-                        {entry.kanji}
+                        <span className="text-3xl font-bold text-[var(--ink)]" lang="ja">
+                          {entry.kanji}
+                        </span>
+                        <span className="w-full truncate text-center text-xs text-[var(--muted)]">{entry.meaning}</span>
                       </button>
-
-                      <div className="flex min-w-0 flex-1 flex-col">
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="font-semibold leading-snug text-[var(--ink)]">{entry.meaning}</p>
-                          <span className={`shrink-0 ${jlptBadgeClass(entry.level)}`}>{entry.level}</span>
-                        </div>
-                        {entry.onReadings.length > 0 ? (
-                          <p className="mt-1.5 text-sm text-[var(--muted)]" lang="ja">
-                            <span className="mr-1 text-xs font-semibold text-[var(--muted)]">On</span>
-                            {entry.onReadings.join("・")}
-                          </p>
-                        ) : null}
-                        {entry.kunReadings.length > 0 ? (
-                          <p className="mt-0.5 text-sm text-[var(--muted)]" lang="ja">
-                            <span className="mr-1 text-xs font-semibold text-[var(--muted)]">Kun</span>
-                            {entry.kunReadings.join("・")}
-                          </p>
-                        ) : null}
-
-                        <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-                          <span className="mono text-xs text-[var(--muted)]">
-                            {entry.strokeCount} trait{entry.strokeCount > 1 ? "s" : ""}
-                            {kanjiPageHref(entry) ? (
-                              <>
-                                {" · "}
-                                <Link href={kanjiPageHref(entry) ?? ""} className="link-button text-xs!">
-                                  Fiche
-                                </Link>
-                              </>
-                            ) : null}
+                      {/* Ajout en un geste, sans ouvrir la fenêtre du kanji. */}
+                      {session ? (
+                        existingLemmas.has(entry.kanji) ? (
+                          <span
+                            className="absolute top-1 right-1.5 text-xs font-semibold text-[var(--success-dark)]"
+                            aria-label="Dans ce deck"
+                            title="Dans ce deck"
+                          >
+                            ✓
                           </span>
-                          {session ? (
-                            isAdded ? (
-                              <span className="text-xs font-semibold text-[var(--success-dark)]">✓ Dans ce deck</span>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => void handleAddToDeck(entry)}
-                                disabled={addingKanji === entry.kanji}
-                                className="chip px-3! py-1! text-xs!"
-                              >
-                                {addingKanji === entry.kanji ? "Ajout..." : "+ Ajouter"}
-                              </button>
-                            )
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => void handleAddToDeck(entry)}
+                            disabled={addingKanji === entry.kanji}
+                            aria-label={`Ajouter ${entry.kanji} au deck`}
+                            className="absolute top-0 right-0 grid h-9 w-9 cursor-pointer place-items-center text-lg font-semibold text-[var(--accent-dark)] disabled:opacity-40"
+                          >
+                            ＋
+                          </button>
+                        )
+                      ) : null}
+                    </div>
+                  )}
+                />
+              </div>
+              <div className="max-md:hidden">
+                <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+                  {visibleResults.map((entry) => {
+                    const isAdded = existingLemmas.has(entry.kanji);
+
+                    return (
+                      <div
+                        key={entry.kanji}
+                        title={masteryLabel(mastery[entry.kanji])}
+                        className={`token-card mb-0! flex gap-4 ${masteryClass(mastery[entry.kanji])}`}
+                      >
+                        <MasteryNote stat={mastery[entry.kanji]} />
+                        <button
+                          type="button"
+                          onClick={() => setOpened(entry)}
+                          aria-label={`${entry.kanji}\u00A0: voir l'ordre des traits`}
+                          title="Voir l'ordre des traits"
+                          className="grid h-20 w-20 shrink-0 cursor-pointer place-items-center rounded-xl border border-[var(--line)] bg-[var(--tint)] text-5xl font-bold text-[var(--ink)] transition hover:border-[var(--accent)]"
+                          lang="ja"
+                        >
+                          {entry.kanji}
+                        </button>
+
+                        <div className="flex min-w-0 flex-1 flex-col">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="font-semibold leading-snug text-[var(--ink)]">{entry.meaning}</p>
+                            <span className={`shrink-0 ${jlptBadgeClass(entry.level)}`}>{entry.level}</span>
+                          </div>
+                          {entry.onReadings.length > 0 ? (
+                            <p className="mt-1.5 text-sm text-[var(--muted)]" lang="ja">
+                              <span className="mr-1 text-xs font-semibold text-[var(--muted)]">On</span>
+                              {entry.onReadings.join("・")}
+                            </p>
+                          ) : null}
+                          {entry.kunReadings.length > 0 ? (
+                            <p className="mt-0.5 text-sm text-[var(--muted)]" lang="ja">
+                              <span className="mr-1 text-xs font-semibold text-[var(--muted)]">Kun</span>
+                              {entry.kunReadings.join("・")}
+                            </p>
+                          ) : null}
+
+                          <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+                            <span className="mono text-xs text-[var(--muted)]">
+                              {entry.strokeCount} trait{entry.strokeCount > 1 ? "s" : ""}
+                              {kanjiPageHref(entry) ? (
+                                <>
+                                  {" · "}
+                                  <Link href={kanjiPageHref(entry) ?? ""} className="link-button text-xs!">
+                                    Fiche
+                                  </Link>
+                                </>
+                              ) : null}
+                            </span>
+                            {session ? (
+                              isAdded ? (
+                                <span className="text-xs font-semibold text-[var(--success-dark)]">✓ Dans ce deck</span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => void handleAddToDeck(entry)}
+                                  disabled={addingKanji === entry.kanji}
+                                  className="chip px-3! py-1! text-xs!"
+                                >
+                                  {addingKanji === entry.kanji ? "Ajout..." : "+ Ajouter"}
+                                </button>
+                              )
+                            ) : null}
+                          </div>
+                          {signedIn ? (
+                            <div className="mt-1.5 flex justify-end">
+                              <KanjiMarkButtons
+                                kanji={entry.kanji}
+                                stat={mastery[entry.kanji]}
+                                onChange={changeMark}
+                                compact
+                              />
+                            </div>
                           ) : null}
                         </div>
-                        {signedIn ? (
-                          <div className="mt-1.5 flex justify-end">
-                            <KanjiMarkButtons kanji={entry.kanji} stat={mastery[entry.kanji]} onChange={changeMark} compact />
-                          </div>
-                        ) : null}
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {results.length > visibleResults.length ? (
-                <div className="mt-6 flex justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount((current) => current + PAGE_SIZE)}
-                    className="secondary-button"
-                  >
-                    Charger plus ({results.length - visibleResults.length} restant
-                    {results.length - visibleResults.length > 1 ? "s" : ""})
-                  </button>
+                    );
+                  })}
                 </div>
-              ) : null}
-            </div>
+
+                {results.length > visibleResults.length ? (
+                  <div className="mt-6 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((current) => current + PAGE_SIZE)}
+                      className="secondary-button"
+                    >
+                      Charger plus ({results.length - visibleResults.length} restant
+                      {results.length - visibleResults.length > 1 ? "s" : ""})
+                    </button>
+                  </div>
+                ) : null}
+              </div>
             </>
           ) : (
             <NoResults

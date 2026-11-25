@@ -44,19 +44,29 @@ export function pointsFor(levelIndex: number, streak: number, trio = true): numb
 }
 
 const keyOf = (word: SortWord) => `${word.written}|${word.kana}`;
-const textOf = (word: SortWord, kind: TileKind) => (kind === "kanji" ? word.written : kind === "kana" ? word.kana : word.fr);
+const textOf = (word: SortWord, kind: TileKind) =>
+  kind === "kanji" ? word.written : kind === "kana" ? word.kana : word.fr;
 
 // Un mot peut aller sur le plateau si aucune de ses trois faces n'y est déjà
 // (deux tuiles « étudiant » rendraient le tri ambigu).
 function fits(word: SortWord, board: Board): boolean {
   const texts = new Set(board.filter((tile) => tile !== null).map((tile) => tile.text));
-  return !texts.has(word.written) && !texts.has(word.kana) && !texts.has(word.fr) && !board.some((tile) => tile?.word === keyOf(word));
+  return (
+    !texts.has(word.written) &&
+    !texts.has(word.kana) &&
+    !texts.has(word.fr) &&
+    !board.some((tile) => tile?.word === keyOf(word))
+  );
 }
 
 // Pioche : le niveau en cours surtout, un peu des niveaux d'avant.
 function pickWord(pool: SortPool, levelIndex: number, board: Board, random: () => number): SortWord | null {
   const level = levelIndex > 0 && random() < 0.25 ? Math.floor(random() * levelIndex) : levelIndex;
-  for (const candidates of [pool[SORT_LEVELS[level]], pool[SORT_LEVELS[levelIndex]], ...SORT_LEVELS.map((name) => pool[name])]) {
+  for (const candidates of [
+    pool[SORT_LEVELS[level]],
+    pool[SORT_LEVELS[levelIndex]],
+    ...SORT_LEVELS.map((name) => pool[name]),
+  ]) {
     const usable = candidates.filter((word) => fits(word, board));
     if (usable.length > 0) return usable[Math.floor(random() * usable.length)];
   }
@@ -65,7 +75,13 @@ function pickWord(pool: SortPool, levelIndex: number, board: Board, random: () =
 
 // Complète le plateau : des mots entiers et des intrus jusqu'au compte, dans
 // les cases libres (les tuiles en place ne bougent pas).
-export function refill(board: Board, pool: SortPool, levelIndex: number, random: () => number, nextId: () => number): Board {
+export function refill(
+  board: Board,
+  pool: SortPool,
+  levelIndex: number,
+  random: () => number,
+  nextId: () => number,
+): Board {
   const next = [...board];
   const free = () => next.flatMap((tile, index) => (tile === null ? [index] : []));
   const place = (tile: Tile) => {
@@ -78,7 +94,8 @@ export function refill(board: Board, pool: SortPool, levelIndex: number, random:
   while (trios() < TRIOS_ON_BOARD && free().length >= 3) {
     const word = pickWord(pool, levelIndex, next, random);
     if (!word) break;
-    for (const kind of ["kanji", "kana", "fr"] as const) place({ id: nextId(), word: keyOf(word), kind, text: textOf(word, kind), role: "trio" });
+    for (const kind of ["kanji", "kana", "fr"] as const)
+      place({ id: nextId(), word: keyOf(word), kind, text: textOf(word, kind), role: "trio" });
   }
   while (intruders() < INTRUDERS_ON_BOARD && free().length >= 1) {
     const word = pickWord(pool, levelIndex, next, random);
@@ -103,7 +120,11 @@ export function shuffleBoard(board: Board, random: () => number): Board {
 
 // Trois tuiles d'un même mot, une de chaque sorte.
 export function isTrio(tiles: Tile[]): boolean {
-  return tiles.length === 3 && tiles.every((tile) => tile.word === tiles[0].word) && new Set(tiles.map((tile) => tile.kind)).size === 3;
+  return (
+    tiles.length === 3 &&
+    tiles.every((tile) => tile.word === tiles[0].word) &&
+    new Set(tiles.map((tile) => tile.kind)).size === 3
+  );
 }
 
 // Une tuile est un intrus si aucune autre tuile de son mot n'est sur le plateau.

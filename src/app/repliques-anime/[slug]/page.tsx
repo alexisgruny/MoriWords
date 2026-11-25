@@ -25,7 +25,11 @@ export async function generateMetadata({ params }: PageProps<"/repliques-anime/[
   if (!quote) return { title: "Répliques d'animes · MoriWords" };
   return pageMetadata({
     title: `« ${capitalize(quote.romaji)} » (${quote.anime})\u00A0: signification · MoriWords`,
-    description: `${quote.ja} (${quote.romaji}) veut dire «\u00A0${quote.fr.replace(/[.!…]$/, "")} ». ${quote.context}`.slice(0, 300),
+    description:
+      `${quote.ja} (${quote.romaji}) veut dire «\u00A0${quote.fr.replace(/[.!…]$/, "")} ». ${quote.context}`.slice(
+        0,
+        300,
+      ),
     path: `/repliques-anime/${quote.slug}`,
   });
 }
@@ -39,7 +43,9 @@ export default async function AnimeQuotePage({ params }: PageProps<"/repliques-a
   const form = quote.grammar ? findConjugationForm(quote.grammar) : undefined;
   const sameAnime = ANIME_QUOTES.filter((other) => other.anime === quote.anime && other.slug !== quote.slug);
   const index = ANIME_QUOTES.findIndex((other) => other.slug === quote.slug);
-  const others = [1, 2, 3].map((step) => ANIME_QUOTES[(index + step) % ANIME_QUOTES.length]).filter((other) => other.anime !== quote.anime);
+  const others = [1, 2, 3]
+    .map((step) => ANIME_QUOTES[(index + step) % ANIME_QUOTES.length])
+    .filter((other) => other.anime !== quote.anime);
   const path = `/repliques-anime/${quote.slug}`;
 
   return (
@@ -104,7 +110,9 @@ export default async function AnimeQuotePage({ params }: PageProps<"/repliques-a
               content: (
                 <section className="panel">
                   <h2 className="text-lg font-bold text-[var(--ink)]">Quand est-ce dit&#8239;?</h2>
-                  <p className="mt-2 leading-[1.6] text-[var(--ink)] max-md:text-[0.95rem] max-md:leading-[1.5]">{quote.context}</p>
+                  <p className="mt-2 leading-[1.6] text-[var(--ink)] max-md:text-[0.95rem] max-md:leading-[1.5]">
+                    {quote.context}
+                  </p>
                   <h2 className="mt-4 text-lg font-bold text-[var(--ink)]">Mot à mot</h2>
                   <ul className="mt-2 flex flex-col gap-1.5">
                     {quote.parts.map((part) => (

@@ -9,11 +9,41 @@ import { JLPT_KANJI, kanjiCardFields } from "@/lib/kanji/kanji";
 type OfficialDeck = { id: string; level: string; courseIds: string[]; name: string; description: string };
 
 export const OFFICIAL_DECKS: OfficialDeck[] = [
-  { id: "jlpt-n5", level: "N5", courseIds: ["debutant", "n5"], name: "JLPT N5 · vocabulaire et kanji", description: "Les mots et les kanji du parcours débutant et du cours N5." },
-  { id: "jlpt-n4", level: "N4", courseIds: ["n4"], name: "JLPT N4 · vocabulaire et kanji", description: "Les mots et les kanji du cours N4." },
-  { id: "jlpt-n3", level: "N3", courseIds: ["n3"], name: "JLPT N3 · vocabulaire et kanji", description: "Les mots et les kanji du cours N3." },
-  { id: "jlpt-n2", level: "N2", courseIds: ["n2"], name: "JLPT N2 · vocabulaire et kanji", description: "Les mots et les kanji du cours N2." },
-  { id: "jlpt-n1", level: "N1", courseIds: ["n1"], name: "JLPT N1 · vocabulaire et kanji", description: "Les mots et les kanji clés du cours N1." },
+  {
+    id: "jlpt-n5",
+    level: "N5",
+    courseIds: ["debutant", "n5"],
+    name: "JLPT N5 · vocabulaire et kanji",
+    description: "Les mots et les kanji du parcours débutant et du cours N5.",
+  },
+  {
+    id: "jlpt-n4",
+    level: "N4",
+    courseIds: ["n4"],
+    name: "JLPT N4 · vocabulaire et kanji",
+    description: "Les mots et les kanji du cours N4.",
+  },
+  {
+    id: "jlpt-n3",
+    level: "N3",
+    courseIds: ["n3"],
+    name: "JLPT N3 · vocabulaire et kanji",
+    description: "Les mots et les kanji du cours N3.",
+  },
+  {
+    id: "jlpt-n2",
+    level: "N2",
+    courseIds: ["n2"],
+    name: "JLPT N2 · vocabulaire et kanji",
+    description: "Les mots et les kanji du cours N2.",
+  },
+  {
+    id: "jlpt-n1",
+    level: "N1",
+    courseIds: ["n1"],
+    name: "JLPT N1 · vocabulaire et kanji",
+    description: "Les mots et les kanji clés du cours N1.",
+  },
 ];
 
 const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
@@ -33,7 +63,12 @@ export function officialDeckCards(deck: OfficialDeck): OfficialCard[] {
   for (const word of lessons.flatMap((lesson) => lesson.vocabulary ?? [])) {
     const lemma = stripMarks(word.ja);
     if (!cards.has(lemma)) {
-      cards.set(lemma, { lemma, reading: word.reading && word.reading !== lemma ? word.reading : null, meaning: word.fr, kind: "mot" });
+      cards.set(lemma, {
+        lemma,
+        reading: word.reading && word.reading !== lemma ? word.reading : null,
+        meaning: word.fr,
+        kind: "mot",
+      });
     }
   }
 

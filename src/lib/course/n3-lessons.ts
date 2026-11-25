@@ -12,11 +12,17 @@ export const N3_PARTS: { title: string; lessonIds: string[] }[] = [
   { title: "Nuancer ses propos", lessonIds: ["n3-certitude", "n3-apparence", "n3-citer", "n3-nier"] },
   { title: "Le temps et les quantités", lessonIds: ["n3-moment", "n3-seulement", "n3-changer", "n3-proportion"] },
   { title: "Causes, buts, conditions", lessonIds: ["n3-cause", "n3-but", "n3-conditions", "n3-concession"] },
-  { title: "Formes et registre", lessonIds: ["n3-causatif-passif", "n3-politesse", "n3-relations", "n3-etat", "n3-bilan"] },
+  {
+    title: "Formes et registre",
+    lessonIds: ["n3-causatif-passif", "n3-politesse", "n3-relations", "n3-etat", "n3-bilan"],
+  },
 ];
 
 const LESSONS_BY_ID = new Map(
-  [...N3_NUANCER_LESSONS, ...N3_TEMPS_LESSONS, ...N3_LIENS_LESSONS, ...N3_REGISTRE_LESSONS].map((lesson) => [lesson.id, lesson]),
+  [...N3_NUANCER_LESSONS, ...N3_TEMPS_LESSONS, ...N3_LIENS_LESSONS, ...N3_REGISTRE_LESSONS].map((lesson) => [
+    lesson.id,
+    lesson,
+  ]),
 );
 
 export const N3_LESSONS: Lesson[] = N3_PARTS.flatMap((part) => part.lessonIds).map((id, index) => {

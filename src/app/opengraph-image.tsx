@@ -13,28 +13,28 @@ export default async function Image() {
   const iconSrc = `data:image/png;base64,${icon.toString("base64")}`;
 
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          gap: 56,
-          padding: "0 90px",
-          background: "#f5f5f1",
-          color: "#1f2328",
-        }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse n'accepte que <img>. */}
-        <img src={iconSrc} width={220} height={220} alt="" style={{ borderRadius: 48 }} />
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 76, fontWeight: 800 }}>MoriWords</div>
-          <div style={{ fontSize: 42, lineHeight: 1.3, maxWidth: 720 }}>Comprends chaque mot de japonais, en français.</div>
-          <div style={{ fontSize: 30, color: "#cd2d1c" }}>Du débutant au JLPT N1 · moriwords.com</div>
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        gap: 56,
+        padding: "0 90px",
+        background: "#f5f5f1",
+        color: "#1f2328",
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse n'accepte que <img>. */}
+      <img src={iconSrc} width={220} height={220} alt="" style={{ borderRadius: 48 }} />
+      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ fontSize: 76, fontWeight: 800 }}>MoriWords</div>
+        <div style={{ fontSize: 42, lineHeight: 1.3, maxWidth: 720 }}>
+          Comprends chaque mot de japonais, en français.
         </div>
+        <div style={{ fontSize: 30, color: "#cd2d1c" }}>Du débutant au JLPT N1 · moriwords.com</div>
       </div>
-    ),
+    </div>,
     size,
   );
 }

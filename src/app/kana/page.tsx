@@ -40,11 +40,18 @@ export default function KanaPage() {
   const asTable = group !== "all" && !query.trim();
   const cells = asTable ? kanaTable(results, group) : results;
   const mastery = useMastery("kana");
-  const scriptOptions = (["hiragana", "katakana"] as const).map((candidate) => ({ value: candidate, label: SCRIPT_LABELS[candidate] }));
+  const scriptOptions = (["hiragana", "katakana"] as const).map((candidate) => ({
+    value: candidate,
+    label: SCRIPT_LABELS[candidate],
+  }));
   // Libellés courts : ils tiennent sur la même ligne que l'écriture.
   const groupOptions = [
     { value: "all" as const, label: "Tous", count: countFor(script, "all") },
-    ...GROUPS.map((candidate) => ({ value: candidate, label: KANA_GROUP_LABELS[candidate], count: countFor(script, candidate) })),
+    ...GROUPS.map((candidate) => ({
+      value: candidate,
+      label: KANA_GROUP_LABELS[candidate],
+      count: countFor(script, candidate),
+    })),
   ];
 
   return (
@@ -55,10 +62,21 @@ export default function KanaPage() {
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)] max-md:text-xl!">Hiragana et katakana</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
-              <span className="max-md:hidden">Les deux alphabets syllabiques du japonais, avec leur prononciation en romaji. </span>
+              <span className="max-md:hidden">
+                Les deux alphabets syllabiques du japonais, avec leur prononciation en romaji.{" "}
+              </span>
               Commence par les hiragana de base, ce sont eux qu&apos;on lit le plus.
               <span className="max-md:hidden">
-                {" "}Les guides des <Link href="/guides/apprendre-hiragana" className="link-button text-sm!">hiragana</Link> et des <Link href="/guides/apprendre-katakana" className="link-button text-sm!">katakana</Link> aident à les apprendre pas à pas.
+                {" "}
+                Les guides des{" "}
+                <Link href="/guides/apprendre-hiragana" className="link-button text-sm!">
+                  hiragana
+                </Link>{" "}
+                et des{" "}
+                <Link href="/guides/apprendre-katakana" className="link-button text-sm!">
+                  katakana
+                </Link>{" "}
+                aident à les apprendre pas à pas.
               </span>
             </p>
           </div>
@@ -80,7 +98,12 @@ export default function KanaPage() {
               <FilterChips options={groupOptions} value={group} onChange={setGroup} label="Groupe" />
             </div>
             <div className="min-w-56 flex-1 max-md:hidden">
-              <SearchField value={query} onChange={setQuery} placeholder="Un son (ex. ka, shi) ou un kana" label="Rechercher un kana" />
+              <SearchField
+                value={query}
+                onChange={setQuery}
+                placeholder="Un son (ex. ka, shi) ou un kana"
+                label="Rechercher un kana"
+              />
             </div>
           </div>
 
@@ -102,25 +125,29 @@ export default function KanaPage() {
                 entry === null ? (
                   <span key={`vide-${index}`} aria-hidden="true" />
                 ) : (
-                <button
-                  type="button"
-                  key={entry.kana}
-                  onClick={() => setOpened(entry)}
-                  title={masteryLabel(mastery[entry.kana]) ?? "Voir l'ordre des traits"}
-                  aria-label={`${entry.kana} (${entry.romaji})\u00A0: voir l'ordre des traits`}
-                  className={`token-card mb-0! flex cursor-pointer flex-col items-center gap-1 px-1! py-1.5! text-center sm:py-3! transition hover:border-[var(--accent)] ${masteryClass(mastery[entry.kana])}`}
-                >
-                  <span className="text-2xl font-bold leading-tight sm:text-4xl text-[var(--ink)]" lang="ja">
-                    {entry.kana}
-                  </span>
-                  <span className="text-sm font-semibold text-[var(--accent-dark)]">
-                    {entry.romaji}
-                    <MasteryNote stat={mastery[entry.kana]} />
-                  </span>
-                  <span className="text-xs text-[var(--muted)] max-md:hidden" lang="ja" title={SCRIPT_LABELS[script === "hiragana" ? "katakana" : "hiragana"]}>
-                    {entry.counterpart}
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    key={entry.kana}
+                    onClick={() => setOpened(entry)}
+                    title={masteryLabel(mastery[entry.kana]) ?? "Voir l'ordre des traits"}
+                    aria-label={`${entry.kana} (${entry.romaji})\u00A0: voir l'ordre des traits`}
+                    className={`token-card mb-0! flex cursor-pointer flex-col items-center gap-1 px-1! py-1.5! text-center sm:py-3! transition hover:border-[var(--accent)] ${masteryClass(mastery[entry.kana])}`}
+                  >
+                    <span className="text-2xl font-bold leading-tight sm:text-4xl text-[var(--ink)]" lang="ja">
+                      {entry.kana}
+                    </span>
+                    <span className="text-sm font-semibold text-[var(--accent-dark)]">
+                      {entry.romaji}
+                      <MasteryNote stat={mastery[entry.kana]} />
+                    </span>
+                    <span
+                      className="text-xs text-[var(--muted)] max-md:hidden"
+                      lang="ja"
+                      title={SCRIPT_LABELS[script === "hiragana" ? "katakana" : "hiragana"]}
+                    >
+                      {entry.counterpart}
+                    </span>
+                  </button>
                 )
               }
             />

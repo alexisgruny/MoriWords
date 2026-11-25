@@ -122,9 +122,7 @@ export default function HistoriquePage() {
       setHasMore(result.hasMore);
     } catch (loadError) {
       setError(
-        loadError instanceof Error
-          ? loadError.message
-          : "Une erreur est survenue lors du chargement de l'historique.",
+        loadError instanceof Error ? loadError.message : "Une erreur est survenue lors du chargement de l'historique.",
       );
     } finally {
       setIsLoadingMore(false);
@@ -164,11 +162,7 @@ export default function HistoriquePage() {
             </>
           ) : null}
 
-          {error ? (
-            <p className="error-banner mb-4">
-              {error}
-            </p>
-          ) : null}
+          {error ? <p className="error-banner mb-4">{error}</p> : null}
 
           {isLoading ? (
             <div className="grid gap-3 md:grid-cols-2 md:gap-x-10">
@@ -229,7 +223,16 @@ export default function HistoriquePage() {
           ) : (
             <div className="empty-state">
               <span className="empty-state-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M6 3h9l3 3v15H6z" />
                   <path d="M9 10h6M9 14h6" />
                 </svg>

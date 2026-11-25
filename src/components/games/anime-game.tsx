@@ -108,7 +108,10 @@ function newGame(mode: AnimeGameMode, excluded: Set<string>): Round[] {
   const known = ANIME_TITLES.filter((title) => !excluded.has(title.fr));
   return riddles.slice(0, ROUNDS).map((riddle) => {
     const pool = known.filter((other) => other.fr !== riddle.answer);
-    const others = shuffle(pool.length >= 3 ? pool : ANIME_TITLES.filter((other) => other.fr !== riddle.answer)).slice(0, 3);
+    const others = shuffle(pool.length >= 3 ? pool : ANIME_TITLES.filter((other) => other.fr !== riddle.answer)).slice(
+      0,
+      3,
+    );
     return { riddle, choices: shuffle([riddle.answer, ...others.map((other) => other.fr)]) };
   });
 }
@@ -126,7 +129,11 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
   const [isRecord, setIsRecord] = useState(false);
   const { record, submit } = useRecord(mode === "titres" ? "anime" : "repliques");
   // Rien côté serveur : le choix n'apparaît qu'une fois dans le navigateur.
-  const excludedRaw = useSyncExternalStore(subscribeExcluded, () => readExcludedRaw(mode), () => "[]");
+  const excludedRaw = useSyncExternalStore(
+    subscribeExcluded,
+    () => readExcludedRaw(mode),
+    () => "[]",
+  );
   const excluded = parseExcluded(mode, excludedRaw);
   // Partie personnalisée : moins d'animes, donc pas de record (il ne serait pas comparable).
   const isCustom = excluded.size > 0;
@@ -192,7 +199,9 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
             </button>
           </div>
         </details>
-        {isCustom ? <p className="text-sm text-[var(--muted)]">Partie personnalisée : elle ne compte pas pour le record.</p> : null}
+        {isCustom ? (
+          <p className="text-sm text-[var(--muted)]">Partie personnalisée : elle ne compte pas pour le record.</p>
+        ) : null}
         <button type="button" onClick={start} disabled={selectedCount < MIN_ANIMES} className="primary-button">
           Commencer
         </button>
@@ -250,7 +259,10 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
       </p>
       <div className="panel text-center">
         {/* Texte long (plus de 12 signes) : plus petit sur téléphone, pour tenir sur un écran. */}
-        <p className={`text-3xl leading-snug font-bold text-[var(--ink)] ${riddle.ja.length > 12 ? "max-md:text-[1.35rem]" : "max-md:text-[1.7rem]"}`} lang="ja">
+        <p
+          className={`text-3xl leading-snug font-bold text-[var(--ink)] ${riddle.ja.length > 12 ? "max-md:text-[1.35rem]" : "max-md:text-[1.7rem]"}`}
+          lang="ja"
+        >
           {riddle.ja}
         </p>
         {hints >= 1 || isAnswered ? (
@@ -258,11 +270,19 @@ export function AnimeGame({ mode = "titres" }: { mode?: AnimeGameMode }) {
             <span lang="ja">{riddle.kana}</span> <span className="text-sm text-[var(--muted)]">({riddle.romaji})</span>
           </p>
         ) : null}
-        {hints >= 2 || isAnswered ? <p className="fade-in-up mt-1 text-sm text-[var(--muted)]">« {riddle.meaning} »</p> : null}
-        {hints >= 3 && !isAnswered && riddle.speaker ? <p className="fade-in-up mt-1 text-sm text-[var(--muted)]">Dit par {riddle.speaker}.</p> : null}
+        {hints >= 2 || isAnswered ? (
+          <p className="fade-in-up mt-1 text-sm text-[var(--muted)]">« {riddle.meaning} »</p>
+        ) : null}
+        {hints >= 3 && !isAnswered && riddle.speaker ? (
+          <p className="fade-in-up mt-1 text-sm text-[var(--muted)]">Dit par {riddle.speaker}.</p>
+        ) : null}
         {!isAnswered && hints < maxHints ? (
           <button type="button" onClick={() => setHints(hints + 1)} className="link-button mt-2 text-sm!">
-            {hints === 0 ? "Indice\u00A0: la lecture (−1 point)" : hints === 1 ? `Indice\u00A0: ${texts.meaningHint} (−1 point)` : "Dernier indice : le personnage (−1 point)"}
+            {hints === 0
+              ? "Indice\u00A0: la lecture (−1 point)"
+              : hints === 1
+                ? `Indice\u00A0: ${texts.meaningHint} (−1 point)`
+                : "Dernier indice : le personnage (−1 point)"}
           </button>
         ) : null}
       </div>

@@ -6,12 +6,7 @@ import { useState } from "react";
 import { MasteryLegend, MasteryNote, masteryClass, masteryLabel, useMastery } from "@/components/mastery";
 import { NoResults, ReferenceToolbar } from "@/components/reference-toolbar";
 import { ScrollList } from "@/components/paged-list";
-import {
-  GRAMMAR_LEVELS,
-  type GrammarLevel,
-  filterGrammarPoints,
-  grammarPoints,
-} from "@/lib/grammar/points";
+import { GRAMMAR_LEVELS, type GrammarLevel, filterGrammarPoints, grammarPoints } from "@/lib/grammar/points";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 
 const counts = Object.fromEntries(
@@ -36,12 +31,18 @@ export default function GrammarPage() {
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)] max-md:text-xl!">Grammaire par niveau JLPT</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
-              Les structures à connaître de N5 à N1. Ouvre un point pour sa règle, ses exemples
-              (lecture, romaji, audio) et le piège à éviter. Choisis un niveau ou cherche un motif.
-              Pour démarrer, lis le <Link href="/guides/particules-japonaises" className="link-button text-sm!">guide des particules</Link>.
+              Les structures à connaître de N5 à N1. Ouvre un point pour sa règle, ses exemples (lecture, romaji, audio)
+              et le piège à éviter. Choisis un niveau ou cherche un motif. Pour démarrer, lis le{" "}
+              <Link href="/guides/particules-japonaises" className="link-button text-sm!">
+                guide des particules
+              </Link>
+              .
             </p>
           </div>
-          <Link href="/exercices/grammaire" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">
+          <Link
+            href="/exercices/grammaire"
+            className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!"
+          >
             S&apos;exercer →
           </Link>
         </header>

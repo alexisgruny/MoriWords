@@ -22,7 +22,9 @@ describe("parseTokenList", () => {
   it("refuses empty, oversized or malformed lists", () => {
     expect(parseTokenList([])).toBeNull();
     expect(parseTokenList("nope")).toBeNull();
-    expect(parseTokenList(Array.from({ length: MAX_TOKENS_PER_TEXT + 1 }, (_, i) => token({ position: i % 100 })))).toBeNull();
+    expect(
+      parseTokenList(Array.from({ length: MAX_TOKENS_PER_TEXT + 1 }, (_, i) => token({ position: i % 100 }))),
+    ).toBeNull();
     expect(parseTokenList([token({ surface: 42 })])).toBeNull();
     expect(parseTokenList([token({ surface: "x".repeat(101) })])).toBeNull();
     expect(parseTokenList([token({ position: -1 })])).toBeNull();

@@ -79,7 +79,9 @@ export function CelebrationLayer() {
             {banner.icon}
           </span>
           <span className="min-w-0">
-            <span className="block text-xs font-semibold tracking-wide text-[var(--accent-dark)] uppercase">Succès débloqué</span>
+            <span className="block text-xs font-semibold tracking-wide text-[var(--accent-dark)] uppercase">
+              Succès débloqué
+            </span>
             <span className="block font-bold text-[var(--ink)]">{banner.title}</span>
             <Link href="/jeux/succes" className="link-button text-xs!" onClick={() => setBanner(null)}>
               Voir mes succès →

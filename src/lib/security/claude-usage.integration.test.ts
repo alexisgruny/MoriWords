@@ -4,7 +4,12 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { DEMO_CLAUDE_MESSAGE } from "@/lib/access/access";
 import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
 import { prisma } from "@/lib/db/prisma";
-import { USER_QUOTA_EXCEEDED_MESSAGE, consumeUserClaudeQuota, recordClaudeUsage, runWithClaudeContext } from "./claude-usage";
+import {
+  USER_QUOTA_EXCEEDED_MESSAGE,
+  consumeUserClaudeQuota,
+  recordClaudeUsage,
+  runWithClaudeContext,
+} from "./claude-usage";
 
 const ACTION = `test-usage-${Date.now()}`;
 let userId = "";

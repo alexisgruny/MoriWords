@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/seo";
 
 const base = pageMetadata({
   title: "Défi du jour\u00A0: 10 questions de japonais · MoriWords",
-  description: "Chaque jour, 10 questions de japonais en français, les mêmes pour tout le monde, du débutant au N3. Partage ton score\u202F!",
+  description:
+    "Chaque jour, 10 questions de japonais en français, les mêmes pour tout le monde, du débutant au N3. Partage ton score\u202F!",
   path: "/defi",
 });
 
@@ -29,14 +30,17 @@ export default function ChallengePage() {
           <details className="mt-1 text-sm text-[var(--muted)] sm:mt-2">
             <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               10 questions, les mêmes pour tous.{" "}
-              <span className="inline-grid h-5 w-5 place-items-center rounded-full border border-[var(--line-strong)] align-middle text-xs font-bold text-[var(--ink)]" aria-label="En savoir plus">
+              <span
+                className="inline-grid h-5 w-5 place-items-center rounded-full border border-[var(--line-strong)] align-middle text-xs font-bold text-[var(--ink)]"
+                aria-label="En savoir plus"
+              >
                 i
               </span>
             </summary>
             <p className="mt-2 leading-6">
-              Les questions vont du tout débutant au N3 (le niveau intermédiaire de l&apos;examen officiel de japonais). Tu as une
-              seule tentative par question. À la fin, tu vois les corrections expliquées et tu peux partager ton score. Un nouveau
-              défi arrive chaque jour à minuit.
+              Les questions vont du tout débutant au N3 (le niveau intermédiaire de l&apos;examen officiel de japonais).
+              Tu as une seule tentative par question. À la fin, tu vois les corrections expliquées et tu peux partager
+              ton score. Un nouveau défi arrive chaque jour à minuit.
             </p>
           </details>
         </header>

@@ -86,4 +86,3 @@ export const auth = betterAuth({
   // Pose le cookie de session aussi depuis les Server Actions (Next.js).
   plugins: [nextCookies()],
 });
-

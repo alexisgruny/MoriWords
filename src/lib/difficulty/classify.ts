@@ -18,7 +18,10 @@ const LEVEL_RANK: Record<JlptVocabularyLevel, number> = { N5: 0, N4: 1, N3: 2, N
 // sources se recoupent) garde le plus facile : いい est N5, pas N4.
 export const WORD_LEVELS: Record<string, JlptVocabularyLevel> = {};
 for (const [key, level] of Object.entries(JLPT_WORDS)) {
-  for (const word of key.split(/[;；、]/).map((part) => part.trim()).filter(Boolean)) {
+  for (const word of key
+    .split(/[;；、]/)
+    .map((part) => part.trim())
+    .filter(Boolean)) {
     const current = WORD_LEVELS[word];
     if (!current || LEVEL_RANK[level] < LEVEL_RANK[current]) {
       WORD_LEVELS[word] = level;
@@ -35,11 +38,7 @@ function normalize(value: string): string {
 // (sauf mots-outils) par sa lecture écrite en kana comme mot du dataset
 // (ex. 下さい → ください), puis, pour un mot écrit en kana, comme lecture d'un
 // mot en kanji du dataset. Ne devine jamais : renvoie "unknown" sinon.
-export function classifyDifficulty(
-  lemma: string,
-  reading?: string | null,
-  partOfSpeech?: string | null,
-): JLPTLevel {
+export function classifyDifficulty(lemma: string, reading?: string | null, partOfSpeech?: string | null): JLPTLevel {
   const normalizedLemma = normalize(lemma);
   const normalizedReading = normalize(reading ?? "");
 

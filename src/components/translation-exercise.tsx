@@ -203,9 +203,7 @@ export function TranslationExercise({
       onAnswered?.(data.correction.verdict === "correct");
     } catch (error) {
       showToast(
-        error instanceof Error && error.message !== "correction failed"
-          ? error.message
-          : "La correction a échoué.",
+        error instanceof Error && error.message !== "correction failed" ? error.message : "La correction a échoué.",
         "error",
       );
     } finally {
@@ -277,7 +275,11 @@ export function TranslationExercise({
         </>
       )}
 
-      {isLoadingExercise ? <div className="skeleton h-36 rounded-2xl"><span className="sr-only">Préparation de la phrase</span></div> : null}
+      {isLoadingExercise ? (
+        <div className="skeleton h-36 rounded-2xl">
+          <span className="sr-only">Préparation de la phrase</span>
+        </div>
+      ) : null}
 
       {!isLoadingExercise && info ? <div className="empty-state">{info}</div> : null}
 
@@ -290,13 +292,19 @@ export function TranslationExercise({
           >
             <div className={`flex flex-wrap items-center gap-2 ${isKanji ? "justify-center" : ""}`}>
               <span className="eyebrow">
-                {isReading ? "Comment se lit ce kanji\u202F?" : isKanji ? "Que veut dire ce kanji\u202F?" : "À traduire en japonais"}
+                {isReading
+                  ? "Comment se lit ce kanji\u202F?"
+                  : isKanji
+                    ? "Que veut dire ce kanji\u202F?"
+                    : "À traduire en japonais"}
               </span>
               {exercise.level ? <span className={jlptBadgeClass(exercise.level)}>{exercise.level}</span> : null}
             </div>
             <p
               className={
-                isKanji ? "mt-1 text-5xl font-bold text-[var(--ink)] sm:mt-3 sm:text-6xl" : "mt-2 text-xl font-semibold leading-snug text-[var(--ink)]"
+                isKanji
+                  ? "mt-1 text-5xl font-bold text-[var(--ink)] sm:mt-3 sm:text-6xl"
+                  : "mt-2 text-xl font-semibold leading-snug text-[var(--ink)]"
               }
               lang={isKanji ? "ja" : undefined}
             >
@@ -344,7 +352,10 @@ export function TranslationExercise({
                   // La correction juste sous les choix, à côté du bouton : en
                   // dessous, elle tombait sous la barre d'onglets du téléphone.
                   <>
-                    <p className={`fade-in-up min-w-0 flex-1 basis-56 rounded-2xl border p-3 text-sm sm:p-4 ${VERDICT_STYLES[correction.correction.verdict]}`} role="status">
+                    <p
+                      className={`fade-in-up min-w-0 flex-1 basis-56 rounded-2xl border p-3 text-sm sm:p-4 ${VERDICT_STYLES[correction.correction.verdict]}`}
+                      role="status"
+                    >
                       <span className="font-bold">{VERDICT_LABELS[correction.correction.verdict]}.</span>{" "}
                       {correction.correction.verdict === "correct" ? (
                         "Bien joué\u202F!"
@@ -405,7 +416,9 @@ export function TranslationExercise({
                     void handleSubmit();
                   }
                 }}
-                placeholder={isReading ? "ひらがな ou カタカナ" : isKanji ? "Écris le sens en français" : "日本語で書いてみよう"}
+                placeholder={
+                  isReading ? "ひらがな ou カタカナ" : isKanji ? "Écris le sens en français" : "日本語で書いてみよう"
+                }
                 lang={isKanji && !isReading ? "fr" : "ja"}
                 // Kanji : un mot suffit, une ligne de saisie.
                 rows={isKanji ? 1 : 3}
@@ -437,7 +450,9 @@ export function TranslationExercise({
           )}
 
           {correction && format !== "choice" ? (
-            <div className={`fade-in-up mt-3 rounded-2xl border p-3 sm:mt-4 sm:p-4 ${VERDICT_STYLES[correction.correction.verdict]}`}>
+            <div
+              className={`fade-in-up mt-3 rounded-2xl border p-3 sm:mt-4 sm:p-4 ${VERDICT_STYLES[correction.correction.verdict]}`}
+            >
               <p className="flex items-center gap-2 text-base font-bold">
                 <span
                   className="grid h-6 w-6 place-items-center rounded-full border-2 border-current text-xs"
@@ -482,7 +497,12 @@ export function TranslationExercise({
                     <span className="font-semibold">{isReading ? "Lectures\u00A0: " : "Sens attendu\u00A0: "}</span>
                     <span lang={isReading ? "ja" : undefined}>{correction.reference}</span>
                     {isReading ? (
-                      <SpeakButton text={correction.reference.replace(/[.-]/g, "")} label="Écouter" size="sm" className="ml-2 align-middle" />
+                      <SpeakButton
+                        text={correction.reference.replace(/[.-]/g, "")}
+                        label="Écouter"
+                        size="sm"
+                        className="ml-2 align-middle"
+                      />
                     ) : null}
                   </p>
                 ) : null
@@ -495,7 +515,12 @@ export function TranslationExercise({
                   <p className="mt-1 text-sm text-[var(--muted)]">
                     <span className="font-semibold">Référence&nbsp;: </span>
                     <JapaneseText text={correction.reference} interactive />
-                    <SpeakButton text={correction.reference} label="Écouter la référence" size="sm" className="ml-2 align-middle" />
+                    <SpeakButton
+                      text={correction.reference}
+                      label="Écouter la référence"
+                      size="sm"
+                      className="ml-2 align-middle"
+                    />
                   </p>
                 </>
               )}

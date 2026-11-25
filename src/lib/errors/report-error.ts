@@ -8,7 +8,15 @@ const reported = new Set<string>();
 // Bruit sans rapport avec le site : extensions, avertissements bénins,
 // fonctions appelées par le navigateur intégré d'une appli (HelloTalk :
 // « Can't find variable: onHide »).
-const IGNORED = [/Can't find variable: on[A-Z]\w*/, /ResizeObserver loop/i, /extension:\/\//i, /^Script error\.?$/i, /Non-Error promise rejection/i, /AbortError/i, /Load failed|Failed to fetch|NetworkError/i];
+const IGNORED = [
+  /Can't find variable: on[A-Z]\w*/,
+  /ResizeObserver loop/i,
+  /extension:\/\//i,
+  /^Script error\.?$/i,
+  /Non-Error promise rejection/i,
+  /AbortError/i,
+  /Load failed|Failed to fetch|NetworkError/i,
+];
 
 export function describeError(error: unknown): string {
   if (error instanceof Error) {
@@ -28,7 +36,11 @@ function comesFromInjectedScript(description: string): boolean {
 }
 
 export function shouldReport(description: string): boolean {
-  return description.trim().length >= 3 && !comesFromInjectedScript(description) && !IGNORED.some((pattern) => pattern.test(description));
+  return (
+    description.trim().length >= 3 &&
+    !comesFromInjectedScript(description) &&
+    !IGNORED.some((pattern) => pattern.test(description))
+  );
 }
 
 export function reportClientError(error: unknown, source: "page" | "global") {

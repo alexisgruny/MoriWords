@@ -35,13 +35,21 @@ const frenchTexts = (lesson: Lesson) => [
   lesson.title,
   lesson.summary,
   ...(lesson.keyPoints ?? []),
-  ...lesson.sections.flatMap((section) => [section.title, section.formula ?? "", section.tip ?? "", ...section.paragraphs]),
+  ...lesson.sections.flatMap((section) => [
+    section.title,
+    section.formula ?? "",
+    section.tip ?? "",
+    ...section.paragraphs,
+  ]),
   ...lesson.sections.flatMap((section) => (section.examples ?? []).map((example) => example.fr)),
   ...(lesson.vocabulary ?? []).map((word) => word.fr),
   ...(lesson.exercise.kind === "lesson-qcm" ? lesson.exercise.questions.map((question) => question.fr) : []),
   ...(lesson.writing?.questions ?? []).map((question) => question.fr),
   ...(lesson.exercise.kind === "reading"
-    ? [lesson.exercise.translation, ...(lesson.exercise.questions ?? []).flatMap((question) => [question.fr, question.answer, ...question.wrong])]
+    ? [
+        lesson.exercise.translation,
+        ...(lesson.exercise.questions ?? []).flatMap((question) => [question.fr, question.answer, ...question.wrong]),
+      ]
     : []),
 ];
 
@@ -60,11 +68,20 @@ describe("orthographe du contenu", () => {
     const texts = LESSONS.flatMap((lesson) => [
       lesson.title,
       lesson.summary,
-      ...lesson.sections.flatMap((section) => [section.title, section.tip ?? "", ...section.paragraphs, ...(section.examples ?? []).map((example) => example.fr)]),
+      ...lesson.sections.flatMap((section) => [
+        section.title,
+        section.tip ?? "",
+        ...section.paragraphs,
+        ...(section.examples ?? []).map((example) => example.fr),
+      ]),
       ...(lesson.exercise.kind === "reading"
         ? [
             lesson.exercise.translation,
-            ...(lesson.exercise.questions ?? []).flatMap((question) => [question.fr, question.answer, ...question.wrong]),
+            ...(lesson.exercise.questions ?? []).flatMap((question) => [
+              question.fr,
+              question.answer,
+              ...question.wrong,
+            ]),
           ]
         : []),
       ...(lesson.keyPoints ?? []),
@@ -85,24 +102,106 @@ describe("orthographe du contenu", () => {
   });
 
   it("titres d'animes (noms et mots anglais cités à part)", () => {
-    const names = new Set(["Naruto", "Chihiro", "Sen", "Totoro", "Conan", "Seiya", "Tsubasa", "Hauru", "Laputa", "Nausicaä", "Tokyo", "Peter", "Pan", "Frieren", "JoJo", "seinto", "gūru", "slime", "ramen", "one", "piece", "death", "slam", "dunk", "smashé"]);
+    const names = new Set([
+      "Naruto",
+      "Chihiro",
+      "Sen",
+      "Totoro",
+      "Conan",
+      "Seiya",
+      "Tsubasa",
+      "Hauru",
+      "Laputa",
+      "Nausicaä",
+      "Tokyo",
+      "Peter",
+      "Pan",
+      "Frieren",
+      "JoJo",
+      "seinto",
+      "gūru",
+      "slime",
+      "ramen",
+      "one",
+      "piece",
+      "death",
+      "slam",
+      "dunk",
+      "smashé",
+    ]);
     const texts = ANIME_TITLES.flatMap((anime) => [anime.literal, ...anime.parts.map((part) => part.fr)]);
     expect(texts.flatMap((text) => findUnknownWords(text)).filter((word) => !names.has(word))).toEqual([]);
   });
 
   it("répliques cultes (noms à part)", () => {
-    const names = new Set(["Kenshiro", "Eren", "Erwin", "Luffy", "Naruto", "Gojo", "Tanjiro", "Giyu", "Goku", "Kamehameha", "Hawaï", "Conan", "Bunny", "Light", "Shinji", "Elric", "Pazu", "Sheeta", "Muska", "Laputa", "Moro", "Sacha", "Pikachu", "Jotaro", "Seiya", "Olive", "Kagome", "Anzai", "Kirito", "kosumo", "dōri", "ha", "turn", "draw", "nani", "qu'Eren", "jutsu", "saikyō", "Rei", "Ashitaka", "pfff", ...ANIME_TITLES.flatMap((anime) => anime.fr.split(/[\s,]+/))]);
-    const texts = ANIME_QUOTES.flatMap((quote) => [quote.fr, quote.speaker, quote.context, ...quote.parts.map((part) => part.fr)]);
+    const names = new Set([
+      "Kenshiro",
+      "Eren",
+      "Erwin",
+      "Luffy",
+      "Naruto",
+      "Gojo",
+      "Tanjiro",
+      "Giyu",
+      "Goku",
+      "Kamehameha",
+      "Hawaï",
+      "Conan",
+      "Bunny",
+      "Light",
+      "Shinji",
+      "Elric",
+      "Pazu",
+      "Sheeta",
+      "Muska",
+      "Laputa",
+      "Moro",
+      "Sacha",
+      "Pikachu",
+      "Jotaro",
+      "Seiya",
+      "Olive",
+      "Kagome",
+      "Anzai",
+      "Kirito",
+      "kosumo",
+      "dōri",
+      "ha",
+      "turn",
+      "draw",
+      "nani",
+      "qu'Eren",
+      "jutsu",
+      "saikyō",
+      "Rei",
+      "Ashitaka",
+      "pfff",
+      ...ANIME_TITLES.flatMap((anime) => anime.fr.split(/[\s,]+/)),
+    ]);
+    const texts = ANIME_QUOTES.flatMap((quote) => [
+      quote.fr,
+      quote.speaker,
+      quote.context,
+      ...quote.parts.map((part) => part.fr),
+    ]);
     expect(texts.flatMap((text) => findUnknownWords(text)).filter((word) => !names.has(word))).toEqual([]);
   });
 
   it("pièges des fiches de grammaire", () => {
-    expect(Object.values(GRAMMAR_POINT_DETAILS).flatMap((details) => findUnknownWords(stripMarks(details.tip)))).toEqual([]);
+    expect(
+      Object.values(GRAMMAR_POINT_DETAILS).flatMap((details) => findUnknownWords(stripMarks(details.tip))),
+    ).toEqual([]);
   });
 
   it("guides", () => {
     for (const guide of GUIDES) {
-      const texts = [guide.title, guide.description, guide.intro, ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.list ?? [])]), ...guide.links.map((link) => link.label)];
+      const texts = [
+        guide.title,
+        guide.description,
+        guide.intro,
+        ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.list ?? [])]),
+        ...guide.links.map((link) => link.label),
+      ];
       for (const text of texts) {
         expect(findUnknownWords(text), `${guide.slug} : « ${text.slice(0, 50)} »`).toEqual([]);
       }

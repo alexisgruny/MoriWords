@@ -38,10 +38,19 @@ const kana = [...hiragana, ...hiragana.map((char) => String.fromCharCode(char.ch
 
 const kanjiSource = fs.readFileSync(path.join(here, "..", "src", "lib", "kanji", "jlpt-kanji-data.ts"), "utf8");
 const marker = "KANJI_DATA: Record<string, RawKanjiEntry> = ";
-const kanji = Object.keys(JSON.parse(kanjiSource.slice(kanjiSource.indexOf(marker) + marker.length).trim().replace(/;\s*$/, "")));
+const kanji = Object.keys(
+  JSON.parse(
+    kanjiSource
+      .slice(kanjiSource.indexOf(marker) + marker.length)
+      .trim()
+      .replace(/;\s*$/, ""),
+  ),
+);
 
 const sameTail = (a, b, n = 3) =>
-  a.length >= n && b.length >= n && a.slice(-n).every((point, i) => point[0] === b[b.length - n + i][0] && point[1] === b[b.length - n + i][1]);
+  a.length >= n &&
+  b.length >= n &&
+  a.slice(-n).every((point, i) => point[0] === b[b.length - n + i][0] && point[1] === b[b.length - n + i][1]);
 
 function mergeSplitStrokes(data) {
   const strokes = [];
@@ -99,4 +108,6 @@ fs.writeFileSync(
   ].join("\n"),
 );
 
-console.log(`${written} tracés écrits dans public/strokes, ${missing.length} absents de la source : ${missing.join("")}`);
+console.log(
+  `${written} tracés écrits dans public/strokes, ${missing.length} absents de la source : ${missing.join("")}`,
+);

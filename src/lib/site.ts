@@ -18,7 +18,10 @@ export const INDEXABLE_PATHS: string[] = [
   "/guides",
   ...GUIDES.map((guide) => `/guides/${guide.slug}`),
   "/lecons",
-  ...COURSES.flatMap((course) => [course.basePath, ...course.lessons.map((lesson) => `${course.basePath}/${lesson.id}`)]),
+  ...COURSES.flatMap((course) => [
+    course.basePath,
+    ...course.lessons.map((lesson) => `${course.basePath}/${lesson.id}`),
+  ]),
   "/kana",
   "/exercices/kana",
   "/kanji",

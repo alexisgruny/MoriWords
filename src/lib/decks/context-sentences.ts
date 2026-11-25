@@ -6,7 +6,10 @@ import CONTEXT from "@/lib/decks/data/context-sentences.json";
 // calcul ni appel à Claude pendant la révision.
 export type ContextSentence = { ja: string; fr: string; surface: string };
 
-const data = CONTEXT as unknown as { sentences: Array<[string, string]>; index: Record<string, Array<[number, string]>> };
+const data = CONTEXT as unknown as {
+  sentences: Array<[string, string]>;
+  index: Record<string, Array<[number, string]>>;
+};
 
 // written : l'écriture en kanji d'un mot noté en kana (わたし → 私), essayée
 // d'abord ; seed : choisit parmi les phrases du mot (une autre à chaque

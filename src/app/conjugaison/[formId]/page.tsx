@@ -45,7 +45,10 @@ export default async function ConjugationFormPage({ params }: PageProps<"/conjug
   const tableRows =
     table?.kind === "verbes"
       ? table.rows.map((row) => (
-          <div key={row.base} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--line)] px-3 py-2">
+          <div
+            key={row.base}
+            className="flex items-center justify-between gap-2 rounded-xl border border-[var(--line)] px-3 py-2"
+          >
             <span className="min-w-0">
               <span className="text-[var(--ink)]" lang="ja">
                 {row.base}
@@ -178,7 +181,12 @@ export default async function ConjugationFormPage({ params }: PageProps<"/conjug
                           {table?.kind === "verbes" ? "Avec des verbes courants" : "Avec des adjectifs courants"}
                         </h2>
                         {/* Téléphone : quelques lignes par page (la barre de l'écran les fait défiler). */}
-                        <PagedBlocks pageSize={table?.kind === "verbes" ? 5 : 2} label="lignes" className="mt-3 flex flex-col gap-2" blocks={tableRows} />
+                        <PagedBlocks
+                          pageSize={table?.kind === "verbes" ? 5 : 2}
+                          label="lignes"
+                          className="mt-3 flex flex-col gap-2"
+                          blocks={tableRows}
+                        />
                       </section>
                     ),
                   },
@@ -186,8 +194,18 @@ export default async function ConjugationFormPage({ params }: PageProps<"/conjug
               : []),
             ...(inLesson
               ? [
-                  ...ruleScreens({ title: `Dans la leçon : ${inLesson.section.title}`, formula: inLesson.section.formula, paragraphs: inLesson.section.paragraphs }, "lesson", "Dans la leçon"),
-                  ...(inLesson.section.tip ? [{ key: "lesson-tip", title: "Piège", content: <SectionTip tip={inLesson.section.tip} /> }] : []),
+                  ...ruleScreens(
+                    {
+                      title: `Dans la leçon : ${inLesson.section.title}`,
+                      formula: inLesson.section.formula,
+                      paragraphs: inLesson.section.paragraphs,
+                    },
+                    "lesson",
+                    "Dans la leçon",
+                  ),
+                  ...(inLesson.section.tip
+                    ? [{ key: "lesson-tip", title: "Piège", content: <SectionTip tip={inLesson.section.tip} /> }]
+                    : []),
                   ...exampleScreens("lesson-examples", inLesson.section.examples ?? []),
                 ]
               : []),
@@ -198,11 +216,17 @@ export default async function ConjugationFormPage({ params }: PageProps<"/conjug
                 <>
                   <section className="panel flex flex-col gap-3">
                     <h2 className="text-lg font-bold text-[var(--ink)]">S&apos;entraîner</h2>
-                    <Link href={`/exercices/conjugaison?forme=${encodeURIComponent(form.id)}`} className="primary-button text-center">
+                    <Link
+                      href={`/exercices/conjugaison?forme=${encodeURIComponent(form.id)}`}
+                      className="primary-button text-center"
+                    >
                       ✍️ S&apos;entraîner sur cette forme →
                     </Link>
                     {inLesson ? (
-                      <Link href={`${inLesson.course.basePath}/${inLesson.lesson.id}`} className="secondary-button text-center">
+                      <Link
+                        href={`${inLesson.course.basePath}/${inLesson.lesson.id}`}
+                        className="secondary-button text-center"
+                      >
                         📖 La leçon complète&nbsp;: {inLesson.course.title}, leçon {inLesson.lesson.number} →
                       </Link>
                     ) : (

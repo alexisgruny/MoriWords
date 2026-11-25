@@ -32,7 +32,8 @@ const PRACTICE_LINKS: Record<ExamCategory, { href: string; label: string }> = {
   conjugaison: { href: "/conjugaison", label: "Revoir la conjugaison" },
 };
 
-const formatDate = (iso: string) => new Date(iso).toLocaleString("fr-FR", { weekday: "long", hour: "2-digit", minute: "2-digit" });
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleString("fr-FR", { weekday: "long", hour: "2-digit", minute: "2-digit" });
 
 // Paliers MoriWords : un examen blanc par niveau (40 questions, 75 % pour
 // réussir). Ce n'est pas le JLPT officiel, juste un repère pour progresser.
@@ -154,7 +155,10 @@ export default function LevelsPage() {
   }
 
   const errorBox = error ? (
-    <p className="rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--ink)]" role="alert">
+    <p
+      className="rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--ink)]"
+      role="alert"
+    >
       {error}
     </p>
   ) : null;
@@ -169,11 +173,15 @@ export default function LevelsPage() {
           <div className="flex items-center justify-between text-sm text-[var(--muted)]">
             <h1 className="min-w-0 truncate text-base! font-semibold text-[var(--ink)]">{examLabel(running.examId)}</h1>
             <span className="shrink-0">
-              Question {position + 1} / {running.questions.length} · {answeredCount} répondue{answeredCount > 1 ? "s" : ""}
+              Question {position + 1} / {running.questions.length} · {answeredCount} répondue
+              {answeredCount > 1 ? "s" : ""}
             </span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-[var(--line)]">
-            <div className="h-full bg-[var(--accent)]" style={{ width: `${(answeredCount / running.questions.length) * 100}%` }} />
+            <div
+              className="h-full bg-[var(--accent)]"
+              style={{ width: `${(answeredCount / running.questions.length) * 100}%` }}
+            />
           </div>
 
           <div className="panel">
@@ -232,7 +240,9 @@ export default function LevelsPage() {
             ) : null}
           </div>
           {answeredCount < running.questions.length && isLast ? (
-            <p className="text-sm text-[var(--muted)]">{running.questions.length - answeredCount} question(s) sans réponse&nbsp;: elles compteront comme fausses.</p>
+            <p className="text-sm text-[var(--muted)]">
+              {running.questions.length - answeredCount} question(s) sans réponse&nbsp;: elles compteront comme fausses.
+            </p>
           ) : null}
           {errorBox}
         </div>
@@ -247,15 +257,18 @@ export default function LevelsPage() {
           <p className="eyebrow mb-1">Suivi</p>
           <h1 className="text-[var(--ink)]">Paliers MoriWords</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
-            Un examen blanc par niveau&nbsp;: 40 questions à choix (kanji, vocabulaire, grammaire, conjugaison), réussi à partir de 75 %. Chaque examen est tiré au
-            hasard. Si tu le rates, tu pourras le repasser 24 h plus tard. Après chaque partie d&apos;un cours, un examen de 20 questions vérifie que tu as compris
-            ses leçons, et se repasse quand tu veux. C&apos;est un repère pour progresser, pas le JLPT officiel ni un certificat.
+            Un examen blanc par niveau&nbsp;: 40 questions à choix (kanji, vocabulaire, grammaire, conjugaison), réussi
+            à partir de 75 %. Chaque examen est tiré au hasard. Si tu le rates, tu pourras le repasser 24 h plus tard.
+            Après chaque partie d&apos;un cours, un examen de 20 questions vérifie que tu as compris ses leçons, et se
+            repasse quand tu veux. C&apos;est un repère pour progresser, pas le JLPT officiel ni un certificat.
           </p>
         </header>
 
         {errorBox}
 
-        {result ? <ExamResult result={result} label={examLabel(result.examId)} onClose={() => setResult(null)} /> : null}
+        {result ? (
+          <ExamResult result={result} label={examLabel(result.examId)} onClose={() => setResult(null)} />
+        ) : null}
 
         {statuses === null ? (
           <p className="text-sm text-[var(--muted)]">Chargement…</p>
@@ -267,26 +280,36 @@ export default function LevelsPage() {
                 className={`panel flex flex-col gap-3 max-md:py-3! ${status.passed ? "border-[var(--success)]! bg-[var(--success-soft)]!" : ""}`}
               >
                 <div className="flex flex-col gap-2 max-md:flex-row max-md:items-center max-md:justify-between">
-                <div className="flex min-w-0 flex-col gap-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-xl font-bold text-[var(--ink)]">Palier {status.level}</h2>
-                    {status.passed ? <span className="rounded-full bg-[var(--success)] px-3 py-1 text-xs font-bold text-white">🏅 Réussi</span> : null}
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="text-xl font-bold text-[var(--ink)]">Palier {status.level}</h2>
+                      {status.passed ? (
+                        <span className="rounded-full bg-[var(--success)] px-3 py-1 text-xs font-bold text-white">
+                          🏅 Réussi
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="text-sm text-[var(--muted)]">
+                      {status.bestScore === null
+                        ? "Pas encore tenté."
+                        : `Meilleur score\u00A0: ${status.bestScore} / ${status.total}`}
+                    </p>
+                    {status.retryAt ? (
+                      <p className="text-sm text-[var(--muted)]">
+                        Tu pourras le repasser {formatDate(status.retryAt)}.
+                      </p>
+                    ) : null}
                   </div>
-                  <p className="text-sm text-[var(--muted)]">
-                    {status.bestScore === null ? "Pas encore tenté." : `Meilleur score\u00A0: ${status.bestScore} / ${status.total}`}
-                  </p>
-                  {status.retryAt ? <p className="text-sm text-[var(--muted)]">Tu pourras le repasser {formatDate(status.retryAt)}.</p> : null}
-                </div>
-                {status.retryAt ? null : (
-                  <button
-                    type="button"
-                    onClick={() => void start(status.level)}
-                    disabled={isBusy}
-                    className={`${status.passed ? "secondary-button" : "primary-button"} shrink-0 self-start max-md:self-center max-md:px-4!`}
-                  >
-                    {status.inProgress ? "Reprendre l'examen" : status.passed ? "Repasser" : "Passer l'examen"}
-                  </button>
-                )}
+                  {status.retryAt ? null : (
+                    <button
+                      type="button"
+                      onClick={() => void start(status.level)}
+                      disabled={isBusy}
+                      className={`${status.passed ? "secondary-button" : "primary-button"} shrink-0 self-start max-md:self-center max-md:px-4!`}
+                    >
+                      {status.inProgress ? "Reprendre l'examen" : status.passed ? "Repasser" : "Passer l'examen"}
+                    </button>
+                  )}
                 </div>
                 {status.parts.length > 0 ? (
                   <div className="border-t border-[var(--line)] pt-2">
@@ -300,12 +323,19 @@ export default function LevelsPage() {
                           </span>
                           <span className="flex shrink-0 items-center gap-2">
                             {part.bestScore !== null ? (
-                              <span className={`mono text-xs ${part.passed ? "font-semibold text-[var(--success-dark)]" : "text-[var(--muted)]"}`}>
+                              <span
+                                className={`mono text-xs ${part.passed ? "font-semibold text-[var(--success-dark)]" : "text-[var(--muted)]"}`}
+                              >
                                 {part.passed ? "✓ " : ""}
                                 {part.bestScore}/{part.total}
                               </span>
                             ) : null}
-                            <button type="button" onClick={() => void start(part.id)} disabled={isBusy} className="chip">
+                            <button
+                              type="button"
+                              onClick={() => void start(part.id)}
+                              disabled={isBusy}
+                              className="chip"
+                            >
                               {part.inProgress ? "Reprendre" : part.bestScore !== null ? "Refaire" : "Passer"}
                             </button>
                           </span>
@@ -363,7 +393,10 @@ function ExamResult({ result, label, onClose }: { result: Result; label: string;
                 </span>
               </div>
               <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--line)]">
-                <div className={`h-full ${rate >= 0.75 ? "bg-[var(--success)]" : "bg-[var(--accent)]"}`} style={{ width: `${rate * 100}%` }} />
+                <div
+                  className={`h-full ${rate >= 0.75 ? "bg-[var(--success)]" : "bg-[var(--accent)]"}`}
+                  style={{ width: `${rate * 100}%` }}
+                />
               </div>
             </li>
           );

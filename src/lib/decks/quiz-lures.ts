@@ -15,8 +15,12 @@ const KANJI_CHAR = /[一-龯]/;
 function sameLevelMeanings(lemma: string): string[] {
   const level = WORD_LEVELS[lemma];
   if (!level) return [];
-  const words = Object.entries(JLPT_MEANINGS as Record<string, string>).filter(([word]) => WORD_LEVELS[word] === level && word !== lemma);
-  const closest = words.sort(([a], [b]) => Math.abs(a.length - lemma.length) - Math.abs(b.length - lemma.length)).slice(0, 40);
+  const words = Object.entries(JLPT_MEANINGS as Record<string, string>).filter(
+    ([word]) => WORD_LEVELS[word] === level && word !== lemma,
+  );
+  const closest = words
+    .sort(([a], [b]) => Math.abs(a.length - lemma.length) - Math.abs(b.length - lemma.length))
+    .slice(0, 40);
   return shuffle(closest).map(([, meaning]) => meaning);
 }
 
@@ -27,11 +31,16 @@ function sameLevelMeanings(lemma: string): string[] {
 export function quizLures(lemma: string, meaning: string, count = 3): string[] {
   const kanji = BY_KANJI.get(lemma);
   if (kanji) {
-    return pickDistinctMeanings(rankedKanjiLures(kanji).map((entry) => entry.meaning), meaning, count);
+    return pickDistinctMeanings(
+      rankedKanjiLures(kanji).map((entry) => entry.meaning),
+      meaning,
+      count,
+    );
   }
 
   const chars = [...new Set(lemma)].filter((char) => KANJI_CHAR.test(char));
-  const others = (words: { word: string; meaning: string }[]) => shuffle(words.filter((word) => word.word !== lemma)).map((word) => word.meaning);
+  const others = (words: { word: string; meaning: string }[]) =>
+    shuffle(words.filter((word) => word.word !== lemma)).map((word) => word.meaning);
   const sharing = others(chars.flatMap((char) => kanjiWords(char, 30)));
   const close = others(chars.flatMap((char) => lookalikesOf(char).flatMap((entry) => kanjiWords(entry.kanji, 5))));
   return pickDistinctMeanings([...sharing, ...close, ...sameLevelMeanings(lemma)], meaning, count);

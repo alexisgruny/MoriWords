@@ -15,7 +15,13 @@ const MIX: Array<[courseId: string, label: string, count: number]> = [
   ["n3", "N3", 2],
 ];
 
-type PoolQuestion = { fr: string; answer: string; wrong: string[]; level: string; lesson: { title: string; href: string } };
+type PoolQuestion = {
+  fr: string;
+  answer: string;
+  wrong: string[];
+  level: string;
+  lesson: { title: string; href: string };
+};
 
 let pools: Map<string, PoolQuestion[]> | null = null;
 
@@ -28,7 +34,11 @@ function poolFor(courseId: string, label: string): PoolQuestion[] {
     lesson.exercise.kind === "lesson-qcm"
       ? lesson.exercise.questions
           .filter((question) => question.wrong.length >= 3)
-          .map((question) => ({ ...question, level: label, lesson: { title: lesson.title, href: `${course!.basePath}/${lesson.id}` } }))
+          .map((question) => ({
+            ...question,
+            level: label,
+            lesson: { title: lesson.title, href: `${course!.basePath}/${lesson.id}` },
+          }))
       : [],
   );
   pools.set(courseId, pool);
@@ -80,7 +90,10 @@ export function buildChallenge(day: number): ChallengeItem[] {
         answer: question.answer,
         level: question.level,
         lesson: question.lesson,
-        choices: seededShuffle([question.answer, ...question.wrong.slice(0, 3)], seededRandom(hashFor(day, question.answer))),
+        choices: seededShuffle(
+          [question.answer, ...question.wrong.slice(0, 3)],
+          seededRandom(hashFor(day, question.answer)),
+        ),
       })),
   );
 }

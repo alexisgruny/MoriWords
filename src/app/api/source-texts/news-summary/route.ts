@@ -60,9 +60,6 @@ export async function POST(request: Request) {
     }
 
     console.error("Failed to generate news summary:", error);
-    return Response.json(
-      { error: "Impossible de générer une actualité pour le moment." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de générer une actualité pour le moment." }, { status: 500 });
   }
 }

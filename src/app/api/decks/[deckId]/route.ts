@@ -9,10 +9,7 @@ import { limitUserWrites } from "@/lib/security/rate-limit";
 import { newCardsLeftToday } from "@/lib/srs/new-cards-server";
 
 // Renvoie un seul deck avec ses cartes, pour la page de détail d'un deck.
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string }> },
-) {
+export async function GET(request: Request, { params }: { params: Promise<{ deckId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
@@ -34,22 +31,18 @@ export async function GET(
     // written : écriture en kanji d'un mot noté en kana, montrée une fois le mot découvert.
     // Copie d'un deck officiel : les cartes retirées du contenu officiel partent.
     const removed = await pruneOfficialCopy(deck);
-    const cards = deck.cards.filter((card) => !removed.has(card.id)).map((card) => ({ ...card, written: writtenFormOf(card.lemma) }));
+    const cards = deck.cards
+      .filter((card) => !removed.has(card.id))
+      .map((card) => ({ ...card, written: writtenFormOf(card.lemma) }));
     return Response.json({ deck: { ...deck, cards }, newLeft: await newCardsLeftToday(user.id) });
   } catch (error) {
     console.error("Failed to fetch deck:", error);
-    return Response.json(
-      { error: "Impossible de récupérer le deck." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de récupérer le deck." }, { status: 500 });
   }
 }
 
 // Renomme un deck (et/ou change sa description).
-export async function PATCH(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string }> },
-) {
+export async function PATCH(request: Request, { params }: { params: Promise<{ deckId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
@@ -118,10 +111,7 @@ export async function PATCH(
 
 // Supprime définitivement un deck ; ses cartes sont supprimées en cascade
 // (voir onDelete: Cascade sur Card.deck dans le schéma Prisma).
-export async function DELETE(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string }> },
-) {
+export async function DELETE(request: Request, { params }: { params: Promise<{ deckId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
@@ -146,9 +136,6 @@ export async function DELETE(
     return Response.json({ success: true });
   } catch (error) {
     console.error("Failed to delete deck:", error);
-    return Response.json(
-      { error: "Impossible de supprimer le deck." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de supprimer le deck." }, { status: 500 });
   }
 }

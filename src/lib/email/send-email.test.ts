@@ -30,10 +30,15 @@ describe("sendPasswordResetEmail", () => {
   it("échoue sans détail interne quand Resend refuse", async () => {
     vi.stubEnv("RESEND_API_KEY", "test-key");
     vi.stubEnv("EMAIL_FROM", "MoriWords <test@example.com>");
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("clé invalide", { status: 401 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("clé invalide", { status: 401 })),
+    );
     vi.spyOn(console, "error").mockImplementation(() => {});
 
-    await expect(sendPasswordResetEmail("lea@example.com", "Léa", "https://x")).rejects.toThrow("L'email n'a pas pu être envoyé.");
+    await expect(sendPasswordResetEmail("lea@example.com", "Léa", "https://x")).rejects.toThrow(
+      "L'email n'a pas pu être envoyé.",
+    );
   });
 
   it("refuse d'envoyer sans configuration", async () => {

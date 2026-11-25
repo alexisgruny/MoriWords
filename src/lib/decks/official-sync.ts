@@ -11,7 +11,11 @@ export function officialLemmas(officialId: string | null | undefined): Set<strin
 
 // Retire d'une copie officielle les cartes qui ne font plus partie du deck.
 // Renvoie les identifiants retirés.
-export async function pruneOfficialCopy(deck: { id: string; officialId: string | null; cards: { id: string; lemma: string }[] }): Promise<Set<string>> {
+export async function pruneOfficialCopy(deck: {
+  id: string;
+  officialId: string | null;
+  cards: { id: string; lemma: string }[];
+}): Promise<Set<string>> {
   const wanted = officialLemmas(deck.officialId);
   if (!wanted) return new Set();
   const extra = deck.cards.filter((card) => !wanted.has(card.lemma)).map((card) => card.id);

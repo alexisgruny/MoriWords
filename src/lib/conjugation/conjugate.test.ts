@@ -5,10 +5,14 @@ import { conjugationForms } from "./forms";
 
 describe("conjugationsOf", () => {
   it("conjugates godan, ichidan, irregular verbs and adjectives", () => {
-    expect(conjugationsOf("書く", "かく")).toEqual(expect.arrayContaining(["書きます", "書かない", "書いて", "書いた", "書こう", "書ける"]));
+    expect(conjugationsOf("書く", "かく")).toEqual(
+      expect.arrayContaining(["書きます", "書かない", "書いて", "書いた", "書こう", "書ける"]),
+    );
     expect(conjugationsOf("行く", "いく")).toEqual(expect.arrayContaining(["行って", "行った"]));
     expect(conjugationsOf("飲む", "のむ")).toEqual(expect.arrayContaining(["飲んで", "飲まない", "飲みました"]));
-    expect(conjugationsOf("食べる", "たべる")).toEqual(expect.arrayContaining(["食べます", "食べない", "食べて", "食べられる"]));
+    expect(conjugationsOf("食べる", "たべる")).toEqual(
+      expect.arrayContaining(["食べます", "食べない", "食べて", "食べられる"]),
+    );
     expect(conjugationsOf("知る", "しる")).toEqual(expect.arrayContaining(["知らない", "知って"]));
     expect(conjugationsOf("見る", "みる")).toEqual(expect.arrayContaining(["見ない", "見て"]));
     expect(conjugationsOf("結婚する", "けっこんする")).toEqual(expect.arrayContaining(["結婚します", "結婚して"]));

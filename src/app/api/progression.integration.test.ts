@@ -25,8 +25,14 @@ const put = (body: unknown) =>
 
 describe("/api/progression", () => {
   it("merges two devices without losing anything", async () => {
-    const phone = { achievements: { stats: { ...EMPTY_STATE.stats, correct: 30, lessons: ["a"] }, unlocked: {} }, records: { chrono: 12 } };
-    const laptop = { achievements: { stats: { ...EMPTY_STATE.stats, correct: 5, lessons: ["b"] }, unlocked: {} }, records: { chrono: 9, memory: 20 } };
+    const phone = {
+      achievements: { stats: { ...EMPTY_STATE.stats, correct: 30, lessons: ["a"] }, unlocked: {} },
+      records: { chrono: 12 },
+    };
+    const laptop = {
+      achievements: { stats: { ...EMPTY_STATE.stats, correct: 5, lessons: ["b"] }, unlocked: {} },
+      records: { chrono: 9, memory: 20 },
+    };
 
     expect((await put(phone)).status).toBe(200);
     const merged = (await (await put(laptop)).json()) as typeof phone;

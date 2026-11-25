@@ -26,19 +26,11 @@ export async function GET(request: Request) {
     const sourceLanguage = "ja";
     const targetLanguage = "fr";
 
-    const translations = await getDistractorTranslations(
-      excludeMeanings,
-      count,
-      sourceLanguage,
-      targetLanguage,
-    );
+    const translations = await getDistractorTranslations(excludeMeanings, count, sourceLanguage, targetLanguage);
 
     return Response.json({ translations });
   } catch (error) {
     console.error("Failed to fetch quiz distractors:", error);
-    return Response.json(
-      { error: "Impossible de récupérer des propositions pour le quiz." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de récupérer des propositions pour le quiz." }, { status: 500 });
   }
 }

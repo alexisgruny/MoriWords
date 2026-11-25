@@ -46,7 +46,7 @@ describe("shiritori", () => {
 describe("mots croisés", () => {
   it("builds a consistent grid with crossings", () => {
     let seed = 7;
-    const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const crossword = buildCrossword(random);
     expect(crossword.words.length).toBeGreaterThanOrEqual(4);
     // Une lettre par case même là où deux mots se croisent.
@@ -79,7 +79,6 @@ describe("quel anime", () => {
     expect([0, 1, 2].map((hints) => animePoints(hints, true))).toEqual([3, 2, 1]);
     expect(animePoints(0, false)).toBe(0);
   });
-
 });
 
 describe("répliques cultes", () => {
@@ -91,7 +90,6 @@ describe("répliques cultes", () => {
       expect(quote.kana).toMatch(/^[\u3040-\u30ff、！？]+$/);
     }
   });
-
 });
 
 describe("pages des répliques", () => {
@@ -134,7 +132,7 @@ describe("jeux avec les mots N4", () => {
   it("builds a crossword from N4 words", async () => {
     const { GAME_WORDS_N4 } = await import("./words");
     let seed = 11;
-    const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const crossword = buildCrossword(random, 6, GAME_WORDS_N4);
     expect(crossword.words.length).toBeGreaterThanOrEqual(4);
     crossword.words.forEach((placed) => expect(GAME_WORDS_N4).toContain(placed.word));

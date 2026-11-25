@@ -12,10 +12,28 @@ export async function GET(request: Request) {
   }
 
   try {
-    const [account, decks, sourceTexts, vocabulary, exerciseAttempts, lessonProgress, examAttempts, feedback, kanjiMarks] = await Promise.all([
+    const [
+      account,
+      decks,
+      sourceTexts,
+      vocabulary,
+      exerciseAttempts,
+      lessonProgress,
+      examAttempts,
+      feedback,
+      kanjiMarks,
+    ] = await Promise.all([
       prisma.user.findUnique({
         where: { id: user.id },
-        select: { name: true, email: true, createdAt: true, hideCourse: true, newCardsPerDay: true, access: true, accounts: { select: { providerId: true } } },
+        select: {
+          name: true,
+          email: true,
+          createdAt: true,
+          hideCourse: true,
+          newCardsPerDay: true,
+          access: true,
+          accounts: { select: { providerId: true } },
+        },
       }),
       prisma.deck.findMany({
         where: { userId: user.id },
@@ -65,7 +83,15 @@ export async function GET(request: Request) {
       prisma.examAttempt.findMany({
         where: { userId: user.id },
         orderBy: { startedAt: "asc" },
-        select: { level: true, startedAt: true, finishedAt: true, score: true, total: true, passed: true, results: true },
+        select: {
+          level: true,
+          startedAt: true,
+          finishedAt: true,
+          score: true,
+          total: true,
+          passed: true,
+          results: true,
+        },
       }),
       prisma.feedback.findMany({
         where: { userId: user.id },
@@ -123,8 +149,7 @@ export async function DELETE(request: Request) {
 
   try {
     const body: unknown = await request.json().catch(() => null);
-    const confirmation =
-      typeof body === "object" && body !== null && "confirmation" in body ? body.confirmation : null;
+    const confirmation = typeof body === "object" && body !== null && "confirmation" in body ? body.confirmation : null;
 
     if (confirmation !== DELETE_ACCOUNT_CONFIRMATION) {
       return Response.json(

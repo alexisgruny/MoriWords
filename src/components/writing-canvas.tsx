@@ -53,9 +53,17 @@ export function WritingCanvas({
       highlightOnComplete: true,
       // strokeNum : le trait qui vient d'être réussi, ou celui en cours s'il est raté.
       onCorrectStroke: (data) =>
-        setStatus({ done: data.strokeNum + 1, total: data.strokeNum + 1 + data.strokesRemaining, mistakes: data.totalMistakes }),
+        setStatus({
+          done: data.strokeNum + 1,
+          total: data.strokeNum + 1 + data.strokesRemaining,
+          mistakes: data.totalMistakes,
+        }),
       onMistake: (data) =>
-        setStatus({ done: data.strokeNum, total: data.strokeNum + data.strokesRemaining, mistakes: data.totalMistakes }),
+        setStatus({
+          done: data.strokeNum,
+          total: data.strokeNum + data.strokesRemaining,
+          mistakes: data.totalMistakes,
+        }),
       onComplete: (summary) => {
         setIsDone(true);
         onCompleteRef.current?.({ mistakes: summary.totalMistakes, assisted: assistedRef.current });
@@ -143,7 +151,11 @@ export function WritingCanvas({
     <div className="flex flex-col items-center gap-2 sm:gap-3">
       {/* Quadrillage d'entraînement, comme un cahier d'écriture japonais. */}
       {/* data-no-swipe : tracer un trait horizontal ne doit pas changer d'écran. */}
-      <div data-no-swipe="" className="relative rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)]" style={{ width: size, height: size }}>
+      <div
+        data-no-swipe=""
+        className="relative rounded-2xl border border-[var(--line-strong)] bg-[var(--paper)]"
+        style={{ width: size, height: size }}
+      >
         <svg className="pointer-events-none absolute inset-0" width={size} height={size} aria-hidden="true">
           <line x1={size / 2} y1="0" x2={size / 2} y2={size} stroke="var(--line)" strokeDasharray="6 6" />
           <line x1="0" y1={size / 2} x2={size} y2={size / 2} stroke="var(--line)" strokeDasharray="6 6" />

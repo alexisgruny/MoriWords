@@ -21,10 +21,15 @@ function buildSentences() {
     if (key && fr.trim() && !entries.has(key)) entries.set(key, { translation: fr.trim(), explanation });
   };
 
-  add(STARTER_TEXT, "Demain aussi, on se donne à fond ensemble ! Surtout, n'abandonne pas.", "Phrase d'exemple de MoriWords, traduite à la main.");
+  add(
+    STARTER_TEXT,
+    "Demain aussi, on se donne à fond ensemble ! Surtout, n'abandonne pas.",
+    "Phrase d'exemple de MoriWords, traduite à la main.",
+  );
   for (const quote of ANIME_QUOTES) add(quote.ja, quote.fr, `Réplique de ${quote.speaker}, dans ${quote.anime}.`);
   for (const point of grammarPoints) {
-    for (const example of point.examples) add(example.ja, example.fr, `Exemple du point de grammaire ${point.pattern}.`);
+    for (const example of point.examples)
+      add(example.ja, example.fr, `Exemple du point de grammaire ${point.pattern}.`);
   }
   for (const lesson of COURSES.flatMap((course) => course.lessons)) {
     for (const example of lesson.sections.flatMap((section) => section.examples ?? [])) {

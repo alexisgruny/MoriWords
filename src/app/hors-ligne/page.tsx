@@ -16,8 +16,8 @@ export default function OfflinePage() {
         </p>
         <h1 className="mt-3 text-2xl! text-[var(--ink)]">Pas de connexion</h1>
         <p className="mt-2 text-[var(--muted)]">
-          Cette page n&apos;est pas encore disponible hors ligne. Les pages déjà ouvertes, comme les kana et les mini-jeux,
-          restent accessibles.
+          Cette page n&apos;est pas encore disponible hors ligne. Les pages déjà ouvertes, comme les kana et les
+          mini-jeux, restent accessibles.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <RetryButton />

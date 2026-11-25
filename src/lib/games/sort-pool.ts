@@ -16,7 +16,8 @@ export function buildSortPool(): SortPool {
   const seen = new Set<string>();
   const add = (level: SortLevel, word: SortWord) => {
     const fr = word.fr.split(/[;(]/)[0].trim();
-    if (!HAS_KANJI.test(word.written) || !word.kana || word.kana === word.written || !fr || fr.length > MAX_MEANING) return;
+    if (!HAS_KANJI.test(word.written) || !word.kana || word.kana === word.written || !fr || fr.length > MAX_MEANING)
+      return;
     if (seen.has(word.written) || pool[level].length >= MAX_PER_LEVEL) return;
     seen.add(word.written);
     pool[level].push({ written: word.written, kana: word.kana, fr });

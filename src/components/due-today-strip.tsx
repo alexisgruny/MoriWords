@@ -40,7 +40,8 @@ export function DueTodayStrip() {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-[var(--ink)]">
-            {today.dueCount} carte{today.dueCount > 1 ? "s" : ""} t&apos;attend{today.dueCount > 1 ? "ent" : ""} aujourd&apos;hui
+            {today.dueCount} carte{today.dueCount > 1 ? "s" : ""} t&apos;attend{today.dueCount > 1 ? "ent" : ""}{" "}
+            aujourd&apos;hui
           </span>
           <span className="block text-sm text-[var(--muted)]">
             Environ {minutes} min{streak > 0 ? ` · 🔥 série de ${streak} jour${streak > 1 ? "s" : ""}` : ""}
@@ -53,13 +54,18 @@ export function DueTodayStrip() {
 
   if (today.totalCards === 0) {
     return (
-      <Link href="/decks/officiels" className={`${base} border-[var(--line)] bg-[var(--paper)] hover:border-[var(--accent)]`}>
+      <Link
+        href="/decks/officiels"
+        className={`${base} border-[var(--line)] bg-[var(--paper)] hover:border-[var(--accent)]`}
+      >
         <span className="text-2xl" aria-hidden="true">
           🌱
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-[var(--ink)]">Pas encore de cartes à réviser</span>
-          <span className="block text-sm text-[var(--muted)]">Analyse une phrase, ou suis un deck officiel du N5 au N1.</span>
+          <span className="block text-sm text-[var(--muted)]">
+            Analyse une phrase, ou suis un deck officiel du N5 au N1.
+          </span>
         </span>
         <span className="shrink-0 font-semibold text-[var(--accent-dark)]">Decks →</span>
       </Link>
@@ -74,7 +80,9 @@ export function DueTodayStrip() {
       <span>
         <span className="block font-semibold">Rien à réviser pour l&apos;instant</span>
         <span className="block text-[var(--muted)]">
-          {streak > 0 ? `Série de ${streak} jour${streak > 1 ? "s" : ""}. Reviens demain pour la continuer.` : "Tes prochaines cartes reviendront au bon moment."}
+          {streak > 0
+            ? `Série de ${streak} jour${streak > 1 ? "s" : ""}. Reviens demain pour la continuer.`
+            : "Tes prochaines cartes reviendront au bon moment."}
         </span>
       </span>
     </p>

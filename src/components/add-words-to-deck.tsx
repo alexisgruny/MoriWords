@@ -65,7 +65,9 @@ export function AddWordsToDeck({
         const response = await fetch(`/api/decks/${targetId}/cards/bulk`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ cards: missing.map((word) => ({ lemma: word.written, reading: word.kana, meaning: word.fr })) }),
+          body: JSON.stringify({
+            cards: missing.map((word) => ({ lemma: word.written, reading: word.kana, meaning: word.fr })),
+          }),
         });
         if (!response.ok) {
           setState("error");
@@ -170,7 +172,12 @@ export function AddWordsToDeck({
 
   return (
     <div className={box}>
-      <button type="button" onClick={() => void open()} disabled={state === "loading"} className="secondary-button text-sm!">
+      <button
+        type="button"
+        onClick={() => void open()}
+        disabled={state === "loading"}
+        className="secondary-button text-sm!"
+      >
         {state === "loading" ? "Ajout…" : (label ?? `＋ Ajouter ${words.length > 1 ? "ces mots" : "ce mot"} à un deck`)}
       </button>
       {state === "error" ? (

@@ -41,7 +41,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/jeux/[gameId]">): Promise<Metadata> {
   const game = findGame((await params).gameId);
   return game
-    ? pageMetadata({ title: `${game.title}\u00A0: jeu pour apprendre le japonais · MoriWords`, description: game.summary, path: `/jeux/${game.id}` })
+    ? pageMetadata({
+        title: `${game.title}\u00A0: jeu pour apprendre le japonais · MoriWords`,
+        description: game.summary,
+        path: `/jeux/${game.id}`,
+      })
     : { title: "Mini-jeux · MoriWords" };
 }
 
@@ -74,7 +78,10 @@ export default async function GamePage({ params }: PageProps<"/jeux/[gameId]">) 
           <ul className="grid grid-cols-3 gap-3">
             {GAMES.filter((other) => other.id !== game.id).map((other) => (
               <li key={other.id}>
-                <Link href={`/jeux/${other.id}`} className="token-card mb-0! flex h-full items-center gap-3 transition hover:border-[var(--accent)]">
+                <Link
+                  href={`/jeux/${other.id}`}
+                  className="token-card mb-0! flex h-full items-center gap-3 transition hover:border-[var(--accent)]"
+                >
                   <span className="text-2xl" aria-hidden="true">
                     {other.icon}
                   </span>

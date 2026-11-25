@@ -102,13 +102,17 @@ export function LessonWriting({
             Vérifier
           </button>
         </div>
-        <p className="text-xs text-[var(--muted)]">Tape en romaji («&nbsp;watashi&nbsp;» devient わたし) ou avec le clavier japonais.</p>
+        <p className="text-xs text-[var(--muted)]">
+          Tape en romaji («&nbsp;watashi&nbsp;» devient わたし) ou avec le clavier japonais.
+        </p>
       </form>
 
       {result !== null ? (
         <div
           className={`fade-in-up mt-4 rounded-2xl border p-4 ${
-            result ? "border-[var(--success)] bg-[var(--success-soft)]" : "border-[var(--accent)] bg-[var(--accent-soft)]"
+            result
+              ? "border-[var(--success)] bg-[var(--success-soft)]"
+              : "border-[var(--accent)] bg-[var(--accent-soft)]"
           }`}
           role="status"
         >

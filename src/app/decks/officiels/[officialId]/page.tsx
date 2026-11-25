@@ -63,11 +63,18 @@ export default async function OfficialDeckPage({ params }: PageProps<"/decks/off
             label="cartes"
             className="grid grid-cols-2 gap-2"
             blocks={cards.map((card) => (
-              <div key={card.lemma} className="flex min-w-0 items-center gap-2 rounded-xl border border-[var(--line)] px-2.5 py-1.5 sm:px-3 sm:py-2">
+              <div
+                key={card.lemma}
+                className="flex min-w-0 items-center gap-2 rounded-xl border border-[var(--line)] px-2.5 py-1.5 sm:px-3 sm:py-2"
+              >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-lg font-semibold text-[var(--ink)]" lang="ja">
                     {card.lemma}
-                    {card.kind === "kanji" ? <span className="ml-1 align-middle text-[0.65rem] font-semibold text-[var(--accent-dark)]">kanji</span> : null}
+                    {card.kind === "kanji" ? (
+                      <span className="ml-1 align-middle text-[0.65rem] font-semibold text-[var(--accent-dark)]">
+                        kanji
+                      </span>
+                    ) : null}
                   </p>
                   {card.reading ? (
                     <p className="truncate text-xs text-[var(--muted)]" lang="ja">
@@ -76,7 +83,9 @@ export default async function OfficialDeckPage({ params }: PageProps<"/decks/off
                   ) : null}
                   <p className="truncate text-sm text-[var(--muted)]">{card.meaning}</p>
                 </div>
-                {card.kind === "mot" ? <SpeakButton text={card.reading ?? card.lemma} label="Écouter le mot" size="sm" /> : null}
+                {card.kind === "mot" ? (
+                  <SpeakButton text={card.reading ?? card.lemma} label="Écouter le mot" size="sm" />
+                ) : null}
               </div>
             ))}
           />

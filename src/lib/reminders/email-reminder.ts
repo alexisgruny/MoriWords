@@ -15,7 +15,11 @@ export function reminderToken(userId: string, secret = process.env.BETTER_AUTH_S
   return createHmac("sha256", secret).update(`rappel:${userId}`).digest("base64url");
 }
 
-export function isValidReminderToken(userId: string, token: string, secret = process.env.BETTER_AUTH_SECRET ?? ""): boolean {
+export function isValidReminderToken(
+  userId: string,
+  token: string,
+  secret = process.env.BETTER_AUTH_SECRET ?? "",
+): boolean {
   if (!secret) return false;
   const expected = Buffer.from(reminderToken(userId, secret));
   const received = Buffer.from(token);
@@ -52,7 +56,12 @@ export async function findReminderTargets(now: Date = new Date(), limit = 200): 
       prisma.card.count({ where: { ...ownCards, dueAt: { lte: now }, reviewLogs: { some: {} } } }),
       prisma.card.count({ where: { ...ownCards, dueAt: { lte: now }, reviewLogs: { none: {} } } }),
       newCardsPerDay(user.id),
-      prisma.card.count({ where: { ...ownCards, reviewLogs: { some: { reviewedAt: { gte: start } }, none: { reviewedAt: { lt: start } } } } }),
+      prisma.card.count({
+        where: {
+          ...ownCards,
+          reviewLogs: { some: { reviewedAt: { gte: start } }, none: { reviewedAt: { lt: start } } },
+        },
+      }),
     ]);
     if (reviewedToday > 0) continue;
     const dueCards = seenDue + Math.min(newDue, Math.max(0, perDay - introducedToday));

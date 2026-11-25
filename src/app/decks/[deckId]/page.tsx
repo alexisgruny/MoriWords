@@ -23,10 +23,22 @@ type ReviewMode = "standard" | "kanji" | "context" | "quiz" | "write";
 // ou « Kanji » ne l'expliquaient pas) et une phrase sur ce qu'on doit trouver.
 const reviewModes: Array<{ id: ReviewMode; label: string; description: string }> = [
   { id: "standard", label: "Mot + lecture", description: "Tu vois le mot et sa lecture\u00A0: retrouve son sens." },
-  { id: "kanji", label: "Kanji seul", description: "Tu vois le mot sans sa lecture\u00A0: retrouve comment il se lit et ce qu'il veut dire." },
-  { id: "context", label: "Dans la phrase", description: "Tu vois le mot dans une phrase (de tes textes, ou des leçons)\u00A0: comprends-le en contexte." },
+  {
+    id: "kanji",
+    label: "Kanji seul",
+    description: "Tu vois le mot sans sa lecture\u00A0: retrouve comment il se lit et ce qu'il veut dire.",
+  },
+  {
+    id: "context",
+    label: "Dans la phrase",
+    description: "Tu vois le mot dans une phrase (de tes textes, ou des leçons)\u00A0: comprends-le en contexte.",
+  },
   { id: "quiz", label: "QCM", description: "Choisis le bon sens parmi 4 propositions." },
-  { id: "write", label: "Écrire les kanji", description: "Tu vois le sens et la lecture\u00A0: écris le mot en kanji, trait par trait." },
+  {
+    id: "write",
+    label: "Écrire les kanji",
+    description: "Tu vois le sens et la lecture\u00A0: écris le mot en kanji, trait par trait.",
+  },
 ];
 
 // Note de qualité SM-2 (0-5) envoyée automatiquement selon la réponse au
@@ -130,13 +142,7 @@ export default function DeckTrainingPage() {
       const response = await fetch(`/api/decks/${deckId}/cards`);
       const data: unknown = await response.json();
 
-      if (
-        response.ok &&
-        typeof data === "object" &&
-        data !== null &&
-        "cards" in data &&
-        Array.isArray(data.cards)
-      ) {
+      if (response.ok && typeof data === "object" && data !== null && "cards" in data && Array.isArray(data.cards)) {
         setDeckCards(data.cards as DeckCardWithOccurrences[]);
       }
     } catch {
@@ -173,11 +179,7 @@ export default function DeckTrainingPage() {
       setUndoableCardId(cardId);
       setSessionReviewed((count) => count + 1);
     } catch (requestError) {
-      setError(
-        requestError instanceof Error
-          ? requestError.message
-          : "Une erreur est survenue pendant la révision.",
-      );
+      setError(requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la révision.");
     } finally {
       setIsReviewing(false);
     }
@@ -206,10 +208,7 @@ export default function DeckTrainingPage() {
       setSessionReviewed((count) => Math.max(0, count - 1));
       showToast("Révision annulée.");
     } catch (requestError) {
-      showToast(
-        requestError instanceof Error ? requestError.message : "L'annulation a échoué.",
-        "error",
-      );
+      showToast(requestError instanceof Error ? requestError.message : "L'annulation a échoué.", "error");
     } finally {
       setIsUndoing(false);
     }
@@ -244,7 +243,11 @@ export default function DeckTrainingPage() {
   // Mot à écrire : son écriture en kanji (un mot noté en kana mais connu en
   // kanji s'écrit en kanji). Sans kanji, rien à dessiner : révision normale.
   const writeTarget = activeCard ? (activeCard.written ?? activeCard.lemma) : "";
-  const effectiveMode: ReviewMode = autoQuiz ? "quiz" : reviewMode === "write" && !hasKanjiToWrite(writeTarget) ? "standard" : reviewMode;
+  const effectiveMode: ReviewMode = autoQuiz
+    ? "quiz"
+    : reviewMode === "write" && !hasKanjiToWrite(writeTarget)
+      ? "standard"
+      : reviewMode;
   const cardWriteResult = writeResult && activeCard && writeResult.cardId === activeCard.id ? writeResult : null;
 
   // N'affiche le bouton d'annulation que si la carte concernée appartient
@@ -254,13 +257,14 @@ export default function DeckTrainingPage() {
 
   // Cherche une phrase où la carte active est apparue, pour le mode "Contexte".
   const activeCardOccurrences = activeCard
-    ? deckCards.find((card) => card.id === activeCard.id)?.occurrences ?? []
+    ? (deckCards.find((card) => card.id === activeCard.id)?.occurrences ?? [])
     : [];
-  const activeCardContextSentence = activeCardOccurrences.find(
-    (occurrence) => occurrence.sourceText !== null,
-  )?.sourceText?.content ?? null;
+  const activeCardContextSentence =
+    activeCardOccurrences.find((occurrence) => occurrence.sourceText !== null)?.sourceText?.content ?? null;
   // Sinon, une phrase déjà traduite du site qui emploie le mot.
-  const activeCardSiteContext = activeCard ? (deckCards.find((card) => card.id === activeCard.id)?.context ?? null) : null;
+  const activeCardSiteContext = activeCard
+    ? (deckCards.find((card) => card.id === activeCard.id)?.context ?? null)
+    : null;
 
   // Charge les choix du mode quiz dès qu'on l'active ou que la carte due change.
   useEffect(() => {
@@ -352,9 +356,7 @@ export default function DeckTrainingPage() {
     try {
       let pool = Array.from(
         new Set(
-          deckCards
-            .filter((other) => other.id !== card.id && other.meaning)
-            .map((other) => other.meaning as string),
+          deckCards.filter((other) => other.id !== card.id && other.meaning).map((other) => other.meaning as string),
         ),
       );
 
@@ -417,11 +419,7 @@ export default function DeckTrainingPage() {
 
   return (
     <>
-      {error ? (
-        <p className="error-banner mb-6">
-          {error}
-        </p>
-      ) : null}
+      {error ? <p className="error-banner mb-6">{error}</p> : null}
 
       <section className="panel">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-3 sm:mb-4">
@@ -441,7 +439,9 @@ export default function DeckTrainingPage() {
                 ) : (
                   // Téléphone : libellé court, sur la ligne du titre (il passait à la ligne).
                   <>
-                    <span className="md:hidden" aria-hidden="true">↶ Annuler</span>
+                    <span className="md:hidden" aria-hidden="true">
+                      ↶ Annuler
+                    </span>
                     <span className="max-md:sr-only">Annuler la dernière réponse</span>
                   </>
                 )}
@@ -531,7 +531,9 @@ export default function DeckTrainingPage() {
                 )
               ) : (
                 <>
-                  <p className="text-sm text-[var(--muted)]">{autoQuiz ? "Nouveau mot · choisis son sens" : "Mot à revoir"}</p>
+                  <p className="text-sm text-[var(--muted)]">
+                    {autoQuiz ? "Nouveau mot · choisis son sens" : "Mot à revoir"}
+                  </p>
                   {/* Mot découvert (après le QCM) : son écriture en kanji, les kana en lecture. */}
                   <p className="mt-2 text-4xl font-bold text-[var(--ink)] sm:text-5xl" lang="ja">
                     {!autoQuiz && activeCard.written ? activeCard.written : activeCard.lemma}
@@ -558,7 +560,10 @@ export default function DeckTrainingPage() {
                         {writeTarget}
                       </p>
                       {cardWriteResult ? (
-                        <p className={`mt-2 text-sm font-semibold ${cardWriteResult.success ? "text-[var(--success-dark)]" : "text-[var(--accent-dark)]"}`} role="status">
+                        <p
+                          className={`mt-2 text-sm font-semibold ${cardWriteResult.success ? "text-[var(--success-dark)]" : "text-[var(--accent-dark)]"}`}
+                          role="status"
+                        >
                           {cardWriteResult.assisted
                             ? "Écrit avec le modèle\u00A0: à revoir."
                             : cardWriteResult.success
@@ -574,7 +579,17 @@ export default function DeckTrainingPage() {
                       {effectiveMode !== "standard" ? (
                         <p className="mt-2 text-lg text-[var(--ink)]" lang="ja">
                           {/* Écriture en kanji, puis lecture (わたし noté en kana : 私 · わたし). */}
-                          {[activeCard.written ?? activeCard.lemma, activeCard.reading ?? (activeCard.written ? activeCard.lemma : /[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : "")].filter(Boolean).join(" · ")}
+                          {[
+                            activeCard.written ?? activeCard.lemma,
+                            activeCard.reading ??
+                              (activeCard.written
+                                ? activeCard.lemma
+                                : /[一-龯]/.test(activeCard.lemma)
+                                  ? "lecture inconnue"
+                                  : ""),
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
                         </p>
                       ) : null}
                       <p className="mt-1 text-lg font-medium text-[var(--ink)]">
@@ -598,14 +613,20 @@ export default function DeckTrainingPage() {
               {effectiveMode === "quiz" ? (
                 !activeCard.meaning ? (
                   <p className="text-sm text-[var(--muted)]">
-                    Ce mot n&apos;a pas encore de sens enregistré — ajoute-le depuis l&apos;onglet Mots ou
-                    utilise un autre mode pour le réviser.
+                    Ce mot n&apos;a pas encore de sens enregistré — ajoute-le depuis l&apos;onglet Mots ou utilise un
+                    autre mode pour le réviser.
                   </p>
                 ) : quizChoices.length === 0 ? (
                   <p className="text-sm text-[var(--muted)]">
-                    {isLoadingQuizChoices ? "Préparation du quiz..." : "Pas assez de mots connus pour un quiz. Traduis-en d'autres d'abord."}
+                    {isLoadingQuizChoices
+                      ? "Préparation du quiz..."
+                      : "Pas assez de mots connus pour un quiz. Traduis-en d'autres d'abord."}
                     {autoQuiz && !isLoadingQuizChoices ? (
-                      <button type="button" onClick={() => setNoQuizCardId(activeCard.id)} className="link-button ml-2 text-sm!">
+                      <button
+                        type="button"
+                        onClick={() => setNoQuizCardId(activeCard.id)}
+                        className="link-button ml-2 text-sm!"
+                      >
                         Réviser sans QCM
                       </button>
                     ) : null}
@@ -649,13 +670,7 @@ export default function DeckTrainingPage() {
                             className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-left text-sm font-medium transition max-md:py-1.5 ${feedbackClass}`}
                           >
                             <span className="mono text-xs text-[var(--muted)]">
-                              {selectedQuizChoice
-                                ? isCorrectChoice
-                                  ? "✓"
-                                  : isSelected
-                                    ? "✗"
-                                    : index + 1
-                                : index + 1}
+                              {selectedQuizChoice ? (isCorrectChoice ? "✓" : isSelected ? "✗" : index + 1) : index + 1}
                             </span>
                             {choice}
                           </button>
@@ -675,7 +690,12 @@ export default function DeckTrainingPage() {
                 // Noté comme un QCM : réussi (au plus une erreur par kanji, sans le modèle) ou à revoir.
                 <button
                   type="button"
-                  onClick={() => void submitReviewCard(activeCard.id, cardWriteResult.success && !cardWriteResult.assisted ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY)}
+                  onClick={() =>
+                    void submitReviewCard(
+                      activeCard.id,
+                      cardWriteResult.success && !cardWriteResult.assisted ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY,
+                    )
+                  }
                   disabled={isReviewing && reviewCardId === activeCard.id}
                   className="primary-button w-full sm:w-auto"
                 >
@@ -683,7 +703,8 @@ export default function DeckTrainingPage() {
                 </button>
               ) : !showAnswer ? (
                 <button type="button" onClick={() => setShowAnswer(true)} className="primary-button w-full sm:w-auto">
-                  Afficher la réponse <span className="kbd ml-1.5 border-white/40! bg-transparent! text-white">espace</span>
+                  Afficher la réponse{" "}
+                  <span className="kbd ml-1.5 border-white/40! bg-transparent! text-white">espace</span>
                 </button>
               ) : (
                 <GradeButtons

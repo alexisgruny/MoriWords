@@ -75,7 +75,10 @@ export default function ReviewAllDuePage() {
   const activeCard = dueCards[0];
   // QCM pour un mot en découverte, s'il y a assez de sens pour les pièges.
   const quizChoices = useMemo(
-    () => (activeCard && isLearningCard(activeCard) && activeCard.meaning ? buildQuizChoices(activeCard.meaning, completeLures(activeCard.lures ?? [], distractors, activeCard.meaning)) : []),
+    () =>
+      activeCard && isLearningCard(activeCard) && activeCard.meaning
+        ? buildQuizChoices(activeCard.meaning, completeLures(activeCard.lures ?? [], distractors, activeCard.meaning))
+        : [],
     // Une fois par carte : les choix ne se mélangent pas à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeCard?.id, distractors.length],
@@ -170,9 +173,7 @@ export default function ReviewAllDuePage() {
       setUndoableCard({ id: card.id, deckId: card.deckId });
       setSessionReviewed((count) => count + 1);
     } catch (requestError) {
-      setError(
-        requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la révision.",
-      );
+      setError(requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la révision.");
     } finally {
       setIsReviewing(false);
     }
@@ -219,9 +220,7 @@ export default function ReviewAllDuePage() {
           </p>
         </header>
 
-        {error ? (
-          <p className="error-banner mb-6">{error}</p>
-        ) : null}
+        {error ? <p className="error-banner mb-6">{error}</p> : null}
 
         <section className="panel">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -263,7 +262,9 @@ export default function ReviewAllDuePage() {
                   ) : (
                     // Téléphone : libellé court, sur la ligne du titre (il passait à la ligne).
                     <>
-                      <span className="md:hidden" aria-hidden="true">↶ Annuler</span>
+                      <span className="md:hidden" aria-hidden="true">
+                        ↶ Annuler
+                      </span>
                       <span className="max-md:sr-only">Annuler la dernière réponse</span>
                     </>
                   )}
@@ -286,7 +287,9 @@ export default function ReviewAllDuePage() {
                 <Link href={`/decks/${activeCard.deckId}`} className="link-button text-sm!">
                   {activeCard.deck.name}
                 </Link>
-                {isQuiz ? <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Nouveau mot · choisis son sens</p> : null}
+                {isQuiz ? (
+                  <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Nouveau mot · choisis son sens</p>
+                ) : null}
                 {isWriting ? (
                   <>
                     <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Écris ce mot en kanji</p>
@@ -348,9 +351,9 @@ export default function ReviewAllDuePage() {
                 {showAnswer && !isWriting ? (
                   <div className="fade-in-up mt-5 border-t border-dashed border-[var(--line-strong)] pt-5">
                     <p className="flex items-center justify-center gap-2 text-sm font-semibold text-[var(--accent-dark)]">
-                    Réponse
-                    <SpeakButton text={activeCard.reading ?? activeCard.lemma} label="Écouter le mot" size="sm" />
-                  </p>
+                      Réponse
+                      <SpeakButton text={activeCard.reading ?? activeCard.lemma} label="Écouter le mot" size="sm" />
+                    </p>
                     <p className="mt-1 text-lg font-medium text-[var(--ink)]">
                       {activeCard.meaning ?? "Sens à compléter"}
                     </p>
@@ -371,7 +374,9 @@ export default function ReviewAllDuePage() {
                         }`}
                         role="status"
                       >
-                        {quizChoice === activeCard.meaning ? "✓ Bonne réponse\u202F!" : `✗ C'était\u00A0: ${activeCard.meaning}`}
+                        {quizChoice === activeCard.meaning
+                          ? "✓ Bonne réponse\u202F!"
+                          : `✗ C'était\u00A0: ${activeCard.meaning}`}
                       </p>
                     ) : null}
                     <div className="grid w-full gap-2 sm:grid-cols-2">
@@ -407,7 +412,12 @@ export default function ReviewAllDuePage() {
                   // Noté comme un QCM : réussi (au plus une erreur par kanji, sans le modèle) ou à revoir.
                   <button
                     type="button"
-                    onClick={() => void submitReview(activeCard, cardWriteResult.success && !cardWriteResult.assisted ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY)}
+                    onClick={() =>
+                      void submitReview(
+                        activeCard,
+                        cardWriteResult.success && !cardWriteResult.assisted ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY,
+                      )
+                    }
                     disabled={isReviewing}
                     className="primary-button w-full sm:w-auto"
                   >
@@ -415,7 +425,8 @@ export default function ReviewAllDuePage() {
                   </button>
                 ) : !showAnswer ? (
                   <button type="button" onClick={() => setShowAnswer(true)} className="primary-button w-full sm:w-auto">
-                    Afficher la réponse <span className="kbd ml-1.5 border-white/40! bg-transparent! text-white">espace</span>
+                    Afficher la réponse{" "}
+                    <span className="kbd ml-1.5 border-white/40! bg-transparent! text-white">espace</span>
                   </button>
                 ) : (
                   <GradeButtons onGrade={(quality) => void submitReview(activeCard, quality)} disabled={isReviewing} />

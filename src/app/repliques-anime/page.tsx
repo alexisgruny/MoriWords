@@ -22,8 +22,8 @@ export default function AnimeQuotesPage() {
         <header className="fade-in-up">
           <h1 className="text-[var(--ink)]">Répliques cultes d&apos;animes</h1>
           <p className="mt-2 text-[var(--muted)] max-md:text-sm">
-            Ce que veulent vraiment dire les phrases qu&apos;on entend dans les animes&nbsp;: la lecture, la traduction et chaque mot
-            expliqué.
+            Ce que veulent vraiment dire les phrases qu&apos;on entend dans les animes&nbsp;: la lecture, la traduction
+            et chaque mot expliqué.
           </p>
           <p className="mt-1 sm:mt-2">
             <Link href="/jeux/repliques" className="link-button text-sm!">
@@ -47,7 +47,9 @@ export default function AnimeQuotesPage() {
                 </span>
                 <span className="block truncate text-sm text-[var(--muted)]">{quote.fr}</span>
               </span>
-              <span className="shrink-0 text-xs text-[var(--muted)] max-sm:max-w-24 max-sm:truncate">{quote.anime}</span>
+              <span className="shrink-0 text-xs text-[var(--muted)] max-sm:max-w-24 max-sm:truncate">
+                {quote.anime}
+              </span>
             </Link>
           ))}
         />

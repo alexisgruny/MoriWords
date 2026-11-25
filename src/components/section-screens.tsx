@@ -31,6 +31,11 @@ export function exampleScreens(key: string, examples: LessonExample[]) {
   if (examples.length === 0) return [];
   return [
     { key, title: "Exemples", desktopOnly: true, content: <SectionExamples examples={examples} showRomaji /> },
-    ...examples.map((example) => ({ key: `${key}-${example.ja}`, title: "Exemples", phoneOnly: true, content: <SectionExamples examples={[example]} showRomaji /> })),
+    ...examples.map((example) => ({
+      key: `${key}-${example.ja}`,
+      title: "Exemples",
+      phoneOnly: true,
+      content: <SectionExamples examples={[example]} showRomaji />,
+    })),
   ];
 }

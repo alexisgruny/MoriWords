@@ -36,7 +36,10 @@ function buildRound(question: LessonQuestion, all: LessonQuestion[], random: boo
 // (on retient mieux ce qu'on revoit juste après l'avoir raté).
 function buildSeries(questions: LessonQuestion[], random: boolean, missed: string[] = []): Round[] {
   const ordered = random
-    ? [...shuffle(questions.filter((question) => missed.includes(question.answer))), ...shuffle(questions.filter((question) => !missed.includes(question.answer)))]
+    ? [
+        ...shuffle(questions.filter((question) => missed.includes(question.answer))),
+        ...shuffle(questions.filter((question) => !missed.includes(question.answer))),
+      ]
     : questions;
   return ordered.map((question) => buildRound(question, questions, random));
 }
@@ -110,7 +113,13 @@ export function LessonQuiz({
   }
 
   const panelRef = useRef<HTMLDivElement>(null);
-  useChoiceKeys({ ref: panelRef, choices: round.choices, answered: isAnswered, onChoose: choose, onNext: mustRestart ? undefined : next });
+  useChoiceKeys({
+    ref: panelRef,
+    choices: round.choices,
+    answered: isAnswered,
+    onChoose: choose,
+    onNext: mustRestart ? undefined : next,
+  });
 
   return (
     <div ref={panelRef} className="panel">
@@ -167,9 +176,13 @@ export function LessonQuiz({
           ) : (
             <>
               <p className="font-bold text-[var(--ink)]">
-                {chosen === round.question.answer ? "Bonne réponse\u202F!" : "Pas tout à fait\u00A0: la bonne réponse est en vert."}
+                {chosen === round.question.answer
+                  ? "Bonne réponse\u202F!"
+                  : "Pas tout à fait\u00A0: la bonne réponse est en vert."}
               </p>
-              {choicesLang === "ja" ? <SpeakButton text={round.question.answer} label="Écouter la bonne réponse" size="sm" /> : null}
+              {choicesLang === "ja" ? (
+                <SpeakButton text={round.question.answer} label="Écouter la bonne réponse" size="sm" />
+              ) : null}
             </>
           )}
           {mustRestart ? null : (
@@ -188,8 +201,12 @@ export function LessonQuiz({
 export function RestartNotice({ mistakes, onRestart }: { mistakes: number; onRestart: () => void }) {
   return (
     <div className="fade-in-up mt-4 rounded-2xl border border-[var(--accent)] bg-[var(--accent-soft)] p-4" role="alert">
-      <p className="font-bold text-[var(--ink)]">{mistakes} erreurs&nbsp;: l&apos;objectif n&apos;est plus atteignable sur cette série.</p>
-      <p className="mt-1 text-sm text-[var(--ink)]">On reprend depuis le début, et le compteur de bonnes réponses repart à zéro. Relis la leçon si besoin&#8239;!</p>
+      <p className="font-bold text-[var(--ink)]">
+        {mistakes} erreurs&nbsp;: l&apos;objectif n&apos;est plus atteignable sur cette série.
+      </p>
+      <p className="mt-1 text-sm text-[var(--ink)]">
+        On reprend depuis le début, et le compteur de bonnes réponses repart à zéro. Relis la leçon si besoin&#8239;!
+      </p>
       <button type="button" onClick={onRestart} className="primary-button mt-3">
         Recommencer depuis le début ↺
       </button>

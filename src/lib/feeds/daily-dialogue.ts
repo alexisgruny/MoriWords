@@ -31,9 +31,10 @@ export class DialogueServiceError extends Error {
 // site externe, seul Claude est appelé. recentScenes permet d'éviter de
 // répéter les mêmes situations.
 export async function generateDailyDialogue(recentScenes: string[] = []): Promise<DailyDialogue> {
-  const exclusionText = recentScenes.length > 0
-    ? `\n\nN'utilise aucune de ces scènes déjà utilisées récemment :\n${recentScenes.map((scene) => `- ${scene}`).join("\n")}`
-    : "";
+  const exclusionText =
+    recentScenes.length > 0
+      ? `\n\nN'utilise aucune de ces scènes déjà utilisées récemment :\n${recentScenes.map((scene) => `- ${scene}`).join("\n")}`
+      : "";
 
   const payload = await generateJsonFromClaude({
     prompt: `Écris un court dialogue naturel en japonais (3 à 5 échanges) entre deux personnes, dans une situation de la vie quotidienne au Japon (restaurant, magasin, travail, gare, chez le médecin, etc.). Indique chaque réplique sur une nouvelle ligne, précédée du nom du locuteur suivi de "：" (par exemple "店員：..."). Réponds uniquement en JSON avec la structure suivante : {"dialogue":"...dialogue complet en japonais avec retours à la ligne...","scene":"description courte de la scène"}.${exclusionText}`,

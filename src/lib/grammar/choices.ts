@@ -32,7 +32,9 @@ const displayReading = (reading: string) => reading.replace(/[.-]/g, "");
 const isKatakana = (value: string) => /^[゠-ヿ]+$/.test(value);
 
 function pickDistractors(candidates: string[], answer: string, closeTo = answer): string[] {
-  const unique = [...new Set(candidates)].filter((candidate) => normalizeAnswerKey(candidate) !== normalizeAnswerKey(answer));
+  const unique = [...new Set(candidates)].filter(
+    (candidate) => normalizeAnswerKey(candidate) !== normalizeAnswerKey(answer),
+  );
   // Parmi les plus proches en longueur, un tirage au hasard.
   const closest = unique.sort((a, b) => Math.abs(a.length - closeTo.length) - Math.abs(b.length - closeTo.length));
   return shuffle(closest.slice(0, DISTRACTOR_COUNT * 3)).slice(0, DISTRACTOR_COUNT);
@@ -48,7 +50,10 @@ async function grammarSentencesOfLevel(level: string | null, excludeFocus?: stri
     select: { japanese: true },
     take: 200,
   });
-  const sentences = [...points.flatMap((point) => point.examples.map((example) => example.ja)), ...generated.map((row) => row.japanese)];
+  const sentences = [
+    ...points.flatMap((point) => point.examples.map((example) => example.ja)),
+    ...generated.map((row) => row.japanese),
+  ];
   if (!level) {
     return sentences;
   }
@@ -103,7 +108,11 @@ export async function buildChoices(exerciseId: string, userId: string): Promise<
   } else if (exerciseId.startsWith(KANJI_PREFIX)) {
     // Sens des kanji qui ressemblent à celui-ci, puis du même niveau.
     const entry = JLPT_KANJI.find((candidate) => candidate.kanji === exercise.focus);
-    distractors = pickDistinctMeanings(entry ? rankedKanjiLures(entry).map((candidate) => candidate.meaning) : [], answer, DISTRACTOR_COUNT);
+    distractors = pickDistinctMeanings(
+      entry ? rankedKanjiLures(entry).map((candidate) => candidate.meaning) : [],
+      answer,
+      DISTRACTOR_COUNT,
+    );
   } else if (exerciseId.startsWith(CONJUGATION_PREFIX)) {
     // Uniquement le même mot à d'autres formes (食べます / 食べない / 食べて) :
     // avec 4 verbes différents, le sens du verbe suffirait à répondre. Formes
@@ -113,7 +122,9 @@ export async function buildChoices(exerciseId: string, userId: string): Promise<
     const examples = conjugationForms
       .filter((form) => !IRREGULAR_POLITE_FORMS.has(form.id))
       .flatMap((form) => form.examples);
-    const example = conjugationForms.flatMap((form) => form.examples).find((candidate) => candidate.conjugated === answer);
+    const example = conjugationForms
+      .flatMap((form) => form.examples)
+      .find((candidate) => candidate.conjugated === answer);
     const sameWord = example
       ? [
           ...examples.filter((candidate) => candidate.base === example.base).map((candidate) => candidate.conjugated),

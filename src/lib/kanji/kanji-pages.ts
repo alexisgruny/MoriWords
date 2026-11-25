@@ -57,10 +57,15 @@ function buildWordIndex(): Map<string, KanjiWord[]> {
   const handWritten: KanjiWord[] = [];
   for (const lesson of COURSES.flatMap((course) => course.lessons)) {
     for (const word of lesson.vocabulary ?? []) {
-      handWritten.push({ word: stripMarks(word.ja), reading: word.reading ? stripMarks(word.reading) : null, meaning: stripMarks(word.fr) });
+      handWritten.push({
+        word: stripMarks(word.ja),
+        reading: word.reading ? stripMarks(word.reading) : null,
+        meaning: stripMarks(word.fr),
+      });
     }
   }
-  for (const word of [...GAME_WORDS, ...GAME_WORDS_N4]) handWritten.push({ word: word.written, reading: word.kana, meaning: word.fr });
+  for (const word of [...GAME_WORDS, ...GAME_WORDS_N4])
+    handWritten.push({ word: word.written, reading: word.kana, meaning: word.fr });
 
   const index = new Map<string, KanjiWord[]>();
   const add = (kanji: string, word: KanjiWord) => {
@@ -93,20 +98,38 @@ function buildSentencePool(): KanjiExample[] {
     seen.add(example.ja);
     pool.push(example);
   };
-  const lessons = COURSES.flatMap((course) => course.lessons.map((lesson) => ({ lesson, source: { label: `Leçon : ${lesson.title}`, href: `${course.basePath}/${lesson.id}` } })));
+  const lessons = COURSES.flatMap((course) =>
+    course.lessons.map((lesson) => ({
+      lesson,
+      source: { label: `Leçon : ${lesson.title}`, href: `${course.basePath}/${lesson.id}` },
+    })),
+  );
   for (const { lesson, source } of lessons) {
     for (const example of lesson.sections.flatMap((section) => section.examples ?? [])) {
-      add({ ja: stripMarks(example.ja), reading: example.reading ? stripMarks(example.reading) : null, fr: stripMarks(example.fr), source });
+      add({
+        ja: stripMarks(example.ja),
+        reading: example.reading ? stripMarks(example.reading) : null,
+        fr: stripMarks(example.fr),
+        source,
+      });
     }
   }
   for (const point of grammarPoints) {
     const source = { label: `Grammaire : ${point.pattern}`, href: `/grammaire/${point.id}` };
     for (const example of GRAMMAR_POINT_DETAILS[point.id]?.examples ?? []) {
-      add({ ja: stripMarks(example.ja), reading: example.reading ? stripMarks(example.reading) : null, fr: stripMarks(example.fr), source });
+      add({
+        ja: stripMarks(example.ja),
+        reading: example.reading ? stripMarks(example.reading) : null,
+        fr: stripMarks(example.fr),
+        source,
+      });
     }
   }
   for (const { lesson, source } of lessons) {
-    const questions = lesson.exercise.kind === "lesson-qcm" ? lesson.exercise.questions.map((question) => ({ ja: question.answer, fr: question.fr })) : [];
+    const questions =
+      lesson.exercise.kind === "lesson-qcm"
+        ? lesson.exercise.questions.map((question) => ({ ja: question.answer, fr: question.fr }))
+        : [];
     const written = (lesson.writing?.questions ?? []).map((question) => ({ ja: question.answers[0], fr: question.fr }));
     for (const { ja, fr } of [...questions, ...written]) if (ja) add({ ja, reading: null, fr, source });
   }
@@ -124,8 +147,16 @@ export function kanjiPageContent(entry: KanjiEntry): KanjiPageContent {
     .sort((a, b) => Number(a.reading === null) - Number(b.reading === null) || a.ja.length - b.ja.length);
 
   const teaching = lessons
-    .filter(({ lesson }) => (lesson.kanji ?? []).includes(entry.kanji) || (lesson.exercise.kind === "kanji" && lesson.exercise.kanji.includes(entry.kanji)))
-    .map(({ course, lesson }) => ({ title: lesson.title, href: `${course.basePath}/${lesson.id}`, course: course.title }));
+    .filter(
+      ({ lesson }) =>
+        (lesson.kanji ?? []).includes(entry.kanji) ||
+        (lesson.exercise.kind === "kanji" && lesson.exercise.kanji.includes(entry.kanji)),
+    )
+    .map(({ course, lesson }) => ({
+      title: lesson.title,
+      href: `${course.basePath}/${lesson.id}`,
+      course: course.title,
+    }));
 
   const sameLevel = KANJI_WITH_PAGE.filter((candidate) => candidate.level === entry.level);
   const index = sameLevel.findIndex((candidate) => candidate.kanji === entry.kanji);

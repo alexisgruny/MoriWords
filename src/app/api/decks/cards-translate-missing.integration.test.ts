@@ -20,7 +20,9 @@ import { POST as translateMissingAll } from "@/app/api/decks/translate-missing/r
 const deckIdsToCleanUp: string[] = [];
 
 async function createDeckWithCards(cards: Array<{ lemma: string; meaning: string | null }>) {
-  const deck = await prisma.deck.create({ data: { userId: testUser.id, name: `Translate-missing test deck ${Date.now()}` } });
+  const deck = await prisma.deck.create({
+    data: { userId: testUser.id, name: `Translate-missing test deck ${Date.now()}` },
+  });
   deckIdsToCleanUp.push(deck.id);
 
   for (const card of cards) {

@@ -13,14 +13,16 @@ const COPY = {
   avis: {
     label: "💬 Donner mon avis",
     title: "Donner mon avis",
-    intro: "Un bug, une idée, quelque chose de pas clair\u202F? Tout m'aide à améliorer MoriWords. La page où tu es est jointe automatiquement.",
+    intro:
+      "Un bug, une idée, quelque chose de pas clair\u202F? Tout m'aide à améliorer MoriWords. La page où tu es est jointe automatiquement.",
     placeholder: "Ex.\u00A0: sur la leçon 3, le bouton Suivant ne répond pas…",
     thanks: "Merci\u202F! Ton avis est bien arrivé.",
   },
   testeur: {
     label: "🧪 Demander l'accès testeur",
     title: "Devenir testeur",
-    intro: "Les testeurs ont accès aux fonctions qui utilisent l'IA (traduction de nouveaux mots, exemples, corrections) et m'aident à améliorer MoriWords. Dis-moi en deux mots ton niveau et ce que tu aimerais tester.",
+    intro:
+      "Les testeurs ont accès aux fonctions qui utilisent l'IA (traduction de nouveaux mots, exemples, corrections) et m'aident à améliorer MoriWords. Dis-moi en deux mots ton niveau et ce que tu aimerais tester.",
     placeholder: "Ex.\u00A0: niveau N4, je regarde des animes en VO et j'aimerais analyser des répliques…",
     thanks: "Demande envoyée\u202F! Je te réponds vite.",
   },
@@ -64,7 +66,11 @@ export function FeedbackButton({ className, kind = "avis" }: { className?: strin
       });
       if (!response.ok) {
         const data: unknown = await response.json().catch(() => null);
-        setError(data && typeof data === "object" && "error" in data && typeof data.error === "string" ? data.error : "Envoi impossible, réessaie.");
+        setError(
+          data && typeof data === "object" && "error" in data && typeof data.error === "string"
+            ? data.error
+            : "Envoi impossible, réessaie.",
+        );
         return;
       }
       setMessage("");
@@ -97,7 +103,12 @@ export function FeedbackButton({ className, kind = "avis" }: { className?: strin
             <h2 id={titleId} className="text-xl! text-[var(--ink)]">
               {copy.title}
             </h2>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Fermer" className="secondary-button px-3! py-1.5!">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Fermer"
+              className="secondary-button px-3! py-1.5!"
+            >
               ✕
             </button>
           </div>

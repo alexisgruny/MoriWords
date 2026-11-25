@@ -28,12 +28,15 @@ if (!apiKey) {
 const client = new Anthropic({ apiKey });
 
 const meanings = existsSync(OUTPUT) ? JSON.parse(readFileSync(OUTPUT, "utf8")) : {};
-const words = [...new Set(Object.entries(JLPT_WORDS)
-  .filter(([, level]) => LEVELS.has(level))
-  // « 嘘[うそ] », « キロ; キログラム » : découpés en mots réels.
-  .flatMap(([word]) => jlptWordVariants(word))
-  // LIMIT=50 : essai sur un seul lot avant de tout générer.
-)].slice(0, Number(process.env.LIMIT ?? Infinity));
+const words = [
+  ...new Set(
+    Object.entries(JLPT_WORDS)
+      .filter(([, level]) => LEVELS.has(level))
+      // « 嘘[うそ] », « キロ; キログラム » : découpés en mots réels.
+      .flatMap(([word]) => jlptWordVariants(word)),
+    // LIMIT=50 : essai sur un seul lot avant de tout générer.
+  ),
+].slice(0, Number(process.env.LIMIT ?? Infinity));
 
 const schema = z.object({ m: z.record(z.string(), z.string().min(1).max(80)) });
 let inputTokens = 0;
@@ -81,12 +84,17 @@ for (let round = 1; round <= MAX_ROUNDS; round += 1) {
   for (let start = 0; start < todo.length; start += BATCH_SIZE) batches.push(todo.slice(start, start + BATCH_SIZE));
   for (let start = 0; start < batches.length; start += PARALLEL) {
     const results = await Promise.allSettled(batches.slice(start, start + PARALLEL).map(translateBatch));
-    for (const result of results) if (result.status === "rejected") console.warn("Lot raté (repris au tour suivant) :", result.reason?.message);
+    for (const result of results)
+      if (result.status === "rejected") console.warn("Lot raté (repris au tour suivant) :", result.reason?.message);
     save();
-    console.log(`  lots ${Math.min(start + PARALLEL, batches.length)}/${batches.length} · ${Object.keys(meanings).length} sens`);
+    console.log(
+      `  lots ${Math.min(start + PARALLEL, batches.length)}/${batches.length} · ${Object.keys(meanings).length} sens`,
+    );
   }
 }
 
 // Haiku 4.5 : 1 $ / million de tokens en entrée, 5 $ en sortie.
 const cost = (inputTokens / 1e6) * 1 + (outputTokens / 1e6) * 5;
-console.log(`Terminé : ${Object.keys(meanings).length} sens. Tokens : ${inputTokens} entrée, ${outputTokens} sortie (≈ ${cost.toFixed(2)} $).`);
+console.log(
+  `Terminé : ${Object.keys(meanings).length} sens. Tokens : ${inputTokens} entrée, ${outputTokens} sortie (≈ ${cost.toFixed(2)} $).`,
+);

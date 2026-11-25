@@ -165,8 +165,7 @@ function toSortedObject(map) {
   return Object.fromEntries([...map.entries()].sort(([a], [b]) => a.localeCompare(b, "ja")));
 }
 
-const counts = (map) =>
-  [...map.values()].reduce((acc, level) => ({ ...acc, [level]: (acc[level] ?? 0) + 1 }), {});
+const counts = (map) => [...map.values()].reduce((acc, level) => ({ ...acc, [level]: (acc[level] ?? 0) + 1 }), {});
 
 const output = `// Généré par scripts/generate-jlpt-vocabulary.mjs. Ne pas éditer à la main.
 // Sources : @polyglot-bundles/ja-jlpt-syllabi (egg rolls JLPT 10k) pour tous les

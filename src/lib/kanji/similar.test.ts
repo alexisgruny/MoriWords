@@ -61,6 +61,8 @@ describe("meanings in a QCM", () => {
   });
 
   it("never offers two answers that could both be right", () => {
-    expect(pickDistinctMeanings(["regarder", "manger", "manger, repas", "boire", "lire"], "voir, regarder", 3)).toEqual(["manger", "boire", "lire"]);
+    expect(pickDistinctMeanings(["regarder", "manger", "manger, repas", "boire", "lire"], "voir, regarder", 3)).toEqual(
+      ["manger", "boire", "lire"],
+    );
   });
 });

@@ -75,13 +75,21 @@ function kunWords(entry: KanjiEntry): KunWord[] {
     .filter((word) => word.stem.length > 0);
 }
 const allReadingsOf = (entry: KanjiEntry) =>
-  new Set([...kunWords(entry).map((word) => word.stem + word.okurigana), ...entry.onReadings.map((reading) => toHiragana(reading.replace(/[-.]/g, "")))]);
+  new Set([
+    ...kunWords(entry).map((word) => word.stem + word.okurigana),
+    ...entry.onReadings.map((reading) => toHiragana(reading.replace(/[-.]/g, ""))),
+  ]);
 
 type Built = { question: ExamQuestion; answer: number } | null;
 
 // pool : où piocher les pièges (tout le niveau pour un examen de partie, qui
 // n'interroge que quelques kanji).
-function kanjiMeaningQuestions(kanji: KanjiEntry[], count: number, random: () => number, pool: KanjiEntry[] = kanji): Built[] {
+function kanjiMeaningQuestions(
+  kanji: KanjiEntry[],
+  count: number,
+  random: () => number,
+  pool: KanjiEntry[] = kanji,
+): Built[] {
   return shuffled(kanji, random)
     .slice(0, count)
     .map((entry) =>
@@ -97,7 +105,12 @@ function kanjiMeaningQuestions(kanji: KanjiEntry[], count: number, random: () =>
 // Lecture japonaise (kun'yomi) d'un mot écrit avec le kanji. Les pièges
 // gardent les mêmes okurigana (…べる) : sinon la bonne réponse serait la
 // seule à finir comme le mot affiché.
-function kanjiReadingQuestions(kanji: KanjiEntry[], count: number, random: () => number, pool: KanjiEntry[] = kanji): Built[] {
+function kanjiReadingQuestions(
+  kanji: KanjiEntry[],
+  count: number,
+  random: () => number,
+  pool: KanjiEntry[] = kanji,
+): Built[] {
   const otherStems = (entry: KanjiEntry) =>
     pool.filter((other) => other.kanji !== entry.kanji).flatMap((other) => kunWords(other).map((word) => word.stem));
   return shuffled(
@@ -130,7 +143,12 @@ function kanjiReadingQuestions(kanji: KanjiEntry[], count: number, random: () =>
 // Mots avec leur sens en français, écrits à la main (ceux des mini-jeux).
 const VOCABULARY: Partial<Record<GrammarLevel, GameWord[]>> = { N5: GAME_WORDS, N4: GAME_WORDS_N4 };
 
-function vocabularyQuestions(words: GameWord[], count: number, random: () => number, pool: GameWord[] = words): Built[] {
+function vocabularyQuestions(
+  words: GameWord[],
+  count: number,
+  random: () => number,
+  pool: GameWord[] = words,
+): Built[] {
   return shuffled(words, random)
     .slice(0, count)
     .map((word) =>
@@ -213,15 +231,27 @@ const EXAM_FORMS: Record<string, { label: string; avoid?: RegExp }> = {
 // Mot à conjuguer + description française + sens voulu (le sens tranche
 // entre affirmatif et négatif) ; pièges : autres formes du même mot.
 // onlyForms : seulement ces formes (celles enseignées dans une partie du cours).
-function conjugationQuestions(level: GrammarLevel, count: number, random: () => number, onlyForms?: Set<string>): Built[] {
+function conjugationQuestions(
+  level: GrammarLevel,
+  count: number,
+  random: () => number,
+  onlyForms?: Set<string>,
+): Built[] {
   const levelIndex = GRAMMAR_LEVELS.indexOf(level);
   const forms = conjugationForms.filter(
-    (form) => form.id in EXAM_FORMS && (onlyForms ? onlyForms.has(form.id) : GRAMMAR_LEVELS.indexOf(form.level) <= levelIndex),
+    (form) =>
+      form.id in EXAM_FORMS && (onlyForms ? onlyForms.has(form.id) : GRAMMAR_LEVELS.indexOf(form.level) <= levelIndex),
   );
   // Formes du niveau d'abord, puis des niveaux inférieurs si besoin.
   const pool = [
-    ...shuffled(forms.filter((form) => form.level === level), random),
-    ...shuffled(forms.filter((form) => form.level !== level), random),
+    ...shuffled(
+      forms.filter((form) => form.level === level),
+      random,
+    ),
+    ...shuffled(
+      forms.filter((form) => form.level !== level),
+      random,
+    ),
   ].flatMap((form) => form.examples.map((example) => ({ form, example })));
 
   const built: Built[] = [];
@@ -271,7 +301,13 @@ export function buildExam(level: GrammarLevel, seed: number): Exam {
 // Examen de partie : 20 questions sur les seules leçons d'une partie du cours
 // (kanji, vocabulaire, QCM et phrases à trous des leçons, formes enseignées).
 // Les pièges viennent de tout le niveau, pour qu'il y en ait toujours trois.
-const PART_PLAN: Record<ExamCategory, number> = { "kanji-sens": 4, "kanji-lecture": 2, vocabulaire: 3, grammaire: 9, conjugaison: 2 };
+const PART_PLAN: Record<ExamCategory, number> = {
+  "kanji-sens": 4,
+  "kanji-lecture": 2,
+  vocabulaire: 3,
+  grammaire: 9,
+  conjugaison: 2,
+};
 const PART_SIZE = 20;
 
 export function examParts(level: GrammarLevel): { title: string; lessonIds: string[] }[] {
@@ -286,7 +322,9 @@ export function buildPartExam(level: GrammarLevel, part: number, seed: number): 
   const lessons = allLessons.filter((lesson) => lessonIds.has(lesson.id));
 
   const kanjiOf = (chars: string[]) =>
-    chars.map((char) => JLPT_KANJI.find((entry) => entry.kanji === char)).filter((entry): entry is KanjiEntry => Boolean(entry));
+    chars
+      .map((char) => JLPT_KANJI.find((entry) => entry.kanji === char))
+      .filter((entry): entry is KanjiEntry => Boolean(entry));
   const kanji = kanjiOf([...new Set(lessons.flatMap((lesson) => lesson.kanji ?? []))]);
   const kanjiPool = [...kanji, ...JLPT_KANJI.filter((entry) => entry.level === level)];
 
@@ -304,7 +342,11 @@ export function buildPartExam(level: GrammarLevel, part: number, seed: number): 
     random,
   ).map((question) =>
     withChoices(
-      { category: "grammaire", prompt: `Comment dit-on en japonais : « ${stripMarks(question.fr)} » ?`, choicesLang: "ja" },
+      {
+        category: "grammaire",
+        prompt: `Comment dit-on en japonais : « ${stripMarks(question.fr)} » ?`,
+        choicesLang: "ja",
+      },
       question.answer,
       question.wrong,
       random,
@@ -319,14 +361,16 @@ export function buildPartExam(level: GrammarLevel, part: number, seed: number): 
     const blank = blankOf(example.ja);
     return blank && plain.includes(blank) && blank !== plain ? { plain, blank, fr: stripMarks(example.fr) } : null;
   };
-  const examplesOf = (list: typeof allLessons) => list.flatMap((lesson) => lesson.sections.flatMap((section) => section.examples ?? []));
+  const examplesOf = (list: typeof allLessons) =>
+    list.flatMap((lesson) => lesson.sections.flatMap((section) => section.examples ?? []));
   const blankPool = examplesOf(allLessons)
     .map(blanked)
     .filter((item) => item !== null)
     .map((item) => item.blank);
   // Pièges proches de la bonne réponse (même écriture au début, longueur
   // voisine) : sinon elle se devinait à sa forme seule.
-  const scriptOf = (text: string) => (/^\p{Script=Han}/u.test(text) ? "kanji" : /^\p{Script=Katakana}/u.test(text) ? "katakana" : "kana");
+  const scriptOf = (text: string) =>
+    /^\p{Script=Han}/u.test(text) ? "kanji" : /^\p{Script=Katakana}/u.test(text) ? "katakana" : "kana";
   const nearBlanks = (answer: string) => {
     const near = [...new Set(blankPool)]
       .filter((candidate) => candidate !== answer && scriptOf(candidate) === scriptOf(answer))
@@ -341,7 +385,12 @@ export function buildPartExam(level: GrammarLevel, part: number, seed: number): 
     random,
   ).map((item) =>
     withChoices(
-      { category: "grammaire", prompt: `Complète pour dire : « ${item.fr} »`, sentence: item.plain.replace(item.blank, BLANK), choicesLang: "ja" },
+      {
+        category: "grammaire",
+        prompt: `Complète pour dire : « ${item.fr} »`,
+        sentence: item.plain.replace(item.blank, BLANK),
+        choicesLang: "ja",
+      },
       item.blank,
       nearBlanks(item.blank),
       random,

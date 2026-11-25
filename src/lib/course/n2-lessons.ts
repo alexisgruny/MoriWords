@@ -12,11 +12,17 @@ export const N2_PARTS: { title: string; lessonIds: string[] }[] = [
   { title: "Juger et affirmer", lessonIds: ["n2-obligation", "n2-risque", "n2-affirmer", "n2-limite"] },
   { title: "Temps et déroulement", lessonIds: ["n2-des-que", "n2-cadre", "n2-evolution", "n2-aboutir"] },
   { title: "Contrastes et causes", lessonIds: ["n2-contraste", "n2-ajouter", "n2-point-de-vue", "n2-cause"] },
-  { title: "Style écrit et sentiments", lessonIds: ["n2-condition", "n2-conseils", "n2-documents", "n2-sentiments", "n2-bilan"] },
+  {
+    title: "Style écrit et sentiments",
+    lessonIds: ["n2-condition", "n2-conseils", "n2-documents", "n2-sentiments", "n2-bilan"],
+  },
 ];
 
 const LESSONS_BY_ID = new Map(
-  [...N2_JUGER_LESSONS, ...N2_TEMPS_LESSONS, ...N2_LIENS_LESSONS, ...N2_STYLE_LESSONS].map((lesson) => [lesson.id, lesson]),
+  [...N2_JUGER_LESSONS, ...N2_TEMPS_LESSONS, ...N2_LIENS_LESSONS, ...N2_STYLE_LESSONS].map((lesson) => [
+    lesson.id,
+    lesson,
+  ]),
 );
 
 export const N2_LESSONS: Lesson[] = N2_PARTS.flatMap((part) => part.lessonIds).map((id, index) => {

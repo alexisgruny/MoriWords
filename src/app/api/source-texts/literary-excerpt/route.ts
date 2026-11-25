@@ -60,9 +60,6 @@ export async function POST(request: Request) {
     }
 
     console.error("Failed to generate literary excerpt:", error);
-    return Response.json(
-      { error: "Impossible de générer un extrait pour le moment." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de générer un extrait pour le moment." }, { status: 500 });
   }
 }

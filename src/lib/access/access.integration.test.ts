@@ -18,7 +18,12 @@ afterAll(async () => {
 
 describe("accès démo / testeur", () => {
   it("un nouveau compte est en démo, sans génération possible", async () => {
-    expect(await getAccessStatus(userId)).toEqual({ level: "demo", used: 0, limit: 0, awaitingEmailVerification: false });
+    expect(await getAccessStatus(userId)).toEqual({
+      level: "demo",
+      used: 0,
+      limit: 0,
+      awaitingEmailVerification: false,
+    });
   });
 
   it("passe testeur puis repasse en démo, visible dans la liste des comptes", async () => {

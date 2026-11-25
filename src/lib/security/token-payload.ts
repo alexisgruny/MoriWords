@@ -15,7 +15,9 @@ function isToken(value: unknown): value is TokenResult {
     token.surface.length <= MAX_LEMMA_LENGTH &&
     typeof token.baseForm === "string" &&
     token.baseForm.length <= MAX_LEMMA_LENGTH &&
-    (token.reading === undefined || token.reading === null || (typeof token.reading === "string" && token.reading.length <= MAX_READING_LENGTH)) &&
+    (token.reading === undefined ||
+      token.reading === null ||
+      (typeof token.reading === "string" && token.reading.length <= MAX_READING_LENGTH)) &&
     typeof token.partOfSpeech === "string" &&
     token.partOfSpeech.length <= 30 &&
     (token.difficulty === undefined || (typeof token.difficulty === "string" && JLPT_LEVELS.has(token.difficulty))) &&

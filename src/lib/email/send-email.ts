@@ -8,7 +8,19 @@
 export const isEmailConfigured = Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 
 // headers : en-têtes en plus (List-Unsubscribe des rappels).
-export async function sendEmail({ to, subject, text, html, headers }: { to: string; subject: string; text: string; html: string; headers?: Record<string, string> }) {
+export async function sendEmail({
+  to,
+  subject,
+  text,
+  html,
+  headers,
+}: {
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+  headers?: Record<string, string>;
+}) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
   if (!apiKey || !from) {
@@ -31,7 +43,10 @@ export async function sendEmail({ to, subject, text, html, headers }: { to: stri
 
 // Échappe un texte pour l'insérer dans le HTML d'un email.
 export function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
+  return value.replace(
+    /[&<>"']/g,
+    (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character,
+  );
 }
 
 export async function sendPasswordResetEmail(to: string, name: string, url: string) {

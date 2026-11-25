@@ -79,9 +79,7 @@ describe("generateDailyDialogue", () => {
     );
     vi.spyOn(console, "error").mockImplementation(() => {});
 
-    await expect(generateDailyDialogue()).rejects.toThrow(
-      "Le service de dialogue est momentanément indisponible.",
-    );
+    await expect(generateDailyDialogue()).rejects.toThrow("Le service de dialogue est momentanément indisponible.");
   });
 
   it("throws a clear error when the response has no exploitable JSON", async () => {

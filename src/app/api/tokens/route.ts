@@ -5,7 +5,6 @@ import { limitUserWrites } from "@/lib/security/rate-limit";
 import { classifyDifficulty } from "@/lib/difficulty/classify";
 import { parseTokenList } from "@/lib/security/token-payload";
 
-
 // Récupère les tokens d'un texte donné pour les réafficher depuis la DB.
 export async function GET(request: Request) {
   const user = await requireUser(request);
@@ -18,10 +17,7 @@ export async function GET(request: Request) {
     const sourceTextId = searchParams.get("sourceTextId");
 
     if (!sourceTextId || sourceTextId.trim().length === 0) {
-      return Response.json(
-        { error: "sourceTextId est requis." },
-        { status: 400 },
-      );
+      return Response.json({ error: "sourceTextId est requis." }, { status: 400 });
     }
 
     const tokens = await prisma.token.findMany({
@@ -49,10 +45,7 @@ export async function GET(request: Request) {
       })),
     });
   } catch {
-    return Response.json(
-      { error: "Impossible de récupérer les tokens." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de récupérer les tokens." }, { status: 500 });
   }
 }
 
@@ -100,9 +93,6 @@ export async function POST(request: Request) {
 
     return Response.json({ created }, { status: 201 });
   } catch {
-    return Response.json(
-      { error: "Impossible de sauvegarder les tokens." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de sauvegarder les tokens." }, { status: 500 });
   }
 }

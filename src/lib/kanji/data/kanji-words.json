@@ -1,1 +1,3520 @@
-{"一":[["一","いち","un"],["一つ","ひとつ","un, une chose"],["一月","いちがつ","janvier"]],"七":[["七","なな","sept"],["七つ","ななつ","sept"],["七月","しちがつ","juillet"]],"万":[["万","まん","dix mille"],["万年筆","まんねんひつ","stylo plume"]],"三":[["三","さん","trois"],["三つ","みっつ","trois"],["三月","さんがつ","mars"]],"上":[["上","うえ","haut, dessus, supérieur"],["上手","じょうず","doué, adroit"],["上着","うわぎ","veste, manteau"]],"下":[["下","した","bas, dessous"],["下手","へた","mauvais, maladroit"],["靴下","くつした","chaussette"]],"中":[["中","なか","dedans, milieu"],["真中","まんなか","milieu, centre"],["中学","ちゅうがく","collège"]],"九":[["九","きゅう","neuf"],["九つ","ここのつ","neuf"],["九月","くがつ","septembre"]],"二":[["二","に","deux"],["二つ","ふたつ","deux"],["二月","にがつ","février"]],"五":[["五","ご","cinq"],["五つ","いつつ","cinq"],["五月","ごがつ","mai"]],"人":[["人","ひと","personne"],["大人","おとな","adulte"],["人々","ひとびと","gens, personnes"]],"今":[["今","いま","maintenant, actuellement"],["今月","こんげつ","ce mois-ci"],["今週","こんしゅう","cette semaine"]],"休":[["休み","やすみ","repos, vacances"],["休む","やすむ","se reposer"],["夏休み","なつやすみ","vacances d'été"]],"何":[["何","なに","quoi, quel"],["何で","なんで","pourquoi, comment"],["何かと","なにかと","d'une manière ou d'une autre"]],"先":[["先","さき","avant, bout, d'abord"],["先月","せんげつ","mois dernier"],["先週","せんしゅう","semaine dernière"]],"入":[["入る","はいる","entrer"],["入口","いりぐち","entrée"],["入れる","いれる","mettre"]],"八":[["八","はち","huit"],["八つ","やっつ","huit (comptage)"],["八百屋","やおや","marchand de fruits et légumes"]],"六":[["六","ろく","six"],["六つ","むっつ","six"],["六月","ろくがつ","juin"]],"円":[["円","えん","yen"],["円い","まるい","rond, circulaire"]],"出":[["出す","だす","sortir, produire"],["出る","でる","sortir, paraître"],["出口","でぐち","sortie"]],"前":[["前","まえ","avant, devant"],["午前","ごぜん","matin"],["名前","なまえ","prénom, nom"]],"北":[["北","きた","nord"],["北側","きたがわ","côté nord"],["北海道","ほっかいどう","Hokkaido"]],"十":[["十","じゅう","dix"],["十月","じゅうがつ","octobre"],["十一月","じゅういちがつ","novembre"]],"千":[["千","せん","mille"]],"午":[["午後","ごご","après-midi"],["午前","ごぜん","matin"]],"半":[["半","はん","demi, moitié"],["半分","はんぶん","moitié"],["半年","はんとし","six mois"]],"南":[["南","みなみ","sud"],["南側","みなみがわ","côté sud"]],"友":[["友達","ともだち","ami"],["友人","ゆうじん","ami"],["友情","ゆうじょう","amitié"]],"右":[["右","みぎ","droit"],["右手","みぎて","main droite"],["右側","みぎがわ","côté droit"]],"名":[["名前","なまえ","prénom, nom"],["有名","ゆうめい","célèbre, renommé"],["平仮名","ひらがな","hiragana"]],"四":[["四","よん","quatre"],["四つ","よっつ","quatre"],["四月","しがつ","avril"]],"国":[["国","くに","pays, nation"],["外国","がいこく","étranger"],["帰国","きこく","rentrer au pays"]],"土":[["土曜日","どようび","samedi"],["土","つち","terre, sol"],["土産","みやげ","souvenir"]],"外":[["外","そと","dehors, extérieur"],["外国","がいこく","étranger"],["以外","いがい","excepté, sauf"]],"大":[["大学","だいがく","université"],["大人","おとな","adulte"],["大勢","おおぜい","beaucoup de monde"]],"天":[["天気","てんき","météo, temps"],["天ぷら","てんぷら","tempura"],["天井","てんじょう","plafond"]],"女":[["女","おんな","femme, fille"],["女の子","おんなのこ","fillette, fille"],["女性","じょせい","femme, féminité"]],"子":[["椅子","いす","chaise"],["子供","こども","enfant"],["帽子","ぼうし","chapeau, casquette"]],"学":[["学校","がっこう","école"],["学生","がくせい","étudiant"],["大学","だいがく","université"]],"小":[["小さい","ちいさい","petit, minuscule"],["小さな","ちいさな","petit, minuscule"],["小説","しょうせつ","roman, nouvelle"]],"山":[["山","やま","montagne"],["沢山","たくさん","beaucoup"],["山道","やまみち","sentier montagneux"]],"川":[["川","かわ","rivière, fleuve"]],"左":[["左","ひだり","gauche"],["左手","ひだりて","main gauche"],["左側","ひだりがわ","côté gauche"]],"年":[["年","とし","année"],["去年","きょねん","l'année dernière"],["今年","ことし","cette année"]],"後":[["後","あと","après, postérieur"],["午後","ごご","après-midi"],["後ろ","うしろ","arrière, derrière"]],"日":[["今日","きょう","aujourd'hui"],["昨日","きのう","hier"],["毎日","まいにち","chaque jour"]],"時":[["時々","ときどき","parfois, quelquefois"],["時間","じかん","temps, heure"],["時計","とけい","montre, horloge"]],"書":[["辞書","じしょ","dictionnaire"],["書く","かく","écrire"],["葉書","はがき","carte postale"]],"月":[["一月","いちがつ","janvier"],["今月","こんげつ","ce mois-ci"],["先月","せんげつ","mois dernier"]],"木":[["木","き","arbre, bois"],["木曜日","もくようび","jeudi"],["木綿","もめん","coton"]],"本":[["本","ほん","livre, volume"],["本棚","ほんだな","bibliothèque, étagère"],["本当","ほんとう","vrai, réel, vraiment"]],"来":[["来る","くる","venir"],["来月","らいげつ","mois prochain"],["来週","らいしゅう","semaine prochaine"]],"東":[["東","ひがし","est"],["東側","ひがしがわ","côté est"]],"校":[["学校","がっこう","école"],["校長","こうちょう","directeur d'école"],["高校","こうこう","lycée"]],"母":[["母","はは","mère"],["お母さん","おかあさん","mère"],["祖母","そぼ","grand-mère"]],"毎":[["毎月","まいつき","chaque mois"],["毎週","まいしゅう","chaque semaine"],["毎朝","まいあさ","chaque matin"]],"気":[["元気","げんき","en forme, en bonne santé"],["天気","てんき","météo, temps"],["電気","でんき","électricité"]],"水":[["水","みず","eau"],["水曜日","すいようび","mercredi"],["水泳","すいえい","natation"]],"火":[["火曜日","かようび","mardi"],["火","ひ","feu, flamme"],["火事","かじ","incendie"]],"父":[["父","ちち","père"],["お父さん","おとうさん","père"],["祖父","そふ","grand-père"]],"生":[["学生","がくせい","étudiant"],["生徒","せいと","élève"],["先生","せんせい","professeur, maître"]],"男":[["男","おとこ","homme"],["男の子","おとこのこ","garçon"],["男性","だんせい","homme, masculin"]],"白":[["白","しろ","blanc"],["白い","しろい","blanc"],["面白い","おもしろい","intéressant, amusant"]],"百":[["百","ひゃく","cent"],["八百屋","やおや","marchand de fruits et légumes"]],"聞":[["新聞","しんぶん","journal"],["聞く","きく","écouter, demander"],["聞こえる","きこえる","s'entendre, se faire entendre"]],"行":[["銀行","ぎんこう","banque"],["行く","いく","aller"],["旅行","りょこう","voyage"]],"西":[["西","にし","ouest"],["西洋","せいよう","Occident"]],"見":[["見る","みる","regarder, voir"],["見せる","みせる","montrer, faire voir"],["意見","いけん","avis, opinion"]],"話":[["話","はなし","conversation, histoire"],["電話","でんわ","téléphone"],["話す","はなす","parler"]],"語":[["英語","えいご","anglais"],["日本語","にほんご","japonais"],["語","ご","mot, langue"]],"読":[["読む","よむ","lire"],["読み方","よみかた","prononciation"],["読書","どくしょ","lecture"]],"車":[["車","くるま","voiture"],["電車","でんしゃ","train électrique"],["自転車","じてんしゃ","vélo, bicyclette"]],"金":[["お金","おかね","argent"],["金曜日","きんようび","vendredi"],["金","かね","argent, or"]],"長":[["長い","ながい","long"],["長","ちょう","chef"],["課長","かちょう","chef de section"]],"間":[["時間","じかん","temps, heure"],["間","あいだ","espace, intervalle"],["週間","しゅうかん","semaine"]],"雨":[["雨","あめ","pluie"],["大雨","おおあめ","fortes pluies"],["梅雨","つゆ","saison des pluies"]],"電":[["電気","でんき","électricité"],["電車","でんしゃ","train électrique"],["電話","でんわ","téléphone"]],"食":[["食堂","しょくどう","réfectoire, cantine"],["食べる","たべる","manger"],["食べ物","たべもの","nourriture, aliment"]],"高":[["高い","たかい","haut, cher"],["高校","こうこう","lycée"],["最高","さいこう","excellent, maximum"]],"不":[["不安","ふあん","inquiétude, angoisse"],["不便","ふべん","inconvénient, malcommode"],["不満","ふまん","insatisfaction, mécontentement"]],"世":[["世界","せかい","monde"],["世話","せわ","soin, assistance"],["世紀","せいき","siècle"]],"主":[["主","ぬし","maître, propriétaire"],["主人","しゅじん","mari, maître"],["主張","しゅちょう","opinion, affirmation"]],"事":[["仕事","しごと","travail"],["事","こと","affaire, chose"],["火事","かじ","incendie"]],"仕":[["仕事","しごと","travail"],["仕方","しかた","façon, manière"]],"代":[["時代","じだい","époque, ère"],["代わり","かわり","remplacement"],["代わる","かわる","remplacer"]],"以":[["以下","いか","ci-dessous, et moins"],["以外","いがい","excepté, sauf"],["以上","いじょう","ci-dessus, et plus"]],"会":[["会う","あう","rencontrer"],["会社","かいしゃ","entreprise, société"],["会","かい","réunion, association"]],"住":[["住む","すむ","habiter, vivre"],["住所","じゅうしょ","adresse"]],"体":[["体","からだ","corps"],["全体","ぜんたい","ensemble, totalité"],["体育","たいいく","éducation physique"]],"作":[["作る","つくる","faire, fabriquer"],["作文","さくぶん","composition, rédaction"],["作り","つくり","fabrication, structure"]],"使":[["使う","つかう","utiliser"],["大使館","たいしかん","ambassade"],["使い方","つかいかた","mode d'emploi"]],"借":[["借りる","かりる","emprunter"],["借り","かり","emprunt, dette"],["借金","しゃっきん","dette"]],"元":[["元気","げんき","en forme, en bonne santé"]],"兄":[["兄","あに","frère aîné"],["兄弟","きょうだい","frères, fratrie"]],"公":[["公園","こうえん","parc public"],["公務員","こうむいん","fonctionnaire"],["公共","こうきょう","public, commun"]],"写":[["写真","しゃしん","photographie"],["写す","うつす","copier, photographier"],["写る","うつる","être photographié"]],"冬":[["冬","ふゆ","hiver"],["冬休み","ふゆやすみ","vacances d'hiver"]],"切":[["切る","きる","couper"],["切手","きって","timbre"],["切符","きっぷ","billet, ticket"]],"別":[["別","べつ","différent, séparé"],["特別","とくべつ","spécial"],["別に","べつに","pas particulièrement"]],"力":[["力","ちから","force, puissance"],["協力","きょうりょく","coopération"],["努力","どりょく","effort"]],"勉":[["勉強","べんきょう","étude"]],"動":[["動物","どうぶつ","animal"],["自動車","じどうしゃ","automobile, voiture"],["運動","うんどう","exercice, sport"]],"医":[["医者","いしゃ","médecin, docteur"],["医学","いがく","médecine"],["歯医者","はいしゃ","dentiste"]],"去":[["去年","きょねん","l'année dernière"],["過去","かこ","passé"]],"口":[["口","くち","bouche"],["出口","でぐち","sortie"],["入口","いりぐち","entrée"]],"古":[["古い","ふるい","ancien, vieux"],["中古","ちゅうこ","d'occasion"]],"台":[["台所","だいどころ","cuisine"],["台","だい","socle"],["台風","たいふう","typhon"]],"同":[["同じ","おなじ","même, identique"],["同時","どうじ","simultanément"],["同席","どうせき","partager une table"]],"味":[["意味","いみ","sens, signification"],["美味しい","おいしい","délicieux, bon"],["味","あじ","goût, saveur"]],"品":[["品","しな","article, objet"],["品物","しなもの","article, marchandise"],["作品","さくひん","œuvre, travail"]],"員":[["一員","いちいん","membre"],["駅員","えきいん","agent de gare"],["社員","しゃいん","employé"]],"問":[["質問","しつもん","question"],["問題","もんだい","problème, question"],["疑問","ぎもん","doute, question"]],"図":[["地図","ちず","carte"],["図書館","としょかん","bibliothèque"],["図","ず","figure, diagramme"]],"地":[["地図","ちず","carte"],["地下鉄","ちかてつ","métro"],["地","ち","terre, terrain"]],"堂":[["食堂","しょくどう","réfectoire, cantine"],["講堂","こうどう","amphithéâtre, auditorium"]],"場":[["場","ば","lieu, endroit"],["会場","かいじょう","salle, lieu"],["工場","こうじょう","usine"]],"売":[["売る","うる","vendre"],["売り場","うりば","rayon, comptoir"],["売れる","うれる","se vendre, avoir du succès"]],"夏":[["夏","なつ","été"],["夏休み","なつやすみ","vacances d'été"]],"夕":[["夕飯","ゆうはん","dîner, repas du soir"],["夕方","ゆうがた","fin d'après-midi"],["夕食","ゆうしょく","dîner, souper"]],"多":[["多い","おおい","nombreux"],["多分","たぶん","probablement"],["多く","おおく","beaucoup"]],"夜":[["夜","よる","soir, nuit"],["昨夜","さくや","hier soir"],["今夜","こんや","ce soir, cette nuit"]],"妹":[["妹","いもうと","petite sœur"]],"姉":[["姉","あね","grande sœur"]],"始":[["始まる","はじまる","commencer"],["始める","はじめる","commencer"],["開始","かいし","commencement, début"]],"字":[["漢字","かんじ","kanji, caractère chinois"],["字引","じびき","dictionnaire"],["字","じ","caractère, lettre"]],"安":[["安い","やすい","bon marché, pas cher"],["安心","あんしん","tranquillité, sécurité"],["安全","あんぜん","sécurité, sûr"]],"室":[["教室","きょうしつ","salle de classe"],["室内","しつない","intérieur"]],"家":[["家","いえ","maison, foyer"],["家族","かぞく","famille"],["家庭","かてい","foyer, ménage"]],"少":[["少し","すこし","un peu, légèrement"],["少ない","すくない","peu, réduit"],["少女","しょうじょ","jeune fille, fillette"]],"屋":[["部屋","へや","chambre, pièce"],["八百屋","やおや","marchand de fruits et légumes"],["屋上","おくじょう","toit-terrasse"]],"工":[["工業","こうぎょう","industrie"],["工事","こうじ","travaux"],["工場","こうじょう","usine"]],"帰":[["帰る","かえる","rentrer, retourner"],["帰り","かえり","retour"],["帰国","きこく","rentrer au pays"]],"広":[["広い","ひろい","large, spacieux"],["背広","せびろ","costume"],["広告","こうこく","publicité"]],"店":[["店","みせ","magasin, boutique"],["喫茶店","きっさてん","café"],["店員","てんいん","vendeur, employé de magasin"]],"度":[["丁度","ちょうど","exactement"],["度","ど","fois, degré"],["今度","こんど","cette fois, prochaine fois"]],"建":[["建物","たてもの","bâtiment, édifice"],["建て","たて","construction, bâtisse"],["建てる","たてる","construire, bâtir"]],"弟":[["弟","おとうと","frère cadet"],["兄弟","きょうだい","frères, fratrie"]],"強":[["強い","つよい","fort, solide"],["勉強","べんきょう","étude"]],"待":[["待つ","まつ","attendre"],["期待","きたい","attente, espérance"],["招待","しょうたい","invitation"]],"心":[["心","こころ","cœur, esprit"],["安心","あんしん","tranquillité, sécurité"],["心配","しんぱい","inquiétude, s'inquiéter"]],"思":[["思う","おもう","penser, croire"],["思い出","おもいで","souvenir"],["不思議","ふしぎ","étrange, mystérieux"]],"急":[["急","きゅう","urgent, rapide"],["急ぐ","いそぐ","se dépêcher"],["急行","きゅうこう","express"]],"悪":[["悪い","わるい","mauvais, méchant"]],"意":[["意味","いみ","sens, signification"],["意見","いけん","avis, opinion"],["注意","ちゅうい","attention"]],"手":[["手","て","main"],["下手","へた","mauvais, maladroit"],["手紙","てがみ","lettre"]],"持":[["持つ","もつ","tenir, avoir"],["気持ち","きもち","sentiment, sensation"],["持参","じさん","apporter"]],"教":[["教室","きょうしつ","salle de classe"],["教える","おしえる","enseigner"],["教育","きょういく","éducation"]],"文":[["作文","さくぶん","composition, rédaction"],["文章","ぶんしょう","texte, phrase"],["文","ぶん","phrase"]],"料":[["料理","りょうり","cuisine, cuisson"],["資料","しりょう","document, matériel"],["食料","しょくりょう","denrée, provisions"]],"新":[["新聞","しんぶん","journal"],["新しい","あたらしい","nouveau, neuf"],["新幹線","しんかんせん","train à grande vitesse"]],"方":[["方","かた","personne, côté"],["夕方","ゆうがた","fin d'après-midi"],["一方","いっぽう","d'un côté, tandis que"]],"旅":[["旅行","りょこう","voyage"],["旅館","りょかん","auberge japonaise"],["旅","たび","voyage"]],"族":[["家族","かぞく","famille"],["水族館","すいぞくかん","aquarium"]],"早":[["早い","はやい","tôt, rapide"],["早起き","はやおき","se lever tôt"],["早め","はやめ","un peu tôt, avancé"]],"明":[["明日","あした","demain"],["明るい","あかるい","lumineux, gai"],["明後日","あさって","après-demain"]],"映":[["映画","えいが","film"],["映る","うつる","se refléter, apparaître"]],"春":[["春","はる","printemps"],["春休み","はるやすみ","vacances de printemps"]],"昼":[["昼","ひる","midi, jour"],["お昼","おひる","midi, déjeuner"],["昼間","ひるま","journée"]],"曜":[["火曜日","かようび","mardi"],["金曜日","きんようび","vendredi"],["月曜日","げつようび","lundi"]],"有":[["有る","ある","avoir, exister"],["有名","ゆうめい","célèbre, renommé"],["有料","ゆうりょう","payant"]],"服":[["服","ふく","vêtement, habit"],["洋服","ようふく","vêtement occidental"],["衣服","いふく","vêtements"]],"朝":[["朝","あさ","matin"],["今朝","けさ","ce matin"],["毎朝","まいあさ","chaque matin"]],"業":[["授業","じゅぎょう","cours, leçon"],["営業","えいぎょう","activité commerciale"],["工業","こうぎょう","industrie"]],"楽":[["音楽","おんがく","musique"],["楽しい","たのしい","amusant, joyeux"],["楽","らく","facile, aisé"]],"歌":[["歌","うた","chanson, chant"],["歌う","うたう","chanter"],["歌手","かしゅ","chanteur"]],"止":[["止まる","とまる","s'arrêter"],["止む","やむ","cesser, s'arrêter"],["止める","とめる","arrêter, empêcher"]],"正":[["正確","せいかく","précis, exact"],["正月","しょうがつ","Nouvel An"],["正直","しょうじき","honnête, sincère"]],"歩":[["散歩","さんぽ","promenade"],["歩く","あるく","marcher, aller à pied"],["歩","ほ","pas, marche"]],"死":[["死ぬ","しぬ","mourir"],["死","し","mort"]],"注":[["注意","ちゅうい","attention"],["注射","ちゅうしゃ","injection"],["注","ちゅう","note, annotation"]],"洋":[["洋服","ようふく","vêtement occidental"],["西洋","せいよう","Occident"],["洋","よう","occidental, étranger"]],"海":[["海","うみ","mer, océan"],["海岸","かいがん","côte, plage"],["海外","かいがい","étranger"]],"漢":[["漢字","かんじ","kanji, caractère chinois"]],"牛":[["牛肉","ぎゅうにく","viande de bœuf"],["牛乳","ぎゅうにゅう","lait"],["牛","うし","vache, bœuf"]],"物":[["物","もの","chose, objet"],["果物","くだもの","fruit"],["荷物","にもつ","bagage, colis"]],"特":[["特に","とくに","particulièrement, surtout"],["特急","とっきゅう","train express"],["特別","とくべつ","spécial"]],"犬":[["犬","いぬ","chien"]],"理":[["料理","りょうり","cuisine, cuisson"],["地理","ちり","géographie"],["無理","むり","impossible, difficile"]],"用":[["用","よう","usage, utilisation"],["信用","しんよう","confiance, crédit"],["用意","ようい","préparation, disposition"]],"田":[["田","た","rizière"],["田舎","いなか","campagne, province"]],"町":[["町","まち","ville, quartier"],["町内","ちょうない","quartier"]],"画":[["映画","えいが","film"],["計画","けいかく","plan, projet"],["漫画","まんが","manga, bande dessinée"]],"界":[["世界","せかい","monde"]],"病":[["病院","びょういん","hôpital"],["病気","びょうき","maladie"]],"発":[["発","はつ","départ, émission"],["出発","しゅっぱつ","départ"],["発音","はつおん","prononciation"]],"目":[["目","め","œil, regard"],["真面目","まじめ","sérieux"],["科目","かもく","matière, discipline"]],"真":[["写真","しゃしん","photographie"],["真中","まんなか","milieu, centre"],["真面目","まじめ","sérieux"]],"着":[["上着","うわぎ","veste, manteau"],["着く","つく","arriver"],["着る","きる","porter, mettre"]],"知":[["知る","しる","connaître, savoir"],["承知","しょうち","accord, consentement"],["知らせ","しらせ","nouvelle, annonce"]],"研":[["研究","けんきゅう","recherche, étude"],["研究所","けんきゅうじょ","institut de recherche"]],"社":[["会社","かいしゃ","entreprise, société"],["社員","しゃいん","employé"],["社会","しゃかい","société"]],"私":[["私","わたし","je, moi"]],"秋":[["秋","あき","automne"]],"究":[["研究","けんきゅう","recherche, étude"],["研究所","けんきゅうじょ","institut de recherche"]],"空":[["空","そら","ciel, vide"],["空く","すく","se vider"],["空気","くうき","air"]],"立":[["立つ","たつ","se lever, se tenir debout"],["立派","りっぱ","magnifique, splendide"],["立てる","たてる","dresser, ériger"]],"答":[["答える","こたえる","répondre"],["答","こたえ","réponse"],["答え","こたえ","réponse"]],"紙":[["紙","かみ","papier"],["手紙","てがみ","lettre"],["折り紙","おりがみ","origami"]],"終":[["終る","おわる","finir, prendre fin"],["終える","おえる","terminer, finir"],["終わり","おわり","fin"]],"習":[["習う","ならう","apprendre"],["練習","れんしゅう","entraînement"],["習慣","しゅうかん","habitude"]],"考":[["考え","かんがえ","pensée, idée"],["考える","かんがえる","penser, réfléchir"],["参考","さんこう","référence"]],"者":[["医者","いしゃ","médecin, docteur"],["歯医者","はいしゃ","dentiste"],["者","もの","personne"]],"肉":[["肉","にく","viande"],["牛肉","ぎゅうにく","viande de bœuf"],["鶏肉","とりにく","viande de poulet"]],"自":[["自分","じぶん","soi, moi-même"],["自転車","じてんしゃ","vélo, bicyclette"],["自動車","じどうしゃ","automobile, voiture"]],"色":[["色","いろ","couleur"],["黄色","きいろ","jaune"],["色々","いろいろ","varié, divers"]],"花":[["花","はな","fleur"],["花瓶","かびん","vase"],["花見","はなみ","contemplation des fleurs"]],"英":[["英語","えいご","anglais"]],"茶":[["お茶","おちゃ","thé"],["紅茶","こうちゃ","thé noir"],["茶色","ちゃいろ","marron, brun"]],"親":[["両親","りょうしん","parents"],["親","おや","parent"],["親切","しんせつ","gentillesse, gentil"]],"言":[["言う","いう","dire, parler"],["言葉","ことば","parole, mot"],["言語","げんご","langue, langage"]],"計":[["時計","とけい","montre, horloge"],["計画","けいかく","plan, projet"],["腕時計","うでどけい","montre-bracelet"]],"試":[["試験","しけん","examen, test"],["試合","しあい","match, compétition"],["試食","ししょく","dégustation"]],"買":[["買う","かう","acheter"],["買い物","かいもの","courses, achat"]],"貸":[["貸す","かす","prêter"]],"質":[["質問","しつもん","question"]],"赤":[["赤","あか","rouge"],["赤い","あかい","rouge"],["赤ん坊","あかんぼう","nourrisson"]],"走":[["走る","はしる","courir"],["走り回る","はしりまわる","courir partout"]],"起":[["起きる","おきる","se lever, survenir"],["起こす","おこす","réveiller, causer"],["起こる","おこる","se produire, survenir"]],"足":[["足","あし","pied, jambe"],["足す","たす","ajouter"],["足りる","たりる","suffire"]],"転":[["自転車","じてんしゃ","vélo, bicyclette"],["運転","うんてん","conduite"],["転ぶ","ころぶ","tomber, trébucher"]],"近":[["近い","ちかい","proche, rapproché"],["近く","ちかく","près, proximité"],["近所","きんじょ","voisinage, quartier"]],"送":[["送る","おくる","envoyer, accompagner"],["放送","ほうそう","diffusion, émission"],["送信","そうしん","envoi, transmission"]],"通":[["交通","こうつう","circulation, trafic"],["通う","かよう","aller régulièrement, fréquenter"],["通す","とおす","faire passer, laisser passer"]],"週":[["今週","こんしゅう","cette semaine"],["先週","せんしゅう","semaine dernière"],["毎週","まいしゅう","chaque semaine"]],"運":[["運ぶ","はこぶ","transporter, porter"],["運転","うんてん","conduite"],["運動","うんどう","exercice, sport"]],"道":[["道","みち","route, chemin, voie"],["柔道","じゅうどう","judo"],["水道","すいどう","robinet, conduite d'eau"]],"重":[["重い","おもい","lourd"],["重大","じゅうだい","grave, sérieux"],["重要","じゅうよう","important, essentiel"]],"野":[["野菜","やさい","légume"],["野球","やきゅう","baseball"]],"銀":[["銀行","ぎんこう","banque"],["銀座","ぎんざ","Ginza"]],"開":[["開く","ひらく","ouvrir"],["開ける","あける","ouvrir"],["開館","かいかん","ouverture, inauguration"]],"院":[["病院","びょういん","hôpital"],["退院","たいいん","sortie d'hôpital"],["入院","にゅういん","hospitalisation"]],"集":[["集まる","あつまる","se rassembler"],["集める","あつめる","rassembler, collecter"],["結集","けっしゅう","rassemblement, regroupement"]],"青":[["青","あお","bleu, verdure"],["青い","あおい","bleu, vert"],["青空","あおぞら","ciel bleu"]],"音":[["音楽","おんがく","musique"],["音","おと","son, bruit"],["発音","はつおん","prononciation"]],"題":[["宿題","しゅくだい","devoir scolaire"],["問題","もんだい","problème, question"]],"風":[["風","かぜ","vent"],["風邪","かぜ","rhume"],["台風","たいふう","typhon"]],"飯":[["御飯","ごはん","riz, repas"],["夕飯","ゆうはん","dîner, repas du soir"],["ご飯","ごはん","riz, repas"]],"飲":[["飲む","のむ","boire"],["飲み物","のみもの","boisson"],["飲食","いんしょく","restauration"]],"館":[["図書館","としょかん","bibliothèque"],["大使館","たいしかん","ambassade"],["旅館","りょかん","auberge japonaise"]],"駅":[["駅","えき","gare"],["駅員","えきいん","agent de gare"],["駅前","えきまえ","devant la gare"]],"験":[["経験","けいけん","expérience"],["試験","しけん","examen, test"],["実験","じっけん","expérience"]],"魚":[["魚","さかな","poisson"]],"鳥":[["鳥","とり","oiseau"],["小鳥","ことり","petit oiseau"],["鳥類","ちょうるい","oiseaux et volatiles"]],"黒":[["黒","くろ","noir"],["黒い","くろい","noir"],["黒板","こくばん","tableau noir"]],"与":[["与える","あたえる","donner, accorder"]],"両":[["両親","りょうしん","parents"],["両","りょう","les deux"],["両手","りょうて","deux mains"]],"乗":[["乗る","のる","monter, prendre"],["乗り物","のりもの","véhicule, transport"],["乗せる","のせる","faire monter, charger"]],"予":[["予習","よしゅう","préparation de cours"],["予定","よてい","programme, prévision"],["予約","よやく","réservation"]],"争":[["競争","きょうそう","compétition"],["戦争","せんそう","guerre"]],"互":[["互い","たがい","mutuel, réciproque"]],"亡":[["亡くなる","なくなる","mourir, décéder"]],"交":[["交番","こうばん","poste de police"],["交差点","こうさてん","carrefour, intersection"],["交通","こうつう","circulation, trafic"]],"他":[["他人","たにん","autre personne"]],"付":[["受付","うけつけ","accueil, réception"],["付く","つく","s'attacher, se fixer"],["着付け","きつけ","habillage"]],"件":[["事件","じけん","incident, événement"],["件","けん","affaire, cas"],["件名","けんめい","sujet, objet"]],"任":[["担任","たんにん","professeur principal"]],"伝":[["手伝い","てつだい","aide, assistance"],["手伝う","てつだう","aider"],["伝える","つたえる","transmettre, communiquer"]],"似":[["似る","にる","ressembler"],["似合う","にあう","convenir, aller bien"]],"位":[["位置","いち","position, place"],["単位","たんい","unité, crédit"]],"余":[["余り","あまり","reste, excédent"],["余る","あまる","rester, subsister"]],"例":[["例","れい","exemple"],["例えば","たとえば","par exemple"],["例文","れいぶん","phrase exemple"]],"供":[["子供","こども","enfant"]],"便":[["便利","べんり","pratique, commode"],["不便","ふべん","inconvénient, malcommode"],["郵便","ゆうびん","courrier, poste"]],"係":[["係","かかり","agent, préposé"],["関係","かんけい","relation, rapport"]],"信":[["自信","じしん","confiance, assurance"],["信号","しんごう","signal, feu tricolore"],["信用","しんよう","confiance, crédit"]],"倒":[["倒れる","たおれる","tomber, s'effondrer"],["面倒","めんどう","ennuyeux, compliqué"],["面倒臭い","めんどうくさい","ennuyeux, compliqué"]],"値":[["値段","ねだん","prix"],["価値","かち","valeur"]],"偉":[["偉い","えらい","grand, éminent"]],"側":[["側","がわ","côté, près"],["右側","みぎがわ","côté droit"],["左側","ひだりがわ","côté gauche"]],"偶":[["偶然","ぐうぜん","hasard, par hasard"]],"備":[["準備","じゅんび","préparation"]],"働":[["働く","はたらく","travailler"]],"優":[["優しい","やさしい","gentil, tendre"],["優勝","ゆうしょう","victoire, champion"]],"光":[["光","ひかり","lumière, brillance"],["光る","ひかる","briller, luire"],["観光","かんこう","tourisme"]],"全":[["全部","ぜんぶ","tout, totalité"],["安全","あんぜん","sécurité, sûr"],["全く","まったく","complètement, pas du tout"]],"共":[["共","とも","ensemble, commun"],["共通","きょうつう","commun"],["公共","こうきょう","public, commun"]],"具":[["家具","かぐ","meubles"],["具合","ぐあい","état, condition"],["道具","どうぐ","outil"]],"内":[["内","うち","intérieur"],["案内","あんない","guide, indication"],["以内","いない","dans, en moins de"]],"冷":[["冷たい","つめたい","froid"],["冷蔵庫","れいぞうこ","réfrigérateur"],["冷蔵","れいぞう","réfrigération"]],"列":[["列","れつ","file, rangée"],["列車","れっしゃ","train"]],"初":[["初めて","はじめて","pour la première fois"],["最初","さいしょ","premier, commencement"],["初め","はじめ","début, commencement"]],"判":[["判子","はんこ","tampon"]],"利":[["便利","べんり","pratique, commode"],["利用","りよう","utilisation, usage"],["左利き","ひだりきき","gaucher"]],"到":[["到着","とうちゃく","arrivée"]],"制":[["制限","せいげん","limite"],["制服","せいふく","uniforme"]],"刻":[["遅刻","ちこく","retard"],["時刻","じこく","heure, moment"]],"割":[["割合","わりあい","proportion, ratio"],["割れる","われる","se casser, se fendiller"],["時間割","じかんわり","emploi du temps"]],"加":[["参加","さんか","participer"],["増加","ぞうか","augmentation, hausse"],["加える","くわえる","ajouter"]],"助":[["助ける","たすける","aider, secourir"]],"努":[["努力","どりょく","effort"]],"労":[["苦労","くろう","peine, difficulté"]],"務":[["公務員","こうむいん","fonctionnaire"],["事務所","じむしょ","bureau"]],"勝":[["勝つ","かつ","gagner, vaincre"],["優勝","ゆうしょう","victoire, champion"]],"勤":[["勤める","つとめる","travailler pour"],["出勤","しゅっきん","aller au travail"],["通勤","つうきん","trajet travail"]],"化":[["文化","ぶんか","culture"],["変化","へんか","changement"]],"単":[["簡単","かんたん","simple, facile"],["単位","たんい","unité, crédit"],["単語","たんご","mot"]],"危":[["危ない","あぶない","dangereux, risqué"],["危険","きけん","danger, dangereux"]],"原":[["原因","げんいん","cause, origine"],["原","はら","plaine, terrain"],["原料","げんりょう","matière première"]],"参":[["参る","まいる","venir, aller"],["参加","さんか","participer"],["参考","さんこう","référence"]],"反":[["反対","はんたい","opposé, contre"]],"収":[["回収","かいしゅう","récupération, collecte"],["収入","しゅうにゅう","revenu, salaire"]],"取":[["取る","とる","prendre"],["取れる","とれる","pouvoir se retirer"],["取っ手","とって","poignée"]],"受":[["受付","うけつけ","accueil, réception"],["受ける","うける","recevoir, subir"],["受験","じゅけん","examen d'entrée"]],"号":[["番号","ばんごう","numéro"],["信号","しんごう","signal, feu tricolore"]],"合":[["割合","わりあい","proportion, ratio"],["具合","ぐあい","état, condition"],["合う","あう","convenir, aller bien"]],"向":[["向こう","むこう","là-bas, au-delà"],["方向","ほうこう","direction"],["向かう","むかう","se diriger vers"]],"君":[["君","きみ","toi, vous"]],"否":[["否定","ひてい","négation"]],"吸":[["吸う","すう","fumer, aspirer"],["呼吸","こきゅう","respiration, souffle"]],"吹":[["吹く","ふく","souffler"]],"告":[["広告","こうこく","publicité"],["報告","ほうこく","rapport, signalement"]],"呼":[["呼ぶ","よぶ","appeler, crier"],["呼吸","こきゅう","respiration, souffle"]],"命":[["命","いのち","vie, destin"],["命令","めいれい","ordre, commandement"],["一生懸命","いっしょうけんめい","de toutes ses forces"]],"和":[["和","わ","harmonie, paix"],["和食","わしょく","cuisine japonaise"],["平和","へいわ","paix"]],"商":[["商店","しょうてん","petit commerce"],["商品","しょうひん","marchandise, produit"]],"喜":[["喜ぶ","よろこぶ","se réjouir"]],"回":[["回る","まわる","tourner, circuler"],["今回","こんかい","cette fois"],["回す","まわす","tourner, faire circuler"]],"因":[["原因","げんいん","cause, origine"]],"困":[["困る","こまる","avoir du mal, être embêté"]],"園":[["公園","こうえん","parc public"]],"在":[["在る","ある","exister, se trouver"],["現在","げんざい","présent, actuellement"],["滞在","たいざい","séjour"]],"報":[["情報","じょうほう","information, renseignement"],["電報","でんぽう","télégramme"],["報告","ほうこく","rapport, signalement"]],"増":[["増える","ふえる","augmenter, croître"],["増加","ぞうか","augmentation, hausse"],["増やす","ふやす","augmenter, multiplier"]],"声":[["声","こえ","voix"],["小声","こごえ","voix basse"],["大声","おおごえ","voix forte"]],"変":[["大変","たいへん","grave, difficile"],["変","へん","étrange, bizarre"],["変える","かえる","changer"]],"夢":[["夢","ゆめ","rêve"],["夢中","むちゅう","passionné, absorbé"]],"太":[["太い","ふとい","épais"],["太る","ふとる","grossir"],["太陽","たいよう","soleil"]],"夫":[["丈夫","じょうぶ","solide, robuste"],["大丈夫","だいじょうぶ","ça va, pas de problème"],["夫","おっと","mari, époux"]],"失":[["失敗","しっぱい","échec, échouer"],["失礼","しつれい","impolitesse ; excusez-moi"]],"好":[["好き","すき","aimé, apprécié"],["大好き","だいすき","adorer"],["格好","かっこう","apparence, allure"]],"妻":[["妻","つま","épouse"]],"娘":[["娘","むすめ","fille"]],"婚":[["結婚","けっこん","mariage"]],"婦":[["主婦","しゅふ","femme au foyer"],["夫婦","ふうふ","couple marié"]],"存":[["ご存じ","ごぞんじ","sachant, au courant"]],"宅":[["帰宅","きたく","rentrer à la maison"],["自宅","じたく","domicile, maison"]],"守":[["守る","まもる","protéger, défendre"],["留守","るす","absence, maison vide"],["留守番","るすばん","gardien, surveillance"]],"完":[["完成","かんせい","achèvement"],["完全","かんぜん","complet, parfait"]],"官":[["警官","けいかん","policier, agent"],["警察官","けいさつかん","policier, agent"]],"定":[["決定","けってい","décision, résolution"],["予定","よてい","programme, prévision"],["指定","してい","désignation, spécification"]],"実":[["実は","じつは","en fait, en réalité"],["実","み","fruit, réalité"],["確実","かくじつ","certain, sûr"]],"客":[["客","きゃく","client, visiteur"],["観客","かんきゃく","spectateur"]],"容":[["内容","ないよう","contenu"],["美容","びよう","beauté, cosmétique"],["容器","ようき","récipient, conteneur"]],"宿":[["宿題","しゅくだい","devoir scolaire"],["下宿","げしゅく","pension, logement"]],"寄":[["寄る","よる","s'approcher, passer par"],["年寄り","としより","personne âgée"]],"寒":[["寒い","さむい","froid"]],"寝":[["寝る","ねる","dormir, se coucher"],["寝坊","ねぼう","grasse matinée"],["昼寝","ひるね","sieste"]],"察":[["警察","けいさつ","police"],["警察官","けいさつかん","policier, agent"],["観察","かんさつ","observation"]],"対":[["対","たい","paire"],["絶対","ぜったい","absolu, certainement"],["反対","はんたい","opposé, contre"]],"局":[["結局","けっきょく","finalement, en somme"],["薬局","やっきょく","pharmacie"]],"居":[["居る","いる","être, exister"]],"差":[["差す","さす","ouvrir (un parapluie), pointer"],["交差点","こうさてん","carrefour, intersection"],["差","さ","différence, écart"]],"市":[["市","し","ville"],["市民","しみん","citadin"],["市場","しじょう","marché"]],"師":[["医師","いし","médecin"],["教師","きょうし","professeur"]],"席":[["席","せき","siège, place"],["出席","しゅっせき","assister, présence"],["空席","くうせき","siège libre"]],"常":[["正常","せいじょう","normal"],["日常","にちじょう","quotidien"],["非常","ひじょう","urgence, exceptionnel"]],"平":[["平仮名","ひらがな","hiragana"],["平日","へいじつ","jour ouvrable"],["平気","へいき","indifférent, sans crainte"]],"幸":[["幸せ","しあわせ","bonheur, heureux"]],"座":[["座る","すわる","s'asseoir"],["銀座","ぎんざ","Ginza"]],"庭":[["庭","にわ","jardin"],["家庭","かてい","foyer, ménage"],["校庭","こうてい","cour de récréation"]],"式":[["式","しき","cérémonie, formule"],["洋式","ようしき","occidental, à l'occidentale"]],"引":[["引く","ひく","tirer, tracer"],["字引","じびき","dictionnaire"],["引き出し","ひきだし","tiroir"]],"当":[["本当","ほんとう","vrai, réel, vraiment"],["適当","てきとう","approprié, convenable"],["当然","とうぜん","bien sûr, naturellement"]],"形":[["形","かたち","forme, silhouette"],["人形","にんぎょう","poupée"]],"役":[["役に立つ","やくにたつ","être utile"],["役所","やくしょ","mairie, administration"],["市役所","しやくしょ","mairie"]],"彼":[["彼","かれ","lui, ce gars"],["彼ら","かれら","eux"],["彼氏","かれし","petit ami"]],"徒":[["生徒","せいと","élève"]],"得":[["得意","とくい","spécialité, domaine fort"],["得る","える","obtenir, acquérir"],["納得","なっとく","accord, compréhension"]],"御":[["御飯","ごはん","riz, repas"],["御覧","ごらん","regarde (forme honorifique)"],["御無沙汰","ごぶさた","longtemps que je ne vous ai vu"]],"必":[["必ず","かならず","obligatoirement, sûrement"],["必要","ひつよう","nécessaire, nécessité"],["必ずしも","かならずしも","pas nécessairement, pas toujours"]],"忘":[["忘れる","わすれる","oublier"],["忘れ物","わすれもの","objet oublié"]],"忙":[["忙しい","いそがしい","occupé, affairé"]],"念":[["残念","ざんねん","dommage"],["記念","きねん","commémoration, souvenir"]],"怒":[["怒る","おこる","se mettre en colère"],["怒鳴る","どなる","crier après"]],"怖":[["怖い","こわい","effrayant, terrifiant"],["怖がる","こわがる","avoir peur"]],"性":[["女性","じょせい","femme, féminité"],["性格","せいかく","caractère"],["男性","だんせい","homme, masculin"]],"恐":[["恐ろしい","おそろしい","terrifiant"]],"息":[["息","いき","respiration, haleine"],["息子","むすこ","fils"]],"悲":[["悲しい","かなしい","triste"]],"情":[["情報","じょうほう","information, renseignement"],["感情","かんじょう","sentiment, émotion"],["事情","じじょう","circonstance, situation"]],"想":[["感想","かんそう","impression"],["想像","そうぞう","imagination, hypothèse"],["予想","よそう","prévision, supposition"]],"愛":[["可愛い","かわいい","mignon, adorable"],["愛","あい","amour, affection"],["愛する","あいする","aimer"]],"感":[["感じ","かんじ","sensation, impression"],["感謝","かんしゃ","gratitude"],["感じる","かんじる","sentir, ressentir"]],"慣":[["習慣","しゅうかん","habitude"],["慣れる","なれる","s'habituer"]],"成":[["成功","せいこう","succès"],["完成","かんせい","achèvement"],["賛成","さんせい","approuver"]],"戦":[["戦う","たたかう","combattre, se battre"],["戦争","せんそう","guerre"]],"戻":[["戻す","もどす","remettre, retourner"],["戻る","もどる","revenir, retourner"]],"所":[["所","ところ","endroit, place"],["台所","だいどころ","cuisine"],["近所","きんじょ","voisinage, quartier"]],"打":[["打つ","うつ","frapper"]],"払":[["払う","はらう","payer"],["支払い","しはらい","paiement"],["支払う","しはらう","payer"]],"投":[["投げる","なげる","lancer, jeter"]],"折":[["折る","おる","plier"],["折り紙","おりがみ","origami"],["折れる","おれる","se plier, se casser"]],"抜":[["抜ける","ぬける","sortir, tomber"],["追い抜く","おいぬく","dépasser, rattraper"]],"抱":[["抱く","だく","tenir dans ses bras, éprouver"]],"押":[["押す","おす","appuyer, pousser"],["押し入れ","おしいれ","placard, débarras"],["押し込む","おしこむ","enfoncer, fourrer"]],"招":[["招待","しょうたい","invitation"]],"指":[["指","ゆび","doigt"],["指輪","ゆびわ","bague"],["指す","さす","montrer du doigt"]],"捕":[["捕まえる","つかまえる","attraper, capturer"]],"掛":[["掛ける","かける","accrocher, poser"],["掛かる","かかる","coûter, durer"]],"探":[["探す","さがす","chercher"]],"支":[["支度","したく","préparation"],["支給","しきゅう","allocation, fourniture"],["支出","ししゅつ","dépense"]],"放":[["放送","ほうそう","diffusion, émission"]],"政":[["政治","せいじ","politique"]],"敗":[["失敗","しっぱい","échec, échouer"]],"散":[["散歩","さんぽ","promenade"]],"数":[["数","かず","nombre"],["数学","すうがく","mathématiques"],["数える","かぞえる","compter"]],"断":[["断る","ことわる","refuser"],["横断","おうだん","traverser"],["診断","しんだん","diagnostic"]],"易":[["易しい","やさしい","facile"],["貿易","ぼうえき","commerce, échange commercial"]],"昔":[["昔","むかし","autrefois, jadis"]],"昨":[["昨日","きのう","hier"],["昨夜","さくや","hier soir"],["一昨日","おととい","avant-hier"]],"晩":[["晩","ばん","soir"],["今晩","こんばん","ce soir"],["毎晩","まいばん","chaque soir"]],"景":[["景色","けしき","paysage, vue"]],"晴":[["晴れ","はれ","beau temps"],["晴れる","はれる","s'éclaircir, faire beau"],["快晴","かいせい","beau temps radieux"]],"暗":[["暗い","くらい","sombre, obscur"],["暗記","あんき","mémoriser"]],"暮":[["暮らす","くらす","vivre, habiter"],["暮れる","くれる","tomber (jour), s'assombrir"]],"曲":[["曲る","まがる","tourner, se courber"],["曲がる","まがる","tourner, se courber"],["曲げる","まげる","plier, courber"]],"更":[["変更","へんこう","modification"]],"最":[["最も","もっとも","le plus, très"],["最近","さいきん","récemment, dernièrement"],["最後","さいご","dernier, fin"]],"望":[["希望","きぼう","espoir, souhait"]],"期":[["期待","きたい","attente, espérance"],["期","き","période, terme"],["延期","えんき","report"]],"未":[["未来","みらい","avenir"]],"末":[["週末","しゅうまつ","week-end"],["月末","げつまつ","fin du mois"]],"束":[["約束","やくそく","promesse, rendez-vous"],["束","たば","faisceau, botte"],["花束","はなたば","bouquet"]],"果":[["果物","くだもの","fruit"],["結果","けっか","résultat, conséquence"],["効果","こうか","effet, efficacité"]],"格":[["格好","かっこう","apparence, allure"],["性格","せいかく","caractère"],["価格","かかく","prix"]],"構":[["結構","けっこう","assez, plutôt ; très bien, ça suffit"]],"様":[["様","さま","monsieur, manière"],["同様","どうよう","pareil, identique"],["様子","ようす","aspect, allure"]],"横":[["横","よこ","côté, horizontal"],["横断","おうだん","traverser"]],"機":[["飛行機","ひこうき","avion"],["機会","きかい","occasion, opportunité"],["機械","きかい","machine, mécanisme"]],"欠":[["欠席","けっせき","absence"],["欠点","けってん","défaut, point faible"]],"次":[["次","つぎ","suivant, prochain"],["次に","つぎに","ensuite, puis"],["次々","つぎつぎ","successivement, l'un après l'autre"]],"欲":[["欲しい","ほしい","vouloir, désirer"],["食欲","しょくよく","appétit"]],"歯":[["歯","は","dent"],["歯医者","はいしゃ","dentiste"],["虫歯","むしば","carie"]],"残":[["残す","のこす","laisser"],["残り","のこり","reste"],["残る","のこる","rester"]],"段":[["階段","かいだん","escalier"],["段々","だんだん","progressivement"],["値段","ねだん","prix"]],"民":[["市民","しみん","citadin"]],"決":[["決定","けってい","décision, résolution"],["決して","けっして","jamais, absolument pas"],["決まる","きまる","être décidé, être fixé"]],"治":[["治る","なおる","guérir, se rétablir"],["政治","せいじ","politique"],["治す","なおす","guérir, soigner"]],"法":[["文法","ぶんぽう","grammaire"],["方法","ほうほう","méthode, procédé"],["法律","ほうりつ","loi, droit"]],"泳":[["泳ぐ","およぐ","nager"],["水泳","すいえい","natation"]],"洗":[["洗う","あらう","laver"],["洗濯","せんたく","lessive, lavage"],["手洗い","てあらい","lavage des mains"]],"活":[["活動","かつどう","activité, action"],["生活","せいかつ","vie quotidienne"]],"流":[["流す","ながす","faire couler"],["流れる","ながれる","couler, s'écouler"],["一流","いちりゅう","de première classe"]],"浮":[["浮く","うく","flotter"]],"消":[["消す","けす","éteindre, effacer"],["消える","きえる","disparaître, s'éteindre"],["消しゴム","けしごむ","gomme"]],"深":[["深い","ふかい","profond"],["注意深い","ちゅういぶかい","attentif"]],"済":[["経済","けいざい","économie"],["済む","すむ","finir, être réglé"],["済ませる","すませる","terminer, accomplir"]],"渡":[["渡す","わたす","remettre, passer"],["渡る","わたる","traverser"]],"港":[["港","みなと","port"],["空港","くうこう","aéroport"]],"満":[["不満","ふまん","insatisfaction, mécontentement"],["満員","まんいん","complet, plein"],["満足","まんぞく","satisfaction, contentement"]],"演":[["演奏","えんそう","interprétation musicale"],["講演","こうえん","conférence"]],"点":[["交差点","こうさてん","carrefour, intersection"],["点","てん","point, dot"],["点く","つく","s'allumer"]],"然":[["自然","しぜん","nature, naturel"],["全然","ぜんぜん","pas du tout"],["当然","とうぜん","bien sûr, naturellement"]],"煙":[["禁煙","きんえん","interdiction de fumer"]],"熱":[["熱い","あつい","chaud"],["熱","ねつ","chaleur, fièvre"],["熱心","ねっしん","zélé, enthousiaste"]],"犯":[["犯人","はんにん","criminel, coupable"]],"状":[["状態","じょうたい","état, condition"]],"猫":[["猫","ねこ","chat"]],"王":[["王","おう","roi"]],"現":[["現在","げんざい","présent, actuellement"],["現れ","あらわれ","apparition, manifestation"],["表現","ひょうげん","expression"]],"球":[["卓球","たっきゅう","ping-pong"],["野球","やきゅう","baseball"],["球場","きゅうじょう","stade"]],"産":[["産業","さんぎょう","industrie"],["生産","せいさん","production"],["土産","みやげ","souvenir"]],"由":[["自由","じゆう","liberté, libre"],["理由","りゆう","raison, motif"],["経由","けいゆ","via, par"]],"申":[["申す","もうす","dire"],["申請","しんせい","demande officielle"],["申し訳","もうしわけ","excuse, regret"]],"留":[["留学生","りゅうがくせい","étudiant étranger"],["留学","りゅうがく","études à l'étranger"],["留守","るす","absence, maison vide"]],"番":[["一番","いちばん","le plus, numéro un"],["交番","こうばん","poste de police"],["番号","ばんごう","numéro"]],"疑":[["疑問","ぎもん","doute, question"],["疑う","うたがう","douter, soupçonner"]],"疲":[["疲れる","つかれる","se fatiguer"],["疲れ","つかれ","fatigue"]],"痛":[["痛い","いたい","douloureux, qui fait mal"],["痛み","いたみ","douleur"],["痛む","いたむ","faire mal, être endommagé"]],"登":[["登る","のぼる","monter, grimper"],["登り","のぼり","montée, ascension"],["登山","とざん","alpinisme, randonnée"]],"皆":[["皆さん","みなさん","tout le monde, vous tous"],["皆","みな","tous, tout le monde"]],"盗":[["盗む","ぬすむ","voler, dérober"]],"直":[["正直","しょうじき","honnête, sincère"],["直す","なおす","réparer, corriger"],["直る","なおる","être réparé, être corrigé"]],"相":[["相手","あいて","adversaire, partenaire"],["相談","そうだん","consultation, conseil"],["首相","しゅしょう","premier ministre"]],"眠":[["眠い","ねむい","somnolent, endormi"],["眠る","ねむる","dormir, s'endormir"]],"石":[["石鹸","せっけん","savon"],["石","いし","pierre"],["石油","せきゆ","pétrole"]],"破":[["破る","やぶる","déchirer, violer"],["破れる","やぶれる","se déchirer, être violé"]],"確":[["確か","たしか","certain, sûr"],["確認","かくにん","confirmation, vérification"],["正確","せいかく","précis, exact"]],"示":[["掲示","けいじ","affichage, annonce"],["指示","しじ","instruction, indication"],["示す","しめす","montrer, indiquer"]],"礼":[["礼","れい","politesse, salut"],["お礼","おれい","remerciement"],["失礼","しつれい","impolitesse ; excusez-moi"]],"祖":[["祖父","そふ","grand-père"],["祖母","そぼ","grand-mère"],["祖父母","そふぼ","grands-parents"]],"神":[["神社","じんじゃ","sanctuaire shinto"]],"科":[["科学","かがく","science"],["教科書","きょうかしょ","manuel scolaire"],["科目","かもく","matière, discipline"]],"程":[["程","ほど","degré, environ"],["程度","ていど","degré, niveau"],["日程","にってい","programme"]],"種":[["種類","しゅるい","sorte, type"]],"突":[["突然","とつぜん","soudain"]],"窓":[["窓","まど","fenêtre"],["窓口","まどぐち","guichet"],["窓側","まどがわ","côté fenêtre"]],"笑":[["笑う","わらう","rire"],["笑顔","えがお","sourire"]],"等":[["平等","びょうどう","égalité"]],"箱":[["箱","はこ","boîte, carton"],["ごみ箱","ごみばこ","poubelle"]],"米":[["米","こめ","riz"]],"約":[["約束","やくそく","promesse, rendez-vous"],["予約","よやく","réservation"],["約","やく","environ, approximativement"]],"組":[["組","くみ","groupe, classe"],["組む","くむ","croiser, combiner"],["番組","ばんぐみ","programme"]],"経":[["経験","けいけん","expérience"],["経済","けいざい","économie"],["経つ","たつ","passer, s'écouler"]],"給":[["給料","きゅうりょう","salaire"],["支給","しきゅう","allocation, fourniture"],["時給","じきゅう","salaire horaire"]],"絵":[["絵","え","dessin, image"],["絵本","えほん","album illustré"],["絵画","かいが","tableau, peinture"]],"絶":[["絶対","ぜったい","absolu, certainement"]],"続":[["続く","つづく","continuer"],["続ける","つづける","continuer"],["続き","つづき","suite"]],"緒":[["一緒","いっしょ","ensemble"],["内緒","ないしょ","secret"]],"置":[["置く","おく","placer, poser"],["位置","いち","position, place"]],"美":[["美味しい","おいしい","délicieux, bon"],["美しい","うつくしい","beau"],["美術館","びじゅつかん","musée d'art"]],"耳":[["耳","みみ","oreille"]],"職":[["就職","しゅうしょく","embauche, emploi"]],"育":[["教育","きょういく","éducation"],["体育","たいいく","éducation physique"],["育てる","そだてる","élever, nourrir"]],"背":[["背","せ","dos, taille"],["背広","せびろ","costume"],["背中","せなか","dos"]],"能":[["可能","かのう","possible"]],"腹":[["お腹","おなか","ventre"],["腹","はら","ventre, estomac"],["腹痛","はらいた","mal de ventre"]],"舞":[["見舞い","みまい","visite de courtoisie"]],"船":[["船","ふね","bateau, navire"]],"良":[["良い","よい","bon"],["仲良く","なかよく","amicalement"]],"若":[["若い","わかい","jeune"],["若者","わかもの","jeune personne"]],"苦":[["苦い","にがい","amer"],["苦しい","くるしい","difficile, douloureux"],["苦手","にがて","mauvais en, faible en"]],"草":[["草","くさ","herbe"]],"落":[["落す","おとす","laisser tomber, oublier"],["落ちる","おちる","tomber"],["落とす","おとす","laisser tomber, faire tomber"]],"葉":[["言葉","ことば","parole, mot"],["葉書","はがき","carte postale"],["葉","は","feuille"]],"薬":[["薬","くすり","médicament"],["薬局","やっきょく","pharmacie"],["薬指","くすりゆび","annulaire"]],"術":[["技術","ぎじゅつ","technique, technologie"],["美術館","びじゅつかん","musée d'art"],["芸術","げいじゅつ","art"]],"表":[["表","ひょう","tableau, surface"],["代表","だいひょう","représentant"],["発表","はっぴょう","présentation, annonce"]],"要":[["要る","いる","avoir besoin, falloir"],["必要","ひつよう","nécessaire, nécessité"],["主要","しゅよう","principal"]],"規":[["規則","きそく","règle, règlement"],["不規則","ふきそく","irrégulier"]],"覚":[["覚える","おぼえる","mémoriser, apprendre"],["感覚","かんかく","sensation, sens"],["覚める","さめる","se réveiller"]],"観":[["観","かん","observation, spectacle"],["観客","かんきゃく","spectateur"],["観光","かんこう","tourisme"]],"解":[["解く","とく","résoudre, dénouer"],["解決","かいけつ","résolution, solution"],["正解","せいかい","bonne réponse"]],"記":[["日記","にっき","journal intime"],["暗記","あんき","mémoriser"],["下記","かき","ci-dessous"]],"訪":[["訪ねる","たずねる","visiter, rendre visite"],["訪問","ほうもん","visite"]],"許":[["許す","ゆるす","pardonner"],["免許","めんきょ","permis, licence"]],"認":[["確認","かくにん","confirmation, vérification"]],"説":[["小説","しょうせつ","roman, nouvelle"],["説明","せつめい","explication"]],"調":[["調子","ちょうし","condition, forme"],["調べる","しらべる","vérifier, enquêter"],["調査","ちょうさ","enquête, sondage"]],"談":[["冗談","じょうだん","blague, plaisanterie"],["相談","そうだん","consultation, conseil"]],"論":[["論文","ろんぶん","essai, article"]],"識":[["意識","いしき","conscience"],["知識","ちしき","connaissance, savoir"]],"警":[["警官","けいかん","policier, agent"],["警察","けいさつ","police"],["警察官","けいさつかん","policier, agent"]],"議":[["会議","かいぎ","réunion, conférence"],["不思議","ふしぎ","étrange, mystérieux"]],"負":[["負ける","まける","perdre, être vaincu"]],"財":[["財布","さいふ","portefeuille"]],"貧":[["貧乏","びんぼう","pauvreté, pauvre"],["貧しい","まずしい","pauvre"]],"費":[["費","ひ","frais, dépense"],["会費","かいひ","cotisation"],["消費","しょうひ","consommation"]],"資":[["資料","しりょう","document, matériel"],["資源","しげん","ressource"]],"賛":[["賛成","さんせい","approuver"]],"越":[["引っ越し","ひっこし","déménagement"],["引っ越す","ひっこす","déménager"],["越える","こえる","dépasser, franchir"]],"路":[["線路","せんろ","voie ferrée"],["道路","どうろ","route, chaussée"]],"辞":[["辞書","じしょ","dictionnaire"],["辞典","じてん","dictionnaire"],["辞める","やめる","quitter, démissionner"]],"込":[["込む","こむ","être plein, encombré"],["込み","こみ","inclus, compris"],["押し込む","おしこむ","enfoncer, fourrer"]],"迎":[["迎える","むかえる","accueillir, aller chercher"],["歓迎","かんげい","accueil, bienvenue"]],"返":[["返す","かえす","rendre, retourner"],["返事","へんじ","réponse"],["繰り返す","くりかえす","répéter"]],"迷":[["迷う","まよう","hésiter, se perdre"],["迷子","まいご","enfant perdu"],["迷惑","めいわく","gêne, ennui"]],"追":[["追う","おう","poursuivre, chasser"],["追い抜く","おいぬく","dépasser, rattraper"]],"退":[["退院","たいいん","sortie d'hôpital"],["早退","そうたい","partir plus tôt"],["退学","たいがく","abandon d'études"]],"逃":[["逃げる","にげる","s'échapper, fuir"],["逃がす","にがす","laisser échapper"]],"途":[["途中","とちゅう","en chemin, à mi-parcours"]],"速":[["速い","はやい","rapide"],["高速","こうそく","grande vitesse, rapide"],["早速","さっそく","tout de suite, sans tarder"]],"連":[["連絡","れんらく","contact, liaison"],["連れる","つれる","accompagner, amener"],["連休","れんきゅう","jours fériés consécutifs"]],"進":[["進む","すすむ","avancer, progresser"],["進める","すすめる","faire avancer"],["進学","しんがく","poursuite d'études"]],"遅":[["遅い","おそい","tard, lent"],["遅刻","ちこく","retard"],["遅れる","おくれる","être en retard, tarder"]],"遊":[["遊ぶ","あそぶ","jouer, s'amuser"],["遊び","あそび","jeu, divertissement"]],"過":[["過去","かこ","passé"],["過ぎる","すぎる","dépasser, passer"],["過ごす","すごす","passer du temps"]],"達":[["友達","ともだち","ami"],["配達","はいたつ","livraison"]],"違":[["違う","ちがう","différer, être différent"],["違い","ちがい","différence"],["間違い","まちがい","erreur, faute"]],"遠":[["遠い","とおい","loin, distant"],["遠く","とおく","loin"],["遠慮","えんりょ","réserve, retenue"]],"適":[["適当","てきとう","approprié, convenable"]],"選":[["選ぶ","えらぶ","choisir"],["選手","せんしゅ","athlète, joueur"],["選択","せんたく","choix, sélection"]],"部":[["全部","ぜんぶ","tout, totalité"],["部屋","へや","chambre, pièce"],["部","ぶ","section, service"]],"都":[["都","と","capitale, métropole"],["都合","つごう","circonstances, commodité"],["首都","しゅと","capitale"]],"配":[["心配","しんぱい","inquiétude, s'inquiéter"],["配る","くばる","distribuer, servir"],["配達","はいたつ","livraison"]],"酒":[["酒","さけ","alcool, saké"]],"閉":[["閉まる","しまる","se fermer"],["閉める","しめる","fermer"],["閉じる","とじる","fermer"]],"関":[["玄関","げんかん","entrée, vestibule"],["関係","かんけい","relation, rapport"],["関心","かんしん","intérêt, attention"]],"降":[["降る","ふる","tomber, pleuvoir"],["降りる","おりる","descendre"],["以降","いこう","à partir de, et après"]],"限":[["期限","きげん","délai, limite"],["制限","せいげん","limite"]],"除":[["掃除","そうじ","nettoyage"]],"険":[["危険","きけん","danger, dangereux"]],"陽":[["太陽","たいよう","soleil"]],"際":[["国際","こくさい","international"],["実際","じっさい","réalité"]],"雑":[["雑誌","ざっし","magazine, revue"],["複雑","ふくざつ","compliqué, complexe"],["混雑","こんざつ","encombrement, cohue"]],"難":[["難しい","むずかしい","difficile"],["避難","ひなん","évacuation, refuge"]],"雪":[["雪","ゆき","neige"],["大雪","おおゆき","fortes neiges"]],"静":[["静か","しずか","calme, silencieux"]],"非":[["是非","ぜひ","absolument, oui ou non"],["非","ひ","non, anti"],["非常","ひじょう","urgence, exceptionnel"]],"面":[["面白い","おもしろい","intéressant, amusant"],["真面目","まじめ","sérieux"],["面","めん","face, surface"]],"靴":[["靴","くつ","chaussure"],["靴下","くつした","chaussette"]],"頂":[["頂く","いただく","recevoir, manger"]],"頭":[["頭","あたま","tête"]],"頼":[["頼む","たのむ","demander, prier"],["頼る","たよる","dépendre de, compter sur"]],"顔":[["顔","かお","visage"],["笑顔","えがお","sourire"]],"願":[["お願い","おねがい","demande, s'il vous plaît"],["願う","ねがう","souhaiter, désirer"]],"類":[["種類","しゅるい","sorte, type"],["衣類","いるい","vêtements, habits"],["書類","しょるい","documents, papiers"]],"飛":[["飛ぶ","とぶ","voler, sauter"],["飛行機","ひこうき","avion"],["飛行場","ひこうじょう","aérodrome"]],"首":[["首","くび","cou, tête"],["首相","しゅしょう","premier ministre"],["首都","しゅと","capitale"]],"馬":[["馬","うま","cheval"]],"髪":[["髪","かみ","cheveux"],["髪の毛","かみのけ","cheveux"]],"鳴":[["鳴く","なく","crier, chanter"],["鳴る","なる","sonner, crier"],["怒鳴る","どなる","crier après"]],"並":[["並ぶ","ならぶ","s'aligner"],["並べる","ならべる","aligner, ranger"]],"丸":[["丸い","まるい","rond, circulaire"]],"久":[["久しぶり","ひさしぶり","depuis longtemps"]],"乳":[["牛乳","ぎゅうにゅう","lait"]],"乾":[["乾く","かわく","sécher, être sec"],["乾燥","かんそう","sécheresse, aridité"],["乾かす","かわかす","sécher"]],"了":[["終了","しゅうりょう","fin, conclusion"]],"介":[["紹介","しょうかい","présentation, introduction"],["介護","かいご","soins aux personnes"]],"令":[["命令","めいれい","ordre, commandement"]],"仲":[["仲間","なかま","camarade, compagnon"],["仲","なか","relations"],["仲良く","なかよく","amicalement"]],"伸":[["伸ばす","のばす","étendre, allonger"],["伸びる","のびる","s'étendre, grandir"]],"伺":[["伺う","うかがう","demander"]],"低":[["低い","ひくい","bas, faible, petit"],["低","てい","bas, faible"],["最低","さいてい","minimum, le plus bas"]],"個":[["個人","こじん","individu, personne"]],"倍":[["倍","ばい","fois, double"]],"停":[["バス停","ばすてい","arrêt de bus"],["停車","ていしゃ","arrêt"]],"像":[["想像","そうぞう","imagination, hypothèse"]],"億":[["億","おく","cent millions"]],"再":[["再来月","さらいげつ","mois suivant"],["再来週","さらいしゅう","semaine suivante"],["再","さい","à nouveau, encore"]],"凍":[["凍る","こおる","geler"],["冷凍","れいとう","congélation"]],"刊":[["朝刊","ちょうかん","édition du matin"]],"刷":[["印刷","いんさつ","impression, imprimer"]],"券":[["券","けん","ticket, bon"],["発券","はっけん","émission de billet"]],"刺":[["刺身","さしみ","sashimi"],["名刺","めいし","carte de visite"]],"則":[["規則","きそく","règle, règlement"],["不規則","ふきそく","irrégulier"]],"副":[["副","ふく","vice, auxiliaire"]],"効":[["効果","こうか","effet, efficacité"],["無効","むこう","invalide, nul"]],"募":[["応募","おうぼ","candidature"],["募集","ぼしゅう","recrutement, appel à candidature"]],"勢":[["大勢","おおぜい","beaucoup de monde"],["姿勢","しせい","posture"]],"包":[["包む","つつむ","envelopper, emballer"],["包み","つつみ","paquet, emballage"],["包丁","ほうちょう","couteau de cuisine"]],"区":[["区","く","arrondissement, quartier"],["区別","くべつ","distinction, différence"]],"卒":[["卒業","そつぎょう","diplôme"]],"協":[["協力","きょうりょく","coopération"]],"占":[["占める","しめる","occuper, représenter"]],"印":[["印刷","いんさつ","impression, imprimer"],["印象","いんしょう","impression"]],"卵":[["卵","たまご","œuf"]],"厚":[["厚い","あつい","épais"]],"双":[["双子","ふたご","jumeaux"]],"史":[["歴史","れきし","histoire"]],"各":[["各国","かっこく","tous les pays"],["各地","かくち","partout, tous les endroits"]],"周":[["周り","まわり","autour, alentours"]],"咲":[["咲く","さく","fleurir, s'épanouir"]],"喫":[["喫茶店","きっさてん","café"]],"営":[["営業","えいぎょう","activité commerciale"],["経営","けいえい","gestion, direction"]],"団":[["布団","ふとん","futon, couette"]],"囲":[["囲む","かこむ","entourer, encercler"],["取り囲む","とりかこむ","entourer"]],"固":[["固い","かたい","dur, ferme"],["固まる","かたまる","durcir, se figer"]],"圧":[["血圧","けつあつ","tension artérielle"]],"坂":[["坂","さか","pente, côte"]],"均":[["平均","へいきん","moyenne"]],"型":[["型","かた","modèle, forme"],["小型","こがた","petit modèle, compact"],["新型","しんがた","nouveau modèle"]],"埋":[["埋める","うめる","remplir, enterrer"]],"城":[["城","しろ","château, forteresse"]],"塗":[["塗る","ぬる","peindre, enduire"]],"塩":[["塩","しお","sel"],["塩辛い","しおからい","salé"]],"境":[["環境","かんきょう","environnement"]],"奥":[["奥さん","おくさん","femme, épouse"],["奥","おく","fond, intérieur"]],"季":[["季節","きせつ","saison"],["四季","しき","quatre saisons"]],"孫":[["孫","まご","petit-enfant"]],"寺":[["寺","てら","temple bouddhiste"]],"封":[["封筒","ふうとう","enveloppe"]],"専":[["専門","せんもん","spécialité"]],"将":[["将来","しょうらい","avenir, futur"]],"尊":[["尊敬","そんけい","respect"]],"導":[["指導","しどう","direction, enseignement"]],"届":[["届く","とどく","arriver"],["届ける","とどける","livrer"]],"岩":[["岩","いわ","rocher"]],"岸":[["海岸","かいがん","côte, plage"]],"島":[["島","しま","île"]],"巻":[["巻","まき","volume, rouleau"]],"布":[["財布","さいふ","portefeuille"],["布団","ふとん","futon, couette"],["毛布","もうふ","couverture"]],"希":[["希望","きぼう","espoir, souhait"]],"帯":[["携帯","けいたい","portable, téléphone"],["帯","おび","ceinture"]],"帽":[["帽子","ぼうし","chapeau, casquette"]],"干":[["干す","ほす","sécher"]],"床":[["床","ゆか","sol, plancher, lit"],["床屋","とこや","coiffeur pour hommes"]],"底":[["底","そこ","fond, fonds"]],"府":[["府","ふ","préfecture"]],"庫":[["冷蔵庫","れいぞうこ","réfrigérateur"],["車庫","しゃこ","garage"],["倉庫","そうこ","entrepôt, remise"]],"延":[["延期","えんき","report"],["延ばす","のばす","prolonger, allonger"]],"弱":[["弱い","よわい","faible"]],"律":[["法律","ほうりつ","loi, droit"]],"復":[["復習","ふくしゅう","révision, réviser"],["往復","おうふく","aller-retour"]],"快":[["快晴","かいせい","beau temps radieux"]],"恋":[["恋","こい","amour, romance"],["恋しい","こいしい","qui manque"]],"患":[["患者","かんじゃ","patient"]],"悩":[["悩む","なやむ","se tourmenter, hésiter"]],"戸":[["戸","と","porte, battant"]],"承":[["承知","しょうち","accord, consentement"]],"技":[["技術","ぎじゅつ","technique, technologie"]],"担":[["担当","たんとう","être responsable"],["担任","たんにん","professeur principal"]],"拝":[["拝見","はいけん","regard respectueux"]],"拾":[["拾う","ひろう","ramasser, trouver"]],"捜":[["捜す","さがす","chercher, rechercher"]],"捨":[["捨てる","すてる","jeter"]],"掃":[["掃除","そうじ","nettoyage"],["清掃","せいそう","nettoyage"],["掃く","はく","balayer"]],"掘":[["掘る","ほる","creuser"]],"採":[["採る","とる","prendre, récolter"]],"接":[["接待","せったい","accueil, réception"],["直接","ちょくせつ","direct, directement"],["応接","おうせつ","réception"]],"換":[["交換","こうかん","échange, permutation"],["換える","かえる","changer, remplacer"],["換気扇","かんきせん","ventilateur"]],"損":[["損","そん","perte"]],"改":[["改札","かいさつ","contrôle des billets"],["改める","あらためる","corriger, réformer"]],"敬":[["敬語","けいご","langage honorifique"],["尊敬","そんけい","respect"]],"星":[["星","ほし","étoile"]],"普":[["普通","ふつう","ordinaire, normal"],["普段","ふだん","ordinairement, habituellement"]],"曇":[["曇り","くもり","temps nuageux"],["曇る","くもる","se couvrir"]],"替":[["両替","りょうがえ","change, échange"],["着替え","きがえ","vêtements de rechange"],["着替える","きがえる","changer de vêtements"]],"札":[["札","さつ","billet, étiquette"],["改札","かいさつ","contrôle des billets"],["名札","なふだ","badge, étiquette"]],"机":[["机","つくえ","bureau, pupitre"]],"材":[["材料","ざいりょう","matériau, ingrédient"]],"村":[["村","むら","village"]],"板":[["黒板","こくばん","tableau noir"],["看板","かんばん","enseigne, pancarte"],["掲示板","けいじばん","tableau d'affichage"]],"林":[["林","はやし","petit bois"],["森林","しんりん","forêt"]],"枝":[["枝","えだ","branche"]],"枯":[["枯れる","かれる","se dessécher, se faner"]],"柔":[["柔道","じゅうどう","judo"],["柔らかい","やわらかい","mou, tendre"]],"査":[["検査","けんさ","inspection, examen"],["調査","ちょうさ","enquête, sondage"]],"栄":[["栄養","えいよう","nutrition"]],"根":[["根","ね","racine"],["屋根","やね","toit"]],"械":[["機械","きかい","machine, mécanisme"]],"棒":[["泥棒","どろぼう","voleur, vol"],["棒","ぼう","bâton, perche"]],"森":[["森","もり","forêt"],["森林","しんりん","forêt"]],"植":[["植える","うえる","planter, cultiver"]],"橋":[["橋","はし","pont"]],"歴":[["歴史","れきし","histoire"],["学歴","がくれき","diplôme, formation"]],"毒":[["毒","どく","poison"],["気の毒","きのどく","désolé pour, à plaindre"]],"比":[["比べる","くらべる","comparer"],["比較","ひかく","comparaison"]],"毛":[["毛","け","poil, cheveu"],["毛布","もうふ","couverture"],["髪の毛","かみのけ","cheveux"]],"氷":[["氷","こおり","glace, glaçon"]],"汗":[["汗","あせ","sueur"]],"汚":[["汚い","きたない","sale, malpropre"],["汚れる","よごれる","se salir"],["汚す","よごす","salir, souiller"]],"池":[["池","いけ","étang, lac"],["電池","でんち","pile, batterie"]],"沈":[["沈む","しずむ","couler, s'enfoncer"]],"河":[["河","かわ","fleuve, rivière"]],"沸":[["沸く","わく","bouillir"],["沸かす","わかす","faire bouillir"],["沸騰","ふっとう","ébullition, bouillir"]],"油":[["醤油","しょうゆ","sauce soja"],["油","あぶら","huile, pétrole"],["石油","せきゆ","pétrole"]],"泉":[["温泉","おんせん","source thermale"]],"泊":[["泊まる","とまる","loger, dormir"],["泊める","とめる","héberger"]],"波":[["波","なみ","vague, onde"]],"泥":[["泥棒","どろぼう","voleur, vol"]],"浅":[["浅い","あさい","peu profond"]],"浴":[["浴びる","あびる","prendre (une douche), recevoir"],["浴衣","ゆかた","yukata"]],"涙":[["涙","なみだ","larme"]],"液":[["液","えき","liquide"]],"涼":[["涼しい","すずしい","frais, agréable"]],"混":[["混雑","こんざつ","encombrement, cohue"],["混ぜる","まぜる","mélanger"]],"清":[["清潔","せいけつ","propre, hygiénique"],["清掃","せいそう","nettoyage"]],"減":[["減る","へる","diminuer, décroître"],["減少","げんしょう","diminution, déclin"],["減らす","へらす","réduire, diminuer"]],"温":[["温い","ぬるい","tiède"],["温泉","おんせん","source thermale"],["温かい","あたたかい","chaud, chaleureux"]],"測":[["測る","はかる","mesurer"]],"湖":[["湖","みずうみ","lac"]],"湯":[["湯","ゆ","eau chaude"]],"湿":[["湿気","しっけ","humidité"]],"準":[["準備","じゅんび","préparation"]],"濃":[["濃い","こい","foncé, concentré"]],"濯":[["洗濯","せんたく","lessive, lavage"]],"灯":[["電灯","でんとう","lampe électrique"]],"灰":[["灰皿","はいざら","cendrier"]],"焼":[["焼く","やく","griller, cuire"],["焼ける","やける","être grillé, brûler"],["焼きそば","やきそば","nouilles sautées"]],"燃":[["燃える","もえる","brûler, flamber"]],"燥":[["乾燥","かんそう","sécheresse, aridité"]],"片":[["片仮名","かたかな","katakana"],["片付ける","かたづける","ranger"],["片道","かたみち","aller simple"]],"玉":[["お年玉","おとしだま","étrennes"]],"珍":[["珍しい","めずらしい","rare, insolite"]],"瓶":[["花瓶","かびん","vase"],["瓶","びん","bouteille, bocal"]],"甘":[["甘い","あまい","sucré, doux"]],"畳":[["畳","たたみ","tatami"]],"皮":[["皮","かわ","peau"]],"皿":[["灰皿","はいざら","cendrier"],["皿","さら","assiette"]],"県":[["県","けん","préfecture"]],"短":[["短い","みじかい","court"],["短気","たんき","impulsif"]],"砂":[["砂糖","さとう","sucre"],["砂","すな","sable"]],"硬":[["硬い","かたい","dur, rigide"],["硬","こう","dur, rigide"]],"磨":[["磨く","みがく","polir, frotter"],["歯磨き","はみがき","brossage des dents"]],"祈":[["祈る","いのる","prier, supplier"]],"祝":[["お祝い","おいわい","félicitations, cadeau"],["祝い","いわい","célébration, félicitations"]],"祭":[["祭り","まつり","fête, festival"]],"禁":[["禁煙","きんえん","interdiction de fumer"],["禁止","きんし","interdiction, défendu"],["厳禁","げんきん","strictement interdit"]],"秒":[["秒","びょう","seconde"]],"移":[["移る","うつる","se déplacer, changer"],["移す","うつす","déplacer, transférer"],["移動","いどう","mouvement, déplacement"]],"税":[["税金","ぜいきん","impôt, taxe"]],"章":[["文章","ぶんしょう","texte, phrase"]],"競":[["競争","きょうそう","compétition"]],"符":[["切符","きっぷ","billet, ticket"]],"筆":[["鉛筆","えんぴつ","crayon"],["万年筆","まんねんひつ","stylo plume"],["筆者","ひっしゃ","auteur"]],"筒":[["封筒","ふうとう","enveloppe"],["水筒","すいとう","gourde"]],"算":[["計算","けいさん","calcul, compte"],["算数","さんすう","arithmétique"]],"築":[["建築","けんちく","architecture, bâtiment"]],"簡":[["簡単","かんたん","simple, facile"]],"粉":[["小麦粉","こむぎこ","farine de blé"]],"糸":[["糸","いと","fil"]],"紅":[["紅茶","こうちゃ","thé noir"]],"純":[["単純","たんじゅん","simple"]],"細":[["細い","ほそい","fin, mince"],["細かい","こまかい","fin, détaillé"],["細長い","ほそながい","étroit, allongé"]],"紹":[["紹介","しょうかい","présentation, introduction"]],"絡":[["連絡","れんらく","contact, liaison"]],"綿":[["木綿","もめん","coton"]],"緑":[["緑","みどり","vert"]],"線":[["線","せん","ligne"],["新幹線","しんかんせん","train à grande vitesse"],["下線","かせん","soulignement"]],"編":[["編む","あむ","tricoter, tresser"]],"練":[["練習","れんしゅう","entraînement"],["訓練","くんれん","entraînement, exercice"]],"績":[["成績","せいせき","résultats, notes"]],"缶":[["缶","かん","boîte de conserve"],["空き缶","あきかん","boîte vide"]],"翌":[["翌朝","よくあさ","lendemain matin"],["翌日","よくじつ","lendemain"],["翌年","よくねん","année suivante"]],"肌":[["肌","はだ","peau, teint"]],"肩":[["肩","かた","épaule"]],"胸":[["胸","むね","poitrine"]],"腕":[["腕","うで","bras, compétence"],["腕時計","うでどけい","montre-bracelet"]],"腰":[["腰","こし","taille, hanches"]],"臓":[["心臓","しんぞう","cœur"]],"舟":[["舟","ふね","bateau"]],"芸":[["芸術","げいじゅつ","art"]],"荷":[["荷物","にもつ","bagage, colis"]],"菓":[["お菓子","おかし","bonbon, gâteau"],["菓子","かし","gâteau, confiserie"],["洋菓子","ようがし","pâtisserie occidentale"]],"菜":[["野菜","やさい","légume"],["白菜","はくさい","chou chinois"]],"蔵":[["冷蔵庫","れいぞうこ","réfrigérateur"],["冷蔵","れいぞう","réfrigération"]],"薄":[["薄い","うすい","fin, mince, léger"]],"虫":[["虫","むし","insecte"],["虫歯","むしば","carie"]],"血":[["血","ち","sang"],["血圧","けつあつ","tension artérielle"]],"衣":[["衣服","いふく","vêtements"],["衣類","いるい","vêtements, habits"],["浴衣","ゆかた","yukata"]],"袋":[["袋","ふくろ","sac"],["手袋","てぶくろ","gant"]],"装":[["服装","ふくそう","vêtements, tenue"]],"裏":[["裏","うら","revers, arrière"],["裏側","うらがわ","revers, arrière"]],"複":[["複雑","ふくざつ","compliqué, complexe"],["複数","ふくすう","pluriel, plusieurs"]],"角":[["角","かど","coin, angle"],["方角","ほうがく","direction, point cardinal"],["四角い","しかくい","carré"]],"触":[["触る","さわる","toucher, palper"],["触れる","ふれる","toucher à, frôler"]],"訓":[["訓練","くんれん","entraînement, exercice"]],"設":[["建設","けんせつ","construction, édification"],["施設","しせつ","installation, équipement"],["設ける","もうける","établir, créer"]],"詰":[["詰める","つめる","remplir, serrer"]],"誌":[["雑誌","ざっし","magazine, revue"]],"課":[["課長","かちょう","chef de section"],["課","か","leçon"]],"講":[["講義","こうぎ","cours, leçon"],["講堂","こうどう","amphithéâtre, auditorium"],["休講","きゅうこう","cours annulé"]],"象":[["象","ぞう","éléphant"],["印象","いんしょう","impression"]],"貯":[["貯金","ちょきん","économies"]],"貿":[["貿易","ぼうえき","commerce, échange commercial"]],"贈":[["贈り物","おくりもの","cadeau"],["贈る","おくる","offrir, envoyer"]],"超":[["超える","こえる","dépasser"]],"踊":[["踊り","おどり","danse"],["踊る","おどる","danser"]],"軽":[["軽い","かるい","léger, bénin"]],"輪":[["指輪","ゆびわ","bague"]],"輸":[["輸出","ゆしゅつ","exporter, exportation"],["輸入","ゆにゅう","importer, importation"]],"辛":[["辛い","つらい","épicé, pénible"],["塩辛い","しおからい","salé"],["唐辛子","とうがらし","piment"]],"農":[["農業","のうぎょう","agriculture"]],"辺":[["辺","あたり","environs, alentours"],["辺り","あたり","environs, alentours"]],"逆":[["逆","ぎゃく","inverse, contraire"]],"郊":[["郊外","こうがい","banlieue"]],"郵":[["郵便","ゆうびん","courrier, poste"],["郵送","ゆうそう","envoyer par courrier"]],"量":[["量","りょう","quantité"],["音量","おんりょう","volume sonore"],["大量","たいりょう","grande quantité"]],"針":[["針","はり","aiguille"]],"鉄":[["地下鉄","ちかてつ","métro"],["鉄道","てつどう","chemin de fer, train"]],"録":[["記録","きろく","enregistrement, dossier"],["録音","ろくおん","enregistrement"]],"門":[["門","もん","porte, portail"],["専門","せんもん","spécialité"],["正門","せいもん","porte principale"]],"防":[["防ぐ","ふせぐ","prévenir, empêcher"]],"隅":[["隅","すみ","coin"]],"階":[["階段","かいだん","escalier"]],"雲":[["雲","くも","nuage"]],"零":[["零","れい","zéro"]],"震":[["地震","じしん","tremblement de terre"]],"革":[["革","かわ","cuir, peau"]],"順":[["順","じゅん","ordre, rang"],["順番","じゅんばん","tour, ordre"]],"預":[["預かる","あずかる","garder, prendre en charge"],["預ける","あずける","confier, déposer"]],"香":[["香り","かおり","parfum, arôme"]],"駐":[["駐車","ちゅうしゃ","stationnement"]],"骨":[["骨","ほね","os"],["骨折","こっせつ","fracture"]],"麦":[["小麦粉","こむぎこ","farine de blé"],["蕎麦","そば","nouilles de sarrasin (soba)"]],"黄":[["黄色","きいろ","jaune"],["黄色い","きいろい","jaune"]],"鼻":[["鼻","はな","nez"]],"齢":[["年齢","ねんれい","âge"]],"丁":[["丁度","ちょうど","exactement"],["丁寧","ていねい","poli, soigné"],["包丁","ほうちょう","couteau de cuisine"]],"丘":[["丘","おか","colline"]],"乏":[["貧乏","びんぼう","pauvreté, pauvre"]],"井":[["天井","てんじょう","plafond"]],"仮":[["平仮名","ひらがな","hiragana"],["片仮名","かたかな","katakana"],["仮名","かな","kana"]],"企":[["企業","きぎょう","entreprise"]],"伯":[["伯父","おじ","oncle paternel"]],"価":[["価格","かかく","prix"],["価値","かち","valeur"],["高価","こうか","cher, coûteux"]],"修":[["修理","しゅうり","réparation"]],"倉":[["倉庫","そうこ","entrepôt, remise"]],"健":[["健康","けんこう","santé"]],"傘":[["傘","かさ","parapluie"]],"傷":[["傷","きず","blessure, cicatrice"]],"僕":[["僕","ぼく","je, moi"]],"儀":[["お辞儀","おじぎ","salutation"]],"免":[["免許","めんきょ","permis, licence"]],"典":[["辞典","じてん","dictionnaire"]],"冗":[["冗談","じょうだん","blague, plaisanterie"]],"削":[["削る","けずる","raser, réduire"]],"剤":[["洗剤","せんざい","lessive, détergent"]],"功":[["成功","せいこう","succès"]],"卓":[["卓球","たっきゅう","ping-pong"],["電卓","でんたく","calculatrice"]],"博":[["博物館","はくぶつかん","musée"]],"却":[["返却","へんきゃく","restitution"]],"厳":[["厳しい","きびしい","sévère, strict"],["厳禁","げんきん","strictement interdit"]],"叔":[["叔父さん","おじさん","oncle maternel"],["叔母さん","おばさん","tante maternelle"]],"句":[["文句","もんく","plainte, réclamation"]],"司":[["司会","しかい","présentation"],["上司","じょうし","supérieur hiérarchique"]],"吐":[["吐く","はく","vomir, cracher"]],"呂":[["風呂","ふろ","bain, salle de bain"]],"唇":[["唇","くちびる","lèvre"]],"器":[["楽器","がっき","instrument de musique"],["食器","しょっき","vaisselle, ustensile"],["容器","ようき","récipient, conteneur"]],"基":[["基礎","きそ","fondation, base"],["基本","きほん","principe fondamental"],["基づく","もとづく","se fonder sur"]],"塾":[["塾","じゅく","cours particuliers"]],"壁":[["壁","かべ","mur"]],"壇":[["花壇","かだん","parterre"]],"壊":[["壊す","こわす","casser, détruire"],["壊れる","こわれる","se casser, se briser"]],"奏":[["演奏","えんそう","interprétation musicale"]],"奪":[["奪う","うばう","voler, enlever"]],"妙":[["微妙","びみょう","délicat, subtil"]],"姿":[["姿勢","しせい","posture"]],"嫌":[["嫌","いや","désagréable, détesté"],["嫌い","きらい","détesté, que l'on n'aime pas"],["嫌う","きらう","détester, avoir en horreur"]],"嬢":[["お嬢さん","おじょうさん","demoiselle"]],"宣":[["宣伝","せんでん","publicité, propagande"]],"寂":[["寂しい","さびしい","solitaire, triste"]],"密":[["秘密","ひみつ","secret"]],"寧":[["丁寧","ていねい","poli, soigné"]],"射":[["注射","ちゅうしゃ","injection"]],"尋":[["尋ねる","たずねる","demander, interroger"]],"就":[["就職","しゅうしょく","embauche, emploi"]],"屈":[["退屈","たいくつ","ennui"]],"展":[["展覧","てんらん","exposition"],["発展","はってん","développement, progrès"]],"履":[["履く","はく","chausser, enfiler"]],"帳":[["手帳","てちょう","carnet"],["通帳","つうちょう","carnet bancaire"]],"幹":[["新幹線","しんかんせん","train à grande vitesse"]],"康":[["健康","けんこう","santé"]],"廊":[["廊下","ろうか","couloir"]],"弁":[["弁当","べんとう","repas préparé"]],"張":[["緊張","きんちょう","tension, trac"],["頑張る","がんばる","persévérer, faire de son mieux"],["主張","しゅちょう","opinion, affirmation"]],"弾":[["弾く","ひく","jouer (d'un instrument)"]],"影":[["影","かげ","ombre"],["影響","えいきょう","influence"]],"往":[["往復","おうふく","aller-retour"]],"微":[["微妙","びみょう","délicat, subtil"]],"徴":[["特徴","とくちょう","caractéristique"]],"志":[["意志","いし","volonté, intention"]],"応":[["一応","いちおう","en principe, tant bien que mal"],["応援","おうえん","soutien, appui"],["応接","おうせつ","réception"]],"怪":[["怪しい","あやしい","suspect, étrange"]],"悔":[["悔しい","くやしい","frustrant, vexant"]],"惑":[["迷惑","めいわく","gêne, ennui"]],"惜":[["惜しい","おしい","regrettable, dommage"]],"態":[["状態","じょうたい","état, condition"]],"慎":[["慎重","しんちょう","prudent, prudence"]],"慢":[["我慢","がまん","patience, retenue"],["自慢","じまん","fierté, vantardise"]],"慮":[["遠慮","えんりょ","réserve, retenue"]],"慰":[["慰める","なぐさめる","consoler, réconforter"]],"憧":[["憧れ","あこがれ","rêve, idéal"],["憧れる","あこがれる","rêver de, admirer"]],"懐":[["懐かしい","なつかしい","nostalgique, attachant"]],"懸":[["一生懸命","いっしょうけんめい","de toutes ses forces"]],"我":[["我慢","がまん","patience, retenue"]],"房":[["暖房","だんぼう","chauffage"],["冷房","れいぼう","climatisation"],["文房具","ぶんぼうぐ","fournitures de bureau"]],"扇":[["換気扇","かんきせん","ventilateur"]],"扱":[["扱う","あつかう","traiter, manier"]],"抑":[["抑える","おさえる","réprimer, retenir"]],"択":[["選択","せんたく","choix, sélection"]],"抵":[["大抵","たいてい","généralement"]],"挙":[["挙げる","あげる","lever, citer"]],"振":[["振る","ふる","agiter, secouer"],["振り込み","ふりこみ","virement"],["振り込む","ふりこむ","virer"]],"授":[["授業","じゅぎょう","cours, leçon"]],"掲":[["掲示","けいじ","affichage, annonce"],["掲示板","けいじばん","tableau d'affichage"]],"描":[["描く","えがく","dessiner, peindre"]],"握":[["握る","にぎる","serrer, saisir"]],"援":[["応援","おうえん","soutien, appui"]],"揺":[["揺れる","ゆれる","osciller, trembler"]],"携":[["携帯","けいたい","portable, téléphone"]],"撮":[["撮る","とる","photographier, filmer"]],"操":[["体操","たいそう","gymnastique"]],"故":[["故障","こしょう","panne, défaillance"],["事故","じこ","accident"],["故郷","こきょう","pays natal, terre natale"]],"整":[["整理","せいり","rangement, organisation"],["調整","ちょうせい","ajustement"]],"敵":[["敵","てき","ennemi, adversaire"],["素敵","すてき","joli, charmant"]],"施":[["施設","しせつ","installation, équipement"]],"旬":[["中旬","ちゅうじゅん","mi-mois"]],"是":[["是非","ぜひ","absolument, oui ou non"]],"暇":[["暇","ひま","temps libre, loisir"]],"暑":[["暑い","あつい","chaud"]],"暖":[["暖かい","あたたかい","chaud, chaleureux"],["暖房","だんぼう","chauffage"]],"柄":[["柄","がら","motif, caractère"]],"案":[["案内","あんない","guide, indication"],["案","あん","idée, plan"],["案外","あんがい","étonnamment, contre toute attente"]],"桜":[["桜","さくら","cerisier, fleur de cerisier"]],"梅":[["梅","うめ","abricot japonais"],["梅雨","つゆ","saison des pluies"]],"棚":[["本棚","ほんだな","bibliothèque, étagère"],["棚","たな","étagère"],["網棚","あみだな","filet à bagages"]],"検":[["検査","けんさ","inspection, examen"],["検討","けんとう","examen, étude"]],"標":[["目標","もくひょう","objectif, cible"]],"歓":[["歓迎","かんげい","accueil, bienvenue"]],"殴":[["殴る","なぐる","frapper, cogner"]],"氏":[["彼氏","かれし","petit ami"],["氏名","しめい","nom complet"]],"汁":[["みそ汁","みそしる","soupe miso"],["汁","しる","bouillon, jus"]],"汰":[["御無沙汰","ごぶさた","longtemps que je ne vous ai vu"]],"汽":[["汽車","きしゃ","train à vapeur"]],"沙":[["御無沙汰","ごぶさた","longtemps que je ne vous ai vu"]],"沢":[["沢山","たくさん","beaucoup"]],"沿":[["沿い","そい","le long de"]],"泡":[["泡","あわ","bulle, mousse"]],"泣":[["泣く","なく","pleurer"]],"派":[["立派","りっぱ","magnifique, splendide"],["派手","はで","voyant, tape-à-l'œil"]],"渋":[["渋滞","じゅうたい","embouteillage"]],"湧":[["湧く","わく","jaillir, sourdre"]],"源":[["資源","しげん","ressource"]],"滑":[["滑る","すべる","glisser, déraper"]],"滞":[["渋滞","じゅうたい","embouteillage"],["滞在","たいざい","séjour"]],"漫":[["漫画","まんが","manga, bande dessinée"]],"漬":[["漬ける","つける","faire mariner, tremper"]],"潔":[["清潔","せいけつ","propre, hygiénique"]],"激":[["感激","かんげき","émotion vive"]],"災":[["火災","かさい","incendie"]],"為":[["為","ため","pour, afin de"]],"煮":[["煮る","にる","cuire à la cocotte"],["煮物","にもの","plat mijoté"]],"狭":[["狭い","せまい","étroit"]],"猿":[["猿","さる","singe"]],"玄":[["玄関","げんかん","entrée, vestibule"]],"環":[["環境","かんきょう","environnement"]],"癖":[["癖","くせ","habitude, manie"]],"盛":[["盛ん","さかん","florissant, actif"]],"看":[["看護","かんご","soins infirmiers"],["看板","かんばん","enseigne, pancarte"]],"眺":[["眺める","ながめる","contempler"]],"眼":[["眼鏡","めがね","lunettes"]],"礎":[["基礎","きそ","fondation, base"]],"秘":[["秘密","ひみつ","secret"],["秘書","ひしょ","secrétaire"]],"稼":[["稼ぐ","かせぐ","gagner de l'argent"]],"穴":[["穴","あな","trou, cavité"]],"第":[["次第に","しだいに","graduellement, progressivement"]],"策":[["策","さく","stratégie, moyen"]],"箇":[["箇所","かしょ","endroit, lieu"]],"節":[["季節","きせつ","saison"]],"糖":[["砂糖","さとう","sucre"]],"紀":[["世紀","せいき","siècle"]],"納":[["納豆","なっとう","natté"],["納得","なっとく","accord, compréhension"]],"級":[["初級","しょきゅう","niveau débutant"],["上級","じょうきゅう","niveau supérieur"],["中級","ちゅうきゅう","niveau intermédiaire"]],"素":[["素直","すなお","franc, sincère"],["素敵","すてき","joli, charmant"]],"結":[["結構","けっこう","assez, plutôt ; très bien, ça suffit"],["結婚","けっこん","mariage"],["結果","けっか","résultat, conséquence"]],"絞":[["絞る","しぼる","presser, essorer"]],"絹":[["絹","きぬ","soie"]],"網":[["網","あみ","filet, treillis"],["網棚","あみだな","filet à bagages"]],"綺":[["綺麗","きれい","beau, propre"]],"緊":[["緊張","きんちょう","tension, trac"]],"締":[["締める","しめる","serrer, fermer"],["締め切り","しめきり","date limite"]],"緩":[["緩い","ゆるい","lâche, mou"]],"縛":[["縛る","しばる","attacher, lier"]],"縮":[["縮小","しゅくしょう","réduction, diminution"]],"繰":[["繰り返す","くりかえす","répéter"],["繰り返し","くりかえし","répétition"]],"義":[["講義","こうぎ","cours, leçon"]],"翻":[["翻訳","ほんやく","traduction"]],"脚":[["脚","あし","jambe, pied"]],"脱":[["脱ぐ","ぬぐ","enlever, ôter"]],"腐":[["腐る","くさる","pourrir, se gâter"]],"臭":[["面倒臭い","めんどうくさい","ennuyeux, compliqué"]],"致":[["致す","いたす","faire, agir"]],"興":[["興味","きょうみ","intérêt"]],"舌":[["舌","した","langue"]],"舎":[["田舎","いなか","campagne, province"]],"芝":[["芝","しば","gazon"],["芝生","しばふ","pelouse"]],"虎":[["虎","とら","tigre"]],"蚊":[["蚊","か","moustique"]],"街":[["街","まち","rue, ville"]],"製":[["製品","せいひん","produit"]],"褒":[["褒める","ほめる","féliciter, louer"]],"襟":[["襟","えり","col"]],"視":[["無視","むし","ignorer, négliger"]],"覧":[["御覧","ごらん","regarde (forme honorifique)"],["展覧","てんらん","exposition"]],"討":[["検討","けんとう","examen, étude"]],"訳":[["訳","わけ","traduction, sens, raison"],["翻訳","ほんやく","traduction"],["通訳","つうやく","interprète, interpréter"]],"診":[["診察","しんさつ","consultation médicale"],["診断","しんだん","diagnostic"]],"証":[["証明","しょうめい","preuve, justification"]],"詳":[["詳しい","くわしい","détaillé, précis"]],"誕":[["誕生","たんじょう","naissance"]],"誘":[["誘う","さそう","inviter, inciter"],["誘い","さそい","invitation, tentation"]],"請":[["申請","しんせい","demande officielle"]],"謝":[["感謝","かんしゃ","gratitude"],["謝る","あやまる","s'excuser"]],"譲":[["譲る","ゆずる","céder, laisser"]],"護":[["看護","かんご","soins infirmiers"],["介護","かいご","soins aux personnes"]],"豆":[["納豆","なっとう","natté"]],"豚":[["豚肉","ぶたにく","porc"],["豚","ぶた","porc"]],"賃":[["家賃","やちん","loyer"]],"趣":[["趣味","しゅみ","loisir, hobby"]],"距":[["距離","きょり","distance"]],"跳":[["跳ぶ","とぶ","sauter"]],"踏":[["踏む","ふむ","marcher sur, fouler"]],"較":[["比較","ひかく","comparaison"]],"載":[["載る","のる","être chargé, figurer"],["載せる","のせる","mettre, placer"]],"輩":[["先輩","せんぱい","aîné, senior"],["後輩","こうはい","cadet, junior"]],"避":[["避難","ひなん","évacuation, refuge"]],"邪":[["風邪","かぜ","rhume"],["邪魔","じゃま","gêner"]],"郷":[["故郷","こきょう","pays natal, terre natale"]],"酔":[["酔う","よう","être ivre"]],"酢":[["酢","す","vinaigre"]],"酸":[["酸っぱい","すっぱい","aigre, acide"]],"釣":[["釣る","つる","pêcher"],["釣り","つり","pêche"],["お釣り","おつり","monnaie"]],"鉛":[["鉛筆","えんぴつ","crayon"],["色鉛筆","いろえんぴつ","crayon de couleur"]],"銭":[["小銭","こぜに","petite monnaie"]],"鏡":[["眼鏡","めがね","lunettes"],["鏡","かがみ","miroir"]],"随":[["随分","ずいぶん","beaucoup, pas mal"]],"隔":[["間隔","かんかく","intervalle, écart"]],"障":[["故障","こしょう","panne, défaillance"]],"隠":[["隠す","かくす","cacher"]],"隣":[["隣","となり","voisin, à côté"]],"離":[["距離","きょり","distance"],["離す","はなす","séparer, éloigner"]],"雷":[["雷","かみなり","tonnerre, éclair"]],"響":[["影響","えいきょう","influence"]],"頑":[["頑張る","がんばる","persévérer, faire de son mieux"]],"飼":[["飼う","かう","élever, nourrir"]],"飽":[["飽きる","あきる","se lasser, en avoir assez"]],"飾":[["飾る","かざる","décorer, orner"],["飾り","かざり","décoration, ornement"]],"養":[["栄養","えいよう","nutrition"]],"駄":[["無駄","むだ","gaspillage, inutile"]],"騒":[["騒ぐ","さわぐ","faire du bruit, s'agiter"]],"騰":[["沸騰","ふっとう","ébullition, bouillir"]],"驚":[["驚く","おどろく","être surpris"]],"魔":[["邪魔","じゃま","gêner"]],"鮮":[["新鮮","しんせん","frais"]],"鶏":[["鶏肉","とりにく","viande de poulet"],["鶏","にわとり","poulet, poule"]],"麗":[["綺麗","きれい","beau, propre"]],"黙":[["黙る","だまる","se taire"]]}
+{
+  "一": [
+    ["一", "いち", "un"],
+    ["一つ", "ひとつ", "un, une chose"],
+    ["一月", "いちがつ", "janvier"]
+  ],
+  "七": [
+    ["七", "なな", "sept"],
+    ["七つ", "ななつ", "sept"],
+    ["七月", "しちがつ", "juillet"]
+  ],
+  "万": [
+    ["万", "まん", "dix mille"],
+    ["万年筆", "まんねんひつ", "stylo plume"]
+  ],
+  "三": [
+    ["三", "さん", "trois"],
+    ["三つ", "みっつ", "trois"],
+    ["三月", "さんがつ", "mars"]
+  ],
+  "上": [
+    ["上", "うえ", "haut, dessus, supérieur"],
+    ["上手", "じょうず", "doué, adroit"],
+    ["上着", "うわぎ", "veste, manteau"]
+  ],
+  "下": [
+    ["下", "した", "bas, dessous"],
+    ["下手", "へた", "mauvais, maladroit"],
+    ["靴下", "くつした", "chaussette"]
+  ],
+  "中": [
+    ["中", "なか", "dedans, milieu"],
+    ["真中", "まんなか", "milieu, centre"],
+    ["中学", "ちゅうがく", "collège"]
+  ],
+  "九": [
+    ["九", "きゅう", "neuf"],
+    ["九つ", "ここのつ", "neuf"],
+    ["九月", "くがつ", "septembre"]
+  ],
+  "二": [
+    ["二", "に", "deux"],
+    ["二つ", "ふたつ", "deux"],
+    ["二月", "にがつ", "février"]
+  ],
+  "五": [
+    ["五", "ご", "cinq"],
+    ["五つ", "いつつ", "cinq"],
+    ["五月", "ごがつ", "mai"]
+  ],
+  "人": [
+    ["人", "ひと", "personne"],
+    ["大人", "おとな", "adulte"],
+    ["人々", "ひとびと", "gens, personnes"]
+  ],
+  "今": [
+    ["今", "いま", "maintenant, actuellement"],
+    ["今月", "こんげつ", "ce mois-ci"],
+    ["今週", "こんしゅう", "cette semaine"]
+  ],
+  "休": [
+    ["休み", "やすみ", "repos, vacances"],
+    ["休む", "やすむ", "se reposer"],
+    ["夏休み", "なつやすみ", "vacances d'été"]
+  ],
+  "何": [
+    ["何", "なに", "quoi, quel"],
+    ["何で", "なんで", "pourquoi, comment"],
+    ["何かと", "なにかと", "d'une manière ou d'une autre"]
+  ],
+  "先": [
+    ["先", "さき", "avant, bout, d'abord"],
+    ["先月", "せんげつ", "mois dernier"],
+    ["先週", "せんしゅう", "semaine dernière"]
+  ],
+  "入": [
+    ["入る", "はいる", "entrer"],
+    ["入口", "いりぐち", "entrée"],
+    ["入れる", "いれる", "mettre"]
+  ],
+  "八": [
+    ["八", "はち", "huit"],
+    ["八つ", "やっつ", "huit (comptage)"],
+    ["八百屋", "やおや", "marchand de fruits et légumes"]
+  ],
+  "六": [
+    ["六", "ろく", "six"],
+    ["六つ", "むっつ", "six"],
+    ["六月", "ろくがつ", "juin"]
+  ],
+  "円": [
+    ["円", "えん", "yen"],
+    ["円い", "まるい", "rond, circulaire"]
+  ],
+  "出": [
+    ["出す", "だす", "sortir, produire"],
+    ["出る", "でる", "sortir, paraître"],
+    ["出口", "でぐち", "sortie"]
+  ],
+  "前": [
+    ["前", "まえ", "avant, devant"],
+    ["午前", "ごぜん", "matin"],
+    ["名前", "なまえ", "prénom, nom"]
+  ],
+  "北": [
+    ["北", "きた", "nord"],
+    ["北側", "きたがわ", "côté nord"],
+    ["北海道", "ほっかいどう", "Hokkaido"]
+  ],
+  "十": [
+    ["十", "じゅう", "dix"],
+    ["十月", "じゅうがつ", "octobre"],
+    ["十一月", "じゅういちがつ", "novembre"]
+  ],
+  "千": [["千", "せん", "mille"]],
+  "午": [
+    ["午後", "ごご", "après-midi"],
+    ["午前", "ごぜん", "matin"]
+  ],
+  "半": [
+    ["半", "はん", "demi, moitié"],
+    ["半分", "はんぶん", "moitié"],
+    ["半年", "はんとし", "six mois"]
+  ],
+  "南": [
+    ["南", "みなみ", "sud"],
+    ["南側", "みなみがわ", "côté sud"]
+  ],
+  "友": [
+    ["友達", "ともだち", "ami"],
+    ["友人", "ゆうじん", "ami"],
+    ["友情", "ゆうじょう", "amitié"]
+  ],
+  "右": [
+    ["右", "みぎ", "droit"],
+    ["右手", "みぎて", "main droite"],
+    ["右側", "みぎがわ", "côté droit"]
+  ],
+  "名": [
+    ["名前", "なまえ", "prénom, nom"],
+    ["有名", "ゆうめい", "célèbre, renommé"],
+    ["平仮名", "ひらがな", "hiragana"]
+  ],
+  "四": [
+    ["四", "よん", "quatre"],
+    ["四つ", "よっつ", "quatre"],
+    ["四月", "しがつ", "avril"]
+  ],
+  "国": [
+    ["国", "くに", "pays, nation"],
+    ["外国", "がいこく", "étranger"],
+    ["帰国", "きこく", "rentrer au pays"]
+  ],
+  "土": [
+    ["土曜日", "どようび", "samedi"],
+    ["土", "つち", "terre, sol"],
+    ["土産", "みやげ", "souvenir"]
+  ],
+  "外": [
+    ["外", "そと", "dehors, extérieur"],
+    ["外国", "がいこく", "étranger"],
+    ["以外", "いがい", "excepté, sauf"]
+  ],
+  "大": [
+    ["大学", "だいがく", "université"],
+    ["大人", "おとな", "adulte"],
+    ["大勢", "おおぜい", "beaucoup de monde"]
+  ],
+  "天": [
+    ["天気", "てんき", "météo, temps"],
+    ["天ぷら", "てんぷら", "tempura"],
+    ["天井", "てんじょう", "plafond"]
+  ],
+  "女": [
+    ["女", "おんな", "femme, fille"],
+    ["女の子", "おんなのこ", "fillette, fille"],
+    ["女性", "じょせい", "femme, féminité"]
+  ],
+  "子": [
+    ["椅子", "いす", "chaise"],
+    ["子供", "こども", "enfant"],
+    ["帽子", "ぼうし", "chapeau, casquette"]
+  ],
+  "学": [
+    ["学校", "がっこう", "école"],
+    ["学生", "がくせい", "étudiant"],
+    ["大学", "だいがく", "université"]
+  ],
+  "小": [
+    ["小さい", "ちいさい", "petit, minuscule"],
+    ["小さな", "ちいさな", "petit, minuscule"],
+    ["小説", "しょうせつ", "roman, nouvelle"]
+  ],
+  "山": [
+    ["山", "やま", "montagne"],
+    ["沢山", "たくさん", "beaucoup"],
+    ["山道", "やまみち", "sentier montagneux"]
+  ],
+  "川": [["川", "かわ", "rivière, fleuve"]],
+  "左": [
+    ["左", "ひだり", "gauche"],
+    ["左手", "ひだりて", "main gauche"],
+    ["左側", "ひだりがわ", "côté gauche"]
+  ],
+  "年": [
+    ["年", "とし", "année"],
+    ["去年", "きょねん", "l'année dernière"],
+    ["今年", "ことし", "cette année"]
+  ],
+  "後": [
+    ["後", "あと", "après, postérieur"],
+    ["午後", "ごご", "après-midi"],
+    ["後ろ", "うしろ", "arrière, derrière"]
+  ],
+  "日": [
+    ["今日", "きょう", "aujourd'hui"],
+    ["昨日", "きのう", "hier"],
+    ["毎日", "まいにち", "chaque jour"]
+  ],
+  "時": [
+    ["時々", "ときどき", "parfois, quelquefois"],
+    ["時間", "じかん", "temps, heure"],
+    ["時計", "とけい", "montre, horloge"]
+  ],
+  "書": [
+    ["辞書", "じしょ", "dictionnaire"],
+    ["書く", "かく", "écrire"],
+    ["葉書", "はがき", "carte postale"]
+  ],
+  "月": [
+    ["一月", "いちがつ", "janvier"],
+    ["今月", "こんげつ", "ce mois-ci"],
+    ["先月", "せんげつ", "mois dernier"]
+  ],
+  "木": [
+    ["木", "き", "arbre, bois"],
+    ["木曜日", "もくようび", "jeudi"],
+    ["木綿", "もめん", "coton"]
+  ],
+  "本": [
+    ["本", "ほん", "livre, volume"],
+    ["本棚", "ほんだな", "bibliothèque, étagère"],
+    ["本当", "ほんとう", "vrai, réel, vraiment"]
+  ],
+  "来": [
+    ["来る", "くる", "venir"],
+    ["来月", "らいげつ", "mois prochain"],
+    ["来週", "らいしゅう", "semaine prochaine"]
+  ],
+  "東": [
+    ["東", "ひがし", "est"],
+    ["東側", "ひがしがわ", "côté est"]
+  ],
+  "校": [
+    ["学校", "がっこう", "école"],
+    ["校長", "こうちょう", "directeur d'école"],
+    ["高校", "こうこう", "lycée"]
+  ],
+  "母": [
+    ["母", "はは", "mère"],
+    ["お母さん", "おかあさん", "mère"],
+    ["祖母", "そぼ", "grand-mère"]
+  ],
+  "毎": [
+    ["毎月", "まいつき", "chaque mois"],
+    ["毎週", "まいしゅう", "chaque semaine"],
+    ["毎朝", "まいあさ", "chaque matin"]
+  ],
+  "気": [
+    ["元気", "げんき", "en forme, en bonne santé"],
+    ["天気", "てんき", "météo, temps"],
+    ["電気", "でんき", "électricité"]
+  ],
+  "水": [
+    ["水", "みず", "eau"],
+    ["水曜日", "すいようび", "mercredi"],
+    ["水泳", "すいえい", "natation"]
+  ],
+  "火": [
+    ["火曜日", "かようび", "mardi"],
+    ["火", "ひ", "feu, flamme"],
+    ["火事", "かじ", "incendie"]
+  ],
+  "父": [
+    ["父", "ちち", "père"],
+    ["お父さん", "おとうさん", "père"],
+    ["祖父", "そふ", "grand-père"]
+  ],
+  "生": [
+    ["学生", "がくせい", "étudiant"],
+    ["生徒", "せいと", "élève"],
+    ["先生", "せんせい", "professeur, maître"]
+  ],
+  "男": [
+    ["男", "おとこ", "homme"],
+    ["男の子", "おとこのこ", "garçon"],
+    ["男性", "だんせい", "homme, masculin"]
+  ],
+  "白": [
+    ["白", "しろ", "blanc"],
+    ["白い", "しろい", "blanc"],
+    ["面白い", "おもしろい", "intéressant, amusant"]
+  ],
+  "百": [
+    ["百", "ひゃく", "cent"],
+    ["八百屋", "やおや", "marchand de fruits et légumes"]
+  ],
+  "聞": [
+    ["新聞", "しんぶん", "journal"],
+    ["聞く", "きく", "écouter, demander"],
+    ["聞こえる", "きこえる", "s'entendre, se faire entendre"]
+  ],
+  "行": [
+    ["銀行", "ぎんこう", "banque"],
+    ["行く", "いく", "aller"],
+    ["旅行", "りょこう", "voyage"]
+  ],
+  "西": [
+    ["西", "にし", "ouest"],
+    ["西洋", "せいよう", "Occident"]
+  ],
+  "見": [
+    ["見る", "みる", "regarder, voir"],
+    ["見せる", "みせる", "montrer, faire voir"],
+    ["意見", "いけん", "avis, opinion"]
+  ],
+  "話": [
+    ["話", "はなし", "conversation, histoire"],
+    ["電話", "でんわ", "téléphone"],
+    ["話す", "はなす", "parler"]
+  ],
+  "語": [
+    ["英語", "えいご", "anglais"],
+    ["日本語", "にほんご", "japonais"],
+    ["語", "ご", "mot, langue"]
+  ],
+  "読": [
+    ["読む", "よむ", "lire"],
+    ["読み方", "よみかた", "prononciation"],
+    ["読書", "どくしょ", "lecture"]
+  ],
+  "車": [
+    ["車", "くるま", "voiture"],
+    ["電車", "でんしゃ", "train électrique"],
+    ["自転車", "じてんしゃ", "vélo, bicyclette"]
+  ],
+  "金": [
+    ["お金", "おかね", "argent"],
+    ["金曜日", "きんようび", "vendredi"],
+    ["金", "かね", "argent, or"]
+  ],
+  "長": [
+    ["長い", "ながい", "long"],
+    ["長", "ちょう", "chef"],
+    ["課長", "かちょう", "chef de section"]
+  ],
+  "間": [
+    ["時間", "じかん", "temps, heure"],
+    ["間", "あいだ", "espace, intervalle"],
+    ["週間", "しゅうかん", "semaine"]
+  ],
+  "雨": [
+    ["雨", "あめ", "pluie"],
+    ["大雨", "おおあめ", "fortes pluies"],
+    ["梅雨", "つゆ", "saison des pluies"]
+  ],
+  "電": [
+    ["電気", "でんき", "électricité"],
+    ["電車", "でんしゃ", "train électrique"],
+    ["電話", "でんわ", "téléphone"]
+  ],
+  "食": [
+    ["食堂", "しょくどう", "réfectoire, cantine"],
+    ["食べる", "たべる", "manger"],
+    ["食べ物", "たべもの", "nourriture, aliment"]
+  ],
+  "高": [
+    ["高い", "たかい", "haut, cher"],
+    ["高校", "こうこう", "lycée"],
+    ["最高", "さいこう", "excellent, maximum"]
+  ],
+  "不": [
+    ["不安", "ふあん", "inquiétude, angoisse"],
+    ["不便", "ふべん", "inconvénient, malcommode"],
+    ["不満", "ふまん", "insatisfaction, mécontentement"]
+  ],
+  "世": [
+    ["世界", "せかい", "monde"],
+    ["世話", "せわ", "soin, assistance"],
+    ["世紀", "せいき", "siècle"]
+  ],
+  "主": [
+    ["主", "ぬし", "maître, propriétaire"],
+    ["主人", "しゅじん", "mari, maître"],
+    ["主張", "しゅちょう", "opinion, affirmation"]
+  ],
+  "事": [
+    ["仕事", "しごと", "travail"],
+    ["事", "こと", "affaire, chose"],
+    ["火事", "かじ", "incendie"]
+  ],
+  "仕": [
+    ["仕事", "しごと", "travail"],
+    ["仕方", "しかた", "façon, manière"]
+  ],
+  "代": [
+    ["時代", "じだい", "époque, ère"],
+    ["代わり", "かわり", "remplacement"],
+    ["代わる", "かわる", "remplacer"]
+  ],
+  "以": [
+    ["以下", "いか", "ci-dessous, et moins"],
+    ["以外", "いがい", "excepté, sauf"],
+    ["以上", "いじょう", "ci-dessus, et plus"]
+  ],
+  "会": [
+    ["会う", "あう", "rencontrer"],
+    ["会社", "かいしゃ", "entreprise, société"],
+    ["会", "かい", "réunion, association"]
+  ],
+  "住": [
+    ["住む", "すむ", "habiter, vivre"],
+    ["住所", "じゅうしょ", "adresse"]
+  ],
+  "体": [
+    ["体", "からだ", "corps"],
+    ["全体", "ぜんたい", "ensemble, totalité"],
+    ["体育", "たいいく", "éducation physique"]
+  ],
+  "作": [
+    ["作る", "つくる", "faire, fabriquer"],
+    ["作文", "さくぶん", "composition, rédaction"],
+    ["作り", "つくり", "fabrication, structure"]
+  ],
+  "使": [
+    ["使う", "つかう", "utiliser"],
+    ["大使館", "たいしかん", "ambassade"],
+    ["使い方", "つかいかた", "mode d'emploi"]
+  ],
+  "借": [
+    ["借りる", "かりる", "emprunter"],
+    ["借り", "かり", "emprunt, dette"],
+    ["借金", "しゃっきん", "dette"]
+  ],
+  "元": [["元気", "げんき", "en forme, en bonne santé"]],
+  "兄": [
+    ["兄", "あに", "frère aîné"],
+    ["兄弟", "きょうだい", "frères, fratrie"]
+  ],
+  "公": [
+    ["公園", "こうえん", "parc public"],
+    ["公務員", "こうむいん", "fonctionnaire"],
+    ["公共", "こうきょう", "public, commun"]
+  ],
+  "写": [
+    ["写真", "しゃしん", "photographie"],
+    ["写す", "うつす", "copier, photographier"],
+    ["写る", "うつる", "être photographié"]
+  ],
+  "冬": [
+    ["冬", "ふゆ", "hiver"],
+    ["冬休み", "ふゆやすみ", "vacances d'hiver"]
+  ],
+  "切": [
+    ["切る", "きる", "couper"],
+    ["切手", "きって", "timbre"],
+    ["切符", "きっぷ", "billet, ticket"]
+  ],
+  "別": [
+    ["別", "べつ", "différent, séparé"],
+    ["特別", "とくべつ", "spécial"],
+    ["別に", "べつに", "pas particulièrement"]
+  ],
+  "力": [
+    ["力", "ちから", "force, puissance"],
+    ["協力", "きょうりょく", "coopération"],
+    ["努力", "どりょく", "effort"]
+  ],
+  "勉": [["勉強", "べんきょう", "étude"]],
+  "動": [
+    ["動物", "どうぶつ", "animal"],
+    ["自動車", "じどうしゃ", "automobile, voiture"],
+    ["運動", "うんどう", "exercice, sport"]
+  ],
+  "医": [
+    ["医者", "いしゃ", "médecin, docteur"],
+    ["医学", "いがく", "médecine"],
+    ["歯医者", "はいしゃ", "dentiste"]
+  ],
+  "去": [
+    ["去年", "きょねん", "l'année dernière"],
+    ["過去", "かこ", "passé"]
+  ],
+  "口": [
+    ["口", "くち", "bouche"],
+    ["出口", "でぐち", "sortie"],
+    ["入口", "いりぐち", "entrée"]
+  ],
+  "古": [
+    ["古い", "ふるい", "ancien, vieux"],
+    ["中古", "ちゅうこ", "d'occasion"]
+  ],
+  "台": [
+    ["台所", "だいどころ", "cuisine"],
+    ["台", "だい", "socle"],
+    ["台風", "たいふう", "typhon"]
+  ],
+  "同": [
+    ["同じ", "おなじ", "même, identique"],
+    ["同時", "どうじ", "simultanément"],
+    ["同席", "どうせき", "partager une table"]
+  ],
+  "味": [
+    ["意味", "いみ", "sens, signification"],
+    ["美味しい", "おいしい", "délicieux, bon"],
+    ["味", "あじ", "goût, saveur"]
+  ],
+  "品": [
+    ["品", "しな", "article, objet"],
+    ["品物", "しなもの", "article, marchandise"],
+    ["作品", "さくひん", "œuvre, travail"]
+  ],
+  "員": [
+    ["一員", "いちいん", "membre"],
+    ["駅員", "えきいん", "agent de gare"],
+    ["社員", "しゃいん", "employé"]
+  ],
+  "問": [
+    ["質問", "しつもん", "question"],
+    ["問題", "もんだい", "problème, question"],
+    ["疑問", "ぎもん", "doute, question"]
+  ],
+  "図": [
+    ["地図", "ちず", "carte"],
+    ["図書館", "としょかん", "bibliothèque"],
+    ["図", "ず", "figure, diagramme"]
+  ],
+  "地": [
+    ["地図", "ちず", "carte"],
+    ["地下鉄", "ちかてつ", "métro"],
+    ["地", "ち", "terre, terrain"]
+  ],
+  "堂": [
+    ["食堂", "しょくどう", "réfectoire, cantine"],
+    ["講堂", "こうどう", "amphithéâtre, auditorium"]
+  ],
+  "場": [
+    ["場", "ば", "lieu, endroit"],
+    ["会場", "かいじょう", "salle, lieu"],
+    ["工場", "こうじょう", "usine"]
+  ],
+  "売": [
+    ["売る", "うる", "vendre"],
+    ["売り場", "うりば", "rayon, comptoir"],
+    ["売れる", "うれる", "se vendre, avoir du succès"]
+  ],
+  "夏": [
+    ["夏", "なつ", "été"],
+    ["夏休み", "なつやすみ", "vacances d'été"]
+  ],
+  "夕": [
+    ["夕飯", "ゆうはん", "dîner, repas du soir"],
+    ["夕方", "ゆうがた", "fin d'après-midi"],
+    ["夕食", "ゆうしょく", "dîner, souper"]
+  ],
+  "多": [
+    ["多い", "おおい", "nombreux"],
+    ["多分", "たぶん", "probablement"],
+    ["多く", "おおく", "beaucoup"]
+  ],
+  "夜": [
+    ["夜", "よる", "soir, nuit"],
+    ["昨夜", "さくや", "hier soir"],
+    ["今夜", "こんや", "ce soir, cette nuit"]
+  ],
+  "妹": [["妹", "いもうと", "petite sœur"]],
+  "姉": [["姉", "あね", "grande sœur"]],
+  "始": [
+    ["始まる", "はじまる", "commencer"],
+    ["始める", "はじめる", "commencer"],
+    ["開始", "かいし", "commencement, début"]
+  ],
+  "字": [
+    ["漢字", "かんじ", "kanji, caractère chinois"],
+    ["字引", "じびき", "dictionnaire"],
+    ["字", "じ", "caractère, lettre"]
+  ],
+  "安": [
+    ["安い", "やすい", "bon marché, pas cher"],
+    ["安心", "あんしん", "tranquillité, sécurité"],
+    ["安全", "あんぜん", "sécurité, sûr"]
+  ],
+  "室": [
+    ["教室", "きょうしつ", "salle de classe"],
+    ["室内", "しつない", "intérieur"]
+  ],
+  "家": [
+    ["家", "いえ", "maison, foyer"],
+    ["家族", "かぞく", "famille"],
+    ["家庭", "かてい", "foyer, ménage"]
+  ],
+  "少": [
+    ["少し", "すこし", "un peu, légèrement"],
+    ["少ない", "すくない", "peu, réduit"],
+    ["少女", "しょうじょ", "jeune fille, fillette"]
+  ],
+  "屋": [
+    ["部屋", "へや", "chambre, pièce"],
+    ["八百屋", "やおや", "marchand de fruits et légumes"],
+    ["屋上", "おくじょう", "toit-terrasse"]
+  ],
+  "工": [
+    ["工業", "こうぎょう", "industrie"],
+    ["工事", "こうじ", "travaux"],
+    ["工場", "こうじょう", "usine"]
+  ],
+  "帰": [
+    ["帰る", "かえる", "rentrer, retourner"],
+    ["帰り", "かえり", "retour"],
+    ["帰国", "きこく", "rentrer au pays"]
+  ],
+  "広": [
+    ["広い", "ひろい", "large, spacieux"],
+    ["背広", "せびろ", "costume"],
+    ["広告", "こうこく", "publicité"]
+  ],
+  "店": [
+    ["店", "みせ", "magasin, boutique"],
+    ["喫茶店", "きっさてん", "café"],
+    ["店員", "てんいん", "vendeur, employé de magasin"]
+  ],
+  "度": [
+    ["丁度", "ちょうど", "exactement"],
+    ["度", "ど", "fois, degré"],
+    ["今度", "こんど", "cette fois, prochaine fois"]
+  ],
+  "建": [
+    ["建物", "たてもの", "bâtiment, édifice"],
+    ["建て", "たて", "construction, bâtisse"],
+    ["建てる", "たてる", "construire, bâtir"]
+  ],
+  "弟": [
+    ["弟", "おとうと", "frère cadet"],
+    ["兄弟", "きょうだい", "frères, fratrie"]
+  ],
+  "強": [
+    ["強い", "つよい", "fort, solide"],
+    ["勉強", "べんきょう", "étude"]
+  ],
+  "待": [
+    ["待つ", "まつ", "attendre"],
+    ["期待", "きたい", "attente, espérance"],
+    ["招待", "しょうたい", "invitation"]
+  ],
+  "心": [
+    ["心", "こころ", "cœur, esprit"],
+    ["安心", "あんしん", "tranquillité, sécurité"],
+    ["心配", "しんぱい", "inquiétude, s'inquiéter"]
+  ],
+  "思": [
+    ["思う", "おもう", "penser, croire"],
+    ["思い出", "おもいで", "souvenir"],
+    ["不思議", "ふしぎ", "étrange, mystérieux"]
+  ],
+  "急": [
+    ["急", "きゅう", "urgent, rapide"],
+    ["急ぐ", "いそぐ", "se dépêcher"],
+    ["急行", "きゅうこう", "express"]
+  ],
+  "悪": [["悪い", "わるい", "mauvais, méchant"]],
+  "意": [
+    ["意味", "いみ", "sens, signification"],
+    ["意見", "いけん", "avis, opinion"],
+    ["注意", "ちゅうい", "attention"]
+  ],
+  "手": [
+    ["手", "て", "main"],
+    ["下手", "へた", "mauvais, maladroit"],
+    ["手紙", "てがみ", "lettre"]
+  ],
+  "持": [
+    ["持つ", "もつ", "tenir, avoir"],
+    ["気持ち", "きもち", "sentiment, sensation"],
+    ["持参", "じさん", "apporter"]
+  ],
+  "教": [
+    ["教室", "きょうしつ", "salle de classe"],
+    ["教える", "おしえる", "enseigner"],
+    ["教育", "きょういく", "éducation"]
+  ],
+  "文": [
+    ["作文", "さくぶん", "composition, rédaction"],
+    ["文章", "ぶんしょう", "texte, phrase"],
+    ["文", "ぶん", "phrase"]
+  ],
+  "料": [
+    ["料理", "りょうり", "cuisine, cuisson"],
+    ["資料", "しりょう", "document, matériel"],
+    ["食料", "しょくりょう", "denrée, provisions"]
+  ],
+  "新": [
+    ["新聞", "しんぶん", "journal"],
+    ["新しい", "あたらしい", "nouveau, neuf"],
+    ["新幹線", "しんかんせん", "train à grande vitesse"]
+  ],
+  "方": [
+    ["方", "かた", "personne, côté"],
+    ["夕方", "ゆうがた", "fin d'après-midi"],
+    ["一方", "いっぽう", "d'un côté, tandis que"]
+  ],
+  "旅": [
+    ["旅行", "りょこう", "voyage"],
+    ["旅館", "りょかん", "auberge japonaise"],
+    ["旅", "たび", "voyage"]
+  ],
+  "族": [
+    ["家族", "かぞく", "famille"],
+    ["水族館", "すいぞくかん", "aquarium"]
+  ],
+  "早": [
+    ["早い", "はやい", "tôt, rapide"],
+    ["早起き", "はやおき", "se lever tôt"],
+    ["早め", "はやめ", "un peu tôt, avancé"]
+  ],
+  "明": [
+    ["明日", "あした", "demain"],
+    ["明るい", "あかるい", "lumineux, gai"],
+    ["明後日", "あさって", "après-demain"]
+  ],
+  "映": [
+    ["映画", "えいが", "film"],
+    ["映る", "うつる", "se refléter, apparaître"]
+  ],
+  "春": [
+    ["春", "はる", "printemps"],
+    ["春休み", "はるやすみ", "vacances de printemps"]
+  ],
+  "昼": [
+    ["昼", "ひる", "midi, jour"],
+    ["お昼", "おひる", "midi, déjeuner"],
+    ["昼間", "ひるま", "journée"]
+  ],
+  "曜": [
+    ["火曜日", "かようび", "mardi"],
+    ["金曜日", "きんようび", "vendredi"],
+    ["月曜日", "げつようび", "lundi"]
+  ],
+  "有": [
+    ["有る", "ある", "avoir, exister"],
+    ["有名", "ゆうめい", "célèbre, renommé"],
+    ["有料", "ゆうりょう", "payant"]
+  ],
+  "服": [
+    ["服", "ふく", "vêtement, habit"],
+    ["洋服", "ようふく", "vêtement occidental"],
+    ["衣服", "いふく", "vêtements"]
+  ],
+  "朝": [
+    ["朝", "あさ", "matin"],
+    ["今朝", "けさ", "ce matin"],
+    ["毎朝", "まいあさ", "chaque matin"]
+  ],
+  "業": [
+    ["授業", "じゅぎょう", "cours, leçon"],
+    ["営業", "えいぎょう", "activité commerciale"],
+    ["工業", "こうぎょう", "industrie"]
+  ],
+  "楽": [
+    ["音楽", "おんがく", "musique"],
+    ["楽しい", "たのしい", "amusant, joyeux"],
+    ["楽", "らく", "facile, aisé"]
+  ],
+  "歌": [
+    ["歌", "うた", "chanson, chant"],
+    ["歌う", "うたう", "chanter"],
+    ["歌手", "かしゅ", "chanteur"]
+  ],
+  "止": [
+    ["止まる", "とまる", "s'arrêter"],
+    ["止む", "やむ", "cesser, s'arrêter"],
+    ["止める", "とめる", "arrêter, empêcher"]
+  ],
+  "正": [
+    ["正確", "せいかく", "précis, exact"],
+    ["正月", "しょうがつ", "Nouvel An"],
+    ["正直", "しょうじき", "honnête, sincère"]
+  ],
+  "歩": [
+    ["散歩", "さんぽ", "promenade"],
+    ["歩く", "あるく", "marcher, aller à pied"],
+    ["歩", "ほ", "pas, marche"]
+  ],
+  "死": [
+    ["死ぬ", "しぬ", "mourir"],
+    ["死", "し", "mort"]
+  ],
+  "注": [
+    ["注意", "ちゅうい", "attention"],
+    ["注射", "ちゅうしゃ", "injection"],
+    ["注", "ちゅう", "note, annotation"]
+  ],
+  "洋": [
+    ["洋服", "ようふく", "vêtement occidental"],
+    ["西洋", "せいよう", "Occident"],
+    ["洋", "よう", "occidental, étranger"]
+  ],
+  "海": [
+    ["海", "うみ", "mer, océan"],
+    ["海岸", "かいがん", "côte, plage"],
+    ["海外", "かいがい", "étranger"]
+  ],
+  "漢": [["漢字", "かんじ", "kanji, caractère chinois"]],
+  "牛": [
+    ["牛肉", "ぎゅうにく", "viande de bœuf"],
+    ["牛乳", "ぎゅうにゅう", "lait"],
+    ["牛", "うし", "vache, bœuf"]
+  ],
+  "物": [
+    ["物", "もの", "chose, objet"],
+    ["果物", "くだもの", "fruit"],
+    ["荷物", "にもつ", "bagage, colis"]
+  ],
+  "特": [
+    ["特に", "とくに", "particulièrement, surtout"],
+    ["特急", "とっきゅう", "train express"],
+    ["特別", "とくべつ", "spécial"]
+  ],
+  "犬": [["犬", "いぬ", "chien"]],
+  "理": [
+    ["料理", "りょうり", "cuisine, cuisson"],
+    ["地理", "ちり", "géographie"],
+    ["無理", "むり", "impossible, difficile"]
+  ],
+  "用": [
+    ["用", "よう", "usage, utilisation"],
+    ["信用", "しんよう", "confiance, crédit"],
+    ["用意", "ようい", "préparation, disposition"]
+  ],
+  "田": [
+    ["田", "た", "rizière"],
+    ["田舎", "いなか", "campagne, province"]
+  ],
+  "町": [
+    ["町", "まち", "ville, quartier"],
+    ["町内", "ちょうない", "quartier"]
+  ],
+  "画": [
+    ["映画", "えいが", "film"],
+    ["計画", "けいかく", "plan, projet"],
+    ["漫画", "まんが", "manga, bande dessinée"]
+  ],
+  "界": [["世界", "せかい", "monde"]],
+  "病": [
+    ["病院", "びょういん", "hôpital"],
+    ["病気", "びょうき", "maladie"]
+  ],
+  "発": [
+    ["発", "はつ", "départ, émission"],
+    ["出発", "しゅっぱつ", "départ"],
+    ["発音", "はつおん", "prononciation"]
+  ],
+  "目": [
+    ["目", "め", "œil, regard"],
+    ["真面目", "まじめ", "sérieux"],
+    ["科目", "かもく", "matière, discipline"]
+  ],
+  "真": [
+    ["写真", "しゃしん", "photographie"],
+    ["真中", "まんなか", "milieu, centre"],
+    ["真面目", "まじめ", "sérieux"]
+  ],
+  "着": [
+    ["上着", "うわぎ", "veste, manteau"],
+    ["着く", "つく", "arriver"],
+    ["着る", "きる", "porter, mettre"]
+  ],
+  "知": [
+    ["知る", "しる", "connaître, savoir"],
+    ["承知", "しょうち", "accord, consentement"],
+    ["知らせ", "しらせ", "nouvelle, annonce"]
+  ],
+  "研": [
+    ["研究", "けんきゅう", "recherche, étude"],
+    ["研究所", "けんきゅうじょ", "institut de recherche"]
+  ],
+  "社": [
+    ["会社", "かいしゃ", "entreprise, société"],
+    ["社員", "しゃいん", "employé"],
+    ["社会", "しゃかい", "société"]
+  ],
+  "私": [["私", "わたし", "je, moi"]],
+  "秋": [["秋", "あき", "automne"]],
+  "究": [
+    ["研究", "けんきゅう", "recherche, étude"],
+    ["研究所", "けんきゅうじょ", "institut de recherche"]
+  ],
+  "空": [
+    ["空", "そら", "ciel, vide"],
+    ["空く", "すく", "se vider"],
+    ["空気", "くうき", "air"]
+  ],
+  "立": [
+    ["立つ", "たつ", "se lever, se tenir debout"],
+    ["立派", "りっぱ", "magnifique, splendide"],
+    ["立てる", "たてる", "dresser, ériger"]
+  ],
+  "答": [
+    ["答える", "こたえる", "répondre"],
+    ["答", "こたえ", "réponse"],
+    ["答え", "こたえ", "réponse"]
+  ],
+  "紙": [
+    ["紙", "かみ", "papier"],
+    ["手紙", "てがみ", "lettre"],
+    ["折り紙", "おりがみ", "origami"]
+  ],
+  "終": [
+    ["終る", "おわる", "finir, prendre fin"],
+    ["終える", "おえる", "terminer, finir"],
+    ["終わり", "おわり", "fin"]
+  ],
+  "習": [
+    ["習う", "ならう", "apprendre"],
+    ["練習", "れんしゅう", "entraînement"],
+    ["習慣", "しゅうかん", "habitude"]
+  ],
+  "考": [
+    ["考え", "かんがえ", "pensée, idée"],
+    ["考える", "かんがえる", "penser, réfléchir"],
+    ["参考", "さんこう", "référence"]
+  ],
+  "者": [
+    ["医者", "いしゃ", "médecin, docteur"],
+    ["歯医者", "はいしゃ", "dentiste"],
+    ["者", "もの", "personne"]
+  ],
+  "肉": [
+    ["肉", "にく", "viande"],
+    ["牛肉", "ぎゅうにく", "viande de bœuf"],
+    ["鶏肉", "とりにく", "viande de poulet"]
+  ],
+  "自": [
+    ["自分", "じぶん", "soi, moi-même"],
+    ["自転車", "じてんしゃ", "vélo, bicyclette"],
+    ["自動車", "じどうしゃ", "automobile, voiture"]
+  ],
+  "色": [
+    ["色", "いろ", "couleur"],
+    ["黄色", "きいろ", "jaune"],
+    ["色々", "いろいろ", "varié, divers"]
+  ],
+  "花": [
+    ["花", "はな", "fleur"],
+    ["花瓶", "かびん", "vase"],
+    ["花見", "はなみ", "contemplation des fleurs"]
+  ],
+  "英": [["英語", "えいご", "anglais"]],
+  "茶": [
+    ["お茶", "おちゃ", "thé"],
+    ["紅茶", "こうちゃ", "thé noir"],
+    ["茶色", "ちゃいろ", "marron, brun"]
+  ],
+  "親": [
+    ["両親", "りょうしん", "parents"],
+    ["親", "おや", "parent"],
+    ["親切", "しんせつ", "gentillesse, gentil"]
+  ],
+  "言": [
+    ["言う", "いう", "dire, parler"],
+    ["言葉", "ことば", "parole, mot"],
+    ["言語", "げんご", "langue, langage"]
+  ],
+  "計": [
+    ["時計", "とけい", "montre, horloge"],
+    ["計画", "けいかく", "plan, projet"],
+    ["腕時計", "うでどけい", "montre-bracelet"]
+  ],
+  "試": [
+    ["試験", "しけん", "examen, test"],
+    ["試合", "しあい", "match, compétition"],
+    ["試食", "ししょく", "dégustation"]
+  ],
+  "買": [
+    ["買う", "かう", "acheter"],
+    ["買い物", "かいもの", "courses, achat"]
+  ],
+  "貸": [["貸す", "かす", "prêter"]],
+  "質": [["質問", "しつもん", "question"]],
+  "赤": [
+    ["赤", "あか", "rouge"],
+    ["赤い", "あかい", "rouge"],
+    ["赤ん坊", "あかんぼう", "nourrisson"]
+  ],
+  "走": [
+    ["走る", "はしる", "courir"],
+    ["走り回る", "はしりまわる", "courir partout"]
+  ],
+  "起": [
+    ["起きる", "おきる", "se lever, survenir"],
+    ["起こす", "おこす", "réveiller, causer"],
+    ["起こる", "おこる", "se produire, survenir"]
+  ],
+  "足": [
+    ["足", "あし", "pied, jambe"],
+    ["足す", "たす", "ajouter"],
+    ["足りる", "たりる", "suffire"]
+  ],
+  "転": [
+    ["自転車", "じてんしゃ", "vélo, bicyclette"],
+    ["運転", "うんてん", "conduite"],
+    ["転ぶ", "ころぶ", "tomber, trébucher"]
+  ],
+  "近": [
+    ["近い", "ちかい", "proche, rapproché"],
+    ["近く", "ちかく", "près, proximité"],
+    ["近所", "きんじょ", "voisinage, quartier"]
+  ],
+  "送": [
+    ["送る", "おくる", "envoyer, accompagner"],
+    ["放送", "ほうそう", "diffusion, émission"],
+    ["送信", "そうしん", "envoi, transmission"]
+  ],
+  "通": [
+    ["交通", "こうつう", "circulation, trafic"],
+    ["通う", "かよう", "aller régulièrement, fréquenter"],
+    ["通す", "とおす", "faire passer, laisser passer"]
+  ],
+  "週": [
+    ["今週", "こんしゅう", "cette semaine"],
+    ["先週", "せんしゅう", "semaine dernière"],
+    ["毎週", "まいしゅう", "chaque semaine"]
+  ],
+  "運": [
+    ["運ぶ", "はこぶ", "transporter, porter"],
+    ["運転", "うんてん", "conduite"],
+    ["運動", "うんどう", "exercice, sport"]
+  ],
+  "道": [
+    ["道", "みち", "route, chemin, voie"],
+    ["柔道", "じゅうどう", "judo"],
+    ["水道", "すいどう", "robinet, conduite d'eau"]
+  ],
+  "重": [
+    ["重い", "おもい", "lourd"],
+    ["重大", "じゅうだい", "grave, sérieux"],
+    ["重要", "じゅうよう", "important, essentiel"]
+  ],
+  "野": [
+    ["野菜", "やさい", "légume"],
+    ["野球", "やきゅう", "baseball"]
+  ],
+  "銀": [
+    ["銀行", "ぎんこう", "banque"],
+    ["銀座", "ぎんざ", "Ginza"]
+  ],
+  "開": [
+    ["開く", "ひらく", "ouvrir"],
+    ["開ける", "あける", "ouvrir"],
+    ["開館", "かいかん", "ouverture, inauguration"]
+  ],
+  "院": [
+    ["病院", "びょういん", "hôpital"],
+    ["退院", "たいいん", "sortie d'hôpital"],
+    ["入院", "にゅういん", "hospitalisation"]
+  ],
+  "集": [
+    ["集まる", "あつまる", "se rassembler"],
+    ["集める", "あつめる", "rassembler, collecter"],
+    ["結集", "けっしゅう", "rassemblement, regroupement"]
+  ],
+  "青": [
+    ["青", "あお", "bleu, verdure"],
+    ["青い", "あおい", "bleu, vert"],
+    ["青空", "あおぞら", "ciel bleu"]
+  ],
+  "音": [
+    ["音楽", "おんがく", "musique"],
+    ["音", "おと", "son, bruit"],
+    ["発音", "はつおん", "prononciation"]
+  ],
+  "題": [
+    ["宿題", "しゅくだい", "devoir scolaire"],
+    ["問題", "もんだい", "problème, question"]
+  ],
+  "風": [
+    ["風", "かぜ", "vent"],
+    ["風邪", "かぜ", "rhume"],
+    ["台風", "たいふう", "typhon"]
+  ],
+  "飯": [
+    ["御飯", "ごはん", "riz, repas"],
+    ["夕飯", "ゆうはん", "dîner, repas du soir"],
+    ["ご飯", "ごはん", "riz, repas"]
+  ],
+  "飲": [
+    ["飲む", "のむ", "boire"],
+    ["飲み物", "のみもの", "boisson"],
+    ["飲食", "いんしょく", "restauration"]
+  ],
+  "館": [
+    ["図書館", "としょかん", "bibliothèque"],
+    ["大使館", "たいしかん", "ambassade"],
+    ["旅館", "りょかん", "auberge japonaise"]
+  ],
+  "駅": [
+    ["駅", "えき", "gare"],
+    ["駅員", "えきいん", "agent de gare"],
+    ["駅前", "えきまえ", "devant la gare"]
+  ],
+  "験": [
+    ["経験", "けいけん", "expérience"],
+    ["試験", "しけん", "examen, test"],
+    ["実験", "じっけん", "expérience"]
+  ],
+  "魚": [["魚", "さかな", "poisson"]],
+  "鳥": [
+    ["鳥", "とり", "oiseau"],
+    ["小鳥", "ことり", "petit oiseau"],
+    ["鳥類", "ちょうるい", "oiseaux et volatiles"]
+  ],
+  "黒": [
+    ["黒", "くろ", "noir"],
+    ["黒い", "くろい", "noir"],
+    ["黒板", "こくばん", "tableau noir"]
+  ],
+  "与": [["与える", "あたえる", "donner, accorder"]],
+  "両": [
+    ["両親", "りょうしん", "parents"],
+    ["両", "りょう", "les deux"],
+    ["両手", "りょうて", "deux mains"]
+  ],
+  "乗": [
+    ["乗る", "のる", "monter, prendre"],
+    ["乗り物", "のりもの", "véhicule, transport"],
+    ["乗せる", "のせる", "faire monter, charger"]
+  ],
+  "予": [
+    ["予習", "よしゅう", "préparation de cours"],
+    ["予定", "よてい", "programme, prévision"],
+    ["予約", "よやく", "réservation"]
+  ],
+  "争": [
+    ["競争", "きょうそう", "compétition"],
+    ["戦争", "せんそう", "guerre"]
+  ],
+  "互": [["互い", "たがい", "mutuel, réciproque"]],
+  "亡": [["亡くなる", "なくなる", "mourir, décéder"]],
+  "交": [
+    ["交番", "こうばん", "poste de police"],
+    ["交差点", "こうさてん", "carrefour, intersection"],
+    ["交通", "こうつう", "circulation, trafic"]
+  ],
+  "他": [["他人", "たにん", "autre personne"]],
+  "付": [
+    ["受付", "うけつけ", "accueil, réception"],
+    ["付く", "つく", "s'attacher, se fixer"],
+    ["着付け", "きつけ", "habillage"]
+  ],
+  "件": [
+    ["事件", "じけん", "incident, événement"],
+    ["件", "けん", "affaire, cas"],
+    ["件名", "けんめい", "sujet, objet"]
+  ],
+  "任": [["担任", "たんにん", "professeur principal"]],
+  "伝": [
+    ["手伝い", "てつだい", "aide, assistance"],
+    ["手伝う", "てつだう", "aider"],
+    ["伝える", "つたえる", "transmettre, communiquer"]
+  ],
+  "似": [
+    ["似る", "にる", "ressembler"],
+    ["似合う", "にあう", "convenir, aller bien"]
+  ],
+  "位": [
+    ["位置", "いち", "position, place"],
+    ["単位", "たんい", "unité, crédit"]
+  ],
+  "余": [
+    ["余り", "あまり", "reste, excédent"],
+    ["余る", "あまる", "rester, subsister"]
+  ],
+  "例": [
+    ["例", "れい", "exemple"],
+    ["例えば", "たとえば", "par exemple"],
+    ["例文", "れいぶん", "phrase exemple"]
+  ],
+  "供": [["子供", "こども", "enfant"]],
+  "便": [
+    ["便利", "べんり", "pratique, commode"],
+    ["不便", "ふべん", "inconvénient, malcommode"],
+    ["郵便", "ゆうびん", "courrier, poste"]
+  ],
+  "係": [
+    ["係", "かかり", "agent, préposé"],
+    ["関係", "かんけい", "relation, rapport"]
+  ],
+  "信": [
+    ["自信", "じしん", "confiance, assurance"],
+    ["信号", "しんごう", "signal, feu tricolore"],
+    ["信用", "しんよう", "confiance, crédit"]
+  ],
+  "倒": [
+    ["倒れる", "たおれる", "tomber, s'effondrer"],
+    ["面倒", "めんどう", "ennuyeux, compliqué"],
+    ["面倒臭い", "めんどうくさい", "ennuyeux, compliqué"]
+  ],
+  "値": [
+    ["値段", "ねだん", "prix"],
+    ["価値", "かち", "valeur"]
+  ],
+  "偉": [["偉い", "えらい", "grand, éminent"]],
+  "側": [
+    ["側", "がわ", "côté, près"],
+    ["右側", "みぎがわ", "côté droit"],
+    ["左側", "ひだりがわ", "côté gauche"]
+  ],
+  "偶": [["偶然", "ぐうぜん", "hasard, par hasard"]],
+  "備": [["準備", "じゅんび", "préparation"]],
+  "働": [["働く", "はたらく", "travailler"]],
+  "優": [
+    ["優しい", "やさしい", "gentil, tendre"],
+    ["優勝", "ゆうしょう", "victoire, champion"]
+  ],
+  "光": [
+    ["光", "ひかり", "lumière, brillance"],
+    ["光る", "ひかる", "briller, luire"],
+    ["観光", "かんこう", "tourisme"]
+  ],
+  "全": [
+    ["全部", "ぜんぶ", "tout, totalité"],
+    ["安全", "あんぜん", "sécurité, sûr"],
+    ["全く", "まったく", "complètement, pas du tout"]
+  ],
+  "共": [
+    ["共", "とも", "ensemble, commun"],
+    ["共通", "きょうつう", "commun"],
+    ["公共", "こうきょう", "public, commun"]
+  ],
+  "具": [
+    ["家具", "かぐ", "meubles"],
+    ["具合", "ぐあい", "état, condition"],
+    ["道具", "どうぐ", "outil"]
+  ],
+  "内": [
+    ["内", "うち", "intérieur"],
+    ["案内", "あんない", "guide, indication"],
+    ["以内", "いない", "dans, en moins de"]
+  ],
+  "冷": [
+    ["冷たい", "つめたい", "froid"],
+    ["冷蔵庫", "れいぞうこ", "réfrigérateur"],
+    ["冷蔵", "れいぞう", "réfrigération"]
+  ],
+  "列": [
+    ["列", "れつ", "file, rangée"],
+    ["列車", "れっしゃ", "train"]
+  ],
+  "初": [
+    ["初めて", "はじめて", "pour la première fois"],
+    ["最初", "さいしょ", "premier, commencement"],
+    ["初め", "はじめ", "début, commencement"]
+  ],
+  "判": [["判子", "はんこ", "tampon"]],
+  "利": [
+    ["便利", "べんり", "pratique, commode"],
+    ["利用", "りよう", "utilisation, usage"],
+    ["左利き", "ひだりきき", "gaucher"]
+  ],
+  "到": [["到着", "とうちゃく", "arrivée"]],
+  "制": [
+    ["制限", "せいげん", "limite"],
+    ["制服", "せいふく", "uniforme"]
+  ],
+  "刻": [
+    ["遅刻", "ちこく", "retard"],
+    ["時刻", "じこく", "heure, moment"]
+  ],
+  "割": [
+    ["割合", "わりあい", "proportion, ratio"],
+    ["割れる", "われる", "se casser, se fendiller"],
+    ["時間割", "じかんわり", "emploi du temps"]
+  ],
+  "加": [
+    ["参加", "さんか", "participer"],
+    ["増加", "ぞうか", "augmentation, hausse"],
+    ["加える", "くわえる", "ajouter"]
+  ],
+  "助": [["助ける", "たすける", "aider, secourir"]],
+  "努": [["努力", "どりょく", "effort"]],
+  "労": [["苦労", "くろう", "peine, difficulté"]],
+  "務": [
+    ["公務員", "こうむいん", "fonctionnaire"],
+    ["事務所", "じむしょ", "bureau"]
+  ],
+  "勝": [
+    ["勝つ", "かつ", "gagner, vaincre"],
+    ["優勝", "ゆうしょう", "victoire, champion"]
+  ],
+  "勤": [
+    ["勤める", "つとめる", "travailler pour"],
+    ["出勤", "しゅっきん", "aller au travail"],
+    ["通勤", "つうきん", "trajet travail"]
+  ],
+  "化": [
+    ["文化", "ぶんか", "culture"],
+    ["変化", "へんか", "changement"]
+  ],
+  "単": [
+    ["簡単", "かんたん", "simple, facile"],
+    ["単位", "たんい", "unité, crédit"],
+    ["単語", "たんご", "mot"]
+  ],
+  "危": [
+    ["危ない", "あぶない", "dangereux, risqué"],
+    ["危険", "きけん", "danger, dangereux"]
+  ],
+  "原": [
+    ["原因", "げんいん", "cause, origine"],
+    ["原", "はら", "plaine, terrain"],
+    ["原料", "げんりょう", "matière première"]
+  ],
+  "参": [
+    ["参る", "まいる", "venir, aller"],
+    ["参加", "さんか", "participer"],
+    ["参考", "さんこう", "référence"]
+  ],
+  "反": [["反対", "はんたい", "opposé, contre"]],
+  "収": [
+    ["回収", "かいしゅう", "récupération, collecte"],
+    ["収入", "しゅうにゅう", "revenu, salaire"]
+  ],
+  "取": [
+    ["取る", "とる", "prendre"],
+    ["取れる", "とれる", "pouvoir se retirer"],
+    ["取っ手", "とって", "poignée"]
+  ],
+  "受": [
+    ["受付", "うけつけ", "accueil, réception"],
+    ["受ける", "うける", "recevoir, subir"],
+    ["受験", "じゅけん", "examen d'entrée"]
+  ],
+  "号": [
+    ["番号", "ばんごう", "numéro"],
+    ["信号", "しんごう", "signal, feu tricolore"]
+  ],
+  "合": [
+    ["割合", "わりあい", "proportion, ratio"],
+    ["具合", "ぐあい", "état, condition"],
+    ["合う", "あう", "convenir, aller bien"]
+  ],
+  "向": [
+    ["向こう", "むこう", "là-bas, au-delà"],
+    ["方向", "ほうこう", "direction"],
+    ["向かう", "むかう", "se diriger vers"]
+  ],
+  "君": [["君", "きみ", "toi, vous"]],
+  "否": [["否定", "ひてい", "négation"]],
+  "吸": [
+    ["吸う", "すう", "fumer, aspirer"],
+    ["呼吸", "こきゅう", "respiration, souffle"]
+  ],
+  "吹": [["吹く", "ふく", "souffler"]],
+  "告": [
+    ["広告", "こうこく", "publicité"],
+    ["報告", "ほうこく", "rapport, signalement"]
+  ],
+  "呼": [
+    ["呼ぶ", "よぶ", "appeler, crier"],
+    ["呼吸", "こきゅう", "respiration, souffle"]
+  ],
+  "命": [
+    ["命", "いのち", "vie, destin"],
+    ["命令", "めいれい", "ordre, commandement"],
+    ["一生懸命", "いっしょうけんめい", "de toutes ses forces"]
+  ],
+  "和": [
+    ["和", "わ", "harmonie, paix"],
+    ["和食", "わしょく", "cuisine japonaise"],
+    ["平和", "へいわ", "paix"]
+  ],
+  "商": [
+    ["商店", "しょうてん", "petit commerce"],
+    ["商品", "しょうひん", "marchandise, produit"]
+  ],
+  "喜": [["喜ぶ", "よろこぶ", "se réjouir"]],
+  "回": [
+    ["回る", "まわる", "tourner, circuler"],
+    ["今回", "こんかい", "cette fois"],
+    ["回す", "まわす", "tourner, faire circuler"]
+  ],
+  "因": [["原因", "げんいん", "cause, origine"]],
+  "困": [["困る", "こまる", "avoir du mal, être embêté"]],
+  "園": [["公園", "こうえん", "parc public"]],
+  "在": [
+    ["在る", "ある", "exister, se trouver"],
+    ["現在", "げんざい", "présent, actuellement"],
+    ["滞在", "たいざい", "séjour"]
+  ],
+  "報": [
+    ["情報", "じょうほう", "information, renseignement"],
+    ["電報", "でんぽう", "télégramme"],
+    ["報告", "ほうこく", "rapport, signalement"]
+  ],
+  "増": [
+    ["増える", "ふえる", "augmenter, croître"],
+    ["増加", "ぞうか", "augmentation, hausse"],
+    ["増やす", "ふやす", "augmenter, multiplier"]
+  ],
+  "声": [
+    ["声", "こえ", "voix"],
+    ["小声", "こごえ", "voix basse"],
+    ["大声", "おおごえ", "voix forte"]
+  ],
+  "変": [
+    ["大変", "たいへん", "grave, difficile"],
+    ["変", "へん", "étrange, bizarre"],
+    ["変える", "かえる", "changer"]
+  ],
+  "夢": [
+    ["夢", "ゆめ", "rêve"],
+    ["夢中", "むちゅう", "passionné, absorbé"]
+  ],
+  "太": [
+    ["太い", "ふとい", "épais"],
+    ["太る", "ふとる", "grossir"],
+    ["太陽", "たいよう", "soleil"]
+  ],
+  "夫": [
+    ["丈夫", "じょうぶ", "solide, robuste"],
+    ["大丈夫", "だいじょうぶ", "ça va, pas de problème"],
+    ["夫", "おっと", "mari, époux"]
+  ],
+  "失": [
+    ["失敗", "しっぱい", "échec, échouer"],
+    ["失礼", "しつれい", "impolitesse ; excusez-moi"]
+  ],
+  "好": [
+    ["好き", "すき", "aimé, apprécié"],
+    ["大好き", "だいすき", "adorer"],
+    ["格好", "かっこう", "apparence, allure"]
+  ],
+  "妻": [["妻", "つま", "épouse"]],
+  "娘": [["娘", "むすめ", "fille"]],
+  "婚": [["結婚", "けっこん", "mariage"]],
+  "婦": [
+    ["主婦", "しゅふ", "femme au foyer"],
+    ["夫婦", "ふうふ", "couple marié"]
+  ],
+  "存": [["ご存じ", "ごぞんじ", "sachant, au courant"]],
+  "宅": [
+    ["帰宅", "きたく", "rentrer à la maison"],
+    ["自宅", "じたく", "domicile, maison"]
+  ],
+  "守": [
+    ["守る", "まもる", "protéger, défendre"],
+    ["留守", "るす", "absence, maison vide"],
+    ["留守番", "るすばん", "gardien, surveillance"]
+  ],
+  "完": [
+    ["完成", "かんせい", "achèvement"],
+    ["完全", "かんぜん", "complet, parfait"]
+  ],
+  "官": [
+    ["警官", "けいかん", "policier, agent"],
+    ["警察官", "けいさつかん", "policier, agent"]
+  ],
+  "定": [
+    ["決定", "けってい", "décision, résolution"],
+    ["予定", "よてい", "programme, prévision"],
+    ["指定", "してい", "désignation, spécification"]
+  ],
+  "実": [
+    ["実は", "じつは", "en fait, en réalité"],
+    ["実", "み", "fruit, réalité"],
+    ["確実", "かくじつ", "certain, sûr"]
+  ],
+  "客": [
+    ["客", "きゃく", "client, visiteur"],
+    ["観客", "かんきゃく", "spectateur"]
+  ],
+  "容": [
+    ["内容", "ないよう", "contenu"],
+    ["美容", "びよう", "beauté, cosmétique"],
+    ["容器", "ようき", "récipient, conteneur"]
+  ],
+  "宿": [
+    ["宿題", "しゅくだい", "devoir scolaire"],
+    ["下宿", "げしゅく", "pension, logement"]
+  ],
+  "寄": [
+    ["寄る", "よる", "s'approcher, passer par"],
+    ["年寄り", "としより", "personne âgée"]
+  ],
+  "寒": [["寒い", "さむい", "froid"]],
+  "寝": [
+    ["寝る", "ねる", "dormir, se coucher"],
+    ["寝坊", "ねぼう", "grasse matinée"],
+    ["昼寝", "ひるね", "sieste"]
+  ],
+  "察": [
+    ["警察", "けいさつ", "police"],
+    ["警察官", "けいさつかん", "policier, agent"],
+    ["観察", "かんさつ", "observation"]
+  ],
+  "対": [
+    ["対", "たい", "paire"],
+    ["絶対", "ぜったい", "absolu, certainement"],
+    ["反対", "はんたい", "opposé, contre"]
+  ],
+  "局": [
+    ["結局", "けっきょく", "finalement, en somme"],
+    ["薬局", "やっきょく", "pharmacie"]
+  ],
+  "居": [["居る", "いる", "être, exister"]],
+  "差": [
+    ["差す", "さす", "ouvrir (un parapluie), pointer"],
+    ["交差点", "こうさてん", "carrefour, intersection"],
+    ["差", "さ", "différence, écart"]
+  ],
+  "市": [
+    ["市", "し", "ville"],
+    ["市民", "しみん", "citadin"],
+    ["市場", "しじょう", "marché"]
+  ],
+  "師": [
+    ["医師", "いし", "médecin"],
+    ["教師", "きょうし", "professeur"]
+  ],
+  "席": [
+    ["席", "せき", "siège, place"],
+    ["出席", "しゅっせき", "assister, présence"],
+    ["空席", "くうせき", "siège libre"]
+  ],
+  "常": [
+    ["正常", "せいじょう", "normal"],
+    ["日常", "にちじょう", "quotidien"],
+    ["非常", "ひじょう", "urgence, exceptionnel"]
+  ],
+  "平": [
+    ["平仮名", "ひらがな", "hiragana"],
+    ["平日", "へいじつ", "jour ouvrable"],
+    ["平気", "へいき", "indifférent, sans crainte"]
+  ],
+  "幸": [["幸せ", "しあわせ", "bonheur, heureux"]],
+  "座": [
+    ["座る", "すわる", "s'asseoir"],
+    ["銀座", "ぎんざ", "Ginza"]
+  ],
+  "庭": [
+    ["庭", "にわ", "jardin"],
+    ["家庭", "かてい", "foyer, ménage"],
+    ["校庭", "こうてい", "cour de récréation"]
+  ],
+  "式": [
+    ["式", "しき", "cérémonie, formule"],
+    ["洋式", "ようしき", "occidental, à l'occidentale"]
+  ],
+  "引": [
+    ["引く", "ひく", "tirer, tracer"],
+    ["字引", "じびき", "dictionnaire"],
+    ["引き出し", "ひきだし", "tiroir"]
+  ],
+  "当": [
+    ["本当", "ほんとう", "vrai, réel, vraiment"],
+    ["適当", "てきとう", "approprié, convenable"],
+    ["当然", "とうぜん", "bien sûr, naturellement"]
+  ],
+  "形": [
+    ["形", "かたち", "forme, silhouette"],
+    ["人形", "にんぎょう", "poupée"]
+  ],
+  "役": [
+    ["役に立つ", "やくにたつ", "être utile"],
+    ["役所", "やくしょ", "mairie, administration"],
+    ["市役所", "しやくしょ", "mairie"]
+  ],
+  "彼": [
+    ["彼", "かれ", "lui, ce gars"],
+    ["彼ら", "かれら", "eux"],
+    ["彼氏", "かれし", "petit ami"]
+  ],
+  "徒": [["生徒", "せいと", "élève"]],
+  "得": [
+    ["得意", "とくい", "spécialité, domaine fort"],
+    ["得る", "える", "obtenir, acquérir"],
+    ["納得", "なっとく", "accord, compréhension"]
+  ],
+  "御": [
+    ["御飯", "ごはん", "riz, repas"],
+    ["御覧", "ごらん", "regarde (forme honorifique)"],
+    ["御無沙汰", "ごぶさた", "longtemps que je ne vous ai vu"]
+  ],
+  "必": [
+    ["必ず", "かならず", "obligatoirement, sûrement"],
+    ["必要", "ひつよう", "nécessaire, nécessité"],
+    ["必ずしも", "かならずしも", "pas nécessairement, pas toujours"]
+  ],
+  "忘": [
+    ["忘れる", "わすれる", "oublier"],
+    ["忘れ物", "わすれもの", "objet oublié"]
+  ],
+  "忙": [["忙しい", "いそがしい", "occupé, affairé"]],
+  "念": [
+    ["残念", "ざんねん", "dommage"],
+    ["記念", "きねん", "commémoration, souvenir"]
+  ],
+  "怒": [
+    ["怒る", "おこる", "se mettre en colère"],
+    ["怒鳴る", "どなる", "crier après"]
+  ],
+  "怖": [
+    ["怖い", "こわい", "effrayant, terrifiant"],
+    ["怖がる", "こわがる", "avoir peur"]
+  ],
+  "性": [
+    ["女性", "じょせい", "femme, féminité"],
+    ["性格", "せいかく", "caractère"],
+    ["男性", "だんせい", "homme, masculin"]
+  ],
+  "恐": [["恐ろしい", "おそろしい", "terrifiant"]],
+  "息": [
+    ["息", "いき", "respiration, haleine"],
+    ["息子", "むすこ", "fils"]
+  ],
+  "悲": [["悲しい", "かなしい", "triste"]],
+  "情": [
+    ["情報", "じょうほう", "information, renseignement"],
+    ["感情", "かんじょう", "sentiment, émotion"],
+    ["事情", "じじょう", "circonstance, situation"]
+  ],
+  "想": [
+    ["感想", "かんそう", "impression"],
+    ["想像", "そうぞう", "imagination, hypothèse"],
+    ["予想", "よそう", "prévision, supposition"]
+  ],
+  "愛": [
+    ["可愛い", "かわいい", "mignon, adorable"],
+    ["愛", "あい", "amour, affection"],
+    ["愛する", "あいする", "aimer"]
+  ],
+  "感": [
+    ["感じ", "かんじ", "sensation, impression"],
+    ["感謝", "かんしゃ", "gratitude"],
+    ["感じる", "かんじる", "sentir, ressentir"]
+  ],
+  "慣": [
+    ["習慣", "しゅうかん", "habitude"],
+    ["慣れる", "なれる", "s'habituer"]
+  ],
+  "成": [
+    ["成功", "せいこう", "succès"],
+    ["完成", "かんせい", "achèvement"],
+    ["賛成", "さんせい", "approuver"]
+  ],
+  "戦": [
+    ["戦う", "たたかう", "combattre, se battre"],
+    ["戦争", "せんそう", "guerre"]
+  ],
+  "戻": [
+    ["戻す", "もどす", "remettre, retourner"],
+    ["戻る", "もどる", "revenir, retourner"]
+  ],
+  "所": [
+    ["所", "ところ", "endroit, place"],
+    ["台所", "だいどころ", "cuisine"],
+    ["近所", "きんじょ", "voisinage, quartier"]
+  ],
+  "打": [["打つ", "うつ", "frapper"]],
+  "払": [
+    ["払う", "はらう", "payer"],
+    ["支払い", "しはらい", "paiement"],
+    ["支払う", "しはらう", "payer"]
+  ],
+  "投": [["投げる", "なげる", "lancer, jeter"]],
+  "折": [
+    ["折る", "おる", "plier"],
+    ["折り紙", "おりがみ", "origami"],
+    ["折れる", "おれる", "se plier, se casser"]
+  ],
+  "抜": [
+    ["抜ける", "ぬける", "sortir, tomber"],
+    ["追い抜く", "おいぬく", "dépasser, rattraper"]
+  ],
+  "抱": [["抱く", "だく", "tenir dans ses bras, éprouver"]],
+  "押": [
+    ["押す", "おす", "appuyer, pousser"],
+    ["押し入れ", "おしいれ", "placard, débarras"],
+    ["押し込む", "おしこむ", "enfoncer, fourrer"]
+  ],
+  "招": [["招待", "しょうたい", "invitation"]],
+  "指": [
+    ["指", "ゆび", "doigt"],
+    ["指輪", "ゆびわ", "bague"],
+    ["指す", "さす", "montrer du doigt"]
+  ],
+  "捕": [["捕まえる", "つかまえる", "attraper, capturer"]],
+  "掛": [
+    ["掛ける", "かける", "accrocher, poser"],
+    ["掛かる", "かかる", "coûter, durer"]
+  ],
+  "探": [["探す", "さがす", "chercher"]],
+  "支": [
+    ["支度", "したく", "préparation"],
+    ["支給", "しきゅう", "allocation, fourniture"],
+    ["支出", "ししゅつ", "dépense"]
+  ],
+  "放": [["放送", "ほうそう", "diffusion, émission"]],
+  "政": [["政治", "せいじ", "politique"]],
+  "敗": [["失敗", "しっぱい", "échec, échouer"]],
+  "散": [["散歩", "さんぽ", "promenade"]],
+  "数": [
+    ["数", "かず", "nombre"],
+    ["数学", "すうがく", "mathématiques"],
+    ["数える", "かぞえる", "compter"]
+  ],
+  "断": [
+    ["断る", "ことわる", "refuser"],
+    ["横断", "おうだん", "traverser"],
+    ["診断", "しんだん", "diagnostic"]
+  ],
+  "易": [
+    ["易しい", "やさしい", "facile"],
+    ["貿易", "ぼうえき", "commerce, échange commercial"]
+  ],
+  "昔": [["昔", "むかし", "autrefois, jadis"]],
+  "昨": [
+    ["昨日", "きのう", "hier"],
+    ["昨夜", "さくや", "hier soir"],
+    ["一昨日", "おととい", "avant-hier"]
+  ],
+  "晩": [
+    ["晩", "ばん", "soir"],
+    ["今晩", "こんばん", "ce soir"],
+    ["毎晩", "まいばん", "chaque soir"]
+  ],
+  "景": [["景色", "けしき", "paysage, vue"]],
+  "晴": [
+    ["晴れ", "はれ", "beau temps"],
+    ["晴れる", "はれる", "s'éclaircir, faire beau"],
+    ["快晴", "かいせい", "beau temps radieux"]
+  ],
+  "暗": [
+    ["暗い", "くらい", "sombre, obscur"],
+    ["暗記", "あんき", "mémoriser"]
+  ],
+  "暮": [
+    ["暮らす", "くらす", "vivre, habiter"],
+    ["暮れる", "くれる", "tomber (jour), s'assombrir"]
+  ],
+  "曲": [
+    ["曲る", "まがる", "tourner, se courber"],
+    ["曲がる", "まがる", "tourner, se courber"],
+    ["曲げる", "まげる", "plier, courber"]
+  ],
+  "更": [["変更", "へんこう", "modification"]],
+  "最": [
+    ["最も", "もっとも", "le plus, très"],
+    ["最近", "さいきん", "récemment, dernièrement"],
+    ["最後", "さいご", "dernier, fin"]
+  ],
+  "望": [["希望", "きぼう", "espoir, souhait"]],
+  "期": [
+    ["期待", "きたい", "attente, espérance"],
+    ["期", "き", "période, terme"],
+    ["延期", "えんき", "report"]
+  ],
+  "未": [["未来", "みらい", "avenir"]],
+  "末": [
+    ["週末", "しゅうまつ", "week-end"],
+    ["月末", "げつまつ", "fin du mois"]
+  ],
+  "束": [
+    ["約束", "やくそく", "promesse, rendez-vous"],
+    ["束", "たば", "faisceau, botte"],
+    ["花束", "はなたば", "bouquet"]
+  ],
+  "果": [
+    ["果物", "くだもの", "fruit"],
+    ["結果", "けっか", "résultat, conséquence"],
+    ["効果", "こうか", "effet, efficacité"]
+  ],
+  "格": [
+    ["格好", "かっこう", "apparence, allure"],
+    ["性格", "せいかく", "caractère"],
+    ["価格", "かかく", "prix"]
+  ],
+  "構": [["結構", "けっこう", "assez, plutôt ; très bien, ça suffit"]],
+  "様": [
+    ["様", "さま", "monsieur, manière"],
+    ["同様", "どうよう", "pareil, identique"],
+    ["様子", "ようす", "aspect, allure"]
+  ],
+  "横": [
+    ["横", "よこ", "côté, horizontal"],
+    ["横断", "おうだん", "traverser"]
+  ],
+  "機": [
+    ["飛行機", "ひこうき", "avion"],
+    ["機会", "きかい", "occasion, opportunité"],
+    ["機械", "きかい", "machine, mécanisme"]
+  ],
+  "欠": [
+    ["欠席", "けっせき", "absence"],
+    ["欠点", "けってん", "défaut, point faible"]
+  ],
+  "次": [
+    ["次", "つぎ", "suivant, prochain"],
+    ["次に", "つぎに", "ensuite, puis"],
+    ["次々", "つぎつぎ", "successivement, l'un après l'autre"]
+  ],
+  "欲": [
+    ["欲しい", "ほしい", "vouloir, désirer"],
+    ["食欲", "しょくよく", "appétit"]
+  ],
+  "歯": [
+    ["歯", "は", "dent"],
+    ["歯医者", "はいしゃ", "dentiste"],
+    ["虫歯", "むしば", "carie"]
+  ],
+  "残": [
+    ["残す", "のこす", "laisser"],
+    ["残り", "のこり", "reste"],
+    ["残る", "のこる", "rester"]
+  ],
+  "段": [
+    ["階段", "かいだん", "escalier"],
+    ["段々", "だんだん", "progressivement"],
+    ["値段", "ねだん", "prix"]
+  ],
+  "民": [["市民", "しみん", "citadin"]],
+  "決": [
+    ["決定", "けってい", "décision, résolution"],
+    ["決して", "けっして", "jamais, absolument pas"],
+    ["決まる", "きまる", "être décidé, être fixé"]
+  ],
+  "治": [
+    ["治る", "なおる", "guérir, se rétablir"],
+    ["政治", "せいじ", "politique"],
+    ["治す", "なおす", "guérir, soigner"]
+  ],
+  "法": [
+    ["文法", "ぶんぽう", "grammaire"],
+    ["方法", "ほうほう", "méthode, procédé"],
+    ["法律", "ほうりつ", "loi, droit"]
+  ],
+  "泳": [
+    ["泳ぐ", "およぐ", "nager"],
+    ["水泳", "すいえい", "natation"]
+  ],
+  "洗": [
+    ["洗う", "あらう", "laver"],
+    ["洗濯", "せんたく", "lessive, lavage"],
+    ["手洗い", "てあらい", "lavage des mains"]
+  ],
+  "活": [
+    ["活動", "かつどう", "activité, action"],
+    ["生活", "せいかつ", "vie quotidienne"]
+  ],
+  "流": [
+    ["流す", "ながす", "faire couler"],
+    ["流れる", "ながれる", "couler, s'écouler"],
+    ["一流", "いちりゅう", "de première classe"]
+  ],
+  "浮": [["浮く", "うく", "flotter"]],
+  "消": [
+    ["消す", "けす", "éteindre, effacer"],
+    ["消える", "きえる", "disparaître, s'éteindre"],
+    ["消しゴム", "けしごむ", "gomme"]
+  ],
+  "深": [
+    ["深い", "ふかい", "profond"],
+    ["注意深い", "ちゅういぶかい", "attentif"]
+  ],
+  "済": [
+    ["経済", "けいざい", "économie"],
+    ["済む", "すむ", "finir, être réglé"],
+    ["済ませる", "すませる", "terminer, accomplir"]
+  ],
+  "渡": [
+    ["渡す", "わたす", "remettre, passer"],
+    ["渡る", "わたる", "traverser"]
+  ],
+  "港": [
+    ["港", "みなと", "port"],
+    ["空港", "くうこう", "aéroport"]
+  ],
+  "満": [
+    ["不満", "ふまん", "insatisfaction, mécontentement"],
+    ["満員", "まんいん", "complet, plein"],
+    ["満足", "まんぞく", "satisfaction, contentement"]
+  ],
+  "演": [
+    ["演奏", "えんそう", "interprétation musicale"],
+    ["講演", "こうえん", "conférence"]
+  ],
+  "点": [
+    ["交差点", "こうさてん", "carrefour, intersection"],
+    ["点", "てん", "point, dot"],
+    ["点く", "つく", "s'allumer"]
+  ],
+  "然": [
+    ["自然", "しぜん", "nature, naturel"],
+    ["全然", "ぜんぜん", "pas du tout"],
+    ["当然", "とうぜん", "bien sûr, naturellement"]
+  ],
+  "煙": [["禁煙", "きんえん", "interdiction de fumer"]],
+  "熱": [
+    ["熱い", "あつい", "chaud"],
+    ["熱", "ねつ", "chaleur, fièvre"],
+    ["熱心", "ねっしん", "zélé, enthousiaste"]
+  ],
+  "犯": [["犯人", "はんにん", "criminel, coupable"]],
+  "状": [["状態", "じょうたい", "état, condition"]],
+  "猫": [["猫", "ねこ", "chat"]],
+  "王": [["王", "おう", "roi"]],
+  "現": [
+    ["現在", "げんざい", "présent, actuellement"],
+    ["現れ", "あらわれ", "apparition, manifestation"],
+    ["表現", "ひょうげん", "expression"]
+  ],
+  "球": [
+    ["卓球", "たっきゅう", "ping-pong"],
+    ["野球", "やきゅう", "baseball"],
+    ["球場", "きゅうじょう", "stade"]
+  ],
+  "産": [
+    ["産業", "さんぎょう", "industrie"],
+    ["生産", "せいさん", "production"],
+    ["土産", "みやげ", "souvenir"]
+  ],
+  "由": [
+    ["自由", "じゆう", "liberté, libre"],
+    ["理由", "りゆう", "raison, motif"],
+    ["経由", "けいゆ", "via, par"]
+  ],
+  "申": [
+    ["申す", "もうす", "dire"],
+    ["申請", "しんせい", "demande officielle"],
+    ["申し訳", "もうしわけ", "excuse, regret"]
+  ],
+  "留": [
+    ["留学生", "りゅうがくせい", "étudiant étranger"],
+    ["留学", "りゅうがく", "études à l'étranger"],
+    ["留守", "るす", "absence, maison vide"]
+  ],
+  "番": [
+    ["一番", "いちばん", "le plus, numéro un"],
+    ["交番", "こうばん", "poste de police"],
+    ["番号", "ばんごう", "numéro"]
+  ],
+  "疑": [
+    ["疑問", "ぎもん", "doute, question"],
+    ["疑う", "うたがう", "douter, soupçonner"]
+  ],
+  "疲": [
+    ["疲れる", "つかれる", "se fatiguer"],
+    ["疲れ", "つかれ", "fatigue"]
+  ],
+  "痛": [
+    ["痛い", "いたい", "douloureux, qui fait mal"],
+    ["痛み", "いたみ", "douleur"],
+    ["痛む", "いたむ", "faire mal, être endommagé"]
+  ],
+  "登": [
+    ["登る", "のぼる", "monter, grimper"],
+    ["登り", "のぼり", "montée, ascension"],
+    ["登山", "とざん", "alpinisme, randonnée"]
+  ],
+  "皆": [
+    ["皆さん", "みなさん", "tout le monde, vous tous"],
+    ["皆", "みな", "tous, tout le monde"]
+  ],
+  "盗": [["盗む", "ぬすむ", "voler, dérober"]],
+  "直": [
+    ["正直", "しょうじき", "honnête, sincère"],
+    ["直す", "なおす", "réparer, corriger"],
+    ["直る", "なおる", "être réparé, être corrigé"]
+  ],
+  "相": [
+    ["相手", "あいて", "adversaire, partenaire"],
+    ["相談", "そうだん", "consultation, conseil"],
+    ["首相", "しゅしょう", "premier ministre"]
+  ],
+  "眠": [
+    ["眠い", "ねむい", "somnolent, endormi"],
+    ["眠る", "ねむる", "dormir, s'endormir"]
+  ],
+  "石": [
+    ["石鹸", "せっけん", "savon"],
+    ["石", "いし", "pierre"],
+    ["石油", "せきゆ", "pétrole"]
+  ],
+  "破": [
+    ["破る", "やぶる", "déchirer, violer"],
+    ["破れる", "やぶれる", "se déchirer, être violé"]
+  ],
+  "確": [
+    ["確か", "たしか", "certain, sûr"],
+    ["確認", "かくにん", "confirmation, vérification"],
+    ["正確", "せいかく", "précis, exact"]
+  ],
+  "示": [
+    ["掲示", "けいじ", "affichage, annonce"],
+    ["指示", "しじ", "instruction, indication"],
+    ["示す", "しめす", "montrer, indiquer"]
+  ],
+  "礼": [
+    ["礼", "れい", "politesse, salut"],
+    ["お礼", "おれい", "remerciement"],
+    ["失礼", "しつれい", "impolitesse ; excusez-moi"]
+  ],
+  "祖": [
+    ["祖父", "そふ", "grand-père"],
+    ["祖母", "そぼ", "grand-mère"],
+    ["祖父母", "そふぼ", "grands-parents"]
+  ],
+  "神": [["神社", "じんじゃ", "sanctuaire shinto"]],
+  "科": [
+    ["科学", "かがく", "science"],
+    ["教科書", "きょうかしょ", "manuel scolaire"],
+    ["科目", "かもく", "matière, discipline"]
+  ],
+  "程": [
+    ["程", "ほど", "degré, environ"],
+    ["程度", "ていど", "degré, niveau"],
+    ["日程", "にってい", "programme"]
+  ],
+  "種": [["種類", "しゅるい", "sorte, type"]],
+  "突": [["突然", "とつぜん", "soudain"]],
+  "窓": [
+    ["窓", "まど", "fenêtre"],
+    ["窓口", "まどぐち", "guichet"],
+    ["窓側", "まどがわ", "côté fenêtre"]
+  ],
+  "笑": [
+    ["笑う", "わらう", "rire"],
+    ["笑顔", "えがお", "sourire"]
+  ],
+  "等": [["平等", "びょうどう", "égalité"]],
+  "箱": [
+    ["箱", "はこ", "boîte, carton"],
+    ["ごみ箱", "ごみばこ", "poubelle"]
+  ],
+  "米": [["米", "こめ", "riz"]],
+  "約": [
+    ["約束", "やくそく", "promesse, rendez-vous"],
+    ["予約", "よやく", "réservation"],
+    ["約", "やく", "environ, approximativement"]
+  ],
+  "組": [
+    ["組", "くみ", "groupe, classe"],
+    ["組む", "くむ", "croiser, combiner"],
+    ["番組", "ばんぐみ", "programme"]
+  ],
+  "経": [
+    ["経験", "けいけん", "expérience"],
+    ["経済", "けいざい", "économie"],
+    ["経つ", "たつ", "passer, s'écouler"]
+  ],
+  "給": [
+    ["給料", "きゅうりょう", "salaire"],
+    ["支給", "しきゅう", "allocation, fourniture"],
+    ["時給", "じきゅう", "salaire horaire"]
+  ],
+  "絵": [
+    ["絵", "え", "dessin, image"],
+    ["絵本", "えほん", "album illustré"],
+    ["絵画", "かいが", "tableau, peinture"]
+  ],
+  "絶": [["絶対", "ぜったい", "absolu, certainement"]],
+  "続": [
+    ["続く", "つづく", "continuer"],
+    ["続ける", "つづける", "continuer"],
+    ["続き", "つづき", "suite"]
+  ],
+  "緒": [
+    ["一緒", "いっしょ", "ensemble"],
+    ["内緒", "ないしょ", "secret"]
+  ],
+  "置": [
+    ["置く", "おく", "placer, poser"],
+    ["位置", "いち", "position, place"]
+  ],
+  "美": [
+    ["美味しい", "おいしい", "délicieux, bon"],
+    ["美しい", "うつくしい", "beau"],
+    ["美術館", "びじゅつかん", "musée d'art"]
+  ],
+  "耳": [["耳", "みみ", "oreille"]],
+  "職": [["就職", "しゅうしょく", "embauche, emploi"]],
+  "育": [
+    ["教育", "きょういく", "éducation"],
+    ["体育", "たいいく", "éducation physique"],
+    ["育てる", "そだてる", "élever, nourrir"]
+  ],
+  "背": [
+    ["背", "せ", "dos, taille"],
+    ["背広", "せびろ", "costume"],
+    ["背中", "せなか", "dos"]
+  ],
+  "能": [["可能", "かのう", "possible"]],
+  "腹": [
+    ["お腹", "おなか", "ventre"],
+    ["腹", "はら", "ventre, estomac"],
+    ["腹痛", "はらいた", "mal de ventre"]
+  ],
+  "舞": [["見舞い", "みまい", "visite de courtoisie"]],
+  "船": [["船", "ふね", "bateau, navire"]],
+  "良": [
+    ["良い", "よい", "bon"],
+    ["仲良く", "なかよく", "amicalement"]
+  ],
+  "若": [
+    ["若い", "わかい", "jeune"],
+    ["若者", "わかもの", "jeune personne"]
+  ],
+  "苦": [
+    ["苦い", "にがい", "amer"],
+    ["苦しい", "くるしい", "difficile, douloureux"],
+    ["苦手", "にがて", "mauvais en, faible en"]
+  ],
+  "草": [["草", "くさ", "herbe"]],
+  "落": [
+    ["落す", "おとす", "laisser tomber, oublier"],
+    ["落ちる", "おちる", "tomber"],
+    ["落とす", "おとす", "laisser tomber, faire tomber"]
+  ],
+  "葉": [
+    ["言葉", "ことば", "parole, mot"],
+    ["葉書", "はがき", "carte postale"],
+    ["葉", "は", "feuille"]
+  ],
+  "薬": [
+    ["薬", "くすり", "médicament"],
+    ["薬局", "やっきょく", "pharmacie"],
+    ["薬指", "くすりゆび", "annulaire"]
+  ],
+  "術": [
+    ["技術", "ぎじゅつ", "technique, technologie"],
+    ["美術館", "びじゅつかん", "musée d'art"],
+    ["芸術", "げいじゅつ", "art"]
+  ],
+  "表": [
+    ["表", "ひょう", "tableau, surface"],
+    ["代表", "だいひょう", "représentant"],
+    ["発表", "はっぴょう", "présentation, annonce"]
+  ],
+  "要": [
+    ["要る", "いる", "avoir besoin, falloir"],
+    ["必要", "ひつよう", "nécessaire, nécessité"],
+    ["主要", "しゅよう", "principal"]
+  ],
+  "規": [
+    ["規則", "きそく", "règle, règlement"],
+    ["不規則", "ふきそく", "irrégulier"]
+  ],
+  "覚": [
+    ["覚える", "おぼえる", "mémoriser, apprendre"],
+    ["感覚", "かんかく", "sensation, sens"],
+    ["覚める", "さめる", "se réveiller"]
+  ],
+  "観": [
+    ["観", "かん", "observation, spectacle"],
+    ["観客", "かんきゃく", "spectateur"],
+    ["観光", "かんこう", "tourisme"]
+  ],
+  "解": [
+    ["解く", "とく", "résoudre, dénouer"],
+    ["解決", "かいけつ", "résolution, solution"],
+    ["正解", "せいかい", "bonne réponse"]
+  ],
+  "記": [
+    ["日記", "にっき", "journal intime"],
+    ["暗記", "あんき", "mémoriser"],
+    ["下記", "かき", "ci-dessous"]
+  ],
+  "訪": [
+    ["訪ねる", "たずねる", "visiter, rendre visite"],
+    ["訪問", "ほうもん", "visite"]
+  ],
+  "許": [
+    ["許す", "ゆるす", "pardonner"],
+    ["免許", "めんきょ", "permis, licence"]
+  ],
+  "認": [["確認", "かくにん", "confirmation, vérification"]],
+  "説": [
+    ["小説", "しょうせつ", "roman, nouvelle"],
+    ["説明", "せつめい", "explication"]
+  ],
+  "調": [
+    ["調子", "ちょうし", "condition, forme"],
+    ["調べる", "しらべる", "vérifier, enquêter"],
+    ["調査", "ちょうさ", "enquête, sondage"]
+  ],
+  "談": [
+    ["冗談", "じょうだん", "blague, plaisanterie"],
+    ["相談", "そうだん", "consultation, conseil"]
+  ],
+  "論": [["論文", "ろんぶん", "essai, article"]],
+  "識": [
+    ["意識", "いしき", "conscience"],
+    ["知識", "ちしき", "connaissance, savoir"]
+  ],
+  "警": [
+    ["警官", "けいかん", "policier, agent"],
+    ["警察", "けいさつ", "police"],
+    ["警察官", "けいさつかん", "policier, agent"]
+  ],
+  "議": [
+    ["会議", "かいぎ", "réunion, conférence"],
+    ["不思議", "ふしぎ", "étrange, mystérieux"]
+  ],
+  "負": [["負ける", "まける", "perdre, être vaincu"]],
+  "財": [["財布", "さいふ", "portefeuille"]],
+  "貧": [
+    ["貧乏", "びんぼう", "pauvreté, pauvre"],
+    ["貧しい", "まずしい", "pauvre"]
+  ],
+  "費": [
+    ["費", "ひ", "frais, dépense"],
+    ["会費", "かいひ", "cotisation"],
+    ["消費", "しょうひ", "consommation"]
+  ],
+  "資": [
+    ["資料", "しりょう", "document, matériel"],
+    ["資源", "しげん", "ressource"]
+  ],
+  "賛": [["賛成", "さんせい", "approuver"]],
+  "越": [
+    ["引っ越し", "ひっこし", "déménagement"],
+    ["引っ越す", "ひっこす", "déménager"],
+    ["越える", "こえる", "dépasser, franchir"]
+  ],
+  "路": [
+    ["線路", "せんろ", "voie ferrée"],
+    ["道路", "どうろ", "route, chaussée"]
+  ],
+  "辞": [
+    ["辞書", "じしょ", "dictionnaire"],
+    ["辞典", "じてん", "dictionnaire"],
+    ["辞める", "やめる", "quitter, démissionner"]
+  ],
+  "込": [
+    ["込む", "こむ", "être plein, encombré"],
+    ["込み", "こみ", "inclus, compris"],
+    ["押し込む", "おしこむ", "enfoncer, fourrer"]
+  ],
+  "迎": [
+    ["迎える", "むかえる", "accueillir, aller chercher"],
+    ["歓迎", "かんげい", "accueil, bienvenue"]
+  ],
+  "返": [
+    ["返す", "かえす", "rendre, retourner"],
+    ["返事", "へんじ", "réponse"],
+    ["繰り返す", "くりかえす", "répéter"]
+  ],
+  "迷": [
+    ["迷う", "まよう", "hésiter, se perdre"],
+    ["迷子", "まいご", "enfant perdu"],
+    ["迷惑", "めいわく", "gêne, ennui"]
+  ],
+  "追": [
+    ["追う", "おう", "poursuivre, chasser"],
+    ["追い抜く", "おいぬく", "dépasser, rattraper"]
+  ],
+  "退": [
+    ["退院", "たいいん", "sortie d'hôpital"],
+    ["早退", "そうたい", "partir plus tôt"],
+    ["退学", "たいがく", "abandon d'études"]
+  ],
+  "逃": [
+    ["逃げる", "にげる", "s'échapper, fuir"],
+    ["逃がす", "にがす", "laisser échapper"]
+  ],
+  "途": [["途中", "とちゅう", "en chemin, à mi-parcours"]],
+  "速": [
+    ["速い", "はやい", "rapide"],
+    ["高速", "こうそく", "grande vitesse, rapide"],
+    ["早速", "さっそく", "tout de suite, sans tarder"]
+  ],
+  "連": [
+    ["連絡", "れんらく", "contact, liaison"],
+    ["連れる", "つれる", "accompagner, amener"],
+    ["連休", "れんきゅう", "jours fériés consécutifs"]
+  ],
+  "進": [
+    ["進む", "すすむ", "avancer, progresser"],
+    ["進める", "すすめる", "faire avancer"],
+    ["進学", "しんがく", "poursuite d'études"]
+  ],
+  "遅": [
+    ["遅い", "おそい", "tard, lent"],
+    ["遅刻", "ちこく", "retard"],
+    ["遅れる", "おくれる", "être en retard, tarder"]
+  ],
+  "遊": [
+    ["遊ぶ", "あそぶ", "jouer, s'amuser"],
+    ["遊び", "あそび", "jeu, divertissement"]
+  ],
+  "過": [
+    ["過去", "かこ", "passé"],
+    ["過ぎる", "すぎる", "dépasser, passer"],
+    ["過ごす", "すごす", "passer du temps"]
+  ],
+  "達": [
+    ["友達", "ともだち", "ami"],
+    ["配達", "はいたつ", "livraison"]
+  ],
+  "違": [
+    ["違う", "ちがう", "différer, être différent"],
+    ["違い", "ちがい", "différence"],
+    ["間違い", "まちがい", "erreur, faute"]
+  ],
+  "遠": [
+    ["遠い", "とおい", "loin, distant"],
+    ["遠く", "とおく", "loin"],
+    ["遠慮", "えんりょ", "réserve, retenue"]
+  ],
+  "適": [["適当", "てきとう", "approprié, convenable"]],
+  "選": [
+    ["選ぶ", "えらぶ", "choisir"],
+    ["選手", "せんしゅ", "athlète, joueur"],
+    ["選択", "せんたく", "choix, sélection"]
+  ],
+  "部": [
+    ["全部", "ぜんぶ", "tout, totalité"],
+    ["部屋", "へや", "chambre, pièce"],
+    ["部", "ぶ", "section, service"]
+  ],
+  "都": [
+    ["都", "と", "capitale, métropole"],
+    ["都合", "つごう", "circonstances, commodité"],
+    ["首都", "しゅと", "capitale"]
+  ],
+  "配": [
+    ["心配", "しんぱい", "inquiétude, s'inquiéter"],
+    ["配る", "くばる", "distribuer, servir"],
+    ["配達", "はいたつ", "livraison"]
+  ],
+  "酒": [["酒", "さけ", "alcool, saké"]],
+  "閉": [
+    ["閉まる", "しまる", "se fermer"],
+    ["閉める", "しめる", "fermer"],
+    ["閉じる", "とじる", "fermer"]
+  ],
+  "関": [
+    ["玄関", "げんかん", "entrée, vestibule"],
+    ["関係", "かんけい", "relation, rapport"],
+    ["関心", "かんしん", "intérêt, attention"]
+  ],
+  "降": [
+    ["降る", "ふる", "tomber, pleuvoir"],
+    ["降りる", "おりる", "descendre"],
+    ["以降", "いこう", "à partir de, et après"]
+  ],
+  "限": [
+    ["期限", "きげん", "délai, limite"],
+    ["制限", "せいげん", "limite"]
+  ],
+  "除": [["掃除", "そうじ", "nettoyage"]],
+  "険": [["危険", "きけん", "danger, dangereux"]],
+  "陽": [["太陽", "たいよう", "soleil"]],
+  "際": [
+    ["国際", "こくさい", "international"],
+    ["実際", "じっさい", "réalité"]
+  ],
+  "雑": [
+    ["雑誌", "ざっし", "magazine, revue"],
+    ["複雑", "ふくざつ", "compliqué, complexe"],
+    ["混雑", "こんざつ", "encombrement, cohue"]
+  ],
+  "難": [
+    ["難しい", "むずかしい", "difficile"],
+    ["避難", "ひなん", "évacuation, refuge"]
+  ],
+  "雪": [
+    ["雪", "ゆき", "neige"],
+    ["大雪", "おおゆき", "fortes neiges"]
+  ],
+  "静": [["静か", "しずか", "calme, silencieux"]],
+  "非": [
+    ["是非", "ぜひ", "absolument, oui ou non"],
+    ["非", "ひ", "non, anti"],
+    ["非常", "ひじょう", "urgence, exceptionnel"]
+  ],
+  "面": [
+    ["面白い", "おもしろい", "intéressant, amusant"],
+    ["真面目", "まじめ", "sérieux"],
+    ["面", "めん", "face, surface"]
+  ],
+  "靴": [
+    ["靴", "くつ", "chaussure"],
+    ["靴下", "くつした", "chaussette"]
+  ],
+  "頂": [["頂く", "いただく", "recevoir, manger"]],
+  "頭": [["頭", "あたま", "tête"]],
+  "頼": [
+    ["頼む", "たのむ", "demander, prier"],
+    ["頼る", "たよる", "dépendre de, compter sur"]
+  ],
+  "顔": [
+    ["顔", "かお", "visage"],
+    ["笑顔", "えがお", "sourire"]
+  ],
+  "願": [
+    ["お願い", "おねがい", "demande, s'il vous plaît"],
+    ["願う", "ねがう", "souhaiter, désirer"]
+  ],
+  "類": [
+    ["種類", "しゅるい", "sorte, type"],
+    ["衣類", "いるい", "vêtements, habits"],
+    ["書類", "しょるい", "documents, papiers"]
+  ],
+  "飛": [
+    ["飛ぶ", "とぶ", "voler, sauter"],
+    ["飛行機", "ひこうき", "avion"],
+    ["飛行場", "ひこうじょう", "aérodrome"]
+  ],
+  "首": [
+    ["首", "くび", "cou, tête"],
+    ["首相", "しゅしょう", "premier ministre"],
+    ["首都", "しゅと", "capitale"]
+  ],
+  "馬": [["馬", "うま", "cheval"]],
+  "髪": [
+    ["髪", "かみ", "cheveux"],
+    ["髪の毛", "かみのけ", "cheveux"]
+  ],
+  "鳴": [
+    ["鳴く", "なく", "crier, chanter"],
+    ["鳴る", "なる", "sonner, crier"],
+    ["怒鳴る", "どなる", "crier après"]
+  ],
+  "並": [
+    ["並ぶ", "ならぶ", "s'aligner"],
+    ["並べる", "ならべる", "aligner, ranger"]
+  ],
+  "丸": [["丸い", "まるい", "rond, circulaire"]],
+  "久": [["久しぶり", "ひさしぶり", "depuis longtemps"]],
+  "乳": [["牛乳", "ぎゅうにゅう", "lait"]],
+  "乾": [
+    ["乾く", "かわく", "sécher, être sec"],
+    ["乾燥", "かんそう", "sécheresse, aridité"],
+    ["乾かす", "かわかす", "sécher"]
+  ],
+  "了": [["終了", "しゅうりょう", "fin, conclusion"]],
+  "介": [
+    ["紹介", "しょうかい", "présentation, introduction"],
+    ["介護", "かいご", "soins aux personnes"]
+  ],
+  "令": [["命令", "めいれい", "ordre, commandement"]],
+  "仲": [
+    ["仲間", "なかま", "camarade, compagnon"],
+    ["仲", "なか", "relations"],
+    ["仲良く", "なかよく", "amicalement"]
+  ],
+  "伸": [
+    ["伸ばす", "のばす", "étendre, allonger"],
+    ["伸びる", "のびる", "s'étendre, grandir"]
+  ],
+  "伺": [["伺う", "うかがう", "demander"]],
+  "低": [
+    ["低い", "ひくい", "bas, faible, petit"],
+    ["低", "てい", "bas, faible"],
+    ["最低", "さいてい", "minimum, le plus bas"]
+  ],
+  "個": [["個人", "こじん", "individu, personne"]],
+  "倍": [["倍", "ばい", "fois, double"]],
+  "停": [
+    ["バス停", "ばすてい", "arrêt de bus"],
+    ["停車", "ていしゃ", "arrêt"]
+  ],
+  "像": [["想像", "そうぞう", "imagination, hypothèse"]],
+  "億": [["億", "おく", "cent millions"]],
+  "再": [
+    ["再来月", "さらいげつ", "mois suivant"],
+    ["再来週", "さらいしゅう", "semaine suivante"],
+    ["再", "さい", "à nouveau, encore"]
+  ],
+  "凍": [
+    ["凍る", "こおる", "geler"],
+    ["冷凍", "れいとう", "congélation"]
+  ],
+  "刊": [["朝刊", "ちょうかん", "édition du matin"]],
+  "刷": [["印刷", "いんさつ", "impression, imprimer"]],
+  "券": [
+    ["券", "けん", "ticket, bon"],
+    ["発券", "はっけん", "émission de billet"]
+  ],
+  "刺": [
+    ["刺身", "さしみ", "sashimi"],
+    ["名刺", "めいし", "carte de visite"]
+  ],
+  "則": [
+    ["規則", "きそく", "règle, règlement"],
+    ["不規則", "ふきそく", "irrégulier"]
+  ],
+  "副": [["副", "ふく", "vice, auxiliaire"]],
+  "効": [
+    ["効果", "こうか", "effet, efficacité"],
+    ["無効", "むこう", "invalide, nul"]
+  ],
+  "募": [
+    ["応募", "おうぼ", "candidature"],
+    ["募集", "ぼしゅう", "recrutement, appel à candidature"]
+  ],
+  "勢": [
+    ["大勢", "おおぜい", "beaucoup de monde"],
+    ["姿勢", "しせい", "posture"]
+  ],
+  "包": [
+    ["包む", "つつむ", "envelopper, emballer"],
+    ["包み", "つつみ", "paquet, emballage"],
+    ["包丁", "ほうちょう", "couteau de cuisine"]
+  ],
+  "区": [
+    ["区", "く", "arrondissement, quartier"],
+    ["区別", "くべつ", "distinction, différence"]
+  ],
+  "卒": [["卒業", "そつぎょう", "diplôme"]],
+  "協": [["協力", "きょうりょく", "coopération"]],
+  "占": [["占める", "しめる", "occuper, représenter"]],
+  "印": [
+    ["印刷", "いんさつ", "impression, imprimer"],
+    ["印象", "いんしょう", "impression"]
+  ],
+  "卵": [["卵", "たまご", "œuf"]],
+  "厚": [["厚い", "あつい", "épais"]],
+  "双": [["双子", "ふたご", "jumeaux"]],
+  "史": [["歴史", "れきし", "histoire"]],
+  "各": [
+    ["各国", "かっこく", "tous les pays"],
+    ["各地", "かくち", "partout, tous les endroits"]
+  ],
+  "周": [["周り", "まわり", "autour, alentours"]],
+  "咲": [["咲く", "さく", "fleurir, s'épanouir"]],
+  "喫": [["喫茶店", "きっさてん", "café"]],
+  "営": [
+    ["営業", "えいぎょう", "activité commerciale"],
+    ["経営", "けいえい", "gestion, direction"]
+  ],
+  "団": [["布団", "ふとん", "futon, couette"]],
+  "囲": [
+    ["囲む", "かこむ", "entourer, encercler"],
+    ["取り囲む", "とりかこむ", "entourer"]
+  ],
+  "固": [
+    ["固い", "かたい", "dur, ferme"],
+    ["固まる", "かたまる", "durcir, se figer"]
+  ],
+  "圧": [["血圧", "けつあつ", "tension artérielle"]],
+  "坂": [["坂", "さか", "pente, côte"]],
+  "均": [["平均", "へいきん", "moyenne"]],
+  "型": [
+    ["型", "かた", "modèle, forme"],
+    ["小型", "こがた", "petit modèle, compact"],
+    ["新型", "しんがた", "nouveau modèle"]
+  ],
+  "埋": [["埋める", "うめる", "remplir, enterrer"]],
+  "城": [["城", "しろ", "château, forteresse"]],
+  "塗": [["塗る", "ぬる", "peindre, enduire"]],
+  "塩": [
+    ["塩", "しお", "sel"],
+    ["塩辛い", "しおからい", "salé"]
+  ],
+  "境": [["環境", "かんきょう", "environnement"]],
+  "奥": [
+    ["奥さん", "おくさん", "femme, épouse"],
+    ["奥", "おく", "fond, intérieur"]
+  ],
+  "季": [
+    ["季節", "きせつ", "saison"],
+    ["四季", "しき", "quatre saisons"]
+  ],
+  "孫": [["孫", "まご", "petit-enfant"]],
+  "寺": [["寺", "てら", "temple bouddhiste"]],
+  "封": [["封筒", "ふうとう", "enveloppe"]],
+  "専": [["専門", "せんもん", "spécialité"]],
+  "将": [["将来", "しょうらい", "avenir, futur"]],
+  "尊": [["尊敬", "そんけい", "respect"]],
+  "導": [["指導", "しどう", "direction, enseignement"]],
+  "届": [
+    ["届く", "とどく", "arriver"],
+    ["届ける", "とどける", "livrer"]
+  ],
+  "岩": [["岩", "いわ", "rocher"]],
+  "岸": [["海岸", "かいがん", "côte, plage"]],
+  "島": [["島", "しま", "île"]],
+  "巻": [["巻", "まき", "volume, rouleau"]],
+  "布": [
+    ["財布", "さいふ", "portefeuille"],
+    ["布団", "ふとん", "futon, couette"],
+    ["毛布", "もうふ", "couverture"]
+  ],
+  "希": [["希望", "きぼう", "espoir, souhait"]],
+  "帯": [
+    ["携帯", "けいたい", "portable, téléphone"],
+    ["帯", "おび", "ceinture"]
+  ],
+  "帽": [["帽子", "ぼうし", "chapeau, casquette"]],
+  "干": [["干す", "ほす", "sécher"]],
+  "床": [
+    ["床", "ゆか", "sol, plancher, lit"],
+    ["床屋", "とこや", "coiffeur pour hommes"]
+  ],
+  "底": [["底", "そこ", "fond, fonds"]],
+  "府": [["府", "ふ", "préfecture"]],
+  "庫": [
+    ["冷蔵庫", "れいぞうこ", "réfrigérateur"],
+    ["車庫", "しゃこ", "garage"],
+    ["倉庫", "そうこ", "entrepôt, remise"]
+  ],
+  "延": [
+    ["延期", "えんき", "report"],
+    ["延ばす", "のばす", "prolonger, allonger"]
+  ],
+  "弱": [["弱い", "よわい", "faible"]],
+  "律": [["法律", "ほうりつ", "loi, droit"]],
+  "復": [
+    ["復習", "ふくしゅう", "révision, réviser"],
+    ["往復", "おうふく", "aller-retour"]
+  ],
+  "快": [["快晴", "かいせい", "beau temps radieux"]],
+  "恋": [
+    ["恋", "こい", "amour, romance"],
+    ["恋しい", "こいしい", "qui manque"]
+  ],
+  "患": [["患者", "かんじゃ", "patient"]],
+  "悩": [["悩む", "なやむ", "se tourmenter, hésiter"]],
+  "戸": [["戸", "と", "porte, battant"]],
+  "承": [["承知", "しょうち", "accord, consentement"]],
+  "技": [["技術", "ぎじゅつ", "technique, technologie"]],
+  "担": [
+    ["担当", "たんとう", "être responsable"],
+    ["担任", "たんにん", "professeur principal"]
+  ],
+  "拝": [["拝見", "はいけん", "regard respectueux"]],
+  "拾": [["拾う", "ひろう", "ramasser, trouver"]],
+  "捜": [["捜す", "さがす", "chercher, rechercher"]],
+  "捨": [["捨てる", "すてる", "jeter"]],
+  "掃": [
+    ["掃除", "そうじ", "nettoyage"],
+    ["清掃", "せいそう", "nettoyage"],
+    ["掃く", "はく", "balayer"]
+  ],
+  "掘": [["掘る", "ほる", "creuser"]],
+  "採": [["採る", "とる", "prendre, récolter"]],
+  "接": [
+    ["接待", "せったい", "accueil, réception"],
+    ["直接", "ちょくせつ", "direct, directement"],
+    ["応接", "おうせつ", "réception"]
+  ],
+  "換": [
+    ["交換", "こうかん", "échange, permutation"],
+    ["換える", "かえる", "changer, remplacer"],
+    ["換気扇", "かんきせん", "ventilateur"]
+  ],
+  "損": [["損", "そん", "perte"]],
+  "改": [
+    ["改札", "かいさつ", "contrôle des billets"],
+    ["改める", "あらためる", "corriger, réformer"]
+  ],
+  "敬": [
+    ["敬語", "けいご", "langage honorifique"],
+    ["尊敬", "そんけい", "respect"]
+  ],
+  "星": [["星", "ほし", "étoile"]],
+  "普": [
+    ["普通", "ふつう", "ordinaire, normal"],
+    ["普段", "ふだん", "ordinairement, habituellement"]
+  ],
+  "曇": [
+    ["曇り", "くもり", "temps nuageux"],
+    ["曇る", "くもる", "se couvrir"]
+  ],
+  "替": [
+    ["両替", "りょうがえ", "change, échange"],
+    ["着替え", "きがえ", "vêtements de rechange"],
+    ["着替える", "きがえる", "changer de vêtements"]
+  ],
+  "札": [
+    ["札", "さつ", "billet, étiquette"],
+    ["改札", "かいさつ", "contrôle des billets"],
+    ["名札", "なふだ", "badge, étiquette"]
+  ],
+  "机": [["机", "つくえ", "bureau, pupitre"]],
+  "材": [["材料", "ざいりょう", "matériau, ingrédient"]],
+  "村": [["村", "むら", "village"]],
+  "板": [
+    ["黒板", "こくばん", "tableau noir"],
+    ["看板", "かんばん", "enseigne, pancarte"],
+    ["掲示板", "けいじばん", "tableau d'affichage"]
+  ],
+  "林": [
+    ["林", "はやし", "petit bois"],
+    ["森林", "しんりん", "forêt"]
+  ],
+  "枝": [["枝", "えだ", "branche"]],
+  "枯": [["枯れる", "かれる", "se dessécher, se faner"]],
+  "柔": [
+    ["柔道", "じゅうどう", "judo"],
+    ["柔らかい", "やわらかい", "mou, tendre"]
+  ],
+  "査": [
+    ["検査", "けんさ", "inspection, examen"],
+    ["調査", "ちょうさ", "enquête, sondage"]
+  ],
+  "栄": [["栄養", "えいよう", "nutrition"]],
+  "根": [
+    ["根", "ね", "racine"],
+    ["屋根", "やね", "toit"]
+  ],
+  "械": [["機械", "きかい", "machine, mécanisme"]],
+  "棒": [
+    ["泥棒", "どろぼう", "voleur, vol"],
+    ["棒", "ぼう", "bâton, perche"]
+  ],
+  "森": [
+    ["森", "もり", "forêt"],
+    ["森林", "しんりん", "forêt"]
+  ],
+  "植": [["植える", "うえる", "planter, cultiver"]],
+  "橋": [["橋", "はし", "pont"]],
+  "歴": [
+    ["歴史", "れきし", "histoire"],
+    ["学歴", "がくれき", "diplôme, formation"]
+  ],
+  "毒": [
+    ["毒", "どく", "poison"],
+    ["気の毒", "きのどく", "désolé pour, à plaindre"]
+  ],
+  "比": [
+    ["比べる", "くらべる", "comparer"],
+    ["比較", "ひかく", "comparaison"]
+  ],
+  "毛": [
+    ["毛", "け", "poil, cheveu"],
+    ["毛布", "もうふ", "couverture"],
+    ["髪の毛", "かみのけ", "cheveux"]
+  ],
+  "氷": [["氷", "こおり", "glace, glaçon"]],
+  "汗": [["汗", "あせ", "sueur"]],
+  "汚": [
+    ["汚い", "きたない", "sale, malpropre"],
+    ["汚れる", "よごれる", "se salir"],
+    ["汚す", "よごす", "salir, souiller"]
+  ],
+  "池": [
+    ["池", "いけ", "étang, lac"],
+    ["電池", "でんち", "pile, batterie"]
+  ],
+  "沈": [["沈む", "しずむ", "couler, s'enfoncer"]],
+  "河": [["河", "かわ", "fleuve, rivière"]],
+  "沸": [
+    ["沸く", "わく", "bouillir"],
+    ["沸かす", "わかす", "faire bouillir"],
+    ["沸騰", "ふっとう", "ébullition, bouillir"]
+  ],
+  "油": [
+    ["醤油", "しょうゆ", "sauce soja"],
+    ["油", "あぶら", "huile, pétrole"],
+    ["石油", "せきゆ", "pétrole"]
+  ],
+  "泉": [["温泉", "おんせん", "source thermale"]],
+  "泊": [
+    ["泊まる", "とまる", "loger, dormir"],
+    ["泊める", "とめる", "héberger"]
+  ],
+  "波": [["波", "なみ", "vague, onde"]],
+  "泥": [["泥棒", "どろぼう", "voleur, vol"]],
+  "浅": [["浅い", "あさい", "peu profond"]],
+  "浴": [
+    ["浴びる", "あびる", "prendre (une douche), recevoir"],
+    ["浴衣", "ゆかた", "yukata"]
+  ],
+  "涙": [["涙", "なみだ", "larme"]],
+  "液": [["液", "えき", "liquide"]],
+  "涼": [["涼しい", "すずしい", "frais, agréable"]],
+  "混": [
+    ["混雑", "こんざつ", "encombrement, cohue"],
+    ["混ぜる", "まぜる", "mélanger"]
+  ],
+  "清": [
+    ["清潔", "せいけつ", "propre, hygiénique"],
+    ["清掃", "せいそう", "nettoyage"]
+  ],
+  "減": [
+    ["減る", "へる", "diminuer, décroître"],
+    ["減少", "げんしょう", "diminution, déclin"],
+    ["減らす", "へらす", "réduire, diminuer"]
+  ],
+  "温": [
+    ["温い", "ぬるい", "tiède"],
+    ["温泉", "おんせん", "source thermale"],
+    ["温かい", "あたたかい", "chaud, chaleureux"]
+  ],
+  "測": [["測る", "はかる", "mesurer"]],
+  "湖": [["湖", "みずうみ", "lac"]],
+  "湯": [["湯", "ゆ", "eau chaude"]],
+  "湿": [["湿気", "しっけ", "humidité"]],
+  "準": [["準備", "じゅんび", "préparation"]],
+  "濃": [["濃い", "こい", "foncé, concentré"]],
+  "濯": [["洗濯", "せんたく", "lessive, lavage"]],
+  "灯": [["電灯", "でんとう", "lampe électrique"]],
+  "灰": [["灰皿", "はいざら", "cendrier"]],
+  "焼": [
+    ["焼く", "やく", "griller, cuire"],
+    ["焼ける", "やける", "être grillé, brûler"],
+    ["焼きそば", "やきそば", "nouilles sautées"]
+  ],
+  "燃": [["燃える", "もえる", "brûler, flamber"]],
+  "燥": [["乾燥", "かんそう", "sécheresse, aridité"]],
+  "片": [
+    ["片仮名", "かたかな", "katakana"],
+    ["片付ける", "かたづける", "ranger"],
+    ["片道", "かたみち", "aller simple"]
+  ],
+  "玉": [["お年玉", "おとしだま", "étrennes"]],
+  "珍": [["珍しい", "めずらしい", "rare, insolite"]],
+  "瓶": [
+    ["花瓶", "かびん", "vase"],
+    ["瓶", "びん", "bouteille, bocal"]
+  ],
+  "甘": [["甘い", "あまい", "sucré, doux"]],
+  "畳": [["畳", "たたみ", "tatami"]],
+  "皮": [["皮", "かわ", "peau"]],
+  "皿": [
+    ["灰皿", "はいざら", "cendrier"],
+    ["皿", "さら", "assiette"]
+  ],
+  "県": [["県", "けん", "préfecture"]],
+  "短": [
+    ["短い", "みじかい", "court"],
+    ["短気", "たんき", "impulsif"]
+  ],
+  "砂": [
+    ["砂糖", "さとう", "sucre"],
+    ["砂", "すな", "sable"]
+  ],
+  "硬": [
+    ["硬い", "かたい", "dur, rigide"],
+    ["硬", "こう", "dur, rigide"]
+  ],
+  "磨": [
+    ["磨く", "みがく", "polir, frotter"],
+    ["歯磨き", "はみがき", "brossage des dents"]
+  ],
+  "祈": [["祈る", "いのる", "prier, supplier"]],
+  "祝": [
+    ["お祝い", "おいわい", "félicitations, cadeau"],
+    ["祝い", "いわい", "célébration, félicitations"]
+  ],
+  "祭": [["祭り", "まつり", "fête, festival"]],
+  "禁": [
+    ["禁煙", "きんえん", "interdiction de fumer"],
+    ["禁止", "きんし", "interdiction, défendu"],
+    ["厳禁", "げんきん", "strictement interdit"]
+  ],
+  "秒": [["秒", "びょう", "seconde"]],
+  "移": [
+    ["移る", "うつる", "se déplacer, changer"],
+    ["移す", "うつす", "déplacer, transférer"],
+    ["移動", "いどう", "mouvement, déplacement"]
+  ],
+  "税": [["税金", "ぜいきん", "impôt, taxe"]],
+  "章": [["文章", "ぶんしょう", "texte, phrase"]],
+  "競": [["競争", "きょうそう", "compétition"]],
+  "符": [["切符", "きっぷ", "billet, ticket"]],
+  "筆": [
+    ["鉛筆", "えんぴつ", "crayon"],
+    ["万年筆", "まんねんひつ", "stylo plume"],
+    ["筆者", "ひっしゃ", "auteur"]
+  ],
+  "筒": [
+    ["封筒", "ふうとう", "enveloppe"],
+    ["水筒", "すいとう", "gourde"]
+  ],
+  "算": [
+    ["計算", "けいさん", "calcul, compte"],
+    ["算数", "さんすう", "arithmétique"]
+  ],
+  "築": [["建築", "けんちく", "architecture, bâtiment"]],
+  "簡": [["簡単", "かんたん", "simple, facile"]],
+  "粉": [["小麦粉", "こむぎこ", "farine de blé"]],
+  "糸": [["糸", "いと", "fil"]],
+  "紅": [["紅茶", "こうちゃ", "thé noir"]],
+  "純": [["単純", "たんじゅん", "simple"]],
+  "細": [
+    ["細い", "ほそい", "fin, mince"],
+    ["細かい", "こまかい", "fin, détaillé"],
+    ["細長い", "ほそながい", "étroit, allongé"]
+  ],
+  "紹": [["紹介", "しょうかい", "présentation, introduction"]],
+  "絡": [["連絡", "れんらく", "contact, liaison"]],
+  "綿": [["木綿", "もめん", "coton"]],
+  "緑": [["緑", "みどり", "vert"]],
+  "線": [
+    ["線", "せん", "ligne"],
+    ["新幹線", "しんかんせん", "train à grande vitesse"],
+    ["下線", "かせん", "soulignement"]
+  ],
+  "編": [["編む", "あむ", "tricoter, tresser"]],
+  "練": [
+    ["練習", "れんしゅう", "entraînement"],
+    ["訓練", "くんれん", "entraînement, exercice"]
+  ],
+  "績": [["成績", "せいせき", "résultats, notes"]],
+  "缶": [
+    ["缶", "かん", "boîte de conserve"],
+    ["空き缶", "あきかん", "boîte vide"]
+  ],
+  "翌": [
+    ["翌朝", "よくあさ", "lendemain matin"],
+    ["翌日", "よくじつ", "lendemain"],
+    ["翌年", "よくねん", "année suivante"]
+  ],
+  "肌": [["肌", "はだ", "peau, teint"]],
+  "肩": [["肩", "かた", "épaule"]],
+  "胸": [["胸", "むね", "poitrine"]],
+  "腕": [
+    ["腕", "うで", "bras, compétence"],
+    ["腕時計", "うでどけい", "montre-bracelet"]
+  ],
+  "腰": [["腰", "こし", "taille, hanches"]],
+  "臓": [["心臓", "しんぞう", "cœur"]],
+  "舟": [["舟", "ふね", "bateau"]],
+  "芸": [["芸術", "げいじゅつ", "art"]],
+  "荷": [["荷物", "にもつ", "bagage, colis"]],
+  "菓": [
+    ["お菓子", "おかし", "bonbon, gâteau"],
+    ["菓子", "かし", "gâteau, confiserie"],
+    ["洋菓子", "ようがし", "pâtisserie occidentale"]
+  ],
+  "菜": [
+    ["野菜", "やさい", "légume"],
+    ["白菜", "はくさい", "chou chinois"]
+  ],
+  "蔵": [
+    ["冷蔵庫", "れいぞうこ", "réfrigérateur"],
+    ["冷蔵", "れいぞう", "réfrigération"]
+  ],
+  "薄": [["薄い", "うすい", "fin, mince, léger"]],
+  "虫": [
+    ["虫", "むし", "insecte"],
+    ["虫歯", "むしば", "carie"]
+  ],
+  "血": [
+    ["血", "ち", "sang"],
+    ["血圧", "けつあつ", "tension artérielle"]
+  ],
+  "衣": [
+    ["衣服", "いふく", "vêtements"],
+    ["衣類", "いるい", "vêtements, habits"],
+    ["浴衣", "ゆかた", "yukata"]
+  ],
+  "袋": [
+    ["袋", "ふくろ", "sac"],
+    ["手袋", "てぶくろ", "gant"]
+  ],
+  "装": [["服装", "ふくそう", "vêtements, tenue"]],
+  "裏": [
+    ["裏", "うら", "revers, arrière"],
+    ["裏側", "うらがわ", "revers, arrière"]
+  ],
+  "複": [
+    ["複雑", "ふくざつ", "compliqué, complexe"],
+    ["複数", "ふくすう", "pluriel, plusieurs"]
+  ],
+  "角": [
+    ["角", "かど", "coin, angle"],
+    ["方角", "ほうがく", "direction, point cardinal"],
+    ["四角い", "しかくい", "carré"]
+  ],
+  "触": [
+    ["触る", "さわる", "toucher, palper"],
+    ["触れる", "ふれる", "toucher à, frôler"]
+  ],
+  "訓": [["訓練", "くんれん", "entraînement, exercice"]],
+  "設": [
+    ["建設", "けんせつ", "construction, édification"],
+    ["施設", "しせつ", "installation, équipement"],
+    ["設ける", "もうける", "établir, créer"]
+  ],
+  "詰": [["詰める", "つめる", "remplir, serrer"]],
+  "誌": [["雑誌", "ざっし", "magazine, revue"]],
+  "課": [
+    ["課長", "かちょう", "chef de section"],
+    ["課", "か", "leçon"]
+  ],
+  "講": [
+    ["講義", "こうぎ", "cours, leçon"],
+    ["講堂", "こうどう", "amphithéâtre, auditorium"],
+    ["休講", "きゅうこう", "cours annulé"]
+  ],
+  "象": [
+    ["象", "ぞう", "éléphant"],
+    ["印象", "いんしょう", "impression"]
+  ],
+  "貯": [["貯金", "ちょきん", "économies"]],
+  "貿": [["貿易", "ぼうえき", "commerce, échange commercial"]],
+  "贈": [
+    ["贈り物", "おくりもの", "cadeau"],
+    ["贈る", "おくる", "offrir, envoyer"]
+  ],
+  "超": [["超える", "こえる", "dépasser"]],
+  "踊": [
+    ["踊り", "おどり", "danse"],
+    ["踊る", "おどる", "danser"]
+  ],
+  "軽": [["軽い", "かるい", "léger, bénin"]],
+  "輪": [["指輪", "ゆびわ", "bague"]],
+  "輸": [
+    ["輸出", "ゆしゅつ", "exporter, exportation"],
+    ["輸入", "ゆにゅう", "importer, importation"]
+  ],
+  "辛": [
+    ["辛い", "つらい", "épicé, pénible"],
+    ["塩辛い", "しおからい", "salé"],
+    ["唐辛子", "とうがらし", "piment"]
+  ],
+  "農": [["農業", "のうぎょう", "agriculture"]],
+  "辺": [
+    ["辺", "あたり", "environs, alentours"],
+    ["辺り", "あたり", "environs, alentours"]
+  ],
+  "逆": [["逆", "ぎゃく", "inverse, contraire"]],
+  "郊": [["郊外", "こうがい", "banlieue"]],
+  "郵": [
+    ["郵便", "ゆうびん", "courrier, poste"],
+    ["郵送", "ゆうそう", "envoyer par courrier"]
+  ],
+  "量": [
+    ["量", "りょう", "quantité"],
+    ["音量", "おんりょう", "volume sonore"],
+    ["大量", "たいりょう", "grande quantité"]
+  ],
+  "針": [["針", "はり", "aiguille"]],
+  "鉄": [
+    ["地下鉄", "ちかてつ", "métro"],
+    ["鉄道", "てつどう", "chemin de fer, train"]
+  ],
+  "録": [
+    ["記録", "きろく", "enregistrement, dossier"],
+    ["録音", "ろくおん", "enregistrement"]
+  ],
+  "門": [
+    ["門", "もん", "porte, portail"],
+    ["専門", "せんもん", "spécialité"],
+    ["正門", "せいもん", "porte principale"]
+  ],
+  "防": [["防ぐ", "ふせぐ", "prévenir, empêcher"]],
+  "隅": [["隅", "すみ", "coin"]],
+  "階": [["階段", "かいだん", "escalier"]],
+  "雲": [["雲", "くも", "nuage"]],
+  "零": [["零", "れい", "zéro"]],
+  "震": [["地震", "じしん", "tremblement de terre"]],
+  "革": [["革", "かわ", "cuir, peau"]],
+  "順": [
+    ["順", "じゅん", "ordre, rang"],
+    ["順番", "じゅんばん", "tour, ordre"]
+  ],
+  "預": [
+    ["預かる", "あずかる", "garder, prendre en charge"],
+    ["預ける", "あずける", "confier, déposer"]
+  ],
+  "香": [["香り", "かおり", "parfum, arôme"]],
+  "駐": [["駐車", "ちゅうしゃ", "stationnement"]],
+  "骨": [
+    ["骨", "ほね", "os"],
+    ["骨折", "こっせつ", "fracture"]
+  ],
+  "麦": [
+    ["小麦粉", "こむぎこ", "farine de blé"],
+    ["蕎麦", "そば", "nouilles de sarrasin (soba)"]
+  ],
+  "黄": [
+    ["黄色", "きいろ", "jaune"],
+    ["黄色い", "きいろい", "jaune"]
+  ],
+  "鼻": [["鼻", "はな", "nez"]],
+  "齢": [["年齢", "ねんれい", "âge"]],
+  "丁": [
+    ["丁度", "ちょうど", "exactement"],
+    ["丁寧", "ていねい", "poli, soigné"],
+    ["包丁", "ほうちょう", "couteau de cuisine"]
+  ],
+  "丘": [["丘", "おか", "colline"]],
+  "乏": [["貧乏", "びんぼう", "pauvreté, pauvre"]],
+  "井": [["天井", "てんじょう", "plafond"]],
+  "仮": [
+    ["平仮名", "ひらがな", "hiragana"],
+    ["片仮名", "かたかな", "katakana"],
+    ["仮名", "かな", "kana"]
+  ],
+  "企": [["企業", "きぎょう", "entreprise"]],
+  "伯": [["伯父", "おじ", "oncle paternel"]],
+  "価": [
+    ["価格", "かかく", "prix"],
+    ["価値", "かち", "valeur"],
+    ["高価", "こうか", "cher, coûteux"]
+  ],
+  "修": [["修理", "しゅうり", "réparation"]],
+  "倉": [["倉庫", "そうこ", "entrepôt, remise"]],
+  "健": [["健康", "けんこう", "santé"]],
+  "傘": [["傘", "かさ", "parapluie"]],
+  "傷": [["傷", "きず", "blessure, cicatrice"]],
+  "僕": [["僕", "ぼく", "je, moi"]],
+  "儀": [["お辞儀", "おじぎ", "salutation"]],
+  "免": [["免許", "めんきょ", "permis, licence"]],
+  "典": [["辞典", "じてん", "dictionnaire"]],
+  "冗": [["冗談", "じょうだん", "blague, plaisanterie"]],
+  "削": [["削る", "けずる", "raser, réduire"]],
+  "剤": [["洗剤", "せんざい", "lessive, détergent"]],
+  "功": [["成功", "せいこう", "succès"]],
+  "卓": [
+    ["卓球", "たっきゅう", "ping-pong"],
+    ["電卓", "でんたく", "calculatrice"]
+  ],
+  "博": [["博物館", "はくぶつかん", "musée"]],
+  "却": [["返却", "へんきゃく", "restitution"]],
+  "厳": [
+    ["厳しい", "きびしい", "sévère, strict"],
+    ["厳禁", "げんきん", "strictement interdit"]
+  ],
+  "叔": [
+    ["叔父さん", "おじさん", "oncle maternel"],
+    ["叔母さん", "おばさん", "tante maternelle"]
+  ],
+  "句": [["文句", "もんく", "plainte, réclamation"]],
+  "司": [
+    ["司会", "しかい", "présentation"],
+    ["上司", "じょうし", "supérieur hiérarchique"]
+  ],
+  "吐": [["吐く", "はく", "vomir, cracher"]],
+  "呂": [["風呂", "ふろ", "bain, salle de bain"]],
+  "唇": [["唇", "くちびる", "lèvre"]],
+  "器": [
+    ["楽器", "がっき", "instrument de musique"],
+    ["食器", "しょっき", "vaisselle, ustensile"],
+    ["容器", "ようき", "récipient, conteneur"]
+  ],
+  "基": [
+    ["基礎", "きそ", "fondation, base"],
+    ["基本", "きほん", "principe fondamental"],
+    ["基づく", "もとづく", "se fonder sur"]
+  ],
+  "塾": [["塾", "じゅく", "cours particuliers"]],
+  "壁": [["壁", "かべ", "mur"]],
+  "壇": [["花壇", "かだん", "parterre"]],
+  "壊": [
+    ["壊す", "こわす", "casser, détruire"],
+    ["壊れる", "こわれる", "se casser, se briser"]
+  ],
+  "奏": [["演奏", "えんそう", "interprétation musicale"]],
+  "奪": [["奪う", "うばう", "voler, enlever"]],
+  "妙": [["微妙", "びみょう", "délicat, subtil"]],
+  "姿": [["姿勢", "しせい", "posture"]],
+  "嫌": [
+    ["嫌", "いや", "désagréable, détesté"],
+    ["嫌い", "きらい", "détesté, que l'on n'aime pas"],
+    ["嫌う", "きらう", "détester, avoir en horreur"]
+  ],
+  "嬢": [["お嬢さん", "おじょうさん", "demoiselle"]],
+  "宣": [["宣伝", "せんでん", "publicité, propagande"]],
+  "寂": [["寂しい", "さびしい", "solitaire, triste"]],
+  "密": [["秘密", "ひみつ", "secret"]],
+  "寧": [["丁寧", "ていねい", "poli, soigné"]],
+  "射": [["注射", "ちゅうしゃ", "injection"]],
+  "尋": [["尋ねる", "たずねる", "demander, interroger"]],
+  "就": [["就職", "しゅうしょく", "embauche, emploi"]],
+  "屈": [["退屈", "たいくつ", "ennui"]],
+  "展": [
+    ["展覧", "てんらん", "exposition"],
+    ["発展", "はってん", "développement, progrès"]
+  ],
+  "履": [["履く", "はく", "chausser, enfiler"]],
+  "帳": [
+    ["手帳", "てちょう", "carnet"],
+    ["通帳", "つうちょう", "carnet bancaire"]
+  ],
+  "幹": [["新幹線", "しんかんせん", "train à grande vitesse"]],
+  "康": [["健康", "けんこう", "santé"]],
+  "廊": [["廊下", "ろうか", "couloir"]],
+  "弁": [["弁当", "べんとう", "repas préparé"]],
+  "張": [
+    ["緊張", "きんちょう", "tension, trac"],
+    ["頑張る", "がんばる", "persévérer, faire de son mieux"],
+    ["主張", "しゅちょう", "opinion, affirmation"]
+  ],
+  "弾": [["弾く", "ひく", "jouer (d'un instrument)"]],
+  "影": [
+    ["影", "かげ", "ombre"],
+    ["影響", "えいきょう", "influence"]
+  ],
+  "往": [["往復", "おうふく", "aller-retour"]],
+  "微": [["微妙", "びみょう", "délicat, subtil"]],
+  "徴": [["特徴", "とくちょう", "caractéristique"]],
+  "志": [["意志", "いし", "volonté, intention"]],
+  "応": [
+    ["一応", "いちおう", "en principe, tant bien que mal"],
+    ["応援", "おうえん", "soutien, appui"],
+    ["応接", "おうせつ", "réception"]
+  ],
+  "怪": [["怪しい", "あやしい", "suspect, étrange"]],
+  "悔": [["悔しい", "くやしい", "frustrant, vexant"]],
+  "惑": [["迷惑", "めいわく", "gêne, ennui"]],
+  "惜": [["惜しい", "おしい", "regrettable, dommage"]],
+  "態": [["状態", "じょうたい", "état, condition"]],
+  "慎": [["慎重", "しんちょう", "prudent, prudence"]],
+  "慢": [
+    ["我慢", "がまん", "patience, retenue"],
+    ["自慢", "じまん", "fierté, vantardise"]
+  ],
+  "慮": [["遠慮", "えんりょ", "réserve, retenue"]],
+  "慰": [["慰める", "なぐさめる", "consoler, réconforter"]],
+  "憧": [
+    ["憧れ", "あこがれ", "rêve, idéal"],
+    ["憧れる", "あこがれる", "rêver de, admirer"]
+  ],
+  "懐": [["懐かしい", "なつかしい", "nostalgique, attachant"]],
+  "懸": [["一生懸命", "いっしょうけんめい", "de toutes ses forces"]],
+  "我": [["我慢", "がまん", "patience, retenue"]],
+  "房": [
+    ["暖房", "だんぼう", "chauffage"],
+    ["冷房", "れいぼう", "climatisation"],
+    ["文房具", "ぶんぼうぐ", "fournitures de bureau"]
+  ],
+  "扇": [["換気扇", "かんきせん", "ventilateur"]],
+  "扱": [["扱う", "あつかう", "traiter, manier"]],
+  "抑": [["抑える", "おさえる", "réprimer, retenir"]],
+  "択": [["選択", "せんたく", "choix, sélection"]],
+  "抵": [["大抵", "たいてい", "généralement"]],
+  "挙": [["挙げる", "あげる", "lever, citer"]],
+  "振": [
+    ["振る", "ふる", "agiter, secouer"],
+    ["振り込み", "ふりこみ", "virement"],
+    ["振り込む", "ふりこむ", "virer"]
+  ],
+  "授": [["授業", "じゅぎょう", "cours, leçon"]],
+  "掲": [
+    ["掲示", "けいじ", "affichage, annonce"],
+    ["掲示板", "けいじばん", "tableau d'affichage"]
+  ],
+  "描": [["描く", "えがく", "dessiner, peindre"]],
+  "握": [["握る", "にぎる", "serrer, saisir"]],
+  "援": [["応援", "おうえん", "soutien, appui"]],
+  "揺": [["揺れる", "ゆれる", "osciller, trembler"]],
+  "携": [["携帯", "けいたい", "portable, téléphone"]],
+  "撮": [["撮る", "とる", "photographier, filmer"]],
+  "操": [["体操", "たいそう", "gymnastique"]],
+  "故": [
+    ["故障", "こしょう", "panne, défaillance"],
+    ["事故", "じこ", "accident"],
+    ["故郷", "こきょう", "pays natal, terre natale"]
+  ],
+  "整": [
+    ["整理", "せいり", "rangement, organisation"],
+    ["調整", "ちょうせい", "ajustement"]
+  ],
+  "敵": [
+    ["敵", "てき", "ennemi, adversaire"],
+    ["素敵", "すてき", "joli, charmant"]
+  ],
+  "施": [["施設", "しせつ", "installation, équipement"]],
+  "旬": [["中旬", "ちゅうじゅん", "mi-mois"]],
+  "是": [["是非", "ぜひ", "absolument, oui ou non"]],
+  "暇": [["暇", "ひま", "temps libre, loisir"]],
+  "暑": [["暑い", "あつい", "chaud"]],
+  "暖": [
+    ["暖かい", "あたたかい", "chaud, chaleureux"],
+    ["暖房", "だんぼう", "chauffage"]
+  ],
+  "柄": [["柄", "がら", "motif, caractère"]],
+  "案": [
+    ["案内", "あんない", "guide, indication"],
+    ["案", "あん", "idée, plan"],
+    ["案外", "あんがい", "étonnamment, contre toute attente"]
+  ],
+  "桜": [["桜", "さくら", "cerisier, fleur de cerisier"]],
+  "梅": [
+    ["梅", "うめ", "abricot japonais"],
+    ["梅雨", "つゆ", "saison des pluies"]
+  ],
+  "棚": [
+    ["本棚", "ほんだな", "bibliothèque, étagère"],
+    ["棚", "たな", "étagère"],
+    ["網棚", "あみだな", "filet à bagages"]
+  ],
+  "検": [
+    ["検査", "けんさ", "inspection, examen"],
+    ["検討", "けんとう", "examen, étude"]
+  ],
+  "標": [["目標", "もくひょう", "objectif, cible"]],
+  "歓": [["歓迎", "かんげい", "accueil, bienvenue"]],
+  "殴": [["殴る", "なぐる", "frapper, cogner"]],
+  "氏": [
+    ["彼氏", "かれし", "petit ami"],
+    ["氏名", "しめい", "nom complet"]
+  ],
+  "汁": [
+    ["みそ汁", "みそしる", "soupe miso"],
+    ["汁", "しる", "bouillon, jus"]
+  ],
+  "汰": [["御無沙汰", "ごぶさた", "longtemps que je ne vous ai vu"]],
+  "汽": [["汽車", "きしゃ", "train à vapeur"]],
+  "沙": [["御無沙汰", "ごぶさた", "longtemps que je ne vous ai vu"]],
+  "沢": [["沢山", "たくさん", "beaucoup"]],
+  "沿": [["沿い", "そい", "le long de"]],
+  "泡": [["泡", "あわ", "bulle, mousse"]],
+  "泣": [["泣く", "なく", "pleurer"]],
+  "派": [
+    ["立派", "りっぱ", "magnifique, splendide"],
+    ["派手", "はで", "voyant, tape-à-l'œil"]
+  ],
+  "渋": [["渋滞", "じゅうたい", "embouteillage"]],
+  "湧": [["湧く", "わく", "jaillir, sourdre"]],
+  "源": [["資源", "しげん", "ressource"]],
+  "滑": [["滑る", "すべる", "glisser, déraper"]],
+  "滞": [
+    ["渋滞", "じゅうたい", "embouteillage"],
+    ["滞在", "たいざい", "séjour"]
+  ],
+  "漫": [["漫画", "まんが", "manga, bande dessinée"]],
+  "漬": [["漬ける", "つける", "faire mariner, tremper"]],
+  "潔": [["清潔", "せいけつ", "propre, hygiénique"]],
+  "激": [["感激", "かんげき", "émotion vive"]],
+  "災": [["火災", "かさい", "incendie"]],
+  "為": [["為", "ため", "pour, afin de"]],
+  "煮": [
+    ["煮る", "にる", "cuire à la cocotte"],
+    ["煮物", "にもの", "plat mijoté"]
+  ],
+  "狭": [["狭い", "せまい", "étroit"]],
+  "猿": [["猿", "さる", "singe"]],
+  "玄": [["玄関", "げんかん", "entrée, vestibule"]],
+  "環": [["環境", "かんきょう", "environnement"]],
+  "癖": [["癖", "くせ", "habitude, manie"]],
+  "盛": [["盛ん", "さかん", "florissant, actif"]],
+  "看": [
+    ["看護", "かんご", "soins infirmiers"],
+    ["看板", "かんばん", "enseigne, pancarte"]
+  ],
+  "眺": [["眺める", "ながめる", "contempler"]],
+  "眼": [["眼鏡", "めがね", "lunettes"]],
+  "礎": [["基礎", "きそ", "fondation, base"]],
+  "秘": [
+    ["秘密", "ひみつ", "secret"],
+    ["秘書", "ひしょ", "secrétaire"]
+  ],
+  "稼": [["稼ぐ", "かせぐ", "gagner de l'argent"]],
+  "穴": [["穴", "あな", "trou, cavité"]],
+  "第": [["次第に", "しだいに", "graduellement, progressivement"]],
+  "策": [["策", "さく", "stratégie, moyen"]],
+  "箇": [["箇所", "かしょ", "endroit, lieu"]],
+  "節": [["季節", "きせつ", "saison"]],
+  "糖": [["砂糖", "さとう", "sucre"]],
+  "紀": [["世紀", "せいき", "siècle"]],
+  "納": [
+    ["納豆", "なっとう", "natté"],
+    ["納得", "なっとく", "accord, compréhension"]
+  ],
+  "級": [
+    ["初級", "しょきゅう", "niveau débutant"],
+    ["上級", "じょうきゅう", "niveau supérieur"],
+    ["中級", "ちゅうきゅう", "niveau intermédiaire"]
+  ],
+  "素": [
+    ["素直", "すなお", "franc, sincère"],
+    ["素敵", "すてき", "joli, charmant"]
+  ],
+  "結": [
+    ["結構", "けっこう", "assez, plutôt ; très bien, ça suffit"],
+    ["結婚", "けっこん", "mariage"],
+    ["結果", "けっか", "résultat, conséquence"]
+  ],
+  "絞": [["絞る", "しぼる", "presser, essorer"]],
+  "絹": [["絹", "きぬ", "soie"]],
+  "網": [
+    ["網", "あみ", "filet, treillis"],
+    ["網棚", "あみだな", "filet à bagages"]
+  ],
+  "綺": [["綺麗", "きれい", "beau, propre"]],
+  "緊": [["緊張", "きんちょう", "tension, trac"]],
+  "締": [
+    ["締める", "しめる", "serrer, fermer"],
+    ["締め切り", "しめきり", "date limite"]
+  ],
+  "緩": [["緩い", "ゆるい", "lâche, mou"]],
+  "縛": [["縛る", "しばる", "attacher, lier"]],
+  "縮": [["縮小", "しゅくしょう", "réduction, diminution"]],
+  "繰": [
+    ["繰り返す", "くりかえす", "répéter"],
+    ["繰り返し", "くりかえし", "répétition"]
+  ],
+  "義": [["講義", "こうぎ", "cours, leçon"]],
+  "翻": [["翻訳", "ほんやく", "traduction"]],
+  "脚": [["脚", "あし", "jambe, pied"]],
+  "脱": [["脱ぐ", "ぬぐ", "enlever, ôter"]],
+  "腐": [["腐る", "くさる", "pourrir, se gâter"]],
+  "臭": [["面倒臭い", "めんどうくさい", "ennuyeux, compliqué"]],
+  "致": [["致す", "いたす", "faire, agir"]],
+  "興": [["興味", "きょうみ", "intérêt"]],
+  "舌": [["舌", "した", "langue"]],
+  "舎": [["田舎", "いなか", "campagne, province"]],
+  "芝": [
+    ["芝", "しば", "gazon"],
+    ["芝生", "しばふ", "pelouse"]
+  ],
+  "虎": [["虎", "とら", "tigre"]],
+  "蚊": [["蚊", "か", "moustique"]],
+  "街": [["街", "まち", "rue, ville"]],
+  "製": [["製品", "せいひん", "produit"]],
+  "褒": [["褒める", "ほめる", "féliciter, louer"]],
+  "襟": [["襟", "えり", "col"]],
+  "視": [["無視", "むし", "ignorer, négliger"]],
+  "覧": [
+    ["御覧", "ごらん", "regarde (forme honorifique)"],
+    ["展覧", "てんらん", "exposition"]
+  ],
+  "討": [["検討", "けんとう", "examen, étude"]],
+  "訳": [
+    ["訳", "わけ", "traduction, sens, raison"],
+    ["翻訳", "ほんやく", "traduction"],
+    ["通訳", "つうやく", "interprète, interpréter"]
+  ],
+  "診": [
+    ["診察", "しんさつ", "consultation médicale"],
+    ["診断", "しんだん", "diagnostic"]
+  ],
+  "証": [["証明", "しょうめい", "preuve, justification"]],
+  "詳": [["詳しい", "くわしい", "détaillé, précis"]],
+  "誕": [["誕生", "たんじょう", "naissance"]],
+  "誘": [
+    ["誘う", "さそう", "inviter, inciter"],
+    ["誘い", "さそい", "invitation, tentation"]
+  ],
+  "請": [["申請", "しんせい", "demande officielle"]],
+  "謝": [
+    ["感謝", "かんしゃ", "gratitude"],
+    ["謝る", "あやまる", "s'excuser"]
+  ],
+  "譲": [["譲る", "ゆずる", "céder, laisser"]],
+  "護": [
+    ["看護", "かんご", "soins infirmiers"],
+    ["介護", "かいご", "soins aux personnes"]
+  ],
+  "豆": [["納豆", "なっとう", "natté"]],
+  "豚": [
+    ["豚肉", "ぶたにく", "porc"],
+    ["豚", "ぶた", "porc"]
+  ],
+  "賃": [["家賃", "やちん", "loyer"]],
+  "趣": [["趣味", "しゅみ", "loisir, hobby"]],
+  "距": [["距離", "きょり", "distance"]],
+  "跳": [["跳ぶ", "とぶ", "sauter"]],
+  "踏": [["踏む", "ふむ", "marcher sur, fouler"]],
+  "較": [["比較", "ひかく", "comparaison"]],
+  "載": [
+    ["載る", "のる", "être chargé, figurer"],
+    ["載せる", "のせる", "mettre, placer"]
+  ],
+  "輩": [
+    ["先輩", "せんぱい", "aîné, senior"],
+    ["後輩", "こうはい", "cadet, junior"]
+  ],
+  "避": [["避難", "ひなん", "évacuation, refuge"]],
+  "邪": [
+    ["風邪", "かぜ", "rhume"],
+    ["邪魔", "じゃま", "gêner"]
+  ],
+  "郷": [["故郷", "こきょう", "pays natal, terre natale"]],
+  "酔": [["酔う", "よう", "être ivre"]],
+  "酢": [["酢", "す", "vinaigre"]],
+  "酸": [["酸っぱい", "すっぱい", "aigre, acide"]],
+  "釣": [
+    ["釣る", "つる", "pêcher"],
+    ["釣り", "つり", "pêche"],
+    ["お釣り", "おつり", "monnaie"]
+  ],
+  "鉛": [
+    ["鉛筆", "えんぴつ", "crayon"],
+    ["色鉛筆", "いろえんぴつ", "crayon de couleur"]
+  ],
+  "銭": [["小銭", "こぜに", "petite monnaie"]],
+  "鏡": [
+    ["眼鏡", "めがね", "lunettes"],
+    ["鏡", "かがみ", "miroir"]
+  ],
+  "随": [["随分", "ずいぶん", "beaucoup, pas mal"]],
+  "隔": [["間隔", "かんかく", "intervalle, écart"]],
+  "障": [["故障", "こしょう", "panne, défaillance"]],
+  "隠": [["隠す", "かくす", "cacher"]],
+  "隣": [["隣", "となり", "voisin, à côté"]],
+  "離": [
+    ["距離", "きょり", "distance"],
+    ["離す", "はなす", "séparer, éloigner"]
+  ],
+  "雷": [["雷", "かみなり", "tonnerre, éclair"]],
+  "響": [["影響", "えいきょう", "influence"]],
+  "頑": [["頑張る", "がんばる", "persévérer, faire de son mieux"]],
+  "飼": [["飼う", "かう", "élever, nourrir"]],
+  "飽": [["飽きる", "あきる", "se lasser, en avoir assez"]],
+  "飾": [
+    ["飾る", "かざる", "décorer, orner"],
+    ["飾り", "かざり", "décoration, ornement"]
+  ],
+  "養": [["栄養", "えいよう", "nutrition"]],
+  "駄": [["無駄", "むだ", "gaspillage, inutile"]],
+  "騒": [["騒ぐ", "さわぐ", "faire du bruit, s'agiter"]],
+  "騰": [["沸騰", "ふっとう", "ébullition, bouillir"]],
+  "驚": [["驚く", "おどろく", "être surpris"]],
+  "魔": [["邪魔", "じゃま", "gêner"]],
+  "鮮": [["新鮮", "しんせん", "frais"]],
+  "鶏": [
+    ["鶏肉", "とりにく", "viande de poulet"],
+    ["鶏", "にわとり", "poulet, poule"]
+  ],
+  "麗": [["綺麗", "きれい", "beau, propre"]],
+  "黙": [["黙る", "だまる", "se taire"]]
+}

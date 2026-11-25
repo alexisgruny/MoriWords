@@ -51,7 +51,11 @@ describe("mot de passe oublié", { timeout: 120_000 }, () => {
 
   it("ne révèle pas si une adresse a un compte", async () => {
     const before = sentEmails.length;
-    await expect(auth.api.requestPasswordReset({ body: { email: "personne-inconnue@example.com", redirectTo: "/nouveau-mot-de-passe" } })).resolves.toBeTruthy();
+    await expect(
+      auth.api.requestPasswordReset({
+        body: { email: "personne-inconnue@example.com", redirectTo: "/nouveau-mot-de-passe" },
+      }),
+    ).resolves.toBeTruthy();
     expect(sentEmails.length).toBe(before);
   });
 });

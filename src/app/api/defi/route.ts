@@ -47,13 +47,18 @@ export async function GET(request: Request) {
       const built = await Promise.all(
         buildChallenge(day).map(async (item) => {
           const withKanji = item.choices.filter((choice) => HAS_KANJI.test(choice));
-          const readings = Object.fromEntries(await Promise.all(withKanji.map(async (choice) => [choice, await readingOf(choice)] as const)));
+          const readings = Object.fromEntries(
+            await Promise.all(withKanji.map(async (choice) => [choice, await readingOf(choice)] as const)),
+          );
           return { ...item, readings };
         }),
       );
       // Deux premières demandes simultanées : la première écrite gagne, et
       // les deux renvoient celle-là.
-      await prisma.dailyChallenge.createMany({ data: [{ day, items: built as unknown as Prisma.InputJsonValue }], skipDuplicates: true });
+      await prisma.dailyChallenge.createMany({
+        data: [{ day, items: built as unknown as Prisma.InputJsonValue }],
+        skipDuplicates: true,
+      });
       items = (await prisma.dailyChallenge.findUniqueOrThrow({ where: { day } })).items;
     }
     return Response.json({ day, items }, { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400" } });

@@ -76,7 +76,11 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
     next: following ? { title: following.title, href: following.basePath } : null,
     partExam:
       course.parts && partIndex >= 0 && /^N[1-5]$/.test(course.level)
-        ? { href: `/paliers?examen=${course.level}-p${partIndex + 1}`, number: partIndex + 1, title: course.parts[partIndex].title }
+        ? {
+            href: `/paliers?examen=${course.level}-p${partIndex + 1}`,
+            number: partIndex + 1,
+            title: course.parts[partIndex].title,
+          }
         : null,
   };
   const showRomaji = lesson.exercise.kind !== "kana";
@@ -138,7 +142,15 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
                 kanji={part}
                 part={all.length > 1 ? `${index + 1}/${all.length}` : undefined}
                 // Une seule fois, sur le premier écran : le bouton vaut pour toute la leçon.
-                addAll={index === 0 ? <AddWordsToDeck words={kanjiToAdd} newDeck={LESSON_DECK} label={`＋ Ajouter ${kanjiToAdd.length > 1 ? `les ${kanjiToAdd.length} kanji` : "ce kanji"} à un deck`} /> : null}
+                addAll={
+                  index === 0 ? (
+                    <AddWordsToDeck
+                      words={kanjiToAdd}
+                      newDeck={LESSON_DECK}
+                      label={`＋ Ajouter ${kanjiToAdd.length > 1 ? `les ${kanjiToAdd.length} kanji` : "ce kanji"} à un deck`}
+                    />
+                  ) : null
+                }
               />
             )),
           },
@@ -150,7 +162,14 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
             id: "kana",
             title: "Le tableau des kana",
             screens: kanaRanges(lesson.exercise.script, lesson.exercise.groups).map((range) =>
-              lesson.exercise.kind === "kana" ? <LessonKanaTable key={range[0]} script={lesson.exercise.script} groups={lesson.exercise.groups} range={range} /> : null,
+              lesson.exercise.kind === "kana" ? (
+                <LessonKanaTable
+                  key={range[0]}
+                  script={lesson.exercise.script}
+                  groups={lesson.exercise.groups}
+                  range={range}
+                />
+              ) : null,
             ),
           },
         ]
@@ -167,7 +186,15 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
                   words={words}
                   part={all.length > 1 ? `${index + 1}/${all.length}` : undefined}
                   isBeginner={courseInfo.isBeginner}
-                  addAll={index === 0 ? <AddWordsToDeck words={wordsToAdd} newDeck={LESSON_DECK} label={`＋ Ajouter ${wordsToAdd.length > 1 ? `les ${wordsToAdd.length} mots` : "ce mot"} à un deck`} /> : null}
+                  addAll={
+                    index === 0 ? (
+                      <AddWordsToDeck
+                        words={wordsToAdd}
+                        newDeck={LESSON_DECK}
+                        label={`＋ Ajouter ${wordsToAdd.length > 1 ? `les ${wordsToAdd.length} mots` : "ce mot"} à un deck`}
+                      />
+                    ) : null
+                  }
                 />
               )),
               ...(vocabularyQuiz(lesson).length > 0
@@ -212,7 +239,11 @@ export function LessonView({ lesson, course }: { lesson: Lesson; course: Course 
             ]
           : []),
         <div key="exercise" className="flex flex-col gap-3 sm:gap-5">
-          <LessonExercise lesson={lesson} nextLesson={next ? { id: next.id, title: next.title } : null} course={courseInfo} />
+          <LessonExercise
+            lesson={lesson}
+            nextLesson={next ? { id: next.id, title: next.title } : null}
+            course={courseInfo}
+          />
           {lesson.morePractice ? (
             <p className="hidden text-center text-sm text-[var(--muted)] sm:block">
               Pour aller plus loin&nbsp;:{" "}
@@ -278,7 +309,8 @@ export function splitParagraph(paragraph: string): string[] {
     else parts.push(sentence);
   }
   // Pas de queue d'une demi-ligne : elle rejoint le morceau d'avant.
-  if (parts.length > 1 && parts[parts.length - 1].length < 50) parts.splice(-2, 2, `${parts[parts.length - 2]} ${parts[parts.length - 1]}`);
+  if (parts.length > 1 && parts[parts.length - 1].length < 50)
+    parts.splice(-2, 2, `${parts[parts.length - 2]} ${parts[parts.length - 1]}`);
   return parts;
 }
 
@@ -462,14 +494,27 @@ function TipBox({ tip }: { tip: string }) {
   );
 }
 
-function VocabularyPanel({ words, part, isBeginner, addAll }: { words: LessonExample[]; part?: string; isBeginner: boolean; addAll: ReactNode }) {
+function VocabularyPanel({
+  words,
+  part,
+  isBeginner,
+  addAll,
+}: {
+  words: LessonExample[];
+  part?: string;
+  isBeginner: boolean;
+  addAll: ReactNode;
+}) {
   return (
     <section className="panel" aria-label="Le vocabulaire de la leçon">
       <h2 className="text-lg font-bold text-[var(--ink)]">
-        Le vocabulaire de la leçon{part ? <span className="ml-1 text-sm font-normal text-[var(--muted)]">({part})</span> : null}
+        Le vocabulaire de la leçon
+        {part ? <span className="ml-1 text-sm font-normal text-[var(--muted)]">({part})</span> : null}
       </h2>
       <p className="mt-1 hidden text-sm text-[var(--muted)] sm:block">
-        {isBeginner ? "L'exercice n'utilise que ces mots\u00A0: lis-les et écoute-les d'abord." : "Les nouveaux mots de la leçon\u00A0: lis-les et écoute-les d'abord."}
+        {isBeginner
+          ? "L'exercice n'utilise que ces mots\u00A0: lis-les et écoute-les d'abord."
+          : "Les nouveaux mots de la leçon\u00A0: lis-les et écoute-les d'abord."}
       </p>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
         {words.map((word) => (
@@ -477,7 +522,9 @@ function VocabularyPanel({ words, part, isBeginner, addAll }: { words: LessonExa
             <div className="min-w-0 flex-1">
               <p className="text-lg font-semibold text-[var(--ink)]" lang="ja">
                 {word.ja}
-                {word.reading ? <span className="ml-2 text-sm font-normal text-[var(--muted)]">{word.reading}</span> : null}
+                {word.reading ? (
+                  <span className="ml-2 text-sm font-normal text-[var(--muted)]">{word.reading}</span>
+                ) : null}
               </p>
               <p className="text-sm text-[var(--accent-dark)] italic">{romajiOf(word)}</p>
               <p className="text-sm text-[var(--muted)]">{word.fr}</p>

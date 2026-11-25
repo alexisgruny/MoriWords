@@ -13,7 +13,12 @@ export function TryQuotes() {
       <p className="text-sm text-[var(--muted)]">Essaie avec une réplique culte&nbsp;:</p>
       <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
         {quotes.map((quote) => (
-          <Link key={quote.slug} href={`/?texte=${encodeURIComponent(quote.ja)}`} className="secondary-button text-sm!" lang="ja">
+          <Link
+            key={quote.slug}
+            href={`/?texte=${encodeURIComponent(quote.ja)}`}
+            className="secondary-button text-sm!"
+            lang="ja"
+          >
             {quote.ja}
           </Link>
         ))}

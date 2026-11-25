@@ -140,7 +140,8 @@ export function LessonExercise({
   // Kana, QCM de leçon et lecture se corrigent dans le navigateur : sans compte.
   const needsAccount = exercise.kind !== "kana" && exercise.kind !== "reading" && exercise.kind !== "lesson-qcm";
   // Bilan sur téléphone : le score est déjà dans l'onglet « Questions ».
-  const compactHeader = exercise.kind === "reading" && exercise.questions !== undefined && !isCompleted ? "max-md:hidden" : "";
+  const compactHeader =
+    exercise.kind === "reading" && exercise.questions !== undefined && !isCompleted ? "max-md:hidden" : "";
 
   return (
     <section className="flex flex-col gap-3 sm:gap-4" aria-labelledby="lesson-exercise-title">
@@ -156,21 +157,31 @@ export function LessonExercise({
               </span>
             ) : null}
             <strong className="text-[var(--ink)]">{Math.min(stepCount, stepGoal)}</strong> / {stepGoal} bonnes réponses
-            <span className="hidden sm:inline">{lesson.writing && !isWritingStep ? " pour passer à l'écrit" : " pour valider"}</span>
+            <span className="hidden sm:inline">
+              {lesson.writing && !isWritingStep ? " pour passer à l'écrit" : " pour valider"}
+            </span>
           </p>
         ) : null}
       </div>
       {stepGoal > 0 ? (
         <div className={`h-2 overflow-hidden rounded-full bg-[var(--tint)] ${compactHeader}`} aria-hidden="true">
-          <div className="h-full rounded-full bg-[var(--success)] transition-all" style={{ width: `${Math.min(100, (stepCount / stepGoal) * 100)}%` }} />
+          <div
+            className="h-full rounded-full bg-[var(--success)] transition-all"
+            style={{ width: `${Math.min(100, (stepCount / stepGoal) * 100)}%` }}
+          />
         </div>
       ) : null}
 
       {isCompleted && !isDialogOpen ? (
         // Fenêtre fermée (ou leçon validée lors d'une visite précédente) : une
         // ligne discrète, l'exercice reste au premier plan.
-        <p className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] px-3 py-2 text-sm" role="status">
-          <span className="font-semibold text-[var(--ink)]">✓ Leçon validée, tu peux continuer à t&apos;entraîner.</span>
+        <p
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] px-3 py-2 text-sm"
+          role="status"
+        >
+          <span className="font-semibold text-[var(--ink)]">
+            ✓ Leçon validée, tu peux continuer à t&apos;entraîner.
+          </span>
           {nextLesson ? (
             <Link href={`${course.basePath}/${nextLesson.id}`} className="link-button text-sm!">
               Leçon suivante →
@@ -185,10 +196,15 @@ export function LessonExercise({
 
       {isCompleted && isDialogOpen ? (
         <CompletedDialog onClose={() => setIsDialogOpen(false)}>
-          <p className="text-lg font-bold text-[var(--ink)]">{nextLesson ? "Leçon validée ✓" : `🎉 ${course.title} terminé\u202F!`}</p>
+          <p className="text-lg font-bold text-[var(--ink)]">
+            {nextLesson ? "Leçon validée ✓" : `🎉 ${course.title} terminé\u202F!`}
+          </p>
           {isLoggedIn ? <p className="mt-1 text-sm text-[var(--muted)]">Elle est cochée dans ton parcours.</p> : null}
           <div className="mt-3">
-            <SignupInvite place="lecon" reason="Crée un compte pour garder les leçons validées et reprendre là où tu t'es arrêté, sur tous tes appareils." />
+            <SignupInvite
+              place="lecon"
+              reason="Crée un compte pour garder les leçons validées et reprendre là où tu t'es arrêté, sur tous tes appareils."
+            />
           </div>
           {nextLesson ? (
             <div className="mt-4 flex flex-col gap-2">
@@ -198,7 +214,10 @@ export function LessonExercise({
                   📝 Examen de la partie {course.partExam.number} · 20 questions
                 </Link>
               ) : null}
-              <Link href={`${course.basePath}/${nextLesson.id}`} className={`${course.partExam ? "secondary-button" : "primary-button"} text-center`}>
+              <Link
+                href={`${course.basePath}/${nextLesson.id}`}
+                className={`${course.partExam ? "secondary-button" : "primary-button"} text-center`}
+              >
                 Leçon suivante&nbsp;: {nextLesson.title} →
               </Link>
               <button type="button" onClick={() => setIsDialogOpen(false)} className="secondary-button">
@@ -239,29 +258,64 @@ export function LessonExercise({
       ) : null}
 
       {isWritingStep && lesson.writing ? (
-        <LessonWriting questions={lesson.writing.questions} onAnswered={handleWritten} goal={lesson.writing.goal} onRestart={restartWriting} />
+        <LessonWriting
+          questions={lesson.writing.questions}
+          onAnswered={handleWritten}
+          goal={lesson.writing.goal}
+          onRestart={restartWriting}
+        />
       ) : needsAccount && !isPending && !isLoggedIn ? (
         <div className="panel text-center">
           <p className="text-[var(--ink)]">Les exercices de cette leçon demandent un compte (gratuit).</p>
           <div className="mt-3 flex flex-wrap justify-center gap-3">
-            <Link href={`/inscription?suivant=${encodeURIComponent(`${course.basePath}/${lesson.id}`)}`} className="primary-button">
+            <Link
+              href={`/inscription?suivant=${encodeURIComponent(`${course.basePath}/${lesson.id}`)}`}
+              className="primary-button"
+            >
               Créer mon compte
             </Link>
-            <Link href={`/connexion?suivant=${encodeURIComponent(`${course.basePath}/${lesson.id}`)}`} className="secondary-button">
+            <Link
+              href={`/connexion?suivant=${encodeURIComponent(`${course.basePath}/${lesson.id}`)}`}
+              className="secondary-button"
+            >
               J&apos;ai déjà un compte
             </Link>
           </div>
         </div>
       ) : exercise.kind === "kana" ? (
-        <KanaQuiz format="choice" preset={{ script: exercise.script, groups: exercise.groups }} onAnswered={handleAnswered} />
+        <KanaQuiz
+          format="choice"
+          preset={{ script: exercise.script, groups: exercise.groups }}
+          onAnswered={handleAnswered}
+        />
       ) : exercise.kind === "lesson-qcm" ? (
-        <LessonQuiz questions={exercise.questions} onAnswered={handleAnswered} goal={lesson.goal} onRestart={restartMain} />
+        <LessonQuiz
+          questions={exercise.questions}
+          onAnswered={handleAnswered}
+          goal={lesson.goal}
+          onRestart={restartMain}
+        />
       ) : exercise.kind === "grammar" ? (
-        <TranslationExercise source="grammar" focusIn={exercise.patterns} defaultFormat="choice" onAnswered={handleAnswered} />
+        <TranslationExercise
+          source="grammar"
+          focusIn={exercise.patterns}
+          defaultFormat="choice"
+          onAnswered={handleAnswered}
+        />
       ) : exercise.kind === "conjugation" ? (
-        <TranslationExercise source="conjugation" focusIn={exercise.forms} defaultFormat="choice" onAnswered={handleAnswered} />
+        <TranslationExercise
+          source="conjugation"
+          focusIn={exercise.forms}
+          defaultFormat="choice"
+          onAnswered={handleAnswered}
+        />
       ) : exercise.kind === "kanji" ? (
-        <TranslationExercise source="kanji" focusIn={exercise.kanji} defaultFormat="choice" onAnswered={handleAnswered} />
+        <TranslationExercise
+          source="kanji"
+          focusIn={exercise.kanji}
+          defaultFormat="choice"
+          onAnswered={handleAnswered}
+        />
       ) : (
         <div className="panel">
           {exercise.questions ? (
@@ -296,7 +350,9 @@ export function LessonExercise({
                 fin : sinon elle donnerait les réponses. */}
             {!exercise.questions || isCompleted ? (
               <details className="mt-4 text-sm">
-                <summary className="cursor-pointer font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Voir la traduction</summary>
+                <summary className="cursor-pointer font-semibold text-[var(--muted)] hover:text-[var(--ink)]">
+                  Voir la traduction
+                </summary>
                 <p className="mt-2 text-[var(--ink)]">{exercise.translation}</p>
               </details>
             ) : null}
@@ -306,7 +362,11 @@ export function LessonExercise({
               </button>
             )}
             {exercise.questions && !isCompleted ? (
-              <button type="button" onClick={() => setReadingView("questions")} className="primary-button mt-3 w-full md:hidden">
+              <button
+                type="button"
+                onClick={() => setReadingView("questions")}
+                className="primary-button mt-3 w-full md:hidden"
+              >
                 Répondre aux questions →
               </button>
             ) : null}

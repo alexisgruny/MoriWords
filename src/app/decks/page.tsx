@@ -97,7 +97,9 @@ export default function DecksPage() {
       setError(null);
       showToast(`Deck «\u00A0${nextDeck.name}\u00A0» créé.`);
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la création du deck.");
+      setError(
+        requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la création du deck.",
+      );
     } finally {
       setIsCreatingDeck(false);
     }
@@ -194,13 +196,18 @@ export default function DecksPage() {
                     </p>
                   </header>
 
-                  <Link href="/decks/officiels" className="token-card mb-3! flex items-center gap-4 sm:mb-8! transition hover:border-[var(--accent)]">
+                  <Link
+                    href="/decks/officiels"
+                    className="token-card mb-3! flex items-center gap-4 sm:mb-8! transition hover:border-[var(--accent)]"
+                  >
                     <span className="text-3xl" aria-hidden="true">
                       📚
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-bold text-[var(--ink)]">Decks officiels JLPT N5 à N1</span>
-                      <span className="block text-sm text-[var(--muted)] max-md:hidden">Le vocabulaire et les kanji des leçons, prêts à réviser.</span>
+                      <span className="block text-sm text-[var(--muted)] max-md:hidden">
+                        Le vocabulaire et les kanji des leçons, prêts à réviser.
+                      </span>
                     </span>
                     <span className="text-[var(--muted)]" aria-hidden="true">
                       →
@@ -238,7 +245,9 @@ export default function DecksPage() {
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-sm text-[var(--muted)]">Rien à réviser pour le moment dans tes {decks.length} deck(s).</p>
+                        <p className="text-sm text-[var(--muted)]">
+                          Rien à réviser pour le moment dans tes {decks.length} deck(s).
+                        </p>
                       )}
                     </section>
                   ) : null}
@@ -255,7 +264,10 @@ export default function DecksPage() {
                     <span className="mono text-xs text-[var(--muted)]">{decks.length} deck(s)</span>
                   </div>
 
-                  <form onSubmit={(event) => void handleCreateDeck(event)} className="mb-3 flex sm:mb-6 flex-col gap-3 sm:flex-row">
+                  <form
+                    onSubmit={(event) => void handleCreateDeck(event)}
+                    className="mb-3 flex sm:mb-6 flex-col gap-3 sm:flex-row"
+                  >
                     <input
                       value={deckName}
                       onChange={(event) => setDeckName(event.target.value)}
@@ -352,7 +364,9 @@ export default function DecksPage() {
                                 <ProgressBar rate={upToDate / deck.cards.length} />
                               </div>
                             ) : (
-                              <p className="text-xs text-[var(--muted)]">Encore vide&nbsp;: ajoute des mots depuis Analyser.</p>
+                              <p className="text-xs text-[var(--muted)]">
+                                Encore vide&nbsp;: ajoute des mots depuis Analyser.
+                              </p>
                             )}
                           </div>
                         );
@@ -376,7 +390,9 @@ export default function DecksPage() {
                         </svg>
                       </span>
                       <p className="font-medium text-[var(--ink)]">Pas encore de deck.</p>
-                      <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">Analyse une réplique et ajoute un mot&nbsp;: ton premier deck se crée tout seul.</p>
+                      <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">
+                        Analyse une réplique et ajoute un mot&nbsp;: ton premier deck se crée tout seul.
+                      </p>
                       <Link href="/" className="primary-button mt-4">
                         Analyser une réplique
                       </Link>

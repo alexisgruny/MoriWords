@@ -79,9 +79,7 @@ describe("generateLiteraryExcerpt", () => {
     );
     vi.spyOn(console, "error").mockImplementation(() => {});
 
-    await expect(generateLiteraryExcerpt()).rejects.toThrow(
-      "Le service d'extrait est momentanément indisponible.",
-    );
+    await expect(generateLiteraryExcerpt()).rejects.toThrow("Le service d'extrait est momentanément indisponible.");
   });
 
   it("throws a clear error when the response has no exploitable JSON", async () => {

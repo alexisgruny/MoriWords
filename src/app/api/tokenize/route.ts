@@ -36,10 +36,7 @@ export async function POST(request: Request) {
     const body: unknown = await request.json();
 
     if (!isTokenizeRequest(body) || body.text.trim().length === 0) {
-      return Response.json(
-        { error: "Le texte japonais est requis." },
-        { status: 400 },
-      );
+      return Response.json({ error: "Le texte japonais est requis." }, { status: 400 });
     }
 
     if (body.text.length > MAX_ANALYSIS_TEXT_LENGTH) {
@@ -50,9 +47,6 @@ export async function POST(request: Request) {
 
     return Response.json({ tokens });
   } catch {
-    return Response.json(
-      { error: "Impossible d'analyser le texte pour le moment." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible d'analyser le texte pour le moment." }, { status: 500 });
   }
 }

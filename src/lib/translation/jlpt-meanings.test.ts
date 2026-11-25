@@ -35,7 +35,6 @@ describe("sens générés du vocabulaire JLPT N5 à N3", () => {
     expect(lookupLocalMeaning("旅館")?.explanation).toContain("cours");
   });
 
-
   it("gardent les corrections faites à la relecture", () => {
     expect(meanings["よろしく"]).toBe("enchanté, merci d'avance");
     expect(meanings["タオル"]).toBe("serviette");

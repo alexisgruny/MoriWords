@@ -15,7 +15,18 @@ describe("buildChallenge", () => {
 
   it("goes from beginner to N3, with 4 distinct choices containing the answer", () => {
     const items = buildChallenge(day);
-    expect(items.map((item) => item.level)).toEqual(["Débutant", "Débutant", "N5", "N5", "N5", "N4", "N4", "N4", "N3", "N3"]);
+    expect(items.map((item) => item.level)).toEqual([
+      "Débutant",
+      "Débutant",
+      "N5",
+      "N5",
+      "N5",
+      "N4",
+      "N4",
+      "N4",
+      "N3",
+      "N3",
+    ]);
     for (const item of items) {
       expect(item.choices).toContain(item.answer);
       expect(new Set(item.choices).size).toBe(4);

@@ -42,8 +42,7 @@ export function kanjiCardFields(entry: KanjiEntry): { lemma: string; reading: st
 export function filterKanji(entries: KanjiEntry[], level: GrammarLevel | "all", query: string): KanjiEntry[] {
   // Le "." dans les lectures kun marque la limite des okurigana (ex. "た.べる")
   // dans le dataset source : on le retire pour chercher "たべる" naturellement.
-  const normalize = (value: string) =>
-    value.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\./g, "").toLowerCase();
+  const normalize = (value: string) => value.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\./g, "").toLowerCase();
   const normalizedQuery = normalize(query.trim());
 
   return entries.filter((entry) => {

@@ -7,7 +7,12 @@
 // heights[i] : hauteur de l'écran i (Infinity si inconnue) ; joinable[i] :
 // l'écran i peut rejoindre l'écran i - 1 ; room(start) : place d'un groupe qui
 // commence à l'écran start. Renvoie les écrans rattachés à l'écran d'avant.
-export function packScreens(heights: number[], joinable: boolean[], room: (start: number) => number, gap: number): Set<number> {
+export function packScreens(
+  heights: number[],
+  joinable: boolean[],
+  room: (start: number) => number,
+  gap: number,
+): Set<number> {
   const joined = new Set<number>();
   let runStart = 0;
   for (let index = 1; index <= heights.length; index += 1) {
@@ -21,7 +26,13 @@ export function packScreens(heights: number[], joinable: boolean[], room: (start
 }
 
 // Découpage optimal de heights[start..end) en groupes consécutifs.
-function packRun(heights: number[], start: number, end: number, room: (start: number) => number, gap: number): number[] {
+function packRun(
+  heights: number[],
+  start: number,
+  end: number,
+  room: (start: number) => number,
+  gap: number,
+): number[] {
   const size = end - start;
   // best[k] : meilleur découpage des k premiers écrans de la suite.
   const best: { groups: number; slack: number; cut: number }[] = [{ groups: 0, slack: 0, cut: 0 }];
@@ -36,7 +47,8 @@ function packRun(heights: number[], start: number, end: number, room: (start: nu
       const previous = best[first];
       const empty = Math.max(0, limit - height);
       const candidate = { groups: previous.groups + 1, slack: previous.slack + empty * empty, cut: first };
-      if (candidate.groups < best[k].groups || (candidate.groups === best[k].groups && candidate.slack < best[k].slack)) best[k] = candidate;
+      if (candidate.groups < best[k].groups || (candidate.groups === best[k].groups && candidate.slack < best[k].slack))
+        best[k] = candidate;
     }
   }
   const joined: number[] = [];

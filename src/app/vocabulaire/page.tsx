@@ -112,13 +112,7 @@ export default function VocabularyPage() {
         const response = await fetch("/api/decks?editable=1");
         const data: unknown = await response.json();
 
-        if (
-          response.ok &&
-          typeof data === "object" &&
-          data !== null &&
-          "decks" in data &&
-          Array.isArray(data.decks)
-        ) {
+        if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
           setDecks(data.decks as DeckSummary[]);
         }
       } catch {
@@ -151,10 +145,21 @@ export default function VocabularyPage() {
           {isLoading || vocabularyEntries.length > 0 ? (
             <>
               <div className="mb-3">
-                <FilterChips options={levelOptions} value={selectedDifficulty} onChange={setSelectedDifficulty} label="Niveau JLPT" />
+                <FilterChips
+                  options={levelOptions}
+                  value={selectedDifficulty}
+                  onChange={setSelectedDifficulty}
+                  label="Niveau JLPT"
+                />
               </div>
               <div className="mb-4">
-                <SearchField value={query} onChange={setQuery} placeholder="Rechercher un mot ou une lecture" label="Rechercher un mot" lang="ja" />
+                <SearchField
+                  value={query}
+                  onChange={setQuery}
+                  placeholder="Rechercher un mot ou une lecture"
+                  label="Rechercher un mot"
+                  lang="ja"
+                />
               </div>
 
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -186,43 +191,45 @@ export default function VocabularyPage() {
                 const reading = readingOfLemma(entry.lemma, entry.reading);
                 const isOpened = openedLemma === entry.lemma;
                 return (
-                <div key={entry.lemma} className={`token-card mb-0! ${isOpened ? "token-card-selected" : ""}`}>
-                  <button
-                    type="button"
-                    onClick={() => void toggleMeaning(entry.lemma)}
-                    aria-expanded={isOpened}
-                    className="flex w-full cursor-pointer items-start justify-between gap-3 text-left"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm text-[var(--muted)]" lang="ja">
-                        {reading ?? "\u00a0"}
-                      </p>
-                      <p className="text-2xl font-bold leading-tight text-[var(--ink)]" lang="ja">
-                        {entry.lemma}
-                      </p>
-                    </div>
-                    <span className={`shrink-0 ${jlptBadgeClass(entry.difficulty)}`}>
-                      {entry.difficulty === "unknown" ? "—" : (entry.difficulty ?? "—")}
-                    </span>
-                  </button>
-                  {isOpened ? (
-                    <div className="fade-in-up mt-2 flex items-center gap-2 border-l-4 border-[var(--accent)] pl-3">
-                      <p className="min-w-0 flex-1 font-semibold text-[var(--ink)]">
-                        {entry.lemma in meanings ? (meanings[entry.lemma] ?? "Sens indisponible pour le moment.") : "…"}
-                      </p>
-                      <SpeakButton text={reading ?? entry.lemma} label="Écouter" size="sm" />
-                    </div>
-                  ) : null}
-                  <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
-                    <span className="part-of-speech">{translatePartOfSpeech(entry.partOfSpeech) || "—"}</span>
-                    <span>
-                      vu <strong className="mono text-[var(--ink)]">{entry.occurrenceCount}</strong> fois
-                    </span>
-                    {addedLemmas.has(entry.lemma) ? (
-                      <span className="ml-auto font-semibold text-[var(--success-dark)]">✓ Dans un deck</span>
+                  <div key={entry.lemma} className={`token-card mb-0! ${isOpened ? "token-card-selected" : ""}`}>
+                    <button
+                      type="button"
+                      onClick={() => void toggleMeaning(entry.lemma)}
+                      aria-expanded={isOpened}
+                      className="flex w-full cursor-pointer items-start justify-between gap-3 text-left"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm text-[var(--muted)]" lang="ja">
+                          {reading ?? "\u00a0"}
+                        </p>
+                        <p className="text-2xl font-bold leading-tight text-[var(--ink)]" lang="ja">
+                          {entry.lemma}
+                        </p>
+                      </div>
+                      <span className={`shrink-0 ${jlptBadgeClass(entry.difficulty)}`}>
+                        {entry.difficulty === "unknown" ? "—" : (entry.difficulty ?? "—")}
+                      </span>
+                    </button>
+                    {isOpened ? (
+                      <div className="fade-in-up mt-2 flex items-center gap-2 border-l-4 border-[var(--accent)] pl-3">
+                        <p className="min-w-0 flex-1 font-semibold text-[var(--ink)]">
+                          {entry.lemma in meanings
+                            ? (meanings[entry.lemma] ?? "Sens indisponible pour le moment.")
+                            : "…"}
+                        </p>
+                        <SpeakButton text={reading ?? entry.lemma} label="Écouter" size="sm" />
+                      </div>
                     ) : null}
+                    <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
+                      <span className="part-of-speech">{translatePartOfSpeech(entry.partOfSpeech) || "—"}</span>
+                      <span>
+                        vu <strong className="mono text-[var(--ink)]">{entry.occurrenceCount}</strong> fois
+                      </span>
+                      {addedLemmas.has(entry.lemma) ? (
+                        <span className="ml-auto font-semibold text-[var(--success-dark)]">✓ Dans un deck</span>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
                 );
               })}
             </div>

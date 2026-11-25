@@ -83,31 +83,21 @@ describe("fetchNewsRssItems", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(abortError));
 
     await expect(fetchNewsRssItems()).rejects.toThrow(NewsRssServiceError);
-    await expect(fetchNewsRssItems()).rejects.toThrow(
-      "Le flux RSS d'actualités met trop de temps à répondre.",
-    );
+    await expect(fetchNewsRssItems()).rejects.toThrow("Le flux RSS d'actualités met trop de temps à répondre.");
   });
 
   it("throws a generic error without leaking the raw HTTP error body", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: false, status: 500, statusText: "Internal Server Error" }),
-    );
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 500, statusText: "Internal Server Error" }));
     vi.spyOn(console, "error").mockImplementation(() => {});
 
     await expect(fetchNewsRssItems()).rejects.toThrow(NewsRssServiceError);
-    await expect(fetchNewsRssItems()).rejects.toThrow(
-      "Le flux RSS d'actualités est momentanément indisponible.",
-    );
+    await expect(fetchNewsRssItems()).rejects.toThrow("Le flux RSS d'actualités est momentanément indisponible.");
   });
 });
 
 describe("ingestNextNewsArticle", () => {
   it("creates a SourceText for the first article not already imported", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: true, text: async () => SAMPLE_FEED_XML }),
-    );
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, text: async () => SAMPLE_FEED_XML }));
     vi.mocked(prisma.sourceText.findMany).mockResolvedValue([
       { sourceUrl: "https://www.nippon.com/ja/news/article-1/" },
     ] as never);
@@ -135,10 +125,7 @@ describe("ingestNextNewsArticle", () => {
   });
 
   it("returns null when every article currently in the feed has already been imported", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({ ok: true, text: async () => SAMPLE_FEED_XML }),
-    );
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, text: async () => SAMPLE_FEED_XML }));
     vi.mocked(prisma.sourceText.findMany).mockResolvedValue([
       { sourceUrl: "https://www.nippon.com/ja/news/article-1/" },
       { sourceUrl: "https://www.nippon.com/ja/news/article-3/" },

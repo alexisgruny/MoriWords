@@ -141,7 +141,10 @@ export function SortGame({ pool }: { pool: SortPool }) {
     setBoard(shuffleBoard(refill(kept, pool, levelIndexFor(nextSuccesses), Math.random, newId), Math.random));
     setRound((value) => value + 1);
     setSelected([]);
-    setFlash({ ok: true, text: `+${formatScore(points)}${multiplierFor(nextStreak) > 1 ? ` (x${multiplierFor(nextStreak)})` : ""}` });
+    setFlash({
+      ok: true,
+      text: `+${formatScore(points)}${multiplierFor(nextStreak) > 1 ? ` (x${multiplierFor(nextStreak)})` : ""}`,
+    });
   }
 
   async function share() {
@@ -160,7 +163,10 @@ export function SortGame({ pool }: { pool: SortPool }) {
 
   function fail(text: string, words: string[]) {
     const missed = words.map((word) => wordFaces(word, pool)).filter((word): word is SortWord => word !== null);
-    setMistakes((previous) => [...previous, ...missed.filter((word) => !previous.some((known) => known.written === word.written))]);
+    setMistakes((previous) => [
+      ...previous,
+      ...missed.filter((word) => !previous.some((known) => known.written === word.written)),
+    ]);
     const left = lives - 1;
     setLives(left);
     setStreak(0);
@@ -193,7 +199,9 @@ export function SortGame({ pool }: { pool: SortPool }) {
       return;
     }
     const word = wordFaces(tile.word, pool);
-    fail(word ? `Pas un intrus : ${word.written} = ${word.kana} = ${word.fr}` : "Ce n'était pas un intrus.", [tile.word]);
+    fail(word ? `Pas un intrus : ${word.written} = ${word.kana} = ${word.fr}` : "Ce n'était pas un intrus.", [
+      tile.word,
+    ]);
   }
 
   if (phase === "intro") {
@@ -201,12 +209,17 @@ export function SortGame({ pool }: { pool: SortPool }) {
       <div className="flex flex-col gap-4">
         <div className="panel flex flex-col items-start gap-3">
           <ul className="flex flex-col gap-1.5 text-[var(--ink)]">
-            <li>Un seul mot complet se cache sur le plateau&nbsp;: touche ses 3 tuiles (学生, がくせい, étudiant). Le plateau change ensuite entièrement.</li>
+            <li>
+              Un seul mot complet se cache sur le plateau&nbsp;: touche ses 3 tuiles (学生, がくせい, étudiant). Le
+              plateau change ensuite entièrement.
+            </li>
             <li>Les autres tuiles sont des intrus. Jeter un intrus à la poubelle 🗑️ rapporte un peu de points.</li>
             <li>Enchaîne les bonnes réponses pour multiplier tes points. Les mots montent du N5 au N1.</li>
             <li>5 minutes et 3 vies&nbsp;: une erreur coûte une vie.</li>
           </ul>
-          <p className="text-sm text-[var(--muted)]">Record&nbsp;: {record === null ? "pas encore de partie" : `${formatScore(record)} points`}</p>
+          <p className="text-sm text-[var(--muted)]">
+            Record&nbsp;: {record === null ? "pas encore de partie" : `${formatScore(record)} points`}
+          </p>
           <button type="button" onClick={start} className="primary-button">
             Jouer
           </button>
@@ -220,9 +233,15 @@ export function SortGame({ pool }: { pool: SortPool }) {
     return (
       <div className="flex flex-col gap-4">
         <div className="fade-in-up panel flex flex-col gap-2" role="status">
-          <ScoreHeadline label={lives === 0 ? "Plus de vies" : "Temps écoulé"} value={formatScore(score)} unit="points" isRecord={isRecord} />
+          <ScoreHeadline
+            label={lives === 0 ? "Plus de vies" : "Temps écoulé"}
+            value={formatScore(score)}
+            unit="points"
+            isRecord={isRecord}
+          />
           <p className="text-sm text-[var(--muted)]">
-            Niveau atteint&nbsp;: {SORT_LEVELS[levelIndex]} · {successes} mot{successes > 1 ? "s" : ""} trouvé{successes > 1 ? "s" : ""}
+            Niveau atteint&nbsp;: {SORT_LEVELS[levelIndex]} · {successes} mot{successes > 1 ? "s" : ""} trouvé
+            {successes > 1 ? "s" : ""}
             {leaderboard?.me ? ` · ${leaderboard.me.rank === 1 ? "1er" : `${leaderboard.me.rank}e`} du classement` : ""}
           </p>
           {mistakes.length > 0 ? (
@@ -231,7 +250,11 @@ export function SortGame({ pool }: { pool: SortPool }) {
               <ul className="mt-1 grid gap-1 text-sm sm:grid-cols-2">
                 {mistakes.slice(0, 10).map((word) => (
                   <li key={word.written} className="text-[var(--ink)]">
-                    <span lang="ja">{word.written}</span> <span className="text-[var(--muted)]" lang="ja">({word.kana})</span>&nbsp;: {word.fr}
+                    <span lang="ja">{word.written}</span>{" "}
+                    <span className="text-[var(--muted)]" lang="ja">
+                      ({word.kana})
+                    </span>
+                    &nbsp;: {word.fr}
                   </li>
                 ))}
               </ul>
@@ -250,7 +273,10 @@ export function SortGame({ pool }: { pool: SortPool }) {
               </button>
             ) : null}
           </div>
-          <SignupInvite place="tri" reason="Crée un compte pour entrer dans le classement de la semaine et garder tes records." />
+          <SignupInvite
+            place="tri"
+            reason="Crée un compte pour entrer dans le classement de la semaine et garder tes records."
+          />
         </div>
         <LeaderboardPanel leaderboard={leaderboard} isLoggedIn={Boolean(session)} />
       </div>
@@ -261,13 +287,27 @@ export function SortGame({ pool }: { pool: SortPool }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2 text-sm">
-        <span className={`font-bold tabular-nums ${secondsLeft <= 30 ? "text-[var(--accent-dark)]" : "text-[var(--ink)]"}`}>⏱ {formatTime(secondsLeft)}</span>
-        <span aria-label={`${lives} vie${lives > 1 ? "s" : ""}`}>{"❤️".repeat(lives)}{"🤍".repeat(LIVES - lives)}</span>
+        <span
+          className={`font-bold tabular-nums ${secondsLeft <= 30 ? "text-[var(--accent-dark)]" : "text-[var(--ink)]"}`}
+        >
+          ⏱ {formatTime(secondsLeft)}
+        </span>
+        <span aria-label={`${lives} vie${lives > 1 ? "s" : ""}`}>
+          {"❤️".repeat(lives)}
+          {"🤍".repeat(LIVES - lives)}
+        </span>
         <span className="font-semibold tabular-nums text-[var(--ink)]">{formatScore(score)}</span>
-        <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${multiplier > 1 ? "bg-[var(--accent)] text-white" : "bg-[var(--tint)] text-[var(--muted)]"}`}>x{multiplier}</span>
+        <span
+          className={`rounded-full px-2 py-0.5 text-xs font-bold ${multiplier > 1 ? "bg-[var(--accent)] text-white" : "bg-[var(--tint)] text-[var(--muted)]"}`}
+        >
+          x{multiplier}
+        </span>
         <span className="text-xs font-semibold text-[var(--muted)]">{SORT_LEVELS[levelIndex]}</span>
       </div>
-      <p className={`min-h-5 text-center text-sm font-semibold ${flash?.ok ? "text-[var(--success-dark)]" : "text-[var(--accent-dark)]"}`} role="status">
+      <p
+        className={`min-h-5 text-center text-sm font-semibold ${flash?.ok ? "text-[var(--success-dark)]" : "text-[var(--accent-dark)]"}`}
+        role="status"
+      >
         {flash?.text ?? ""}
       </p>
       <div key={round} className="fade-in-up grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -290,14 +330,25 @@ export function SortGame({ pool }: { pool: SortPool }) {
               {tile.text}
             </button>
           ) : (
-            <div key={`vide-${index}`} className="min-h-16 rounded-xl border-2 border-dashed border-[var(--line)]" aria-hidden="true" />
+            <div
+              key={`vide-${index}`}
+              className="min-h-16 rounded-xl border-2 border-dashed border-[var(--line)]"
+              aria-hidden="true"
+            />
           ),
         )}
       </div>
-      <button type="button" onClick={trash} disabled={selected.length !== 1} className="secondary-button disabled:opacity-40">
+      <button
+        type="button"
+        onClick={trash}
+        disabled={selected.length !== 1}
+        className="secondary-button disabled:opacity-40"
+      >
         🗑️ Poubelle (une tuile seule)
       </button>
-      <p className="text-center text-xs text-[var(--muted)]">3 tuiles d&apos;un même mot ensemble · les intrus à la poubelle</p>
+      <p className="text-center text-xs text-[var(--muted)]">
+        3 tuiles d&apos;un même mot ensemble · les intrus à la poubelle
+      </p>
     </div>
   );
 }

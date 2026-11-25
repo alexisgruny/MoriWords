@@ -15,11 +15,15 @@ let otherUserId = "";
 let deckId = "";
 let otherDeckId = "";
 
-const mark = (body: unknown) => putMark(new Request("http://localhost/api/kanji-marks", { method: "PUT", body: JSON.stringify(body) }));
+const mark = (body: unknown) =>
+  putMark(new Request("http://localhost/api/kanji-marks", { method: "PUT", body: JSON.stringify(body) }));
 const add = (target: string, body: unknown) =>
-  bulkAdd(new Request(`http://localhost/api/decks/${target}/cards/bulk`, { method: "POST", body: JSON.stringify(body) }), {
-    params: Promise.resolve({ deckId: target }),
-  });
+  bulkAdd(
+    new Request(`http://localhost/api/decks/${target}/cards/bulk`, { method: "POST", body: JSON.stringify(body) }),
+    {
+      params: Promise.resolve({ deckId: target }),
+    },
+  );
 
 beforeAll(async () => {
   Object.assign(testUser, await createTestUser("kanji-marks"));
@@ -41,7 +45,9 @@ describe("PUT /api/kanji-marks", () => {
   });
 
   it("stores the choice, overrides it, then gives the colour back to the exercises", async () => {
-    await prisma.exerciseAttempt.create({ data: { userId: testUser.id, source: "kanji", focus: "食", correct: false } });
+    await prisma.exerciseAttempt.create({
+      data: { userId: testUser.id, source: "kanji", focus: "食", correct: false },
+    });
 
     expect((await mark({ kanji: "食", mark: "known" })).status).toBe(200);
     expect((await mark({ kanji: "水", mark: "unknown" })).status).toBe(200);

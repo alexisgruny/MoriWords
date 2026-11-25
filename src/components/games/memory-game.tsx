@@ -85,8 +85,8 @@ export function MemoryGame() {
     return (
       <div className="panel flex flex-col items-start gap-3">
         <p className="text-[var(--ink)]">
-          {PAIRS} mots japonais et leurs {PAIRS} sens sont cachés. Retourne deux cartes à la fois pour former les paires, en
-          un minimum de coups.
+          {PAIRS} mots japonais et leurs {PAIRS} sens sont cachés. Retourne deux cartes à la fois pour former les
+          paires, en un minimum de coups.
         </p>
         {picker}
         <RecordLine record={record} unit="coups" />
@@ -147,7 +147,10 @@ export function MemoryGame() {
             Rejouer
           </button>
           <div className="w-full">
-            <SignupInvite place="memory" reason="Bien joué ! Crée un compte pour garder tes records et tes succès sur tous tes appareils." />
+            <SignupInvite
+              place="memory"
+              reason="Bien joué ! Crée un compte pour garder tes records et tes succès sur tous tes appareils."
+            />
           </div>
         </div>
       ) : null}

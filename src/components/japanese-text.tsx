@@ -63,7 +63,10 @@ export function JapaneseText({ text, interactive = false }: { text: string; inte
         body: JSON.stringify({ text: token.baseForm || token.surface }),
       });
       const data = (await response.json()) as { result?: { translation?: string } };
-      setOpened({ token, meaning: response.ok ? (data.result?.translation ?? "Sens indisponible.") : "Sens indisponible." });
+      setOpened({
+        token,
+        meaning: response.ok ? (data.result?.translation ?? "Sens indisponible.") : "Sens indisponible.",
+      });
     } catch {
       setOpened({ token, meaning: "Sens indisponible." });
     }

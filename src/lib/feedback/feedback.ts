@@ -57,7 +57,17 @@ export async function listRecentFeedback(limit = 100): Promise<FeedbackEntry[]> 
   const rows = await prisma.feedback.findMany({
     orderBy: [{ handledAt: { sort: "desc", nulls: "first" } }, { createdAt: "desc" }],
     take: limit,
-    select: { id: true, kind: true, message: true, page: true, contact: true, createdAt: true, handledAt: true, userId: true, user: { select: { email: true } } },
+    select: {
+      id: true,
+      kind: true,
+      message: true,
+      page: true,
+      contact: true,
+      createdAt: true,
+      handledAt: true,
+      userId: true,
+      user: { select: { email: true } },
+    },
   });
 
   return rows.map((row) => ({
@@ -75,6 +85,9 @@ export async function listRecentFeedback(limit = 100): Promise<FeedbackEntry[]> 
 
 // Marque un avis comme traité (ou le remet à traiter). false : avis introuvable.
 export async function setFeedbackHandled(id: string, handled: boolean): Promise<boolean> {
-  const { count } = await prisma.feedback.updateMany({ where: { id }, data: { handledAt: handled ? new Date() : null } });
+  const { count } = await prisma.feedback.updateMany({
+    where: { id },
+    data: { handledAt: handled ? new Date() : null },
+  });
   return count === 1;
 }

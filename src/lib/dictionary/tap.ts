@@ -3,7 +3,16 @@
 
 // Pages de contenu où toucher un mot japonais montre sa lecture et son sens.
 // Pas les révisions, examens ni jeux : la bulle y donnerait la réponse.
-export const TAP_DICTIONARY_PATHS = ["/lecons", "/parcours", "/grammaire", "/conjugaison", "/kanji", "/guides", "/repliques-anime", "/kana"];
+export const TAP_DICTIONARY_PATHS = [
+  "/lecons",
+  "/parcours",
+  "/grammaire",
+  "/conjugaison",
+  "/kanji",
+  "/guides",
+  "/repliques-anime",
+  "/kana",
+];
 
 export function isTapDictionaryPath(pathname: string): boolean {
   return TAP_DICTIONARY_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));

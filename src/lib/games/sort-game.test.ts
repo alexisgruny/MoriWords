@@ -1,10 +1,34 @@
 import { describe, expect, it } from "vitest";
 
-import { BOARD_SIZE, type Board, type SortPool, type SortWord, isIntruder, isTrio, levelIndexFor, multiplierFor, pointsFor, refill, removeTiles, shareSortText, shuffleBoard } from "./sort-game";
+import {
+  BOARD_SIZE,
+  type Board,
+  type SortPool,
+  type SortWord,
+  isIntruder,
+  isTrio,
+  levelIndexFor,
+  multiplierFor,
+  pointsFor,
+  refill,
+  removeTiles,
+  shareSortText,
+  shuffleBoard,
+} from "./sort-game";
 
 const words = (prefix: string, count: number): SortWord[] =>
-  Array.from({ length: count }, (_, index) => ({ written: `${prefix}漢${index}`, kana: `${prefix}かな${index}`, fr: `${prefix} sens ${index}` }));
-const pool: SortPool = { N5: words("a", 20), N4: words("b", 20), N3: words("c", 20), N2: words("d", 20), N1: words("e", 20) };
+  Array.from({ length: count }, (_, index) => ({
+    written: `${prefix}漢${index}`,
+    kana: `${prefix}かな${index}`,
+    fr: `${prefix} sens ${index}`,
+  }));
+const pool: SortPool = {
+  N5: words("a", 20),
+  N4: words("b", 20),
+  N3: words("c", 20),
+  N2: words("d", 20),
+  N1: words("e", 20),
+};
 
 function seeded(seed: number) {
   let state = seed;
@@ -16,7 +40,13 @@ function seeded(seed: number) {
 
 function fullBoard(seed = 1): Board {
   let id = 0;
-  return refill(Array.from({ length: BOARD_SIZE }, () => null), pool, 0, seeded(seed), () => ++id);
+  return refill(
+    Array.from({ length: BOARD_SIZE }, () => null),
+    pool,
+    0,
+    seeded(seed),
+    () => ++id,
+  );
 }
 
 describe("le grand tri", () => {

@@ -33,10 +33,7 @@ export async function GET(request: Request) {
 
     return Response.json({ decks });
   } catch {
-    return Response.json(
-      { error: "Impossible de récupérer les decks." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de récupérer les decks." }, { status: 500 });
   }
 }
 
@@ -56,10 +53,7 @@ export async function POST(request: Request) {
     const body: unknown = await request.json();
 
     if (typeof body !== "object" || body === null || typeof (body as Record<string, unknown>).name !== "string") {
-      return Response.json(
-        { error: "Le nom du deck est requis." },
-        { status: 400 },
-      );
+      return Response.json({ error: "Le nom du deck est requis." }, { status: 400 });
     }
 
     const candidate = body as Record<string, unknown>;
@@ -78,9 +72,10 @@ export async function POST(request: Request) {
       data: {
         userId: user.id,
         name,
-        description: typeof (body as Record<string, unknown>).description === "string"
-          ? ((body as Record<string, unknown>).description as string)
-          : null,
+        description:
+          typeof (body as Record<string, unknown>).description === "string"
+            ? ((body as Record<string, unknown>).description as string)
+            : null,
       },
       include: {
         cards: true,
@@ -89,9 +84,6 @@ export async function POST(request: Request) {
 
     return Response.json({ deck }, { status: 201 });
   } catch {
-    return Response.json(
-      { error: "Impossible de créer le deck." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de créer le deck." }, { status: 500 });
   }
 }

@@ -73,9 +73,7 @@ describe("generateNewsSummary", () => {
     );
     vi.spyOn(console, "error").mockImplementation(() => {});
 
-    await expect(generateNewsSummary()).rejects.toThrow(
-      "Le service d'actualité est momentanément indisponible.",
-    );
+    await expect(generateNewsSummary()).rejects.toThrow("Le service d'actualité est momentanément indisponible.");
   });
 
   it("throws a clear error when the response has no exploitable JSON", async () => {
