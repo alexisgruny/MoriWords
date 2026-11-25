@@ -25,5 +25,9 @@ Avant chaque commit : `npm run lint`, `npm test`, `npx next build`.
 
 - `npm install` signale des vulnérabilités (`npm audit`) dans les dépendances existantes, sans lien avec Prettier. Non examinées.
 - Sous Git Bash (`/d/...`, lecteur en minuscule), `npm test` échoue sur les 108 fichiers (« Cannot read properties of undefined (reading 'config') ») : Vitest est chargé deux fois à cause de la casse du lecteur. Depuis PowerShell (`D:\`), tout passe. Lancer les tests depuis PowerShell, ou documenter ce piège.
-- `npx next build` (Next.js 16.4.2) s'arrête au premier lancement : la version installée de Next.js a une vulnérabilité connue, et Next recommande de mettre à jour. Le build passe au second lancement. Mise à jour de Next.js à décider.
+- ~~`npx next build` s'arrête : vulnérabilité connue de Next.js 16.4.2~~ → corrigé à l'étape 2b (16.4.6).
+- `npm audit` signale encore 1 faille critique et 4 hautes, hors Next.js :
+  - **better-auth** 1.7.6 (critique, dépendance directe) : avis sur le flux OAuth et sur `@better-auth/drizzle-adapter` (dépassement de limite de débit). `npm audit` indique un correctif sans changement majeur. À traiter en priorité : c'est la bibliothèque d'authentification.
+  - **zod** (haute, directe) : épuisement mémoire sur des collections contraintes surdimensionnées. Correctif sans changement majeur disponible.
+  - **prisma / @prisma/config / effect** (hautes, transitives via `effect`) : ReDoS dans `Schema.TemplateLiteral`. `npm audit` propose un retour à prisma 6 (incohérent avec Prisma 7) : attendre un correctif 7.x. C'est un outil de CLI et de build, pas du code exécuté en production.
 - AGENTS.md (« Avant de terminer ») liste encore lint et test séparément : on pourrait y mentionner `npm run check`.
