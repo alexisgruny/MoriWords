@@ -376,11 +376,7 @@ export default function Home() {
       await fetch("/api/vocabulary", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tokens: analyzedTokens,
-          sourceLanguage: "ja",
-          targetLanguage: "fr",
-        }),
+        body: JSON.stringify({ tokens: analyzedTokens }),
       });
 
       await loadTokensForText(sourceTextId);
