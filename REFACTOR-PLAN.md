@@ -28,8 +28,6 @@ Avant chaque commit : `npm run lint`, `npm test`, `npx next build`.
 - ~~`npx next build` s'arrête : vulnérabilité connue de Next.js 16.4.2~~ → corrigé à l'étape 2b (16.4.6).
 - ~~better-auth (critique), zod (haute), effect via @prisma/config (haute)~~ → corrigés à l'étape 2c (better-auth 1.7.20, zod 4.6.7, override `effect` 3.22.4).
   - Retirer l'override `@prisma/config > effect` de `package.json` quand une version de Prisma 7.x embarquera effect >= 3.22.1.
-- `npm audit` signale encore 9 failles (8 moyennes, 1 basse), toutes corrigeables sans changement majeur :
-  - **fast-xml-parser** (basse, directe, utilisée en production par `src/lib/feeds/news-rss.ts`) : consommation CPU quadratique sur des balises non fermées.
-  - **fast-uri** (moyenne, transitive) : usurpation de schéma d'URI.
-  - **typescript-eslint / minimatch** (moyennes, outillage de lint uniquement, pas en production).
+- ~~fast-xml-parser, fast-uri~~ → corrigés à l'étape 2d (5.12.0, 3.1.9).
+- **minimatch** (GHSA-g3hv-75wg-m249, 7 avis moyens, via `@typescript-eslint/typescript-estree`) : outillage de lint uniquement, rien en production. Le correctif passe par typescript-eslint >= 8.73.0 (publié le 16/11/2026), qui tire minimatch 11 et brace-expansion 5.1.0 (publié le 23/11/2026). Reporté pour ne pas installer d'outillage publié il y a moins de deux semaines. **À faire à partir du 07/12/2026** : `npm audit fix` (sans `--force`), puis vérifier que les versions installées ont au moins deux semaines.
 - AGENTS.md (« Avant de terminer ») liste encore lint et test séparément : on pourrait y mentionner `npm run check`.
