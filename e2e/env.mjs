@@ -1,13 +1,6 @@
 // Environnement des tests end-to-end : base dédiée, port à part, aucun secret.
 // Partagé par le serveur de test (server.mjs) et les tests (seed, comptes).
-import fs from "node:fs";
-import path from "node:path";
-
-import dotenv from "dotenv";
-
-// Racine du projet : Playwright et e2e/server.mjs sont lancés depuis elle.
-// (Pas d'import.meta : Playwright recompile ce fichier en CommonJS.)
-const root = process.cwd();
+import { assertSafeTestDatabaseUrl, localTestDatabaseUrl } from "../scripts/test-database.mjs";
 
 export const E2E_PORT = 3100;
 export const E2E_BASE_URL = `http://localhost:${E2E_PORT}`;
@@ -21,35 +14,15 @@ export const E2E_USERS = {
   auth: { name: "Connexion E2E", email: "auth@e2e.test" },
 };
 
-const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
-
 // Base de test : E2E_DATABASE_URL si fournie, sinon la base locale de .env
 // avec le nom « <base>_e2e ». Refuse tout ce qui n'est pas local et suffixé
 // _e2e : jamais la base de dev, jamais la prod.
 export function e2eDatabaseUrl() {
-  let raw = process.env.E2E_DATABASE_URL;
-  if (!raw) {
-    const envFile = path.join(root, ".env");
-    const devUrl = fs.existsSync(envFile) ? dotenv.parse(fs.readFileSync(envFile)).DATABASE_URL : undefined;
-    if (!devUrl) throw new Error("E2E : ni E2E_DATABASE_URL ni DATABASE_URL dans .env.");
-    const url = new URL(devUrl);
-    url.pathname = `/${url.pathname.slice(1)}_e2e`;
-    url.search = "";
-    raw = url.toString();
-  }
-  assertSafeDatabaseUrl(raw);
-  return raw;
+  return localTestDatabaseUrl("e2e", process.env.E2E_DATABASE_URL);
 }
 
 export function assertSafeDatabaseUrl(raw) {
-  const url = new URL(raw);
-  const name = url.pathname.slice(1);
-  if (!LOCAL_HOSTS.has(url.hostname)) {
-    throw new Error(`E2E : base refusée, hôte non local (${url.hostname}).`);
-  }
-  if (!/^[a-z0-9_]+_e2e$/i.test(name)) {
-    throw new Error(`E2E : base refusée, le nom doit finir par _e2e (${name}).`);
-  }
+  assertSafeTestDatabaseUrl(raw, "e2e");
 }
 
 // Variables du serveur de test. Posées dans le processus, elles l'emportent

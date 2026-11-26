@@ -7,7 +7,7 @@ import { spawn, spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import pg from "pg";
+import { ensureTestDatabase } from "../scripts/test-database.mjs";
 
 import { E2E_PORT, assertSafeDatabaseUrl, e2eServerEnv } from "./env.mjs";
 
@@ -15,41 +15,22 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const env = e2eServerEnv();
 assertSafeDatabaseUrl(env.DATABASE_URL);
 
-async function resetDatabase(databaseUrl) {
-  const url = new URL(databaseUrl);
-  const name = url.pathname.slice(1);
-  url.pathname = "/postgres";
-  const client = new pg.Client({ connectionString: url.toString() });
-  await client.connect();
-  try {
-    // Nom vérifié (local, suffixe _e2e) : pas d'injection possible.
-    await client.query(`DROP DATABASE IF EXISTS "${name}" WITH (FORCE)`);
-    await client.query(`CREATE DATABASE "${name}"`);
-  } finally {
-    await client.end();
-  }
-  console.log(`[e2e] base ${name} recréée`);
-}
-
-function run(command, args) {
-  const result = spawnSync(command, args, { cwd: root, env, stdio: "inherit", shell: process.platform === "win32" });
+// Commandes fixes en une chaîne (shell nécessaire pour npx sous Windows).
+function run(command) {
+  const result = spawnSync(command, { cwd: root, env, stdio: "inherit", shell: true });
   if (result.status !== 0) {
-    throw new Error(`[e2e] échec : ${command} ${args.join(" ")}`);
+    throw new Error(`[e2e] échec : ${command}`);
   }
 }
 
-await resetDatabase(env.DATABASE_URL);
-run("npx", ["prisma", "migrate", "deploy", "--config", "prisma7.config.ts"]);
+await ensureTestDatabase(env.DATABASE_URL, "e2e", { drop: true });
+console.log("[e2e] base de test recréée");
+run("npx prisma migrate deploy --config prisma7.config.ts");
 if (process.env.E2E_SKIP_BUILD !== "1") {
-  run("npx", ["next", "build"]);
+  run("npx next build");
 }
 
-const server = spawn("npx", ["next", "start", "-p", String(E2E_PORT)], {
-  cwd: root,
-  env,
-  stdio: "inherit",
-  shell: process.platform === "win32",
-});
+const server = spawn(`npx next start -p ${E2E_PORT}`, { cwd: root, env, stdio: "inherit", shell: true });
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => server.kill(signal));
 }

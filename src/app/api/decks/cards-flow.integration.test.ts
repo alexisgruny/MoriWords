@@ -1,4 +1,4 @@
-// Runs against the real local Postgres DB (same DATABASE_URL as `npm run dev`),
+// Runs against the real local Postgres test DB (moriwords_test, see vitest.config.mts),
 // exercising the actual route handlers end to end instead of mocked Prisma calls.
 // This mirrors the manual flow already validated by hand during development.
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";

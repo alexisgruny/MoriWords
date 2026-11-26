@@ -104,7 +104,7 @@ Les fichiers `.env*` sont ignorés par Git : aucun secret ne doit se trouver dan
 | `npm run db:migrate` | Crée et applique une migration à partir de `prisma/schema.prisma` |
 | `npm run db:studio` | Explorateur de la base (Prisma Studio) |
 
-Les tests n'appellent jamais l'API Claude : `vitest.config.mts` ne transmet que `DATABASE_URL` à l'environnement de test.
+Les tests n'appellent jamais l'API Claude : `vitest.config.mts` ne transmet que `DATABASE_URL`, qui pointe sur une base locale dédiée (`<base de .env>_test`, ou `TEST_DATABASE_URL`), créée et migrée avant les tests. Elle est refusée si elle n'est pas locale ou ne finit pas par `_test` : les tests n'écrivent jamais dans la base de dev.
 
 Tests end-to-end : `npm run test:e2e` recrée une base locale dédiée (`<base de .env>_e2e`, ou `E2E_DATABASE_URL`, refusée si elle n'est pas locale ou ne finit pas par `_e2e`), applique les migrations, construit l'appli et la sert sur le port 3100 sans aucune clé (Claude, Resend, Google, ElevenLabs). Le seed (`e2e/seed.setup.ts`) crée les comptes, dont le propriétaire, et quelques decks. `E2E_SKIP_BUILD=1` réutilise le dernier build. Le port 3100 doit être libre. Première fois : `npx playwright install chromium`. Après un passage, relancer `npx next build` si besoin, car le build e2e remplace `.next`.
 

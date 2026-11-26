@@ -1,15 +1,21 @@
 import { fileURLToPath } from "node:url";
 
-import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 
-export default defineConfig(({ mode }) => ({
+import { localTestDatabaseUrl } from "./scripts/test-database.mjs";
+
+export default defineConfig(() => ({
   test: {
-    // Only DATABASE_URL is exposed to tests (needed by the real-DB integration
-    // test). Other secrets (ANTHROPIC_API_KEY, ELEVENLABS_API_KEY, ...) stay
-    // unset so unit tests keep exercising their "missing key" fallback paths
-    // instead of accidentally making real, billable API calls.
-    env: { DATABASE_URL: loadEnv(mode, process.cwd(), "").DATABASE_URL },
+    // Seule DATABASE_URL est transmise aux tests, et elle pointe sur une base
+    // locale dédiée (<base de .env>_test, ou TEST_DATABASE_URL), jamais sur
+    // la base de dev : refusée si elle n'est pas locale ou ne finit pas par
+    // _test. Les autres secrets (ANTHROPIC_API_KEY, ELEVENLABS_API_KEY, ...)
+    // restent absents : les tests passent par leurs replis « clé manquante »
+    // au lieu de faire de vrais appels payants.
+    env: { DATABASE_URL: localTestDatabaseUrl("test", process.env.TEST_DATABASE_URL) },
+    // Crée la base de test si besoin et applique les migrations.
+    globalSetup: ["./vitest.global-setup.mts"],
+    setupFiles: ["./vitest.setup.mts"],
     // Tests d'intégration (vraie base) et chargement du dictionnaire kuromoji :
     // les 5 s par défaut sautaient quand la machine est chargée.
     testTimeout: 30_000,
