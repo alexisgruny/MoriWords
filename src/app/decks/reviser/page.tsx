@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { z } from "zod";
 
 import { ContextExample } from "@/components/context-example";
 import { FollowOfficialDeck } from "@/components/follow-official-deck";
+import { LoadError } from "@/components/load-error";
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
 import { SpeakButton } from "@/components/speak-button";
 import { type WordWritingResult, WriteWord, hasKanjiToWrite } from "@/components/write-word";
@@ -12,6 +14,8 @@ import { useToast } from "@/components/toast-provider";
 import { buildQuizChoices, completeLures } from "@/lib/decks/card-utils";
 import { hasKanji } from "@/lib/japanese/script";
 import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard } from "@/lib/srs/new-cards";
+import { apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
+import { dueCardsResponseSchema } from "@/shared/api/decks";
 import type { DueCard } from "@/types/shared";
 
 // Page « Réviser tout » : enchaîne les cartes dues de tous les decks, sans
@@ -31,6 +35,7 @@ export default function ReviewAllDuePage() {
   const [undoableCard, setUndoableCard] = useState<{ id: string; deckId: string } | null>(null);
   const [isUndoing, setIsUndoing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [sessionReviewed, setSessionReviewed] = useState(0);
   // Sens d'autres cartes du compte : les pièges du QCM.
   const [distractors, setDistractors] = useState<string[]>([]);
@@ -57,20 +62,23 @@ export default function ReviewAllDuePage() {
 
   async function loadDueCards() {
     try {
-      const response = await fetch("/api/decks/due");
-      const data: unknown = await response.json();
-
-      if (response.ok && typeof data === "object" && data !== null && "cards" in data && Array.isArray(data.cards)) {
-        setDueCards(data.cards as DueCard[]);
-        if ("distractors" in data && Array.isArray(data.distractors)) setDistractors(data.distractors as string[]);
-      } else {
-        setError("Impossible de charger les cartes à réviser.");
-      }
-    } catch {
-      setError("Impossible de charger les cartes à réviser.");
+      const data = await apiJson("/api/decks/due", undefined, dueCardsResponseSchema, {
+        errorMessage: "Impossible de charger les cartes à réviser.",
+      });
+      setDueCards(data.cards);
+      if (data.distractors) setDistractors(data.distractors);
+      setLoadError(null);
+    } catch (requestError) {
+      logLoadError("Chargement des cartes à réviser", requestError);
+      setLoadError(errorMessageOf(requestError, "Impossible de charger les cartes à réviser."));
     } finally {
       setIsLoading(false);
     }
+  }
+
+  function retryLoad() {
+    setIsLoading(true);
+    void loadDueCards();
   }
 
   const activeCard = dueCards[0];
@@ -153,28 +161,18 @@ export default function ReviewAllDuePage() {
     setError(null);
 
     try {
-      const response = await fetch(`/api/decks/${card.deckId}/cards/${card.id}/review`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quality }),
+      // Carte mise à jour non utilisée : la liste est rechargée.
+      await apiJson(`/api/decks/${card.deckId}/cards/${card.id}/review`, { method: "POST" }, z.unknown(), {
+        json: { quality },
+        errorMessage: "Impossible de mettre à jour la révision",
       });
-      const data: unknown = await response.json();
-
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible de mettre à jour la révision");
-      }
-
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
-      }
-
       await loadDueCards();
       setShowAnswer(false);
       setQuizChoice(null);
       setUndoableCard({ id: card.id, deckId: card.deckId });
       setSessionReviewed((count) => count + 1);
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la révision.");
+      setError(errorMessageOf(requestError, "Une erreur est survenue pendant la révision."));
     } finally {
       setIsReviewing(false);
     }
@@ -184,25 +182,15 @@ export default function ReviewAllDuePage() {
     setIsUndoing(true);
 
     try {
-      const response = await fetch(`/api/decks/${card.deckId}/cards/${card.id}/undo-review`, {
-        method: "POST",
+      await apiJson(`/api/decks/${card.deckId}/cards/${card.id}/undo-review`, { method: "POST" }, z.unknown(), {
+        errorMessage: "Impossible d'annuler la révision",
       });
-      const data: unknown = await response.json();
-
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible d'annuler la révision");
-      }
-
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
-      }
-
       await loadDueCards();
       setUndoableCard(null);
       setSessionReviewed((count) => Math.max(0, count - 1));
       showToast("Révision annulée.");
     } catch (requestError) {
-      showToast(requestError instanceof Error ? requestError.message : "L'annulation a échoué.", "error");
+      showToast(errorMessageOf(requestError, "L'annulation a échoué."), "error");
     } finally {
       setIsUndoing(false);
     }
@@ -222,6 +210,7 @@ export default function ReviewAllDuePage() {
         </header>
 
         {error ? <p className="error-banner mb-6">{error}</p> : null}
+        {loadError && !isLoading ? <LoadError message={loadError} onRetry={retryLoad} /> : null}
 
         <section className="panel">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -434,7 +423,7 @@ export default function ReviewAllDuePage() {
                 )}
               </div>
             </>
-          ) : (
+          ) : loadError ? null : (
             <ReviewDone
               reviewed={sessionReviewed}
               emptyHint="Aucun deck n'a de carte due. Reviens plus tard, ou ajoute de nouveaux mots."
