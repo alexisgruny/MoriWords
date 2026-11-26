@@ -1,6 +1,34 @@
 import { describe, expect, it } from "vitest";
 
-import { hasKanji, katakanaToHiragana } from "./script";
+import { hasKanji, isStudyKanji, katakanaToHiragana } from "./script";
+
+describe("isStudyKanji", () => {
+  it("accepte un idéogramme, du plan de base ou rare", () => {
+    expect(isStudyKanji("漢")).toBe(true);
+    expect(isStudyKanji("一")).toBe(true);
+    expect(isStudyKanji("龯")).toBe(true);
+    expect(isStudyKanji("㐀")).toBe(true); // Extension A
+    expect(isStudyKanji("𠀋")).toBe(true); // Extension B (hors BMP)
+  });
+
+  // Écriture Han mais pas un kanji qu'on apprend.
+  it("refuse 々, 〇, 〻, les radicaux et les chiffres de Suzhou", () => {
+    expect(isStudyKanji("々")).toBe(false);
+    expect(isStudyKanji("〇")).toBe(false);
+    expect(isStudyKanji("〻")).toBe(false);
+    expect(isStudyKanji("⼀")).toBe(false); // radical Kangxi U+2F00
+    expect(isStudyKanji("〡")).toBe(false);
+  });
+
+  it("refuse 〆, les kana, le romaji, le vide et plus d'un caractère", () => {
+    expect(isStudyKanji("〆")).toBe(false);
+    expect(isStudyKanji("あ")).toBe(false);
+    expect(isStudyKanji("ア")).toBe(false);
+    expect(isStudyKanji("a")).toBe(false);
+    expect(isStudyKanji("")).toBe(false);
+    expect(isStudyKanji("漢字")).toBe(false);
+  });
+});
 
 describe("hasKanji", () => {
   it("détecte un kanji seul ou dans un mot mêlé de kana", () => {

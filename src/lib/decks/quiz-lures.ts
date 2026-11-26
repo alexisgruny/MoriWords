@@ -1,4 +1,5 @@
 import { WORD_LEVELS } from "@/lib/difficulty/classify";
+import { isStudyKanji } from "@/lib/japanese/script";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 import { kanjiWords } from "@/lib/kanji/kanji-pages";
 import { lookalikesOf, rankedKanjiLures } from "@/lib/kanji/similar";
@@ -8,7 +9,6 @@ import JLPT_MEANINGS from "@/lib/translation/data/jlpt-meanings.json";
 import { pickDistinctMeanings } from "./card-utils";
 
 const BY_KANJI = new Map(JLPT_KANJI.map((entry) => [entry.kanji, entry]));
-const KANJI_CHAR = /[一-龯]/;
 
 // Mots du même niveau, de la longueur la plus proche : 食べる pièges 飲む
 // plutôt qu'une expression de huit caractères.
@@ -38,7 +38,7 @@ export function quizLures(lemma: string, meaning: string, count = 3): string[] {
     );
   }
 
-  const chars = [...new Set(lemma)].filter((char) => KANJI_CHAR.test(char));
+  const chars = [...new Set(lemma)].filter(isStudyKanji);
   const others = (words: { word: string; meaning: string }[]) =>
     shuffle(words.filter((word) => word.word !== lemma)).map((word) => word.meaning);
   const sharing = others(chars.flatMap((char) => kanjiWords(char, 30)));

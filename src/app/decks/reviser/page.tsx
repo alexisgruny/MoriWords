@@ -10,6 +10,7 @@ import { SpeakButton } from "@/components/speak-button";
 import { type WordWritingResult, WriteWord, hasKanjiToWrite } from "@/components/write-word";
 import { useToast } from "@/components/toast-provider";
 import { buildQuizChoices, completeLures } from "@/lib/decks/card-utils";
+import { hasKanji } from "@/lib/japanese/script";
 import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard } from "@/lib/srs/new-cards";
 import type { DueCard } from "@/types/shared";
 
@@ -343,7 +344,7 @@ export default function ReviewAllDuePage() {
                     <p className="mt-2 text-sm text-[var(--muted)]">
                       {!isQuiz && activeCard.written
                         ? activeCard.lemma
-                        : (activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : ""))}
+                        : (activeCard.reading ?? (hasKanji(activeCard.lemma) ? "lecture inconnue" : ""))}
                     </p>
                   </>
                 )}

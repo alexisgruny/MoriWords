@@ -3,6 +3,7 @@ import { stripMarks } from "@/lib/course/lessons";
 import { GAME_WORDS, GAME_WORDS_N4 } from "@/lib/games/words";
 import { GRAMMAR_POINT_DETAILS } from "@/lib/grammar/point-details";
 import { grammarPoints } from "@/lib/grammar/points";
+import { isStudyKanji } from "@/lib/japanese/script";
 import { KANJI_PAGE_LEVELS, kanjiPagePath } from "./kanji-page-path";
 
 import KANJI_WORDS from "./data/kanji-words.json";
@@ -72,7 +73,7 @@ function buildWordIndex(): Map<string, KanjiWord[]> {
     const list = index.get(kanji) ?? [];
     if (!list.some((known) => known.word === word.word)) index.set(kanji, [...list, word]);
   };
-  for (const word of handWritten) for (const char of new Set(word.word)) if (/[一-龯]/.test(char)) add(char, word);
+  for (const word of handWritten) for (const char of new Set(word.word)) if (isStudyKanji(char)) add(char, word);
   // [mot, lecture, sens] pour chaque kanji.
   for (const [kanji, words] of Object.entries(KANJI_WORDS as Record<string, string[][]>)) {
     for (const [word, reading, meaning] of words) add(kanji, { word, reading, meaning });

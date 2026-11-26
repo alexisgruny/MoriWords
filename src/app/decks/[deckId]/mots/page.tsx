@@ -11,6 +11,7 @@ import { useToast } from "@/components/toast-provider";
 import { readApiError } from "@/lib/api-error";
 import { type CardStatus, getCardStatus, isLeechCard } from "@/lib/decks/card-utils";
 import { runTranslateMissing } from "@/lib/decks/translate-missing-client";
+import { hasKanji } from "@/lib/japanese/script";
 import type { DeckCardWithOccurrences, DeckSummary } from "@/types/shared";
 
 type WordFilter = "all" | CardStatus | "no-meaning" | "leech";
@@ -497,7 +498,7 @@ export default function DeckWordsPage() {
                           {card.lemma}
                         </span>
                         <span className="ml-2 text-sm text-[var(--accent-dark)]" lang="ja">
-                          {card.reading ?? (/[一-龯]/.test(card.lemma) ? "lecture inconnue" : "")}
+                          {card.reading ?? (hasKanji(card.lemma) ? "lecture inconnue" : "")}
                         </span>
                       </div>
                     </div>

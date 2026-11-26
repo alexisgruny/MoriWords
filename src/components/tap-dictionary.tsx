@@ -7,6 +7,7 @@ import { AddWordsToDeck } from "@/components/add-words-to-deck";
 import { SpeakButton } from "@/components/speak-button";
 import { useToast } from "@/components/toast-provider";
 import { isJapaneseCharacter, isTapDictionaryPath, textWindow } from "@/lib/dictionary/tap";
+import { hasKanji } from "@/lib/japanese/script";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 
 type Word = {
@@ -19,7 +20,6 @@ type Word = {
 };
 type Bubble = { x: number; y: number; word: Word | null; loading: boolean };
 
-const KANJI = /[一-鿿々]/;
 // Astuce montrée une fois par navigateur (sinon personne ne pense à toucher).
 const HINT_KEY = "moriwords-astuce-dictionnaire";
 // Ce qui se touche déjà pour autre chose : pas de bulle.
@@ -158,7 +158,7 @@ export function TapDictionary() {
               <SpeakButton text={word.reading ?? word.surface} label="Écouter le mot" size="sm" />
             </div>
           </div>
-          {word.reading && KANJI.test(word.surface) ? (
+          {word.reading && hasKanji(word.surface) ? (
             <p className="text-sm text-[var(--muted)]" lang="ja">
               {word.reading}
             </p>

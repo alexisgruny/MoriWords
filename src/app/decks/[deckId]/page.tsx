@@ -10,6 +10,7 @@ import { SpeakButton } from "@/components/speak-button";
 import { type WordWritingResult, WriteWord, hasKanjiToWrite } from "@/components/write-word";
 import { useToast } from "@/components/toast-provider";
 import { buildQuizChoices, completeLures } from "@/lib/decks/card-utils";
+import { hasKanji } from "@/lib/japanese/script";
 import type { DeckCard, DeckCardWithOccurrences, DeckSummary } from "@/types/shared";
 
 // Les façons de présenter une carte pendant la révision : le mode standard
@@ -542,7 +543,7 @@ export default function DeckTrainingPage() {
                     <p className="mt-2 text-sm text-[var(--muted)]">
                       {!autoQuiz && activeCard.written
                         ? activeCard.lemma
-                        : (activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : ""))}
+                        : (activeCard.reading ?? (hasKanji(activeCard.lemma) ? "lecture inconnue" : ""))}
                     </p>
                   ) : null}
                 </>
@@ -584,7 +585,7 @@ export default function DeckTrainingPage() {
                             activeCard.reading ??
                               (activeCard.written
                                 ? activeCard.lemma
-                                : /[一-龯]/.test(activeCard.lemma)
+                                : hasKanji(activeCard.lemma)
                                   ? "lecture inconnue"
                                   : ""),
                           ]
