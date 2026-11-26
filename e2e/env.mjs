@@ -14,6 +14,7 @@ export const E2E_USERS = {
   auth: { name: "Connexion E2E", email: "auth@e2e.test" },
   detail: { name: "Détail E2E", email: "detail@e2e.test" },
   kanji: { name: "Kanji E2E", email: "kanji@e2e.test" },
+  account: { name: "Compte E2E", email: "account@e2e.test" },
 };
 
 // Base de test : E2E_DATABASE_URL si fournie, sinon la base locale de .env

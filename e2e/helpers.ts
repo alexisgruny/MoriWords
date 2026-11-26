@@ -23,8 +23,12 @@ export async function apiAs(user: E2eUser): Promise<APIRequestContext> {
 }
 
 export async function signUp(user: E2eUser): Promise<APIRequestContext> {
+  return signUpWith(E2E_USERS[user]);
+}
+
+// Inscription d'un compte quelconque (compte jetable d'un test).
+export async function signUpWith({ name, email }: { name: string; email: string }): Promise<APIRequestContext> {
   const context = await request.newContext({ baseURL: E2E_BASE_URL, extraHTTPHeaders: { Origin: E2E_BASE_URL } });
-  const { name, email } = E2E_USERS[user];
   // better-auth limite les inscriptions (3 par 10 s en production) : attendre
   // le délai qu'il indique puis réessayer, plutôt que d'échouer.
   let response = await context.post("/api/auth/sign-up/email", { data: { name, email, password: E2E_PASSWORD } });

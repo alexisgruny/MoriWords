@@ -11,7 +11,7 @@ import { addCard, createDeck, signUp, storageStateOf, withDatabase } from "./hel
 setup("créer les comptes et les decks", async () => {
   fs.mkdirSync(path.join(__dirname, ".auth"), { recursive: true });
 
-  for (const user of ["owner", "decks", "review", "auth", "detail", "kanji"] as const) {
+  for (const user of ["owner", "decks", "review", "auth", "detail", "kanji", "account"] as const) {
     const context = await signUp(user);
     await context.storageState({ path: storageStateOf(user) });
 
