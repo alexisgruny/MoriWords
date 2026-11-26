@@ -3,14 +3,17 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { z } from "zod";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { LoadError } from "@/components/load-error";
 import { PagedList } from "@/components/paged-list";
 import { FilterChips, SearchField } from "@/components/reference-toolbar";
 import { useToast } from "@/components/toast-provider";
-import { readApiError } from "@/lib/api-error";
 import { type CardStatus, getCardStatus, isLeechCard } from "@/lib/decks/card-utils";
 import { runTranslateMissing } from "@/lib/decks/translate-missing-client";
+import { ApiError, apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
+import { deckCardsResponseSchema, deckListResponseSchema } from "@/shared/api/decks";
 import { hasKanji } from "@/lib/japanese/script";
 import type { DeckCardWithOccurrences, DeckSummary } from "@/types/shared";
 
@@ -82,6 +85,7 @@ export default function DeckWordsPage() {
   const [editingValue, setEditingValue] = useState("");
   const [isSavingMeaning, setIsSavingMeaning] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [generatingExamplesId, setGeneratingExamplesId] = useState<string | null>(null);
   const [translateProgress, setTranslateProgress] = useState<{ done: number; total: number } | null>(null);
 
@@ -101,15 +105,12 @@ export default function DeckWordsPage() {
   // Charge la liste des autres decks une seule fois, pour le menu « Déplacer vers ».
   useEffect(() => {
     async function loadOtherDecks() {
+      // Secondaire : sans eux, « Déplacer vers » reste désactivé ; échec en console.
       try {
-        const response = await fetch("/api/decks?editable=1");
-        const data: unknown = await response.json();
-
-        if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
-          setOtherDecks((data.decks as DeckSummary[]).filter((deck) => deck.id !== deckId));
-        }
-      } catch {
-        // Le menu restera vide ; on retentera à la prochaine visite de la page.
+        const data = await apiJson("/api/decks?editable=1", undefined, deckListResponseSchema);
+        setOtherDecks(data.decks.filter((deck) => deck.id !== deckId));
+      } catch (requestError) {
+        logLoadError("Chargement des autres decks (Déplacer vers)", requestError);
       }
     }
 
@@ -118,19 +119,22 @@ export default function DeckWordsPage() {
 
   async function loadCards() {
     try {
-      const response = await fetch(`/api/decks/${deckId}/cards`);
-      const data: unknown = await response.json();
-
-      if (response.ok && typeof data === "object" && data !== null && "cards" in data && Array.isArray(data.cards)) {
-        setCards(data.cards as DeckCardWithOccurrences[]);
-      } else {
-        setError("Impossible de charger les mots du deck.");
-      }
-    } catch {
-      setError("Impossible de charger les mots du deck.");
+      const data = await apiJson(`/api/decks/${deckId}/cards`, undefined, deckCardsResponseSchema, {
+        errorMessage: "Impossible de charger les mots du deck.",
+      });
+      setCards(data.cards);
+      setLoadError(null);
+    } catch (requestError) {
+      logLoadError("Chargement des mots du deck", requestError);
+      setLoadError(errorMessageOf(requestError, "Impossible de charger les mots du deck."));
     } finally {
       setIsLoading(false);
     }
+  }
+
+  function retryLoad() {
+    setIsLoading(true);
+    void loadCards();
   }
 
   // Génère les phrases d'exemple d'une carte qui n'en a pas encore.
@@ -138,21 +142,12 @@ export default function DeckWordsPage() {
     setGeneratingExamplesId(cardId);
 
     try {
-      const response = await fetch(`/api/decks/${deckId}/cards/${cardId}/examples`, { method: "POST" });
-      const data = (await response.json()) as { error?: string };
-
-      if (!response.ok) {
-        throw new Error(data.error ?? "examples failed");
-      }
-
+      await apiJson(`/api/decks/${deckId}/cards/${cardId}/examples`, { method: "POST" }, z.unknown(), {
+        errorMessage: "La génération des exemples a échoué.",
+      });
       await loadCards();
     } catch (exampleError) {
-      showToast(
-        exampleError instanceof Error && exampleError.message !== "examples failed"
-          ? exampleError.message
-          : "La génération des exemples a échoué.",
-        "error",
-      );
+      showToast(errorMessageOf(exampleError, "La génération des exemples a échoué."), "error");
     } finally {
       setGeneratingExamplesId(null);
     }
@@ -161,16 +156,13 @@ export default function DeckWordsPage() {
   // Supprime une carte du deck et rafraîchit la liste.
   async function handleDeleteCard(cardId: string) {
     try {
-      const response = await fetch(`/api/decks/${deckId}/cards/${cardId}`, { method: "DELETE" });
-
-      if (!response.ok) {
-        throw new Error(await readApiError(response, "La suppression de la carte a échoué."));
-      }
-
+      await apiJson(`/api/decks/${deckId}/cards/${cardId}`, { method: "DELETE" }, z.unknown(), {
+        errorMessage: "La suppression de la carte a échoué.",
+      });
       await loadCards();
       showToast("Carte supprimée.");
     } catch (requestError) {
-      showToast(requestError instanceof Error ? requestError.message : "La suppression de la carte a échoué.", "error");
+      showToast(errorMessageOf(requestError, "La suppression de la carte a échoué."), "error");
     }
   }
 
@@ -218,21 +210,15 @@ export default function DeckWordsPage() {
     setIsSavingMeaning(true);
 
     try {
-      const response = await fetch(`/api/decks/${deckId}/cards/${card.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reading, meaning }),
+      await apiJson(`/api/decks/${deckId}/cards/${card.id}`, { method: "PATCH" }, z.unknown(), {
+        json: { reading, meaning },
+        errorMessage: "La mise à jour du mot a échoué.",
       });
-
-      if (!response.ok) {
-        throw new Error(await readApiError(response, "La mise à jour du mot a échoué."));
-      }
-
       await loadCards();
       setEditingCardId(null);
       showToast("Mot mis à jour.");
     } catch (requestError) {
-      showToast(requestError instanceof Error ? requestError.message : "La mise à jour du mot a échoué.", "error");
+      showToast(errorMessageOf(requestError, "La mise à jour du mot a échoué."), "error");
     } finally {
       setIsSavingMeaning(false);
     }
@@ -261,11 +247,7 @@ export default function DeckWordsPage() {
     try {
       const results = await Promise.allSettled(
         [...selectedIds].map((cardId) =>
-          fetch(`/api/decks/${deckId}/cards/${cardId}`, { method: "DELETE" }).then(async (response) => {
-            if (!response.ok) {
-              throw new Error(await readApiError(response, "delete failed"));
-            }
-          }),
+          apiJson(`/api/decks/${deckId}/cards/${cardId}`, { method: "DELETE" }, z.unknown()),
         ),
       );
 
@@ -299,26 +281,18 @@ export default function DeckWordsPage() {
 
     try {
       const results = await Promise.allSettled(
-        [...selectedIds].map(async (cardId) => {
-          const response = await fetch(`/api/decks/${deckId}/cards/${cardId}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ deckId: moveTargetDeckId }),
-          });
-
-          if (!response.ok) {
-            const data = (await response.json().catch(() => ({}))) as { error?: string };
-            throw new Error(response.status === 409 ? "conflict" : (data.error ?? "move failed"));
-          }
-        }),
+        [...selectedIds].map((cardId) =>
+          apiJson(`/api/decks/${deckId}/cards/${cardId}`, { method: "PATCH" }, z.unknown(), {
+            json: { deckId: moveTargetDeckId },
+          }),
+        ),
       );
 
-      const conflictCount = results.filter(
-        (result) => result.status === "rejected" && (result.reason as Error).message === "conflict",
-      ).length;
-      const otherFailedCount = results.filter(
-        (result) => result.status === "rejected" && (result.reason as Error).message !== "conflict",
-      ).length;
+      // 409 : le mot existe déjà dans le deck cible, compté à part.
+      const isConflict = (result: PromiseSettledResult<unknown>) =>
+        result.status === "rejected" && result.reason instanceof ApiError && result.reason.status === 409;
+      const conflictCount = results.filter(isConflict).length;
+      const otherFailedCount = results.filter((result) => result.status === "rejected" && !isConflict(result)).length;
       const succeededCount = results.length - conflictCount - otherFailedCount;
 
       if (succeededCount > 0) {
@@ -455,6 +429,7 @@ export default function DeckWordsPage() {
         </div>
 
         {error ? <p className="error-banner mb-4">{error}</p> : null}
+        {loadError && !isLoading ? <LoadError message={loadError} onRetry={retryLoad} /> : null}
 
         {isLoading ? (
           <div className="grid gap-3 md:grid-cols-2">
@@ -677,7 +652,7 @@ export default function DeckWordsPage() {
               );
             }}
           />
-        ) : (
+        ) : loadError ? null : (
           <div className="empty-state min-h-48">
             <span className="empty-state-icon" aria-hidden="true">
               {cards.length === 0 ? (

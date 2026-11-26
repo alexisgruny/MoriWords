@@ -35,10 +35,13 @@ setup("créer les comptes et les decks", async () => {
       const training = await createDeck(context, "Entraînement");
       await addCard(context, training, { lemma: "水", reading: "みず", meaning: "eau" });
       await addCard(context, training, { lemma: "火", reading: "ひ", meaning: "feu" });
-      for (const name of ["À renommer", "À supprimer", "À exporter"]) {
+      for (const name of ["À renommer", "À supprimer", "À exporter", "Mots à éditer", "Mots à supprimer"]) {
         const deckId = await createDeck(context, name);
         await addCard(context, deckId, { lemma: "木", reading: "き", meaning: "arbre" });
       }
+      const words = await createDeck(context, "Mots liste");
+      await addCard(context, words, { lemma: "山", reading: "やま", meaning: "montagne" });
+      await addCard(context, words, { lemma: "川", reading: "かわ", meaning: "rivière" });
     }
 
     await context.dispose();
