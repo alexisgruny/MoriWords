@@ -2,10 +2,30 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import { z } from "zod";
 
+import { LoadError } from "@/components/load-error";
 import { SearchField } from "@/components/reference-toolbar";
 import { TryQuotes } from "@/components/try-quotes";
+import { apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
 import type { SourceTextSummary } from "@/types/shared";
+
+const LOAD_FAILED = "Impossible de récupérer l'historique";
+
+// GET /api/source-texts : une page de l'historique.
+const sourceTextSummarySchema: z.ZodType<SourceTextSummary> = z.looseObject({
+  id: z.string(),
+  content: z.string(),
+  title: z.string().nullable(),
+  createdAt: z.string(),
+  origin: z.string().nullish(),
+  category: z.string().nullish(),
+});
+const historyPageSchema = z.looseObject({
+  sourceTexts: z.array(sourceTextSummarySchema),
+  total: z.number().optional(),
+  hasMore: z.boolean().optional(),
+});
 
 const PAGE_SIZE = 12;
 
@@ -34,6 +54,8 @@ export default function HistoriquePage() {
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Relancé par « Réessayer ».
+  const [attempt, setAttempt] = useState(0);
 
   // Va chercher une page de résultats (première page si offset est omis).
   async function loadPage(searchQuery: string, offset = 0) {
@@ -42,26 +64,10 @@ export default function HistoriquePage() {
       params.set("q", searchQuery);
     }
 
-    const response = await fetch(`/api/source-texts?${params.toString()}`);
-    const data: unknown = await response.json();
-
-    if (!response.ok || typeof data !== "object" || data === null) {
-      throw new Error("Impossible de récupérer l'historique");
-    }
-
-    if ("error" in data && typeof data.error === "string") {
-      throw new Error(data.error);
-    }
-
-    if (!("sourceTexts" in data) || !Array.isArray(data.sourceTexts)) {
-      throw new Error("Réponse inattendue de l'historique");
-    }
-
-    return {
-      sourceTexts: data.sourceTexts as SourceTextSummary[],
-      total: "total" in data && typeof data.total === "number" ? data.total : 0,
-      hasMore: "hasMore" in data && typeof data.hasMore === "boolean" ? data.hasMore : false,
-    };
+    const data = await apiJson(`/api/source-texts?${params.toString()}`, undefined, historyPageSchema, {
+      errorMessage: LOAD_FAILED,
+    });
+    return { sourceTexts: data.sourceTexts, total: data.total ?? 0, hasMore: data.hasMore ?? false };
   }
 
   // Attend une pause de frappe avant de répercuter la recherche.
@@ -87,15 +93,12 @@ export default function HistoriquePage() {
         setSourceTexts(result.sourceTexts);
         setTotal(result.total);
         setHasMore(result.hasMore);
-      } catch (loadError) {
+      } catch (requestError) {
         if (cancelled) {
           return;
         }
-        setError(
-          loadError instanceof Error
-            ? loadError.message
-            : "Une erreur est survenue lors du chargement de l'historique.",
-        );
+        logLoadError("Chargement de l'historique", requestError);
+        setError(errorMessageOf(requestError, LOAD_FAILED));
       } finally {
         if (!cancelled) {
           setIsLoading(false);
@@ -108,7 +111,7 @@ export default function HistoriquePage() {
     return () => {
       cancelled = true;
     };
-  }, [debouncedQuery]);
+  }, [debouncedQuery, attempt]);
 
   // Charge la page suivante et l'ajoute à la liste déjà affichée.
   async function handleLoadMore() {
@@ -120,10 +123,9 @@ export default function HistoriquePage() {
       setSourceTexts((current) => [...current, ...result.sourceTexts]);
       setTotal(result.total);
       setHasMore(result.hasMore);
-    } catch (loadError) {
-      setError(
-        loadError instanceof Error ? loadError.message : "Une erreur est survenue lors du chargement de l'historique.",
-      );
+    } catch (requestError) {
+      logLoadError("Chargement de la suite de l'historique", requestError);
+      setError(errorMessageOf(requestError, LOAD_FAILED));
     } finally {
       setIsLoadingMore(false);
     }
@@ -162,7 +164,7 @@ export default function HistoriquePage() {
             </>
           ) : null}
 
-          {error ? <p className="error-banner mb-4">{error}</p> : null}
+          {error ? <LoadError message={error} onRetry={() => setAttempt((count) => count + 1)} /> : null}
 
           {isLoading ? (
             <div className="grid gap-3 md:grid-cols-2 md:gap-x-10">
@@ -220,7 +222,7 @@ export default function HistoriquePage() {
                 </div>
               ) : null}
             </>
-          ) : (
+          ) : error ? null : (
             <div className="empty-state">
               <span className="empty-state-icon" aria-hidden="true">
                 <svg
