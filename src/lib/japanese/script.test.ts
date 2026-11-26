@@ -1,6 +1,39 @@
 import { describe, expect, it } from "vitest";
 
-import { hasKanji, isStudyKanji, katakanaToHiragana } from "./script";
+import { hasKanji, isKanaOnly, isStudyKanji, katakanaToHiragana } from "./script";
+
+describe("isKanaOnly", () => {
+  it("accepte hiragana, katakana, ー et le point ・ des noms composés", () => {
+    expect(isKanaOnly("たべる")).toBe(true);
+    expect(isKanaOnly("コーヒー")).toBe(true);
+    expect(isKanaOnly("ジョン・スミス")).toBe(true);
+    expect(isKanaOnly("ゝゞヽヾ")).toBe(true);
+    expect(isKanaOnly("ㇰㇱ")).toBe(true); // petits katakana (aïnou)
+  });
+
+  // Normalisation NFKC avant le test.
+  it("accepte les katakana demi-chasse, avec ｰ, ﾞ et ﾟ", () => {
+    expect(isKanaOnly("ｺｰﾋｰ")).toBe(true);
+    expect(isKanaOnly("ｶﾞｯﾂ")).toBe(true);
+    expect(isKanaOnly("ﾊﾟﾝ･ﾔ")).toBe(true);
+  });
+
+  it("refuse ゛ et ゜ isolés, ゠ et le vide", () => {
+    expect(isKanaOnly("゛")).toBe(false);
+    expect(isKanaOnly("゜")).toBe(false);
+    expect(isKanaOnly("゠")).toBe(false);
+    expect(isKanaOnly("")).toBe(false);
+  });
+
+  it("refuse les kanji, 々, 〆, le romaji et la ponctuation", () => {
+    expect(isKanaOnly("食べる")).toBe(false);
+    expect(isKanaOnly("ひと々")).toBe(false);
+    expect(isKanaOnly("〆")).toBe(false);
+    expect(isKanaOnly("tokyo")).toBe(false);
+    expect(isKanaOnly("たべる。")).toBe(false);
+    expect(isKanaOnly("た べる")).toBe(false);
+  });
+});
 
 describe("isStudyKanji", () => {
   it("accepte un idéogramme, du plan de base ou rare", () => {

@@ -1,3 +1,5 @@
+import { isKanaOnly } from "@/lib/japanese/script";
+
 import { JLPT_READINGS, JLPT_WORDS, type JlptVocabularyLevel } from "./jlpt-vocabulary";
 
 // Les niveaux officiels du JLPT (l'examen de japonais), du plus facile (N5)
@@ -8,8 +10,6 @@ export type JLPTLevel = "N5" | "N4" | "N3" | "N2" | "N1" | "unknown";
 // ne se devine jamais à partir d'une lecture, sinon l'auxiliaire poli ます
 // hériterait du niveau de 増す (N1), qui se lit aussi « ます ».
 const FUNCTION_WORD_CATEGORIES = new Set(["助動詞", "助詞", "記号", "フィラー"]);
-
-const KANA_ONLY = /^[぀-ゟ゠-ヿー]+$/;
 
 const LEVEL_RANK: Record<JlptVocabularyLevel, number> = { N5: 0, N4: 1, N3: 2, N2: 3, N1: 4 };
 
@@ -56,7 +56,7 @@ export function classifyDifficulty(lemma: string, reading?: string | null, partO
     return WORD_LEVELS[normalizedReading];
   }
 
-  if (KANA_ONLY.test(normalizedLemma) && JLPT_READINGS[normalizedLemma]) {
+  if (isKanaOnly(normalizedLemma) && JLPT_READINGS[normalizedLemma]) {
     return JLPT_READINGS[normalizedLemma];
   }
 

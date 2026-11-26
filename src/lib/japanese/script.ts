@@ -17,6 +17,15 @@ export function isStudyKanji(char: string): boolean {
   return STUDY_KANJI.test(char);
 }
 
+// Texte écrit seulement en kana : hiragana, katakana, ー et le point ・ des
+// noms composés. NFKC d'abord : les demi-chasses (ｺｰﾋｰ) comptent, ゛ et ゜
+// isolés non. Copie alignée dans scripts/generate-jlpt-vocabulary.mjs.
+const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・]+$/u;
+
+export function isKanaOnly(text: string): boolean {
+  return KANA_ONLY.test(text.normalize("NFKC"));
+}
+
 // Katakana → hiragana, caractère par caractère (ァ-ヶ, décalage de 0x60).
 // Garde ー tel quel et ne touche ni au romaji ni aux demi-chasses :
 // différent de toHiragana de wanakana, qui change ー en voyelle.

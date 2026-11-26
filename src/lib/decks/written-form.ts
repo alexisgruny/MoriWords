@@ -1,11 +1,11 @@
 import { GAME_WORDS, GAME_WORDS_N4 } from "@/lib/games/words";
+import { isKanaOnly } from "@/lib/japanese/script";
 import KANJI_WORDS from "@/lib/kanji/data/kanji-words.json";
 
 // Écriture en kanji d'un mot noté en kana (les mots du parcours débutant :
 // がくせい → 学生), pour l'afficher en révision une fois le mot découvert.
 // Seulement quand elle est connue et sans ambiguïté (きる : 切る ou 着る) ; les
 // mots des mini-jeux tranchent (こうえん : 公園, le mot du cours).
-const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
 
 let index: Map<string, string | null> | null = null;
 
@@ -37,7 +37,7 @@ function buildIndex(): Map<string, string | null> {
 }
 
 export function writtenFormOf(lemma: string): string | null {
-  if (!KANA_ONLY.test(lemma)) return null;
+  if (!isKanaOnly(lemma)) return null;
   index ??= buildIndex();
   return index.get(lemma) ?? null;
 }

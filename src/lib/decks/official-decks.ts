@@ -1,5 +1,6 @@
 import { COURSES } from "@/lib/course/courses";
 import { stripMarks } from "@/lib/course/lessons";
+import { isKanaOnly } from "@/lib/japanese/script";
 import { JLPT_KANJI, kanjiCardFields } from "@/lib/kanji/kanji";
 
 // Decks officiels JLPT N5 à N1 : le vocabulaire et les kanji des leçons de
@@ -46,8 +47,6 @@ export const OFFICIAL_DECKS: OfficialDeck[] = [
   },
 ];
 
-const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
-
 type OfficialCard = { lemma: string; reading: string | null; meaning: string; kind: "mot" | "kanji" };
 
 export function findOfficialDeck(id: string): OfficialDeck | undefined {
@@ -76,7 +75,7 @@ export function officialDeckCards(deck: OfficialDeck): OfficialCard[] {
   // est aussi dans le deck (学生, lue がくせい) : en double, on garde le kanji.
   const kanjiReadings = new Set([...cards.values()].filter((card) => card.reading).map((card) => card.reading));
   for (const lemma of [...cards.keys()]) {
-    if (KANA_ONLY.test(lemma) && kanjiReadings.has(lemma)) cards.delete(lemma);
+    if (isKanaOnly(lemma) && kanjiReadings.has(lemma)) cards.delete(lemma);
   }
   const kanjiCards = lessons
     .flatMap((lesson) => lesson.kanji ?? [])

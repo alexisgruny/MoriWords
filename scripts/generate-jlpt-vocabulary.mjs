@@ -141,11 +141,14 @@ const tanosReadingLevel = new Map();
 for (const entry of tanosN4) putEasiest(tanosReadingLevel, entry.reading, "N4");
 for (const entry of tanosN5) putEasiest(tanosReadingLevel, entry.reading, "N5");
 
-const KANA_ONLY = /^[぀-ゟ゠-ヿー]+$/;
+// Copie alignée de isKanaOnly (src/lib/japanese/script.ts) : ce script ne
+// charge pas le TypeScript du site.
+const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・]+$/u;
+const isKanaOnly = (text) => KANA_ONLY.test(text.normalize("NFKC"));
 
 for (const [key, level] of words) {
   if (level === MERGED_N5_N4) {
-    words.set(key, (KANA_ONLY.test(key) && tanosReadingLevel.get(key)) || "N4");
+    words.set(key, (isKanaOnly(key) && tanosReadingLevel.get(key)) || "N4");
   }
 }
 
