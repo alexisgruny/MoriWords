@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import { z } from "zod";
 
 import { PagedList, ScreenPager } from "@/components/paged-list";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -11,14 +12,26 @@ import { DailySentenceCard } from "@/components/daily-sentence-card";
 import { JlptProgressPanel } from "@/components/jlpt-progress-panel";
 import { TodayPanel } from "@/components/today-panel";
 import { useToast } from "@/components/toast-provider";
-import { readApiError } from "@/lib/api-error";
 import { runTranslateMissing } from "@/lib/decks/translate-missing-client";
+import { ApiError, apiJson } from "@/shared/api/client";
+import { createdDeckResponseSchema, deckListResponseSchema } from "@/shared/api/decks";
 import type { DeckSummary } from "@/types/shared";
 
 // Une carte est due si elle n'a jamais été révisée, ou si sa date
 // d'échéance est passée (même logique que la page de détail d'un deck).
 function isCardDue(dueAt?: string | null): boolean {
   return !dueAt || new Date(dueAt).getTime() <= Date.now();
+}
+
+// Messages de la création, inchangés : la route n'est pas lue sur une erreur
+// HTTP (« Impossible de créer le deck », même pour un 400 ou un 429).
+function createDeckErrorMessage(error: unknown): string {
+  if (error instanceof ApiError) {
+    if (error.kind === "http") return "Impossible de créer le deck";
+    if (error.kind === "invalid-response") return "Réponse inattendue lors de la création du deck";
+    return error.message;
+  }
+  return error instanceof Error ? error.message : "Une erreur est survenue pendant la création du deck.";
 }
 
 // Page qui liste tous les decks de l'utilisateur et permet d'en créer un nouveau.
@@ -37,12 +50,8 @@ export default function DecksPage() {
   // Va chercher la liste de tous les decks sur le serveur.
   async function fetchDecks() {
     try {
-      const response = await fetch("/api/decks");
-      const data: unknown = await response.json();
-
-      if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
-        setDecks(data.decks as DeckSummary[]);
-      }
+      const { decks: nextDecks } = await apiJson("/api/decks", undefined, deckListResponseSchema);
+      setDecks(nextDecks);
     } catch {
       // The deck list can be refreshed again later.
     } finally {
@@ -73,33 +82,14 @@ export default function DecksPage() {
     setIsCreatingDeck(true);
 
     try {
-      const response = await fetch("/api/decks", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: trimmedName }),
+      const { deck: nextDeck } = await apiJson("/api/decks", { method: "POST" }, createdDeckResponseSchema, {
+        json: { name: trimmedName },
       });
-      const data: unknown = await response.json();
-
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible de créer le deck");
-      }
-
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
-      }
-
-      if (!("deck" in data) || typeof data.deck !== "object" || data.deck === null) {
-        throw new Error("Réponse inattendue lors de la création du deck");
-      }
-
-      const nextDeck = data.deck as DeckSummary;
       setDecks((current) => [nextDeck, ...current.filter((deck) => deck.id !== nextDeck.id)]);
       setError(null);
       showToast(`Deck «\u00A0${nextDeck.name}\u00A0» créé.`);
     } catch (requestError) {
-      setError(
-        requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la création du deck.",
-      );
+      setError(createDeckErrorMessage(requestError));
     } finally {
       setIsCreatingDeck(false);
     }
@@ -108,12 +98,10 @@ export default function DecksPage() {
   // Supprime un deck (et ses cartes) après confirmation, puis rafraîchit la liste.
   async function handleDeleteDeck(deckId: string) {
     try {
-      const response = await fetch(`/api/decks/${deckId}`, { method: "DELETE" });
-
-      if (!response.ok) {
-        throw new Error(await readApiError(response, "La suppression du deck a échoué."));
-      }
-
+      // Corps de la réponse non utilisé (il ne l'était pas avant).
+      await apiJson(`/api/decks/${deckId}`, { method: "DELETE" }, z.unknown(), {
+        errorMessage: "La suppression du deck a échoué.",
+      });
       setDecks((current) => current.filter((deck) => deck.id !== deckId));
       showToast("Deck supprimé.");
     } catch (requestError) {
