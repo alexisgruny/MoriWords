@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-import { readApiError } from "@/lib/api-error";
+import { LoadError } from "@/components/load-error";
 import { celebrate, reportAchievement } from "@/lib/achievements/achievement-store";
 import { forgetCourseStatus } from "@/lib/course/course-status";
 import type { LevelStatus } from "@/lib/exams/attempts";
 import { parseExamId } from "@/lib/exams/exam-id";
 import { CATEGORY_LABELS, type CategoryResult, type ExamCategory, type ExamQuestion } from "@/lib/exams/types";
+import { apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
+import { examStatusesResponseSchema, gradedExamResponseSchema, startedExamResponseSchema } from "@/shared/api/exams";
 
 // examId : « N5 » (palier complet) ou « N5-p2 » (examen d'une partie du cours).
 type Running = { examId: string; attemptId: string; questions: ExamQuestion[] };
@@ -44,6 +46,7 @@ export default function LevelsPage() {
   const [given, setGiven] = useState<number[]>([]);
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState("");
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
 
   // Nom affiché : « Palier N5 » ou « N5 · Partie 2 : Décrire et conjuguer ».
@@ -60,14 +63,18 @@ export default function LevelsPage() {
   useEffect(() => {
     let isCancelled = false;
     void (async () => {
-      const response = await fetch("/api/exams");
-      if (isCancelled) return;
-      if (!response.ok) {
-        setError(await readApiError(response, "Impossible de charger tes paliers."));
-        return;
+      try {
+        const data = await apiJson("/api/exams", undefined, examStatusesResponseSchema, {
+          errorMessage: "Impossible de charger tes paliers.",
+        });
+        if (isCancelled) return;
+        setStatuses(data.levels);
+        setLoadError(null);
+      } catch (requestError) {
+        if (isCancelled) return;
+        logLoadError("Chargement des paliers", requestError);
+        setLoadError(errorMessageOf(requestError, "Impossible de charger tes paliers."));
       }
-      const data = (await response.json()) as { levels: LevelStatus[] };
-      if (!isCancelled) setStatuses(data.levels);
     })();
     return () => {
       isCancelled = true;
@@ -78,21 +85,17 @@ export default function LevelsPage() {
     setIsBusy(true);
     setError("");
     try {
-      const response = await fetch("/api/exams", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ level: examId }),
+      const data = await apiJson("/api/exams", { method: "POST" }, startedExamResponseSchema, {
+        json: { level: examId },
+        errorMessage: "Impossible de lancer l'examen.",
       });
-      if (!response.ok) {
-        setError(await readApiError(response, "Impossible de lancer l'examen."));
-        return;
-      }
-      const data = (await response.json()) as { attemptId: string; questions: ExamQuestion[] };
-      setRunning({ examId, ...data });
+      setRunning({ examId, attemptId: data.attemptId, questions: data.questions });
       setGiven(data.questions.map(() => -1));
       setPosition(0);
       setResult(null);
       window.scrollTo({ top: 0 });
+    } catch (requestError) {
+      setError(errorMessageOf(requestError, "Impossible de lancer l'examen."));
     } finally {
       setIsBusy(false);
     }
@@ -103,16 +106,10 @@ export default function LevelsPage() {
     setIsBusy(true);
     setError("");
     try {
-      const response = await fetch(`/api/exams/${running.attemptId}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers: given }),
+      const data = await apiJson(`/api/exams/${running.attemptId}`, { method: "POST" }, gradedExamResponseSchema, {
+        json: { answers: given },
+        errorMessage: "Impossible de corriger l'examen.",
       });
-      if (!response.ok) {
-        setError(await readApiError(response, "Impossible de corriger l'examen."));
-        return;
-      }
-      const data = (await response.json()) as Omit<Result, "level" | "questions" | "given">;
       setResult({ ...data, examId: running.examId, questions: running.questions, given });
       setRunning(null);
       window.scrollTo({ top: 0 });
@@ -127,6 +124,8 @@ export default function LevelsPage() {
         const ref = parseExamId(running.examId);
         if (ref && ref.part === null) reportAchievement({ type: "exam-passed", level: ref.level });
       }
+    } catch (requestError) {
+      setError(errorMessageOf(requestError, "Impossible de corriger l'examen."));
     } finally {
       setIsBusy(false);
     }
@@ -270,8 +269,14 @@ export default function LevelsPage() {
           <ExamResult result={result} label={examLabel(result.examId)} onClose={() => setResult(null)} />
         ) : null}
 
+        {loadError ? (
+          <LoadError message={loadError} onRetry={() => setStatusVersion((version) => version + 1)} />
+        ) : null}
+
         {statuses === null ? (
-          <p className="text-sm text-[var(--muted)]">Chargement…</p>
+          loadError ? null : (
+            <p className="text-sm text-[var(--muted)]">Chargement…</p>
+          )
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {statuses.map((status) => (
