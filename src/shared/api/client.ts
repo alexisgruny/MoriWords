@@ -39,7 +39,19 @@ export class ApiError extends Error {
 export type ApiJsonOptions = {
   // Message de l'écran quand la route n'en donne pas (page HTML, réponse hors schéma).
   errorMessage?: string;
+  // Corps envoyé en JSON : sérialisé, avec Content-Type application/json
+  // (sauf s'il est déjà posé). Ne pas passer init.body en même temps.
+  json?: unknown;
 };
+
+function withJsonBody(init: RequestInit | undefined, json: unknown): RequestInit {
+  if (init?.body !== undefined && init.body !== null) {
+    throw new TypeError("apiJson : body et json ne peuvent pas être passés ensemble.");
+  }
+  const headers = new Headers(init?.headers);
+  if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+  return { ...init, headers, body: JSON.stringify(json) };
+}
 
 function isAbort(error: unknown): boolean {
   return error instanceof DOMException && error.name === "AbortError";
@@ -56,7 +68,8 @@ function retryAfterOf(response: Response): number | null {
   return response.headers.has("Retry-After") && Number.isFinite(seconds) && seconds >= 0 ? seconds : null;
 }
 
-// Corps vide (204) → undefined ; JSON illisible → null avec parsed: false.
+// Corps vide (204, ou 200 sans corps) → undefined : à valider avec z.undefined(),
+// z.void() ou un schéma .optional(). JSON illisible → null avec parsed: false.
 async function readBody(response: Response): Promise<{ body: unknown; parsed: boolean }> {
   const text = await response.text();
   if (!text) return { body: undefined, parsed: true };
@@ -74,6 +87,7 @@ export async function apiJson<T>(
   options: ApiJsonOptions = {},
 ): Promise<T> {
   const fallback = options.errorMessage ?? DEFAULT_ERROR_MESSAGE;
+  if (options.json !== undefined) init = withJsonBody(init, options.json);
   let response: Response;
   let read: { body: unknown; parsed: boolean };
 

@@ -50,6 +50,71 @@ describe("apiJson : succès", () => {
     stubFetch(new Response(null, { status: 204 }));
     await expect(apiJson("/api/platform", { method: "POST" }, z.undefined())).resolves.toBeUndefined();
   });
+
+  // Corps vide = undefined : z.undefined(), z.void(), z.unknown() ou un
+  // schéma .optional() conviennent ; un objet attendu (même vide) non.
+  it.each([
+    ["z.undefined()", z.undefined()],
+    ["z.void()", z.void()],
+    ["z.unknown()", z.unknown()],
+    ["z.object({}).optional()", z.object({}).optional()],
+  ])("accepte un 204 avec %s", async (_, schema) => {
+    stubFetch(new Response(null, { status: 204 }));
+    await expect(apiJson("/api/platform", undefined, schema)).resolves.toBeUndefined();
+  });
+
+  it("traite un 200 au corps vide comme un 204", async () => {
+    stubFetch(new Response("", { status: 200 }));
+    await expect(apiJson("/api/x", undefined, z.undefined())).resolves.toBeUndefined();
+  });
+
+  it("refuse un 204 quand le schéma attend un objet, même vide", async () => {
+    stubFetch(new Response(null, { status: 204 }));
+    const error = await apiErrorOf(apiJson("/api/platform", undefined, z.object({})));
+    expect([error.kind, error.status]).toEqual(["invalid-response", 204]);
+  });
+});
+
+describe("apiJson : option json", () => {
+  it("sérialise le corps et pose le Content-Type", async () => {
+    const fetchMock = stubFetch(json({ deck: { id: "d1", name: "N5" } }, { status: 201 }));
+    await apiJson("/api/decks", { method: "POST" }, deckSchema, { json: { name: "N5", tags: ["a"] } });
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(init.method).toBe("POST");
+    expect(init.body).toBe('{"name":"N5","tags":["a"]}');
+    expect(new Headers(init.headers).get("Content-Type")).toBe("application/json");
+  });
+
+  it("garde les autres en-têtes et un Content-Type déjà posé", async () => {
+    const fetchMock = stubFetch(json({ deck: { id: "d1", name: "N5" } }));
+    await apiJson(
+      "/api/decks",
+      { method: "PATCH", headers: { "X-Test": "1", "Content-Type": "application/json; charset=utf-8" } },
+      deckSchema,
+      { json: { name: "N5" } },
+    );
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    const headers = new Headers(init.headers);
+    expect(headers.get("X-Test")).toBe("1");
+    expect(headers.get("Content-Type")).toBe("application/json; charset=utf-8");
+  });
+
+  it("sérialise aussi null, false et 0", async () => {
+    const fetchMock = vi.fn<typeof fetch>(() => Promise.resolve(json({ deck: { id: "d1", name: "N5" } })));
+    vi.stubGlobal("fetch", fetchMock);
+    for (const value of [null, false, 0]) {
+      await apiJson("/api/x", { method: "POST" }, deckSchema, { json: value });
+    }
+    expect(fetchMock.mock.calls.map(([, init]) => init?.body)).toEqual(["null", "false", "0"]);
+  });
+
+  it("refuse un appel qui passe à la fois body et json", async () => {
+    const fetchMock = stubFetch(json({}));
+    await expect(apiJson("/api/x", { method: "POST", body: "x" }, deckSchema, { json: {} })).rejects.toBeInstanceOf(
+      TypeError,
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });
 
 describe("apiJson : erreur HTTP", () => {
