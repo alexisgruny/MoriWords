@@ -11,6 +11,7 @@ import { JLPT_KANJI, type KanjiEntry } from "@/lib/kanji/kanji";
 import type { ExamRef } from "@/lib/exams/exam-id";
 import { BLANK, GRAMMAR_BLANKS, blankOf } from "@/lib/exams/grammar-blanks";
 import type { CategoryResult, ExamCategory, ExamQuestion } from "@/lib/exams/types";
+import { seededRandom } from "@/lib/seeded-random";
 
 type Exam = { questions: ExamQuestion[]; answers: number[] };
 
@@ -23,20 +24,6 @@ const PLAN: Record<"withWords" | "other", Record<ExamCategory, number>> = {
   withWords: { "kanji-sens": 10, "kanji-lecture": 6, vocabulaire: 8, grammaire: 10, conjugaison: 6 },
   other: { "kanji-sens": 14, "kanji-lecture": 8, vocabulaire: 0, grammaire: 12, conjugaison: 6 },
 };
-
-// Générateur pseudo-aléatoire déterministe (mulberry32) : la même graine
-// redonne le même examen, ce qui permet de corriger côté serveur sans
-// stocker les questions.
-function seededRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 function shuffled<T>(items: T[], random: () => number): T[] {
   const copy = [...items];

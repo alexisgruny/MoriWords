@@ -7,8 +7,9 @@ import { AdminAccessToggle } from "@/components/admin-access-toggle";
 import { AdminFeedbackHandled } from "@/components/admin-feedback-handled";
 import { type AccountRow, listAccounts } from "@/lib/access/access";
 import { getSignupStats, type Rate, type SignupStats } from "@/lib/admin/signup-stats";
-import { getUsageStats, isAdminEmail, type UsageTotals } from "@/lib/admin/usage-stats";
+import { getUsageStats, type UsageTotals } from "@/lib/admin/usage-stats";
 import { auth } from "@/lib/auth/auth";
+import { isOwner } from "@/lib/auth/owner";
 import { type FeedbackEntry, listRecentFeedback } from "@/lib/feedback/feedback";
 import { PLATFORMS, type Platform } from "@/lib/platform/detect";
 import { getPlatformStats, type PlatformStats } from "@/lib/platform/visits";
@@ -271,7 +272,7 @@ function PlatformCards({ stats }: { stats: PlatformStats }) {
 export default async function AdminPage() {
   const session = await auth.api.getSession({ headers: await headers() }).catch(() => null);
 
-  if (!session || !isAdminEmail(session.user.email)) {
+  if (!session || !isOwner(session.user.email)) {
     notFound();
   }
 

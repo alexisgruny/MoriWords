@@ -3,6 +3,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 
 import { activatePendingTester } from "@/lib/access/access";
+import { isOwner } from "@/lib/auth/owner";
 import { prisma } from "@/lib/db/prisma";
 import { isEmailConfigured, sendPasswordResetEmail, sendVerificationEmail } from "@/lib/email/send-email";
 
@@ -74,9 +75,7 @@ export const auth = betterAuth({
     user: {
       create: {
         after: async (user) => {
-          const ownerEmail = process.env.OWNER_EMAIL?.trim().toLowerCase();
-
-          if (ownerEmail && user.email.toLowerCase() === ownerEmail) {
+          if (isOwner(user.email)) {
             await claimLegacyData(user.id);
           }
         },

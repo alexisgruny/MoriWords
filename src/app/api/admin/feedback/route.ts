@@ -1,4 +1,4 @@
-import { isAdminEmail } from "@/lib/admin/usage-stats";
+import { isOwner } from "@/lib/auth/owner";
 import { requireUser } from "@/lib/auth/session";
 import { setFeedbackHandled } from "@/lib/feedback/feedback";
 
@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   if (user instanceof Response) {
     return user;
   }
-  if (!isAdminEmail(user.email)) {
+  if (!isOwner(user.email)) {
     return Response.json({ error: "Introuvable." }, { status: 404 });
   }
 

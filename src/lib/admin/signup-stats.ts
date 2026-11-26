@@ -1,3 +1,4 @@
+import { ownerEmail } from "@/lib/auth/owner";
 import { prisma } from "@/lib/db/prisma";
 
 // Effet des posts (LinkedIn, Reddit…) : combien s'inscrivent, combien font
@@ -72,10 +73,10 @@ export function computeSignupStats(users: SignupInput[], now: Date = new Date())
 // Inscrits des 30 derniers jours, sans le compte du propriétaire.
 export async function getSignupStats(now: Date = new Date()): Promise<SignupStats> {
   const since = new Date(Date.parse(`${addDays(utcDay(now), -(SIGNUP_WINDOW_DAYS - 1))}T00:00:00Z`));
-  const ownerEmail = process.env.OWNER_EMAIL?.trim().toLowerCase();
+  const owner = ownerEmail();
 
   const users = await prisma.user.findMany({
-    where: { createdAt: { gte: since }, ...(ownerEmail ? { email: { not: ownerEmail, mode: "insensitive" } } : {}) },
+    where: { createdAt: { gte: since }, ...(owner ? { email: { not: owner, mode: "insensitive" } } : {}) },
     select: { id: true, createdAt: true },
   });
 

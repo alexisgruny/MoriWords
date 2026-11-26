@@ -1,5 +1,5 @@
-import { isAdminEmail } from "@/lib/admin/usage-stats";
 import { DELETE_ACCOUNT_CONFIRMATION } from "@/lib/auth/account";
+import { isOwner } from "@/lib/auth/owner";
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 
@@ -161,7 +161,7 @@ export async function DELETE(request: Request) {
     // Le compte propriétaire ne se supprime pas d'ici : les emails n'étant
     // pas vérifiés, l'adresse OWNER_EMAIL libérée pourrait être réinscrite
     // par quelqu'un d'autre, qui obtiendrait alors l'accès à /admin.
-    if (isAdminEmail(user.email)) {
+    if (isOwner(user.email)) {
       return Response.json(
         { error: "Le compte propriétaire du site ne peut pas être supprimé depuis cette page." },
         { status: 403 },

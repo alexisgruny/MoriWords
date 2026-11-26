@@ -3,8 +3,8 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { isAdminEmail } from "@/lib/admin/usage-stats";
 import { auth } from "@/lib/auth/auth";
+import { isOwner } from "@/lib/auth/owner";
 import { COURSES } from "@/lib/course/courses";
 import { type LessonExample, stripMarks } from "@/lib/course/lessons";
 
@@ -25,7 +25,7 @@ function Example({ example }: { example: LessonExample }) {
 
 export default async function ReviewPage({ searchParams }: PageProps<"/admin/relecture">) {
   const session = await auth.api.getSession({ headers: await headers() }).catch(() => null);
-  if (!session || !isAdminEmail(session.user.email)) {
+  if (!session || !isOwner(session.user.email)) {
     notFound();
   }
 

@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
-import { USAGE_WINDOW_DAYS, costUsd, getUsageStats, isAdminEmail } from "./usage-stats";
+import { USAGE_WINDOW_DAYS, costUsd, getUsageStats } from "./usage-stats";
 
 // Action propre à ce fichier : les autres tests peuvent écrire dans la même
 // table en parallèle, on ne vérifie que nos lignes.
@@ -26,17 +26,11 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-describe("costUsd and isAdminEmail", () => {
+describe("costUsd", () => {
   it("prices Haiku 4.5 tokens ($1 / M input, $5 / M output)", () => {
     expect(costUsd(1_000_000, 0)).toBe(1);
     expect(costUsd(0, 1_000_000)).toBe(5);
     expect(costUsd(500, 100)).toBeCloseTo(0.001);
-  });
-
-  it("only accepts the configured owner email, case-insensitively", () => {
-    expect(isAdminEmail("Moi@Example.com", { OWNER_EMAIL: " moi@example.com " })).toBe(true);
-    expect(isAdminEmail("autre@example.com", { OWNER_EMAIL: "moi@example.com" })).toBe(false);
-    expect(isAdminEmail("moi@example.com", {})).toBe(false);
   });
 });
 

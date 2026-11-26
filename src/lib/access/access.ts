@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 
-import { isAdminEmail } from "@/lib/admin/usage-stats";
+import { isOwner } from "@/lib/auth/owner";
 import { prisma } from "@/lib/db/prisma";
 import { isEmailConfigured } from "@/lib/email/send-email";
 
@@ -40,11 +40,11 @@ export const TESTER_PENDING = "tester-pending";
 type AccessUser = { email: string; access: string };
 
 export function awaitsEmailVerification(user: AccessUser): boolean {
-  return user.access === TESTER_PENDING && !isAdminEmail(user.email);
+  return user.access === TESTER_PENDING && !isOwner(user.email);
 }
 
 export function accessLevelOf(user: AccessUser): AccessLevel {
-  if (isAdminEmail(user.email)) return "owner";
+  if (isOwner(user.email)) return "owner";
   return user.access === "tester" ? "tester" : "demo";
 }
 

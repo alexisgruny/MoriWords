@@ -12,12 +12,6 @@ export function costUsd(inputTokens: number, outputTokens: number): number {
   return (inputTokens * USD_PER_MILLION_INPUT + outputTokens * USD_PER_MILLION_OUTPUT) / 1_000_000;
 }
 
-// L'administration est réservée au compte du propriétaire (OWNER_EMAIL).
-export function isAdminEmail(email: string, env: Record<string, string | undefined> = process.env): boolean {
-  const ownerEmail = env.OWNER_EMAIL?.trim().toLowerCase();
-  return Boolean(ownerEmail) && email.trim().toLowerCase() === ownerEmail;
-}
-
 export type UsageTotals = { calls: number; inputTokens: number; outputTokens: number; costUsd: number };
 
 type UsageStats = {

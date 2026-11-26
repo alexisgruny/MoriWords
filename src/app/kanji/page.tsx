@@ -18,6 +18,7 @@ import { useToast } from "@/components/toast-provider";
 import { CharacterDialog } from "@/components/character-dialog";
 import { SignupInvite } from "@/components/signup-invite";
 import { authClient } from "@/lib/auth/auth-client";
+import { KANJI_DECK_KEY, rememberDeck, rememberedDeck } from "@/lib/decks/remembered-deck";
 import { MAX_CARDS_PER_BULK_ADD } from "@/lib/security/input-limits";
 import { readingsToSpeak } from "@/lib/speech";
 import { filterKanji, JLPT_KANJI, kanjiCardFields, type KanjiEntry } from "@/lib/kanji/kanji";
@@ -37,24 +38,7 @@ const PAGE_SIZE = 60;
 
 // Le deck choisi reste le même d'une visite à l'autre (partagé avec le bouton
 // d'ajout des exercices). Créé au premier ajout pour qui n'en a pas.
-const STORAGE_KEY = "moriwords-kanji-deck";
 const NEW_DECK = { name: "Mes kanji", description: "Les kanji ajoutés depuis la page Kanji." };
-
-function rememberedDeck(): string | null {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function rememberDeck(deckId: string) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, deckId);
-  } catch {
-    // Stockage indisponible : le premier deck de la liste sera repris.
-  }
-}
 
 // Page de référence de kanji : classés par niveau JLPT, avec filtre par
 // niveau, recherche libre (kanji, lecture ou sens), pagination locale et un
@@ -97,7 +81,7 @@ export default function KanjiPage() {
         if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
           const loaded = data.decks as DeckSummary[];
           setDecks(loaded);
-          const remembered = rememberedDeck();
+          const remembered = rememberedDeck(KANJI_DECK_KEY);
           setSelectedDeckId(
             (current) => current || loaded.find((deck) => deck.id === remembered)?.id || loaded[0]?.id || "",
           );
@@ -170,7 +154,7 @@ export default function KanjiPage() {
 
   function changeDeck(deckId: string) {
     setSelectedDeckId(deckId);
-    rememberDeck(deckId);
+    rememberDeck(KANJI_DECK_KEY, deckId);
   }
 
   async function handleAddToDeck(entry: KanjiEntry) {

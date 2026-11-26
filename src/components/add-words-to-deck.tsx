@@ -4,26 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { authClient } from "@/lib/auth/auth-client";
+import { WORDS_DECK_KEY, rememberDeck, rememberedDeck } from "@/lib/decks/remembered-deck";
 import type { DeckSummary } from "@/types/shared";
-
-// Dernier deck choisi, pour ne pas le redemander à chaque partie.
-const STORAGE_KEY = "moriwords-words-deck";
-
-function rememberedDeck(): string | null {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function rememberDeck(deckId: string) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, deckId);
-  } catch {
-    // Stockage indisponible : on redemandera le deck la prochaine fois.
-  }
-}
 
 type WordToAdd = { written: string; kana: string | null; fr: string };
 type State = "idle" | "loading" | "choosing" | "added" | "error";
@@ -57,7 +39,7 @@ export function AddWordsToDeck({
   async function add(targetId: string, loaded: DeckSummary[]) {
     setState("loading");
     setDeckId(targetId);
-    rememberDeck(targetId);
+    rememberDeck(WORDS_DECK_KEY, targetId);
     const known = new Set(loaded.find((deck) => deck.id === targetId)?.cards.map((card) => card.lemma) ?? []);
     const missing = words.filter((word) => !known.has(word.written));
     try {
@@ -117,7 +99,7 @@ export function AddWordsToDeck({
         await createAndAdd();
         return;
       }
-      const remembered = rememberedDeck();
+      const remembered = rememberedDeck(WORDS_DECK_KEY);
       const initial = loaded.find((deck) => deck.id === remembered)?.id ?? loaded[0].id;
       if (loaded.length === 1) {
         await add(initial, loaded);

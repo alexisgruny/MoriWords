@@ -4,26 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { authClient } from "@/lib/auth/auth-client";
+import { KANJI_DECK_KEY, rememberDeck, rememberedDeck } from "@/lib/decks/remembered-deck";
 import type { DeckSummary } from "@/types/shared";
-
-// Dernier deck choisi, pour ne pas le redemander à chaque kanji raté.
-const STORAGE_KEY = "moriwords-kanji-deck";
-
-function rememberedDeck(): string | null {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function rememberDeck(deckId: string) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, deckId);
-  } catch {
-    // Stockage indisponible : on redemandera le deck la prochaine fois.
-  }
-}
 
 type State = "idle" | "loading" | "choosing" | "added" | "already" | "error";
 
@@ -48,7 +30,7 @@ export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inlin
   async function add(targetId: string, loaded: DeckSummary[]) {
     setState("loading");
     setDeckId(targetId);
-    rememberDeck(targetId);
+    rememberDeck(KANJI_DECK_KEY, targetId);
     // Déjà dans le deck : rien à envoyer (l'ajout mettrait à jour la carte).
     if (loaded.find((deck) => deck.id === targetId)?.cards.some((card) => card.lemma === kanji)) {
       setState("already");
@@ -106,7 +88,7 @@ export function AddKanjiToDeck({ kanji, inline = false }: { kanji: string; inlin
         await createAndAdd();
         return;
       }
-      const remembered = rememberedDeck();
+      const remembered = rememberedDeck(KANJI_DECK_KEY);
       const initial = loaded.find((deck) => deck.id === remembered)?.id ?? loaded[0].id;
       if (loaded.length === 1) {
         await add(initial, loaded);
