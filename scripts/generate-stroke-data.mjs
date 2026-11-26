@@ -88,6 +88,18 @@ for (const char of [...kana, ...kanji]) {
   written += 1;
 }
 
+// Liste des caractères qui ont un tracé, pour que l'exercice d'écriture le
+// sache sans requête (src/lib/writing/writing.ts, hasStrokeData).
+const strokeCharacters = fs
+  .readdirSync(outputDir)
+  .filter((name) => /^[0-9a-f]+\.json$/.test(name))
+  .map((name) => String.fromCodePoint(parseInt(name, 16)))
+  .sort((a, b) => a.codePointAt(0) - b.codePointAt(0));
+fs.writeFileSync(
+  path.join(here, "..", "src", "lib", "writing", "stroke-characters.ts"),
+  `// Généré par scripts/generate-stroke-data.mjs. Ne pas éditer à la main.\n// Caractères qui ont un tracé dans public/strokes (${strokeCharacters.length}).\nexport const STROKE_CHARACTERS =\n  ${JSON.stringify(strokeCharacters.join(""))};\n`,
+);
+
 for (const license of ["ARPHICPL.TXT", "LGPL.txt", "COPYING.txt"]) {
   const from = path.join(sourceDir, "licenses", license);
   if (fs.existsSync(from)) {

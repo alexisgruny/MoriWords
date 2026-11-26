@@ -4,7 +4,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
-import { WRITABLE_KANA, isWritingSuccess, strokeDataUrl } from "./writing";
+import { STROKE_CHARACTERS } from "./stroke-characters";
+import { WRITABLE_KANA, hasStrokeData, isWritingSuccess, kanjiToDraw, strokeDataUrl } from "./writing";
 
 const strokeCount = (character: string): number => {
   const file = path.join(process.cwd(), "public", strokeDataUrl(character));
@@ -43,4 +44,36 @@ describe("writing", () => {
     );
     expect(mismatches).toEqual(["衷"]);
   }, 30_000);
+});
+
+describe("tracés connus côté client", () => {
+  // La liste générée doit suivre public/strokes (régénérer avec le script).
+  it("liste exactement les caractères de public/strokes", () => {
+    const files = fs
+      .readdirSync(path.join(process.cwd(), "public", "strokes"))
+      .filter((name) => name.endsWith(".json"))
+      .map((name) => String.fromCodePoint(parseInt(name, 16)));
+    expect([...STROKE_CHARACTERS].sort()).toEqual(files.sort());
+  });
+
+  it("connaît les kana et les kanji JLPT, pas 々, 〇 ni les kanji hors JLPT", () => {
+    expect(hasStrokeData("あ")).toBe(true);
+    expect(hasStrokeData("ア")).toBe(true);
+    expect(hasStrokeData("一")).toBe(true);
+    for (const char of ["々", "〇", "㐀", "𠀋", "龯", "a", ""]) expect(hasStrokeData(char)).toBe(false);
+  });
+
+  it("ne fait dessiner que les kanji qui ont un tracé", () => {
+    expect(kanjiToDraw("食べる")).toEqual([0]);
+    expect(kanjiToDraw("人々")).toEqual([0]);
+    expect(kanjiToDraw("〇時")).toEqual([1]);
+    expect(kanjiToDraw("㐀人")).toEqual([1]);
+    expect(kanjiToDraw("たべる")).toEqual([]);
+    expect(kanjiToDraw("")).toEqual([]);
+  });
+
+  // Positions en caractères (pas en unités UTF-16) : un kanji hors BMP compte pour un.
+  it("compte les positions par caractère", () => {
+    expect(kanjiToDraw("𠀋人")).toEqual([1]);
+  });
 });
