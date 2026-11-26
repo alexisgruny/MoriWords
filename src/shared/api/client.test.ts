@@ -1,7 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import { ApiError, NETWORK_ERROR_MESSAGE, DEFAULT_ERROR_MESSAGE, apiJson } from "./client";
+import {
+  ApiError,
+  DEFAULT_ERROR_MESSAGE,
+  NETWORK_ERROR_MESSAGE,
+  apiJson,
+  errorMessageOf,
+  logLoadError,
+} from "./client";
 
 const deckSchema = z.object({ deck: z.object({ id: z.string(), name: z.string() }) });
 
@@ -239,5 +246,28 @@ describe("apiJson : réponse hors schéma", () => {
     stubFetch(json({}));
     const error = await apiErrorOf(apiJson("/api/x", undefined, deckSchema, { errorMessage: "Repli" }));
     expect(error.message).toBe("Repli");
+  });
+});
+
+describe("errorMessageOf et logLoadError", () => {
+  it("prend le message d'une ApiError, sinon le repli", () => {
+    expect(errorMessageOf(new ApiError("http", "Deck introuvable.", { status: 404 }), "Repli")).toBe(
+      "Deck introuvable.",
+    );
+    expect(errorMessageOf(new Error("détail technique"), "Repli")).toBe("Repli");
+    expect(errorMessageOf("texte", "Repli")).toBe("Repli");
+  });
+
+  it("écrit le détail dans la console", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    logLoadError("Chargement des decks", new ApiError("invalid-response", "x", { status: 200, body: { a: 1 } }));
+    expect(spy).toHaveBeenCalledWith("Chargement des decks : invalid-response", {
+      status: 200,
+      body: { a: 1 },
+      cause: undefined,
+    });
+    logLoadError("Chargement", new TypeError("boom"));
+    expect(spy).toHaveBeenLastCalledWith("Chargement", expect.any(TypeError));
+    spy.mockRestore();
   });
 });

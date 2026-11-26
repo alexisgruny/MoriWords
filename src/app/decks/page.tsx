@@ -13,7 +13,8 @@ import { JlptProgressPanel } from "@/components/jlpt-progress-panel";
 import { TodayPanel } from "@/components/today-panel";
 import { useToast } from "@/components/toast-provider";
 import { runTranslateMissing } from "@/lib/decks/translate-missing-client";
-import { ApiError, apiJson } from "@/shared/api/client";
+import { LoadError } from "@/components/load-error";
+import { ApiError, apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
 import { createdDeckResponseSchema, deckListResponseSchema } from "@/shared/api/decks";
 import type { DeckSummary } from "@/types/shared";
 
@@ -23,15 +24,14 @@ function isCardDue(dueAt?: string | null): boolean {
   return !dueAt || new Date(dueAt).getTime() <= Date.now();
 }
 
-// Messages de la création, inchangés : la route n'est pas lue sur une erreur
-// HTTP (« Impossible de créer le deck », même pour un 400 ou un 429).
+// Messages de la création : celui de la route s'il existe (via errorMessage,
+// repli « Impossible de créer le deck »), message propre si la réponse est
+// hors schéma.
 function createDeckErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {
-    if (error.kind === "http") return "Impossible de créer le deck";
-    if (error.kind === "invalid-response") return "Réponse inattendue lors de la création du deck";
-    return error.message;
+    return error.kind === "invalid-response" ? "Réponse inattendue lors de la création du deck" : error.message;
   }
-  return error instanceof Error ? error.message : "Une erreur est survenue pendant la création du deck.";
+  return "Une erreur est survenue pendant la création du deck.";
 }
 
 // Page qui liste tous les decks de l'utilisateur et permet d'en créer un nouveau.
@@ -45,18 +45,28 @@ export default function DecksPage() {
   // Sans cet état, "Aucun deck pour le moment" s'affichait une fraction de
   // seconde avant l'arrivée de la vraie liste.
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [translateProgress, setTranslateProgress] = useState<{ done: number; total: number } | null>(null);
 
   // Va chercher la liste de tous les decks sur le serveur.
   async function fetchDecks() {
     try {
-      const { decks: nextDecks } = await apiJson("/api/decks", undefined, deckListResponseSchema);
+      const { decks: nextDecks } = await apiJson("/api/decks", undefined, deckListResponseSchema, {
+        errorMessage: "Impossible de charger tes decks.",
+      });
       setDecks(nextDecks);
-    } catch {
-      // The deck list can be refreshed again later.
+      setLoadError(null);
+    } catch (requestError) {
+      logLoadError("Chargement des decks", requestError);
+      setLoadError(errorMessageOf(requestError, "Impossible de charger tes decks."));
     } finally {
       setIsLoading(false);
     }
+  }
+
+  function retryLoad() {
+    setIsLoading(true);
+    void fetchDecks();
   }
 
   // Charge la liste des decks dès l'affichage de la page.
@@ -84,6 +94,7 @@ export default function DecksPage() {
     try {
       const { deck: nextDeck } = await apiJson("/api/decks", { method: "POST" }, createdDeckResponseSchema, {
         json: { name: trimmedName },
+        errorMessage: "Impossible de créer le deck",
       });
       setDecks((current) => [nextDeck, ...current.filter((deck) => deck.id !== nextDeck.id)]);
       setError(null);
@@ -288,6 +299,8 @@ export default function DecksPage() {
                     </div>
                   ) : null}
 
+                  {loadError && !isLoading ? <LoadError message={loadError} onRetry={retryLoad} /> : null}
+
                   {isLoading ? (
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div className="skeleton h-32" />
@@ -360,7 +373,7 @@ export default function DecksPage() {
                         );
                       }}
                     />
-                  ) : (
+                  ) : loadError ? null : (
                     <div className="empty-state">
                       <span className="empty-state-icon" aria-hidden="true">
                         <svg

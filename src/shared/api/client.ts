@@ -36,6 +36,20 @@ export class ApiError extends Error {
   }
 }
 
+// Message à afficher pour une erreur quelconque (ApiError ou autre).
+export function errorMessageOf(error: unknown, fallback: string): string {
+  return error instanceof ApiError ? error.message : fallback;
+}
+
+// Détail d'un échec de chargement pour la console (statut, corps, cause).
+export function logLoadError(context: string, error: unknown): void {
+  if (error instanceof ApiError) {
+    console.error(`${context} : ${error.kind}`, { status: error.status, body: error.body, cause: error.cause });
+  } else {
+    console.error(context, error);
+  }
+}
+
 export type ApiJsonOptions = {
   // Message de l'écran quand la route n'en donne pas (page HTML, réponse hors schéma).
   errorMessage?: string;
