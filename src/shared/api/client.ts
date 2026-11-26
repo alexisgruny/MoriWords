@@ -129,3 +129,33 @@ export async function apiJson<T>(
   }
   return result.data;
 }
+
+// Variante pour une réponse qui n'est pas du JSON (fichier à télécharger) :
+// mêmes erreurs réseau et HTTP que apiJson, la réponse brute en cas de succès.
+export async function apiResponse(
+  url: string,
+  init?: RequestInit,
+  options: Pick<ApiJsonOptions, "errorMessage"> = {},
+): Promise<Response> {
+  let response: Response;
+  try {
+    response = await fetch(url, init);
+  } catch (error) {
+    if (isAbort(error)) throw error;
+    throw new ApiError("network", NETWORK_ERROR_MESSAGE, { cause: error });
+  }
+  if (response.ok) return response;
+
+  let read: { body: unknown; parsed: boolean } = { body: null, parsed: false };
+  try {
+    read = await readBody(response);
+  } catch {
+    // Corps illisible : le message de repli suffit.
+  }
+  const body = read.body ?? null;
+  throw new ApiError("http", messageFrom(body) ?? options.errorMessage ?? DEFAULT_ERROR_MESSAGE, {
+    status: response.status,
+    body,
+    retryAfterSeconds: retryAfterOf(response),
+  });
+}

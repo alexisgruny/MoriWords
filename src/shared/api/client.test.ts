@@ -6,6 +6,7 @@ import {
   DEFAULT_ERROR_MESSAGE,
   NETWORK_ERROR_MESSAGE,
   apiJson,
+  apiResponse,
   errorMessageOf,
   logLoadError,
 } from "./client";
@@ -269,5 +270,33 @@ describe("errorMessageOf et logLoadError", () => {
     logLoadError("Chargement", new TypeError("boom"));
     expect(spy).toHaveBeenLastCalledWith("Chargement", expect.any(TypeError));
     spy.mockRestore();
+  });
+});
+
+describe("apiResponse (fichier à télécharger)", () => {
+  it("renvoie la réponse brute en cas de succès", async () => {
+    stubFetch(new Response("mot\tsens", { status: 200, headers: { "Content-Type": "text/plain" } }));
+    const response = await apiResponse("/api/decks/d1/export/anki");
+    expect(await response.text()).toBe("mot\tsens");
+  });
+
+  it("reprend le message de la route, sinon le repli", async () => {
+    stubFetch(json({ error: "Deck introuvable." }, { status: 404 }));
+    const error = await apiErrorOf(apiResponse("/api/x", undefined, { errorMessage: "Repli" }));
+    expect([error.kind, error.status, error.message]).toEqual(["http", 404, "Deck introuvable."]);
+
+    stubFetch(new Response("<html>500</html>", { status: 500 }));
+    expect((await apiErrorOf(apiResponse("/api/x", undefined, { errorMessage: "Repli" }))).message).toBe("Repli");
+  });
+
+  it("distingue l'erreur réseau et laisse passer une annulation", async () => {
+    stubFetch(() => {
+      throw new TypeError("Failed to fetch");
+    });
+    expect((await apiErrorOf(apiResponse("/api/x"))).kind).toBe("network");
+
+    const abort = new DOMException("aborted", "AbortError");
+    stubFetch(Promise.reject(abort));
+    await expect(apiResponse("/api/x")).rejects.toBe(abort);
   });
 });
