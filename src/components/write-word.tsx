@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { useIsPhone } from "@/components/paged-list";
 import { WritingCanvas } from "@/components/writing-canvas";
-import { hasKanji } from "@/lib/japanese/script";
+import { isStudyKanji } from "@/lib/japanese/script";
 import { isWritingSuccess, type WritingResult } from "@/lib/writing/writing";
 
-// Kanji d'un mot (々 et 〇 compris) : les caractères à dessiner ; les kana restent écrits.
+// Kanji d'un mot : les caractères à dessiner ; les kana restent écrits. 々 et 〇
+// n'ont pas de tracé (public/strokes) : écrits comme des kana.
 export function hasKanjiToWrite(word: string): boolean {
-  return hasKanji(word);
+  return [...word].some(isStudyKanji);
 }
 
 export type WordWritingResult = { success: boolean; mistakes: number; assisted: boolean };
@@ -20,7 +21,7 @@ export type WordWritingResult = { success: boolean; mistakes: number; assisted: 
 export function WriteWord({ word, onDone }: { word: string; onDone: (result: WordWritingResult) => void }) {
   const isPhone = useIsPhone();
   const characters = [...word];
-  const kanjiPositions = characters.flatMap((character, index) => (hasKanji(character) ? [index] : []));
+  const kanjiPositions = characters.flatMap((character, index) => (isStudyKanji(character) ? [index] : []));
   const [results, setResults] = useState<WritingResult[]>([]);
   const current = kanjiPositions[results.length];
   const rootRef = useRef<HTMLDivElement>(null);
