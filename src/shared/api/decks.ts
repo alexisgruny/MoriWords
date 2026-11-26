@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { DeckCard, DeckSummary, DueCard } from "@/types/shared";
+import type { DeckCard, DeckCardWithOccurrences, DeckStats, DeckSummary, DueCard } from "@/types/shared";
 
 // Schémas des réponses des routes /api/decks, alignés sur les types partagés.
 // looseObject : les champs en plus (userId, createdAt…) sont gardés, comme
@@ -54,3 +54,54 @@ export const dueCardsResponseSchema = z.looseObject({
   cards: z.array(dueCardSchema),
   distractors: z.array(z.string()).optional(),
 });
+
+// GET /api/decks/[deckId] (newLeft : nouveaux mots encore permis aujourd'hui)
+export const deckDetailResponseSchema = z.looseObject({
+  deck: deckSummarySchema,
+  newLeft: z.number().optional(),
+});
+
+const deckCardWithOccurrencesSchema: z.ZodType<DeckCardWithOccurrences> = z.looseObject({
+  id: z.string(),
+  lemma: z.string(),
+  reading: z.string().nullish(),
+  meaning: z.string().nullish(),
+  repetitions: z.number().optional(),
+  interval: z.number().optional(),
+  easeFactor: z.number().optional(),
+  dueAt: z.string().nullish(),
+  createdAt: z.string().optional(),
+  _count: z.object({ reviewLogs: z.number() }).optional(),
+  occurrences: z.array(
+    z.looseObject({
+      id: z.string(),
+      sourceText: z.looseObject({ id: z.string(), title: z.string().nullable(), content: z.string() }).nullable(),
+    }),
+  ),
+  examples: z
+    .array(
+      z.looseObject({ id: z.string(), japanese: z.string(), reading: z.string().nullable(), translation: z.string() }),
+    )
+    .optional(),
+  context: cardContextSchema.nullish(),
+});
+
+// GET /api/decks/[deckId]/cards
+export const deckCardsResponseSchema = z.looseObject({ cards: z.array(deckCardWithOccurrencesSchema) });
+
+// GET /api/decks/[deckId]/stats
+export const deckStatsSchema: z.ZodType<DeckStats> = z.looseObject({
+  totalCards: z.number(),
+  dueCards: z.number(),
+  totalReviews: z.number(),
+  successRate: z.number().nullable(),
+  recentReviews: z.array(
+    z.looseObject({ id: z.string(), lemma: z.string(), quality: z.number(), reviewedAt: z.string() }),
+  ),
+});
+
+// GET /api/decks/quiz-lures (secondaire : leurres proches du QCM)
+export const quizLuresResponseSchema = z.looseObject({ lures: z.array(z.string()).optional() });
+
+// GET /api/translate/distractors (secondaire : sens de complément du QCM)
+export const distractorsResponseSchema = z.looseObject({ translations: z.array(z.string()) });

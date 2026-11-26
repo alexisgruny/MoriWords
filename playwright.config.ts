@@ -22,6 +22,9 @@ export default defineConfig({
     locale: "fr-FR",
     timezoneId: "Europe/Paris",
     trace: "retain-on-failure",
+    // Le service worker de l'app (public/sw.js) ferait passer les requêtes
+    // hors de page.route : les tests d'erreur réseau ne les intercepteraient plus.
+    serviceWorkers: "block",
     screenshot: "only-on-failure",
   },
   projects: [

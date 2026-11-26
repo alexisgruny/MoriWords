@@ -11,7 +11,7 @@ import { addCard, createDeck, signUp, storageStateOf, withDatabase } from "./hel
 setup("créer les comptes et les decks", async () => {
   fs.mkdirSync(path.join(__dirname, ".auth"), { recursive: true });
 
-  for (const user of ["owner", "decks", "review", "auth"] as const) {
+  for (const user of ["owner", "decks", "review", "auth", "detail"] as const) {
     const context = await signUp(user);
     await context.storageState({ path: storageStateOf(user) });
 
@@ -30,8 +30,28 @@ setup("créer les comptes et les decks", async () => {
       await addCard(context, rose, { lemma: "薔薇", reading: "ばら", meaning: "rose" });
     }
 
+    if (user === "detail") {
+      // Pages d'un deck : un deck par action qui le modifie.
+      const training = await createDeck(context, "Entraînement");
+      await addCard(context, training, { lemma: "水", reading: "みず", meaning: "eau" });
+      await addCard(context, training, { lemma: "火", reading: "ひ", meaning: "feu" });
+      for (const name of ["À renommer", "À supprimer", "À exporter"]) {
+        const deckId = await createDeck(context, name);
+        await addCard(context, deckId, { lemma: "木", reading: "き", meaning: "arbre" });
+      }
+    }
+
     await context.dispose();
   }
+
+  // Deck « Entraînement » : cartes déjà découvertes et dues (révision
+  // classique, sans le QCM des mots nouveaux).
+  await withDatabase((client) =>
+    client.query(
+      `UPDATE "Card" SET repetitions = 2, interval = 1, "dueAt" = now() - interval '1 day'
+       WHERE "deckId" IN (SELECT id FROM "Deck" WHERE name = 'Entraînement')`,
+    ),
+  );
 
   // Cartes de révision déjà découvertes (2 répétitions) : pas de QCM des mots
   // nouveaux, le mode écriture s'applique. Échéance passée : dues, 人々 la

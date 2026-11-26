@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { createdDeckResponseSchema, deckListResponseSchema, dueCardsResponseSchema } from "./decks";
+import {
+  createdDeckResponseSchema,
+  deckCardsResponseSchema,
+  deckDetailResponseSchema,
+  deckListResponseSchema,
+  deckStatsSchema,
+  dueCardsResponseSchema,
+} from "./decks";
 
 // Formes réelles des réponses (GET /api/decks avec select, POST avec cards: true).
 const listed = {
@@ -78,5 +85,61 @@ describe("schéma des cartes dues", () => {
     void repetitions;
     expect(dueCardsResponseSchema.safeParse({ cards: [noRepetitions] }).success).toBe(false);
     expect(dueCardsResponseSchema.safeParse({ cards: [{ ...due, deck: null }] }).success).toBe(false);
+  });
+});
+
+describe("schémas d'un deck", () => {
+  it("accepte GET /api/decks/[deckId] (cartes Prisma complètes, newLeft)", () => {
+    const card = {
+      id: "c1",
+      deckId: "d1",
+      lemma: "水",
+      reading: "みず",
+      meaning: "eau",
+      repetitions: 0,
+      interval: 0,
+      easeFactor: 2.5,
+      dueAt: "2026-11-02T10:00:00.000Z",
+      createdAt: "2026-11-01T10:00:00.000Z",
+      _count: { reviewLogs: 0 },
+      written: null,
+    };
+    const parsed = deckDetailResponseSchema.parse({ deck: { ...listed, cards: [card] }, newLeft: 10 });
+    expect(parsed.newLeft).toBe(10);
+    expect(parsed.deck.cards[0]).toEqual(card);
+  });
+
+  it("accepte GET /api/decks/[deckId]/cards (occurrences, exemples, contexte)", () => {
+    const card = {
+      id: "c1",
+      lemma: "水",
+      reading: null,
+      meaning: null,
+      dueAt: "2026-11-02T10:00:00.000Z",
+      createdAt: "2026-11-01T10:00:00.000Z",
+      _count: { reviewLogs: 2 },
+      occurrences: [
+        { id: "o1", sourceText: { id: "t1", title: null, content: "水を飲む。" } },
+        { id: "o2", sourceText: null },
+      ],
+      examples: [
+        { id: "e1", cardId: "c1", japanese: "水です。", reading: null, translation: "C'est de l'eau.", position: 0 },
+      ],
+      context: null,
+    };
+    expect(deckCardsResponseSchema.parse({ cards: [card] }).cards[0]).toEqual(card);
+    expect(deckCardsResponseSchema.safeParse({ cards: [{ ...card, occurrences: undefined }] }).success).toBe(false);
+  });
+
+  it("accepte les statistiques, taux de réussite nul compris", () => {
+    const stats = {
+      totalCards: 3,
+      dueCards: 1,
+      totalReviews: 0,
+      successRate: null,
+      recentReviews: [{ id: "r1", lemma: "水", quality: 4, reviewedAt: "2026-11-02T10:00:00.000Z" }],
+    };
+    expect(deckStatsSchema.parse(stats)).toEqual(stats);
+    expect(deckStatsSchema.safeParse({ ...stats, totalCards: "3" }).success).toBe(false);
   });
 });

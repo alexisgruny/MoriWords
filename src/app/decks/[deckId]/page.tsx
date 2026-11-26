@@ -2,8 +2,10 @@
 
 import { useParams } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
+import { z } from "zod";
 
 import { ContextExample } from "@/components/context-example";
+import { LoadError } from "@/components/load-error";
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
 import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard, limitNewCards } from "@/lib/srs/new-cards";
 import { SpeakButton } from "@/components/speak-button";
@@ -11,6 +13,13 @@ import { type WordWritingResult, WriteWord, hasKanjiToWrite } from "@/components
 import { useToast } from "@/components/toast-provider";
 import { buildQuizChoices, completeLures } from "@/lib/decks/card-utils";
 import { hasKanji } from "@/lib/japanese/script";
+import { apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
+import {
+  deckCardsResponseSchema,
+  deckDetailResponseSchema,
+  distractorsResponseSchema,
+  quizLuresResponseSchema,
+} from "@/shared/api/decks";
 import type { DeckCard, DeckCardWithOccurrences, DeckSummary } from "@/types/shared";
 
 // Les façons de présenter une carte pendant la révision : le mode standard
@@ -87,6 +96,7 @@ export default function DeckTrainingPage() {
   // Carte en découverte sans QCM possible (pas assez de sens pour les pièges).
   const [noQuizCardId, setNoQuizCardId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [quizChoices, setQuizChoices] = useState<string[]>([]);
   const [selectedQuizChoice, setSelectedQuizChoice] = useState<string | null>(null);
   const [isLoadingQuizChoices, setIsLoadingQuizChoices] = useState(false);
@@ -117,37 +127,33 @@ export default function DeckTrainingPage() {
   // Va chercher les informations du deck (nom, cartes) sur le serveur.
   async function loadDeck() {
     try {
-      const response = await fetch(`/api/decks/${deckId}`);
-      const data: unknown = await response.json();
-
-      if (
-        response.ok &&
-        typeof data === "object" &&
-        data !== null &&
-        "deck" in data &&
-        typeof data.deck === "object" &&
-        data.deck !== null
-      ) {
-        setDeck(data.deck as DeckSummary);
-        if ("newLeft" in data && typeof data.newLeft === "number") setNewLeft(data.newLeft);
-      }
-    } catch {
-      // The deck can be refreshed again later.
+      const data = await apiJson(`/api/decks/${deckId}`, undefined, deckDetailResponseSchema, {
+        errorMessage: "Impossible de charger ce deck.",
+      });
+      setDeck(data.deck);
+      if (data.newLeft !== undefined) setNewLeft(data.newLeft);
+      setLoadError(null);
+    } catch (requestError) {
+      logLoadError("Chargement du deck", requestError);
+      setLoadError(errorMessageOf(requestError, "Impossible de charger ce deck."));
     }
+  }
+
+  function retryLoad() {
+    void loadDeck();
+    void loadDeckCards();
   }
 
   // Va chercher les cartes du deck avec leurs occurrences (textes source), pour
   // le mode d'entraînement "Contexte" et les leurres du quiz.
+  // Secondaire : sans elles, le mode « Dans la phrase » garde la phrase du site
+  // et le QCM ses leurres ; l'échec part en console seulement.
   async function loadDeckCards() {
     try {
-      const response = await fetch(`/api/decks/${deckId}/cards`);
-      const data: unknown = await response.json();
-
-      if (response.ok && typeof data === "object" && data !== null && "cards" in data && Array.isArray(data.cards)) {
-        setDeckCards(data.cards as DeckCardWithOccurrences[]);
-      }
-    } catch {
-      // The card list can be refreshed again later.
+      const data = await apiJson(`/api/decks/${deckId}/cards`, undefined, deckCardsResponseSchema);
+      setDeckCards(data.cards);
+    } catch (requestError) {
+      logLoadError("Chargement des cartes du deck (contexte, QCM)", requestError);
     }
   }
 
@@ -159,28 +165,18 @@ export default function DeckTrainingPage() {
     setError(null);
 
     try {
-      const response = await fetch(`/api/decks/${deckId}/cards/${cardId}/review`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quality }),
+      // Carte mise à jour non utilisée : le deck est rechargé.
+      await apiJson(`/api/decks/${deckId}/cards/${cardId}/review`, { method: "POST" }, z.unknown(), {
+        json: { quality },
+        errorMessage: "Impossible de mettre à jour la révision",
       });
-      const data: unknown = await response.json();
-
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible de mettre à jour la révision");
-      }
-
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
-      }
-
       await loadDeck();
       setReviewCardId(null);
       setShowAnswer(false);
       setUndoableCardId(cardId);
       setSessionReviewed((count) => count + 1);
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la révision.");
+      setError(errorMessageOf(requestError, "Une erreur est survenue pendant la révision."));
     } finally {
       setIsReviewing(false);
     }
@@ -193,23 +189,15 @@ export default function DeckTrainingPage() {
     setIsUndoing(true);
 
     try {
-      const response = await fetch(`/api/decks/${deckId}/cards/${cardId}/undo-review`, { method: "POST" });
-      const data: unknown = await response.json();
-
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible d'annuler la révision");
-      }
-
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
-      }
-
+      await apiJson(`/api/decks/${deckId}/cards/${cardId}/undo-review`, { method: "POST" }, z.unknown(), {
+        errorMessage: "Impossible d'annuler la révision",
+      });
       await loadDeck();
       setUndoableCardId(null);
       setSessionReviewed((count) => Math.max(0, count - 1));
       showToast("Révision annulée.");
     } catch (requestError) {
-      showToast(requestError instanceof Error ? requestError.message : "L'annulation a échoué.", "error");
+      showToast(errorMessageOf(requestError, "L'annulation a échoué."), "error");
     } finally {
       setIsUndoing(false);
     }
@@ -361,32 +349,30 @@ export default function DeckTrainingPage() {
         ),
       );
 
+      // Secondaires (repli : les sens du deck) : échecs en console seulement.
       let lures: string[] = [];
       try {
-        const lureResponse = await fetch(
+        const lureData = await apiJson(
           `/api/decks/quiz-lures?lemma=${encodeURIComponent(card.lemma)}&meaning=${encodeURIComponent(card.meaning)}`,
+          undefined,
+          quizLuresResponseSchema,
         );
-        const lureData = (await lureResponse.json()) as { lures?: string[] };
-        if (lureResponse.ok && lureData.lures) lures = lureData.lures;
-      } catch {
-        // Sans leurres proches, ceux du deck font l'affaire.
+        if (lureData.lures) lures = lureData.lures;
+      } catch (requestError) {
+        logLoadError("Leurres du QCM", requestError);
       }
 
       if (lures.length + pool.length < 3) {
         const exclude = [card.meaning, ...pool].join("|");
-        const response = await fetch(
-          `/api/translate/distractors?exclude=${encodeURIComponent(exclude)}&count=${3 - pool.length}`,
-        );
-        const data: unknown = await response.json();
-
-        if (
-          response.ok &&
-          typeof data === "object" &&
-          data !== null &&
-          "translations" in data &&
-          Array.isArray(data.translations)
-        ) {
-          pool = [...pool, ...(data.translations as string[])];
+        try {
+          const data = await apiJson(
+            `/api/translate/distractors?exclude=${encodeURIComponent(exclude)}&count=${3 - pool.length}`,
+            undefined,
+            distractorsResponseSchema,
+          );
+          pool = [...pool, ...data.translations];
+        } catch (requestError) {
+          logLoadError("Sens de complément du QCM", requestError);
         }
       }
 
@@ -421,6 +407,7 @@ export default function DeckTrainingPage() {
   return (
     <>
       {error ? <p className="error-banner mb-6">{error}</p> : null}
+      {loadError ? <LoadError message={loadError} onRetry={retryLoad} /> : null}
 
       <section className="panel">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-3 sm:mb-4">
@@ -715,7 +702,7 @@ export default function DeckTrainingPage() {
               )}
             </div>
           </>
-        ) : (
+        ) : loadError ? null : (
           <ReviewDone
             reviewed={sessionReviewed}
             emptyHint="Ajoute de nouveaux mots depuis la page Analyser, ou reviens plus tard."

@@ -12,6 +12,7 @@ export const E2E_USERS = {
   decks: { name: "Decks E2E", email: "decks@e2e.test" },
   review: { name: "Révision E2E", email: "review@e2e.test" },
   auth: { name: "Connexion E2E", email: "auth@e2e.test" },
+  detail: { name: "Détail E2E", email: "detail@e2e.test" },
 };
 
 // Base de test : E2E_DATABASE_URL si fournie, sinon la base locale de .env
