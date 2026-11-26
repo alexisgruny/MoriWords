@@ -11,7 +11,7 @@ import { addCard, createDeck, signUp, storageStateOf, withDatabase } from "./hel
 setup("créer les comptes et les decks", async () => {
   fs.mkdirSync(path.join(__dirname, ".auth"), { recursive: true });
 
-  for (const user of ["owner", "decks", "review", "auth", "detail"] as const) {
+  for (const user of ["owner", "decks", "review", "auth", "detail", "kanji"] as const) {
     const context = await signUp(user);
     await context.storageState({ path: storageStateOf(user) });
 
@@ -42,6 +42,10 @@ setup("créer les comptes et les decks", async () => {
       const words = await createDeck(context, "Mots liste");
       await addCard(context, words, { lemma: "山", reading: "やま", meaning: "montagne" });
       await addCard(context, words, { lemma: "川", reading: "かわ", meaning: "rivière" });
+    }
+
+    if (user === "kanji") {
+      await createDeck(context, "Kanji E2E");
     }
 
     await context.dispose();

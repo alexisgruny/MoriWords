@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { z } from "zod";
 
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { LoadError } from "@/components/load-error";
 import {
   KanjiMarkButtons,
   MasteryLegend,
@@ -24,6 +26,8 @@ import { readingsToSpeak } from "@/lib/speech";
 import { filterKanji, JLPT_KANJI, kanjiCardFields, type KanjiEntry } from "@/lib/kanji/kanji";
 import { GRAMMAR_LEVELS, type GrammarLevel } from "@/lib/grammar/points";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
+import { ApiError, apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
+import { createdDeckResponseSchema, deckListResponseSchema } from "@/shared/api/decks";
 import type { DeckSummary } from "@/types/shared";
 import { kanjiPageHref } from "@/lib/kanji/kanji-page-path";
 
@@ -39,6 +43,9 @@ const PAGE_SIZE = 60;
 // Le deck choisi reste le même d'une visite à l'autre (partagé avec le bouton
 // d'ajout des exercices). Créé au premier ajout pour qui n'en a pas.
 const NEW_DECK = { name: "Mes kanji", description: "Les kanji ajoutés depuis la page Kanji." };
+const ADD_FAILED = "L'ajout au deck a échoué.";
+// Ce que lit la page dans GET /api/decks/[deckId]/cards : les mots du deck.
+const deckLemmasResponseSchema = z.looseObject({ cards: z.array(z.looseObject({ lemma: z.string() })) });
 
 // Page de référence de kanji : classés par niveau JLPT, avec filtre par
 // niveau, recherche libre (kanji, lecture ou sens), pagination locale et un
@@ -56,6 +63,7 @@ export default function KanjiPage() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const [decks, setDecks] = useState<DeckSummary[]>([]);
+  const [decksError, setDecksError] = useState<string | null>(null);
   const [selectedDeckId, setSelectedDeckId] = useState("");
   const [existingLemmas, setExistingLemmas] = useState<Set<string>>(new Set());
   const [addingKanji, setAddingKanji] = useState<string | null>(null);
@@ -72,26 +80,32 @@ export default function KanjiPage() {
     setVisibleCount(PAGE_SIZE);
   }
 
-  useEffect(() => {
-    async function loadDecks() {
-      try {
-        const response = await fetch("/api/decks?editable=1");
-        const data: unknown = await response.json();
+  // Decks du sélecteur « Ajouter dans ». Un 401 est le cas normal d'un
+  // visiteur sans compte (page publique) : pas d'erreur à afficher.
+  async function loadDecks() {
+    try {
+      const { decks: loaded } = await apiJson("/api/decks?editable=1", undefined, deckListResponseSchema, {
+        errorMessage: "Impossible de charger tes decks.",
+      });
+      setDecks(loaded);
+      setDecksError(null);
+      const remembered = rememberedDeck(KANJI_DECK_KEY);
+      setSelectedDeckId(
+        (current) => current || loaded.find((deck) => deck.id === remembered)?.id || loaded[0]?.id || "",
+      );
+    } catch (requestError) {
+      if (requestError instanceof ApiError && requestError.status === 401) return;
+      logLoadError("Chargement des decks (page Kanji)", requestError);
+      setDecksError(errorMessageOf(requestError, "Impossible de charger tes decks."));
+    }
+  }
 
-        if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
-          const loaded = data.decks as DeckSummary[];
-          setDecks(loaded);
-          const remembered = rememberedDeck(KANJI_DECK_KEY);
-          setSelectedDeckId(
-            (current) => current || loaded.find((deck) => deck.id === remembered)?.id || loaded[0]?.id || "",
-          );
-        }
-      } catch {
-        // Le sélecteur de deck restera vide ; l'utilisateur peut recharger la page.
-      }
+  useEffect(() => {
+    async function loadInitialDecks() {
+      await loadDecks();
     }
 
-    void loadDecks();
+    void loadInitialDecks();
   }, []);
 
   // Sait quels kanji sont déjà dans le deck choisi, pour afficher "déjà dans
@@ -103,23 +117,14 @@ export default function KanjiPage() {
 
     let cancelled = false;
 
+    // Secondaire : sans cette liste, un kanji déjà présent semble juste « pas
+    // encore ajouté » ; échec en console seulement.
     async function loadExistingLemmas() {
       try {
-        const response = await fetch(`/api/decks/${selectedDeckId}/cards`);
-        const data: unknown = await response.json();
-
-        if (
-          !cancelled &&
-          response.ok &&
-          typeof data === "object" &&
-          data !== null &&
-          "cards" in data &&
-          Array.isArray(data.cards)
-        ) {
-          setExistingLemmas(new Set(data.cards.map((card) => (card as { lemma: string }).lemma)));
-        }
-      } catch {
-        // Sans cette liste, un kanji déjà présent semble juste "pas encore ajouté" : sans gravité.
+        const data = await apiJson(`/api/decks/${selectedDeckId}/cards`, undefined, deckLemmasResponseSchema);
+        if (!cancelled) setExistingLemmas(new Set(data.cards.map((card) => card.lemma)));
+      } catch (requestError) {
+        logLoadError("Kanji déjà dans le deck", requestError);
       }
     }
 
@@ -137,19 +142,12 @@ export default function KanjiPage() {
       return selectedDeckId;
     }
 
-    const response = await fetch("/api/decks", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(NEW_DECK),
+    const { deck } = await apiJson("/api/decks", { method: "POST" }, createdDeckResponseSchema, {
+      json: NEW_DECK,
+      errorMessage: ADD_FAILED,
     });
-    const data = (await response.json()) as { deck?: DeckSummary };
-
-    if (!response.ok || !data.deck) {
-      throw new Error("create failed");
-    }
-
-    setDecks([{ ...data.deck, cards: [] }]);
-    return data.deck.id;
+    setDecks([{ ...deck, cards: [] }]);
+    return deck.id;
   }
 
   function changeDeck(deckId: string) {
@@ -163,22 +161,17 @@ export default function KanjiPage() {
 
     try {
       const deckId = await ensureDeck();
-      const response = await fetch(`/api/decks/${deckId}/cards/bulk`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cards: [kanjiCardFields(entry)] }),
+      await apiJson(`/api/decks/${deckId}/cards/bulk`, { method: "POST" }, z.unknown(), {
+        json: { cards: [kanjiCardFields(entry)] },
+        errorMessage: ADD_FAILED,
       });
-
-      if (!response.ok) {
-        throw new Error("add failed");
-      }
 
       // Une fois l'ajout fait : le rechargement des cartes du deck le verra.
       changeDeck(deckId);
       setExistingLemmas((current) => new Set(current).add(kanji));
       showToast(`« ${kanji}\u00A0» ajouté au deck.`);
-    } catch {
-      showToast("L'ajout au deck a échoué.", "error");
+    } catch (requestError) {
+      showToast(errorMessageOf(requestError, ADD_FAILED), "error");
     } finally {
       setAddingKanji(null);
     }
@@ -199,21 +192,16 @@ export default function KanjiPage() {
 
     try {
       const deckId = await ensureDeck();
-      const response = await fetch(`/api/decks/${deckId}/cards/bulk`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cards: nextBatch.map(kanjiCardFields) }),
+      await apiJson(`/api/decks/${deckId}/cards/bulk`, { method: "POST" }, z.unknown(), {
+        json: { cards: nextBatch.map(kanjiCardFields) },
+        errorMessage: ADD_FAILED,
       });
-
-      if (!response.ok) {
-        throw new Error("add failed");
-      }
 
       changeDeck(deckId);
       setExistingLemmas((current) => new Set([...current, ...nextBatch.map((entry) => entry.kanji)]));
       showToast(`${nextBatch.length} kanji ajouté${nextBatch.length > 1 ? "s" : ""} au deck.`);
-    } catch {
-      showToast("L'ajout au deck a échoué.", "error");
+    } catch (requestError) {
+      showToast(errorMessageOf(requestError, ADD_FAILED), "error");
     } finally {
       setIsAddingBulk(false);
     }
@@ -221,7 +209,9 @@ export default function KanjiPage() {
 
   const deckControl = session ? (
     <div className="flex flex-wrap items-center gap-2">
-      {decks.length > 0 ? (
+      {decksError ? (
+        <LoadError message={decksError} onRetry={() => void loadDecks()} />
+      ) : decks.length > 0 ? (
         <label className="flex items-center gap-2 text-sm text-[var(--muted)]">
           Ajouter dans
           <select

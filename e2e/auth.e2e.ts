@@ -47,7 +47,21 @@ test("inscription par e-mail (sans envoi d'e-mail en local)", async ({ page }) =
   await page.getByLabel("Email", { exact: true }).fill(`nouveau-${Date.now()}@e2e.test`);
   // Libellé de l'inscription : « Mot de passe (8 caractères minimum) ».
   await page.getByLabel(/^Mot de passe/).fill(E2E_PASSWORD);
-  await page.getByRole("button", { name: "Créer mon compte" }).click();
+  // better-auth limite les inscriptions (3 par 10 s en production), et le seed
+  // vient d'en faire plusieurs : attendre la fin de la fenêtre, puis réessayer.
+  test.setTimeout(60_000);
+  const submit = page.getByRole("button", { name: "Créer mon compte" });
+  const limited = page.getByText("Trop de tentatives. Réessaie dans quelques minutes.");
+  await submit.click();
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const outcome = await Promise.race([
+      page.waitForURL(/\/parcours\/hiragana-base$/).then(() => "ok"),
+      limited.waitFor().then(() => "limited"),
+    ]);
+    if (outcome === "ok") break;
+    await page.waitForTimeout(11_000);
+    await submit.click();
+  }
   // Débutant sans page demandée : directement la première leçon.
   await expect(page).toHaveURL(/\/parcours\/hiragana-base$/);
 });
