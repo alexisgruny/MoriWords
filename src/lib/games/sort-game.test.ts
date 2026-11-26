@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { lcgRandom } from "@/test/lcg-random";
+
 import {
   BOARD_SIZE,
   type Board,
@@ -30,21 +32,13 @@ const pool: SortPool = {
   N1: words("e", 20),
 };
 
-function seeded(seed: number) {
-  let state = seed;
-  return () => {
-    state = (state * 1103515245 + 12345) % 2147483648;
-    return state / 2147483648;
-  };
-}
-
 function fullBoard(seed = 1): Board {
   let id = 0;
   return refill(
     Array.from({ length: BOARD_SIZE }, () => null),
     pool,
     0,
-    seeded(seed),
+    lcgRandom(seed),
     () => ++id,
   );
 }
@@ -77,7 +71,7 @@ describe("le grand tri", () => {
     const removedIds = tiles.filter((tile) => tile.word === word).map((tile) => tile.id);
     const emptied = removeTiles(board, removedIds);
     let id = 100;
-    const next = refill(emptied, pool, 0, seeded(4), () => ++id);
+    const next = refill(emptied, pool, 0, lcgRandom(4), () => ++id);
     board.forEach((tile, index) => {
       if (tile && !removedIds.includes(tile.id)) expect(next[index]?.id).toBe(tile.id);
     });
@@ -86,7 +80,7 @@ describe("le grand tri", () => {
 
   it("reshuffles the board, so a new word does not land in the freed slots", () => {
     const board = fullBoard(5);
-    const shuffled = shuffleBoard(board, seeded(6));
+    const shuffled = shuffleBoard(board, lcgRandom(6));
     expect(shuffled.map((tile) => tile?.id).sort()).toEqual(board.map((tile) => tile?.id).sort());
     expect(shuffled.map((tile) => tile?.id)).not.toEqual(board.map((tile) => tile?.id));
   });

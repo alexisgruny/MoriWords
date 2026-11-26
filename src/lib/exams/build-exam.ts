@@ -11,7 +11,7 @@ import { JLPT_KANJI, type KanjiEntry } from "@/lib/kanji/kanji";
 import type { ExamRef } from "@/lib/exams/exam-id";
 import { BLANK, GRAMMAR_BLANKS, blankOf } from "@/lib/exams/grammar-blanks";
 import type { CategoryResult, ExamCategory, ExamQuestion } from "@/lib/exams/types";
-import { seededRandom } from "@/lib/seeded-random";
+import { seededRandom, seededShuffle } from "@/lib/seeded-random";
 
 type Exam = { questions: ExamQuestion[]; answers: number[] };
 
@@ -25,15 +25,6 @@ const PLAN: Record<"withWords" | "other", Record<ExamCategory, number>> = {
   other: { "kanji-sens": 14, "kanji-lecture": 8, vocabulaire: 0, grammaire: 12, conjugaison: 6 },
 };
 
-function shuffled<T>(items: T[], random: () => number): T[] {
-  const copy = [...items];
-  for (let index = copy.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(random() * (index + 1));
-    [copy[index], copy[other]] = [copy[other], copy[index]];
-  }
-  return copy;
-}
-
 // Place la bonne réponse parmi 3 pièges distincts (null si pas assez de pièges).
 function withChoices(
   base: Omit<ExamQuestion, "choices">,
@@ -41,11 +32,11 @@ function withChoices(
   candidates: string[],
   random: () => number,
 ): { question: ExamQuestion; answer: number } | null {
-  const wrong = [...new Set(shuffled(candidates, random))].filter((candidate) => candidate !== answer).slice(0, 3);
+  const wrong = [...new Set(seededShuffle(candidates, random))].filter((candidate) => candidate !== answer).slice(0, 3);
   if (wrong.length < 3) {
     return null;
   }
-  const choices = shuffled([answer, ...wrong], random);
+  const choices = seededShuffle([answer, ...wrong], random);
   return { question: { ...base, choices }, answer: choices.indexOf(answer) };
 }
 
@@ -77,7 +68,7 @@ function kanjiMeaningQuestions(
   random: () => number,
   pool: KanjiEntry[] = kanji,
 ): Built[] {
-  return shuffled(kanji, random)
+  return seededShuffle(kanji, random)
     .slice(0, count)
     .map((entry) =>
       withChoices(
@@ -100,7 +91,7 @@ function kanjiReadingQuestions(
 ): Built[] {
   const otherStems = (entry: KanjiEntry) =>
     pool.filter((other) => other.kanji !== entry.kanji).flatMap((other) => kunWords(other).map((word) => word.stem));
-  return shuffled(
+  return seededShuffle(
     kanji.filter((entry) => kunWords(entry).length > 0),
     random,
   )
@@ -136,7 +127,7 @@ function vocabularyQuestions(
   random: () => number,
   pool: GameWord[] = words,
 ): Built[] {
-  return shuffled(words, random)
+  return seededShuffle(words, random)
     .slice(0, count)
     .map((word) =>
       withChoices(
@@ -164,7 +155,7 @@ function grammarQuestions(level: GrammarLevel, count: number, random: () => numb
         .filter((example) => GRAMMAR_BLANKS[example.ja] !== undefined)
         .map((example) => ({ pointId: point.id, example, blank: GRAMMAR_BLANKS[example.ja] })),
     );
-  return shuffled(items, random)
+  return seededShuffle(items, random)
     .slice(0, count)
     .map(({ pointId, example, blank }) =>
       withChoices(
@@ -231,11 +222,11 @@ function conjugationQuestions(
   );
   // Formes du niveau d'abord, puis des niveaux inférieurs si besoin.
   const pool = [
-    ...shuffled(
+    ...seededShuffle(
       forms.filter((form) => form.level === level),
       random,
     ),
-    ...shuffled(
+    ...seededShuffle(
       forms.filter((form) => form.level !== level),
       random,
     ),
@@ -281,7 +272,7 @@ export function buildExam(level: GrammarLevel, seed: number): Exam {
     ...conjugationQuestions(level, plan.conjugaison, random),
   ].filter((item): item is NonNullable<Built> => item !== null);
 
-  const ordered = shuffled(built, random);
+  const ordered = seededShuffle(built, random);
   return { questions: ordered.map((item) => item.question), answers: ordered.map((item) => item.answer) };
 }
 
@@ -324,7 +315,7 @@ export function buildPartExam(level: GrammarLevel, part: number, seed: number): 
   const wordPool = allLessons.flatMap((lesson) => lesson.vocabulary ?? []).map(toWord);
 
   // QCM des leçons : déjà écrits et relus, avec leurs propres pièges.
-  const lessonQuestions: Built[] = shuffled(
+  const lessonQuestions: Built[] = seededShuffle(
     lessons.flatMap((lesson) => (lesson.exercise.kind === "lesson-qcm" ? lesson.exercise.questions : [])),
     random,
   ).map((question) =>
@@ -365,7 +356,7 @@ export function buildPartExam(level: GrammarLevel, part: number, seed: number): 
       .slice(0, 10);
     return near.length >= 3 ? near : blankPool;
   };
-  const blankQuestions: Built[] = shuffled(
+  const blankQuestions: Built[] = seededShuffle(
     examplesOf(lessons)
       .map(blanked)
       .filter((item) => item !== null),
@@ -406,7 +397,7 @@ export function buildPartExam(level: GrammarLevel, part: number, seed: number): 
   const spare = [...qcm.slice(qcmCount), ...blanks.slice(PART_PLAN.grammaire - qcmCount)];
   while (chosen.length < PART_SIZE && spare.length > 0) chosen.push(spare.shift()!);
 
-  const ordered = shuffled(chosen, random);
+  const ordered = seededShuffle(chosen, random);
   return { questions: ordered.map((item) => item.question), answers: ordered.map((item) => item.answer) };
 }
 

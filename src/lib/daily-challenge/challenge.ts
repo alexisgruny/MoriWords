@@ -1,6 +1,6 @@
 import { COURSES } from "@/lib/course/courses";
 import type { ChallengeItem } from "@/lib/daily-challenge/challenge-share";
-import { seededRandom } from "@/lib/seeded-random";
+import { seededRandom, seededShuffle } from "@/lib/seeded-random";
 
 // Défi du jour : 10 questions, les mêmes pour tout le monde ce jour-là, tirées
 // des QCM écrits à la main des cours (débutant à N3). Aucun appel à Claude.
@@ -44,15 +44,6 @@ function poolFor(courseId: string, label: string): PoolQuestion[] {
   );
   pools.set(courseId, pool);
   return pool;
-}
-
-function seededShuffle<T>(items: T[], random: () => number): T[] {
-  const copy = [...items];
-  for (let index = copy.length - 1; index > 0; index--) {
-    const other = Math.floor(random() * (index + 1));
-    [copy[index], copy[other]] = [copy[other], copy[index]];
-  }
-  return copy;
 }
 
 // Empreinte d'un texte pour un jour donné (FNV-1a) : chaque question reçoit un

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { seededRandom } from "./seeded-random";
+import { seededRandom, seededShuffle } from "./seeded-random";
 
 describe("seededRandom", () => {
   // Valeurs figées : les examens blancs et le défi du jour en dépendent. Si
@@ -33,5 +33,25 @@ describe("seededRandom", () => {
       expect(value).toBeGreaterThanOrEqual(0);
       expect(value).toBeLessThan(1);
     }
+  });
+});
+
+describe("seededShuffle", () => {
+  // Ordre figé : examen blanc et défi du jour en dépendent.
+  it("redonne le même ordre pour une graine connue", () => {
+    expect(seededShuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], seededRandom(42))).toEqual([0, 7, 3, 5, 2, 1, 8, 9, 4, 6]);
+    expect(seededShuffle(["a", "b", "c", "d", "e"], seededRandom(7))).toEqual(["d", "b", "c", "e", "a"]);
+  });
+
+  it("garde les mêmes éléments sans modifier l'original", () => {
+    const items = [1, 2, 3, 4, 5];
+    const result = seededShuffle(items, seededRandom(1));
+    expect(items).toEqual([1, 2, 3, 4, 5]);
+    expect([...result].sort()).toEqual(items);
+  });
+
+  it("accepte un tableau vide ou d'un seul élément", () => {
+    expect(seededShuffle([], seededRandom(1))).toEqual([]);
+    expect(seededShuffle(["x"], seededRandom(1))).toEqual(["x"]);
   });
 });
