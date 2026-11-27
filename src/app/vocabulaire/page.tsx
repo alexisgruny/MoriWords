@@ -2,13 +2,36 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { z } from "zod";
 
+import { LoadError } from "@/components/load-error";
 import { FilterChips, SearchField } from "@/components/reference-toolbar";
 import { SpeakButton } from "@/components/speak-button";
 import { TryQuotes } from "@/components/try-quotes";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 import { translatePartOfSpeech } from "@/lib/tokenizer/part-of-speech-labels";
+import { apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
+import { deckListResponseSchema } from "@/shared/api/decks";
 import type { DeckSummary, VocabularyEntry } from "@/types/shared";
+
+const LOAD_FAILED = "Impossible de charger ton vocabulaire.";
+const MEANING_UNAVAILABLE = "Sens indisponible pour le moment.";
+
+// GET /api/vocabulary et POST /api/translate (sens d'un mot).
+const vocabularySchema = z.looseObject({
+  entries: z.array(
+    z.looseObject({
+      lemma: z.string(),
+      occurrenceCount: z.number(),
+      reading: z.string().nullish(),
+      partOfSpeech: z.string().nullish(),
+      difficulty: z.enum(["N5", "N4", "N3", "N2", "N1", "unknown"]).optional(),
+    }),
+  ),
+});
+const translationSchema = z.looseObject({
+  result: z.looseObject({ translation: z.string().optional() }).optional(),
+});
 
 type LevelFilter = "all" | "N5" | "N4" | "N3" | "N2" | "N1";
 
@@ -40,6 +63,11 @@ export default function VocabularyPage() {
   // Mot ouvert (sens affiché) et sens déjà chargés.
   const [openedLemma, setOpenedLemma] = useState<string | null>(null);
   const [meanings, setMeanings] = useState<Record<string, string | null>>({});
+  // Message de la route quand le sens n'a pas pu être chargé (ex. accès à l'IA).
+  const [meaningErrors, setMeaningErrors] = useState<Record<string, string>>({});
+  const [loadError, setLoadError] = useState<string | null>(null);
+  // Relancé par « Réessayer ».
+  const [attempt, setAttempt] = useState(0);
   const [decks, setDecks] = useState<DeckSummary[]>([]);
   // Sans cet état, "Aucun mot pour le moment" s'affichait avant l'arrivée
   // de la liste.
@@ -65,15 +93,16 @@ export default function VocabularyPage() {
       return;
     }
     try {
-      const response = await fetch("/api/translate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: lemma }),
+      const data = await apiJson("/api/translate", { method: "POST" }, translationSchema, {
+        json: { text: lemma },
+        errorMessage: MEANING_UNAVAILABLE,
       });
-      const data = (await response.json()) as { result?: { translation?: string } };
-      setMeanings((current) => ({ ...current, [lemma]: response.ok ? (data.result?.translation ?? null) : null }));
-    } catch {
+      setMeanings((current) => ({ ...current, [lemma]: data.result?.translation ?? null }));
+    } catch (requestError) {
+      logLoadError(`Sens de « ${lemma} »`, requestError);
       setMeanings((current) => ({ ...current, [lemma]: null }));
+      // Message de la route ou du réseau, sinon « Sens indisponible pour le moment. »
+      setMeaningErrors((current) => ({ ...current, [lemma]: errorMessageOf(requestError, MEANING_UNAVAILABLE) }));
     }
   }
   const normalizedQuery = query.trim().toLowerCase();
@@ -88,20 +117,12 @@ export default function VocabularyPage() {
   useEffect(() => {
     async function loadVocabulary() {
       try {
-        const response = await fetch("/api/vocabulary");
-        const data: unknown = await response.json();
-
-        if (
-          response.ok &&
-          typeof data === "object" &&
-          data !== null &&
-          "entries" in data &&
-          Array.isArray(data.entries)
-        ) {
-          setVocabularyEntries(data.entries as VocabularyEntry[]);
-        }
-      } catch {
-        // The vocabulary list can be refreshed again later.
+        const data = await apiJson("/api/vocabulary", undefined, vocabularySchema, { errorMessage: LOAD_FAILED });
+        setVocabularyEntries(data.entries as VocabularyEntry[]);
+        setLoadError(null);
+      } catch (requestError) {
+        logLoadError("Chargement du vocabulaire", requestError);
+        setLoadError(errorMessageOf(requestError, LOAD_FAILED));
       } finally {
         setIsLoading(false);
       }
@@ -109,20 +130,17 @@ export default function VocabularyPage() {
 
     async function loadDecks() {
       try {
-        const response = await fetch("/api/decks?editable=1");
-        const data: unknown = await response.json();
-
-        if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
-          setDecks(data.decks as DeckSummary[]);
-        }
-      } catch {
-        // The badge is optional.
+        const data = await apiJson("/api/decks?editable=1", undefined, deckListResponseSchema);
+        setDecks(data.decks);
+      } catch (requestError) {
+        // Secondaire : sans les decks, seul le badge « Déjà ajouté » manque.
+        logLoadError("Chargement des decks (badge Déjà ajouté)", requestError);
       }
     }
 
     void loadVocabulary();
     void loadDecks();
-  }, []);
+  }, [attempt]);
 
   const levelOptions = LEVELS.map((level) => ({
     value: level,
@@ -179,6 +197,16 @@ export default function VocabularyPage() {
             </>
           ) : null}
 
+          {loadError && !isLoading ? (
+            <LoadError
+              message={loadError}
+              onRetry={() => {
+                setIsLoading(true);
+                setAttempt((count) => count + 1);
+              }}
+            />
+          ) : null}
+
           {isLoading ? (
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {[0, 1, 2, 3, 4, 5].map((index) => (
@@ -214,7 +242,7 @@ export default function VocabularyPage() {
                       <div className="fade-in-up mt-2 flex items-center gap-2 border-l-4 border-[var(--accent)] pl-3">
                         <p className="min-w-0 flex-1 font-semibold text-[var(--ink)]">
                           {entry.lemma in meanings
-                            ? (meanings[entry.lemma] ?? "Sens indisponible pour le moment.")
+                            ? (meanings[entry.lemma] ?? meaningErrors[entry.lemma] ?? MEANING_UNAVAILABLE)
                             : "…"}
                         </p>
                         <SpeakButton text={reading ?? entry.lemma} label="Écouter" size="sm" />
@@ -233,7 +261,7 @@ export default function VocabularyPage() {
                 );
               })}
             </div>
-          ) : vocabularyEntries.length === 0 ? (
+          ) : loadError ? null : vocabularyEntries.length === 0 ? (
             <div className="empty-state">
               <span className="empty-state-icon" aria-hidden="true">
                 <span lang="ja">語</span>
