@@ -13,9 +13,7 @@ export function cardsToAnkiTsv(cards: AnkiExportableCard[]): string {
   const header = ["#separator:tab", "#html:false", "#columns:Front\tBack"];
 
   const rows = cards.map((card) => {
-    const front = card.reading
-      ? `${card.lemma} (${card.reading})`
-      : card.lemma;
+    const front = card.reading ? `${card.lemma} (${card.reading})` : card.lemma;
     const back = card.meaning?.trim() || "Sens à compléter";
 
     return [sanitizeField(front), sanitizeField(back)].join("\t");

@@ -8,7 +8,9 @@ import type { LevelProgress } from "@/lib/progress/jlpt-progress";
 const percent = (part: number, total: number) => (total > 0 ? (part / total) * 100 : 0);
 // Sous 0,1 % (1 mot sur des milliers) : « < 0,1 % » plutôt qu'un « 0,0 % » trompeur.
 const formatPercent = (value: number) =>
-  value > 0 && value < 0.1 ? "< 0,1 %" : `${value < 10 && value > 0 ? value.toFixed(1).replace(".", ",") : Math.round(value)} %`;
+  value > 0 && value < 0.1
+    ? "< 0,1 %"
+    : `${value < 10 && value > 0 ? value.toFixed(1).replace(".", ",") : Math.round(value)} %`;
 
 // « Ma progression JLPT » : part du vocabulaire de chaque niveau déjà appris
 // (réussi au moins une fois en révision) et bien ancré. Barre toujours verte :
@@ -51,9 +53,7 @@ export function JlptProgressPanel() {
       <h2 id="jlpt-progress-title" className="text-lg font-bold text-[var(--ink)]">
         Ma progression JLPT
       </h2>
-      <p className="mt-1 text-sm text-[var(--muted)]">
-        Les mots de chaque niveau que tu as déjà réussis en révision.
-      </p>
+      <p className="mt-1 text-sm text-[var(--muted)]">Les mots de chaque niveau que tu as déjà réussis en révision.</p>
 
       <ul className="mt-4 flex flex-col gap-3">
         {visible.map((level) => {
@@ -64,7 +64,8 @@ export function JlptProgressPanel() {
               <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-bold text-[var(--ink)]">{level.level}</span>
                 <span className="text-[var(--muted)]">
-                  <strong className="text-[var(--ink)]">{formatPercent(learned)}</strong> · {level.learned} / {level.total} mots
+                  <strong className="text-[var(--ink)]">{formatPercent(learned)}</strong> · {level.learned} /{" "}
+                  {level.total} mots
                 </span>
               </div>
               {/* Deux épaisseurs : appris (clair) et bien ancrés (foncé). */}
@@ -76,8 +77,14 @@ export function JlptProgressPanel() {
                 aria-valuemin={0}
                 aria-valuemax={100}
               >
-                <span className="absolute inset-y-0 left-0 rounded-full [background:color-mix(in_srgb,var(--success)_40%,transparent)]" style={{ width: `${Math.max(learned, level.learned > 0 ? 1.5 : 0)}%` }} />
-                <span className="absolute inset-y-0 left-0 rounded-full bg-[var(--success)]" style={{ width: `${mastered}%` }} />
+                <span
+                  className="absolute inset-y-0 left-0 rounded-full [background:color-mix(in_srgb,var(--success)_40%,transparent)]"
+                  style={{ width: `${Math.max(learned, level.learned > 0 ? 1.5 : 0)}%` }}
+                />
+                <span
+                  className="absolute inset-y-0 left-0 rounded-full bg-[var(--success)]"
+                  style={{ width: `${mastered}%` }}
+                />
               </div>
             </li>
           );
@@ -87,7 +94,10 @@ export function JlptProgressPanel() {
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
         <span className="flex items-center gap-3">
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-4 rounded-full [background:color-mix(in_srgb,var(--success)_40%,transparent)]" aria-hidden="true" />
+            <span
+              className="inline-block h-2.5 w-4 rounded-full [background:color-mix(in_srgb,var(--success)_40%,transparent)]"
+              aria-hidden="true"
+            />
             appris
           </span>
           <span className="flex items-center gap-1.5">

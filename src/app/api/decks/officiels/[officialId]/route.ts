@@ -32,7 +32,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ off
       select: { id: true },
     });
 
-    const existing = await prisma.card.findMany({ where: { deckId: deck.id }, select: { id: true, lemma: true, reading: true, meaning: true } });
+    const existing = await prisma.card.findMany({
+      where: { deckId: deck.id },
+      select: { id: true, lemma: true, reading: true, meaning: true },
+    });
     const byLemma = new Map(existing.map((card) => [card.lemma, card]));
     const wanted = new Set(cards.map((card) => card.lemma));
 
@@ -49,7 +52,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ off
           ? [prisma.card.update({ where: { id: current.id }, data: { meaning: card.meaning, reading: card.reading } })]
           : [];
       }),
-      prisma.card.deleteMany({ where: { deckId: deck.id, id: { in: existing.filter((card) => !wanted.has(card.lemma)).map((card) => card.id) } } }),
+      prisma.card.deleteMany({
+        where: {
+          deckId: deck.id,
+          id: { in: existing.filter((card) => !wanted.has(card.lemma)).map((card) => card.id) },
+        },
+      }),
     ]);
 
     return Response.json({ deckId: deck.id, cardCount: cards.length });

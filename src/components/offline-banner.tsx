@@ -16,7 +16,11 @@ function subscribe(onChange: () => void) {
 // encore (pages déjà ouvertes, gardées par le service worker).
 export function OfflineBanner() {
   // Côté serveur : en ligne (rien à afficher).
-  const isOnline = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
+  const isOnline = useSyncExternalStore(
+    subscribe,
+    () => navigator.onLine,
+    () => true,
+  );
   if (isOnline) {
     return null;
   }

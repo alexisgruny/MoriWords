@@ -40,7 +40,8 @@ export function parseSubtitles(content: string, maxLength: number): ParsedSubtit
     } else {
       // .srt / .vtt : on saute numéros de réplique, minutages, en-têtes.
       const trimmed = raw.trim();
-      line = /^\d+$/.test(trimmed) || TIMECODE.test(trimmed) || /^(WEBVTT|NOTE|STYLE|REGION)\b/.test(trimmed) ? null : raw;
+      line =
+        /^\d+$/.test(trimmed) || TIMECODE.test(trimmed) || /^(WEBVTT|NOTE|STYLE|REGION)\b/.test(trimmed) ? null : raw;
     }
     if (line === null) {
       continue;

@@ -1,7 +1,7 @@
 // Vraie DB Postgres : accès démo / testeur d'un compte jetable.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { getAccessStatus, listAccounts, setAccess } from "./access";
 
@@ -18,7 +18,12 @@ afterAll(async () => {
 
 describe("accès démo / testeur", () => {
   it("un nouveau compte est en démo, sans génération possible", async () => {
-    expect(await getAccessStatus(userId)).toEqual({ level: "demo", used: 0, limit: 0, awaitingEmailVerification: false });
+    expect(await getAccessStatus(userId)).toEqual({
+      level: "demo",
+      used: 0,
+      limit: 0,
+      awaitingEmailVerification: false,
+    });
   });
 
   it("passe testeur puis repasse en démo, visible dans la liste des comptes", async () => {

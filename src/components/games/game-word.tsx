@@ -6,7 +6,9 @@ export function GameWordLabel({ word, size = "lg" }: { word: GameWord; size?: "l
     <span className="flex flex-col items-center leading-tight" lang="ja">
       <span className={size === "xl" ? "text-4xl font-semibold" : "text-lg font-semibold"}>{word.written}</span>
       {word.written !== word.kana ? (
-        <span className={size === "xl" ? "mt-1 text-base text-[var(--muted)]" : "text-xs text-[var(--muted)]"}>{word.kana}</span>
+        <span className={size === "xl" ? "mt-1 text-base text-[var(--muted)]" : "text-xs text-[var(--muted)]"}>
+          {word.kana}
+        </span>
       ) : null}
     </span>
   );

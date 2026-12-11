@@ -22,7 +22,7 @@ vi.mock("@/lib/feeds/claude-json-generator", () => ({
   generateJsonFromClaude: generateJsonFromClaudeMock,
 }));
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { POST as createDeck } from "@/app/api/decks/route";
 import { PATCH as patchDeckRename } from "@/app/api/decks/[deckId]/route";
@@ -120,11 +120,7 @@ describe("PATCH /api/decks/[deckId]/cards/[cardId] (edit and move)", () => {
     const { card } = (await addResponse.json()) as { card: { id: string } };
 
     const response = await patchCard(
-      jsonRequest(
-        `http://localhost/api/decks/${sourceDeckId}/cards/${card.id}`,
-        { deckId: targetDeckId },
-        "PATCH",
-      ),
+      jsonRequest(`http://localhost/api/decks/${sourceDeckId}/cards/${card.id}`, { deckId: targetDeckId }, "PATCH"),
       { params: Promise.resolve({ deckId: sourceDeckId, cardId: card.id }) },
     );
     const body = (await response.json()) as { card: { deckId: string } };
@@ -143,10 +139,9 @@ describe("PATCH /api/decks/[deckId]/cards/[cardId] (edit and move)", () => {
     );
     const { card } = (await addToSource.json()) as { card: { id: string } };
 
-    await addCard(
-      jsonRequest(`http://localhost/api/decks/${targetDeckId}/cards`, { lemma: "見る", reading: "みる" }),
-      { params: Promise.resolve({ deckId: targetDeckId }) },
-    );
+    await addCard(jsonRequest(`http://localhost/api/decks/${targetDeckId}/cards`, { lemma: "見る", reading: "みる" }), {
+      params: Promise.resolve({ deckId: targetDeckId }),
+    });
 
     const response = await patchCard(
       jsonRequest(`http://localhost/api/decks/${sourceDeckId}/cards/${card.id}`, { deckId: targetDeckId }, "PATCH"),

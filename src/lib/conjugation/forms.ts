@@ -28,8 +28,10 @@ export const conjugationForms: ConjugationForm[] = [
     level: "N5",
     category: "Verbes",
     name: "Forme en ます (présent poli)",
-    formation: "Godan : base -i (dernière syllabe en -u → -i) + ます. Ichidan : retirer る + ます. Irréguliers : する→します, 来る→来ます.",
-    explanation: "Forme polie, utilisée par défaut avec des inconnus ou en public. Le dictionnaire donne la forme en -u ; c'est celle qu'on conjugue à partir de la base -i.",
+    formation:
+      "Godan : base -i (dernière syllabe en -u → -i) + ます. Ichidan : retirer る + ます. Irréguliers : する→します, 来る→来ます.",
+    explanation:
+      "Forme polie, utilisée par défaut avec des inconnus ou en public. Le dictionnaire donne la forme en -u ; c'est celle qu'on conjugue à partir de la base -i.",
     examples: [
       { base: "書く", reading: "かく", conjugated: "書きます", meaning: "écrire" },
       { base: "食べる", reading: "たべる", conjugated: "食べます", meaning: "manger" },
@@ -67,7 +69,8 @@ export const conjugationForms: ConjugationForm[] = [
     name: "Forme en て",
     formation:
       "Godan : dépend de la dernière syllabe (う/つ/る→って, む/ぶ/ぬ→んで, く→いて, ぐ→いで, す→して). Ichidan : retirer る + て. Irréguliers : する→して, 来る→来て.",
-    explanation: "Sert à enchaîner des actions, faire une demande (~てください), ou combiner avec いる/おく/みる. La forme la plus utilisée du verbe au quotidien.",
+    explanation:
+      "Sert à enchaîner des actions, faire une demande (~てください), ou combiner avec いる/おく/みる. La forme la plus utilisée du verbe au quotidien.",
     examples: [
       { base: "書く", reading: "かく", conjugated: "書いて", meaning: "écrire (et...)" },
       { base: "飲む", reading: "のむ", conjugated: "飲んで", meaning: "boire (et...)" },
@@ -80,7 +83,8 @@ export const conjugationForms: ConjugationForm[] = [
     category: "Verbes",
     name: "~ている (action en cours / état)",
     formation: "Base て + いる.",
-    explanation: "Selon le verbe, indique une action en cours (\"je mange\") ou un état résultant d'un changement (\"la fenêtre est ouverte\", \"il est marié\").",
+    explanation:
+      'Selon le verbe, indique une action en cours ("je mange") ou un état résultant d\'un changement ("la fenêtre est ouverte", "il est marié").',
     examples: [
       { base: "食べる", reading: "たべる", conjugated: "食べている", meaning: "être en train de manger" },
       { base: "結婚する", reading: "けっこんする", conjugated: "結婚している", meaning: "être marié" },
@@ -127,8 +131,10 @@ export const conjugationForms: ConjugationForm[] = [
     level: "N5",
     category: "Adjectifs en い",
     name: "Conjugaison des adjectifs en い",
-    formation: "Présent : base+い. Négatif : base+くない. Passé : base+かった. Passé négatif : base+くなかった. Exception : いい (bon) → よかった, よくない.",
-    explanation: "Les adjectifs en い se conjuguent seuls, sans です/だ (です peut s'ajouter pour la politesse mais ne change pas le sens).",
+    formation:
+      "Présent : base+い. Négatif : base+くない. Passé : base+かった. Passé négatif : base+くなかった. Exception : いい (bon) → よかった, よくない.",
+    explanation:
+      "Les adjectifs en い se conjuguent seuls, sans です/だ (です peut s'ajouter pour la politesse mais ne change pas le sens).",
     examples: [
       { base: "高い", reading: "たかい", conjugated: "高くなかった", meaning: "n'était pas cher/haut" },
       { base: "いい", conjugated: "よかった", meaning: "c'était bien" },
@@ -139,11 +145,11 @@ export const conjugationForms: ConjugationForm[] = [
     level: "N5",
     category: "Adjectifs en な",
     name: "Conjugaison des adjectifs en な",
-    formation: "Se conjuguent comme です/だ : présent 静かです, négatif 静かじゃない/ではない, passé 静かでした, passé négatif 静かじゃなかった/ではなかった.",
-    explanation: "Le な n'apparaît que devant un nom (静かな部屋 = une pièce calme) ; seul, l'adjectif se conjugue via です/だ.",
-    examples: [
-      { base: "静か", reading: "しずか", conjugated: "静かじゃなかった", meaning: "ce n'était pas calme" },
-    ],
+    formation:
+      "Se conjuguent comme です/だ : présent 静かです, négatif 静かじゃない/ではない, passé 静かでした, passé négatif 静かじゃなかった/ではなかった.",
+    explanation:
+      "Le な n'apparaît que devant un nom (静かな部屋 = une pièce calme) ; seul, l'adjectif se conjugue via です/だ.",
+    examples: [{ base: "静か", reading: "しずか", conjugated: "静かじゃなかった", meaning: "ce n'était pas calme" }],
   },
   {
     id: "n5-tai",
@@ -151,7 +157,8 @@ export const conjugationForms: ConjugationForm[] = [
     category: "Verbes",
     name: "~たい (vouloir faire)",
     formation: "Base -i + たい, puis se conjugue ensuite comme un adjectif en い.",
-    explanation: "N'exprime le désir que du locuteur (ou en question) ; pour un tiers, on utilise plutôt ~たがっている.",
+    explanation:
+      "N'exprime le désir que du locuteur (ou en question) ; pour un tiers, on utilise plutôt ~たがっている.",
     examples: [
       { base: "食べる", reading: "たべる", conjugated: "食べたい", meaning: "vouloir manger" },
       { base: "行く", reading: "いく", conjugated: "行きたくない", meaning: "ne pas vouloir y aller" },
@@ -164,9 +171,7 @@ export const conjugationForms: ConjugationForm[] = [
     name: "~ましょう (volitif poli, « faisons »)",
     formation: "Base -i + ましょう.",
     explanation: "Propose de faire quelque chose ensemble, poliment.",
-    examples: [
-      { base: "行く", reading: "いく", conjugated: "行きましょう", meaning: "allons-y" },
-    ],
+    examples: [{ base: "行く", reading: "いく", conjugated: "行きましょう", meaning: "allons-y" }],
   },
 
   // ---------------------------------------------------------------- N4
@@ -187,8 +192,10 @@ export const conjugationForms: ConjugationForm[] = [
     level: "N4",
     category: "Verbes",
     name: "Conditionnel ~ば",
-    formation: "Godan : base -e + ば. Ichidan : retirer る + れば. Irréguliers : すれば, くれば. Adjectifs en い : retirer い + ければ.",
-    explanation: "Condition générale ou hypothèse (« si »), souvent utilisée pour des vérités générales ou des conseils.",
+    formation:
+      "Godan : base -e + ば. Ichidan : retirer る + れば. Irréguliers : すれば, くれば. Adjectifs en い : retirer い + ければ.",
+    explanation:
+      "Condition générale ou hypothèse (« si »), souvent utilisée pour des vérités générales ou des conseils.",
     examples: [
       { base: "書く", reading: "かく", conjugated: "書けば", meaning: "si (on) écrit" },
       { base: "高い", reading: "たかい", conjugated: "高ければ", meaning: "si c'est cher" },
@@ -200,18 +207,19 @@ export const conjugationForms: ConjugationForm[] = [
     category: "Verbes",
     name: "Conditionnel ~たら",
     formation: "Forme en た + ら.",
-    explanation: "Condition ou séquence temporelle (« quand/une fois que »), plus concrète et plus courante à l'oral que ~ば.",
-    examples: [
-      { base: "書く", reading: "かく", conjugated: "書いたら", meaning: "une fois écrit / si (on) écrit" },
-    ],
+    explanation:
+      "Condition ou séquence temporelle (« quand/une fois que »), plus concrète et plus courante à l'oral que ~ば.",
+    examples: [{ base: "書く", reading: "かく", conjugated: "書いたら", meaning: "une fois écrit / si (on) écrit" }],
   },
   {
     id: "n4-potential",
     level: "N4",
     category: "Verbes",
     name: "Forme potentielle (pouvoir faire)",
-    formation: "Godan : base -e + る. Ichidan : retirer る + られる (souvent contracté en れる à l'oral). Irréguliers : できる, 来られる.",
-    explanation: "Décrit une capacité (savoir/pouvoir faire), pas une permission (pour ça, voir ~てもいい). Une fois formée, elle se conjugue comme un verbe en -る classique (食べる, 見る...).",
+    formation:
+      "Godan : base -e + る. Ichidan : retirer る + られる (souvent contracté en れる à l'oral). Irréguliers : できる, 来られる.",
+    explanation:
+      "Décrit une capacité (savoir/pouvoir faire), pas une permission (pour ça, voir ~てもいい). Une fois formée, elle se conjugue comme un verbe en -る classique (食べる, 見る...).",
     examples: [
       { base: "書く", reading: "かく", conjugated: "書ける", meaning: "pouvoir écrire" },
       { base: "食べる", reading: "たべる", conjugated: "食べられる", meaning: "pouvoir manger" },
@@ -224,7 +232,8 @@ export const conjugationForms: ConjugationForm[] = [
     category: "Verbes",
     name: "Forme passive",
     formation: "Godan : base -a + れる. Ichidan : retirer る + られる. Irréguliers : される, 来られる.",
-    explanation: "Comme en français, mais aussi utilisée pour dire qu'on subit une action qui nous dérange ou nous gêne (« il m'a plu dessus » plutôt que juste « il a plu ») — une nuance qui n'a pas vraiment d'équivalent en français.",
+    explanation:
+      "Comme en français, mais aussi utilisée pour dire qu'on subit une action qui nous dérange ou nous gêne (« il m'a plu dessus » plutôt que juste « il a plu ») — une nuance qui n'a pas vraiment d'équivalent en français.",
     examples: [
       { base: "書く", reading: "かく", conjugated: "書かれる", meaning: "être écrit" },
       { base: "褒める", reading: "ほめる", conjugated: "褒められる", meaning: "être félicité" },
@@ -237,9 +246,7 @@ export const conjugationForms: ConjugationForm[] = [
     name: "~なければならない (devoir faire)",
     formation: "Forme en ない : retirer le い final + ければならない (ou plus familier : ~なきゃ).",
     explanation: "Obligation. ~なくてもいい en est l'opposé (« ce n'est pas la peine de »).",
-    examples: [
-      { base: "行く", reading: "いく", conjugated: "行かなければならない", meaning: "devoir y aller" },
-    ],
+    examples: [{ base: "行く", reading: "いく", conjugated: "行かなければならない", meaning: "devoir y aller" }],
   },
 
   // ---------------------------------------------------------------- N3
@@ -274,7 +281,8 @@ export const conjugationForms: ConjugationForm[] = [
     category: "Verbes et adjectifs",
     name: "~そう (avoir l'air de, sur le point de)",
     formation: "Base -i (verbes) ou radical de l'adjectif (retirer い, ou な pour les adjectifs en な) + そう.",
-    explanation: "Une impression basée sur ce qu'on voit, sur le moment. À ne pas confondre avec un autre ~そうです, qui se construit différemment (verbe/adjectif à la forme du dictionnaire + そうです) et qui veut plutôt dire « on m'a dit que ».",
+    explanation:
+      "Une impression basée sur ce qu'on voit, sur le moment. À ne pas confondre avec un autre ~そうです, qui se construit différemment (verbe/adjectif à la forme du dictionnaire + そうです) et qui veut plutôt dire « on m'a dit que ».",
     examples: [
       { base: "降る", reading: "ふる", conjugated: "降りそう", meaning: "on dirait qu'il va pleuvoir" },
       { base: "美味しい", reading: "おいしい", conjugated: "美味しそう", meaning: "ça a l'air bon" },
@@ -288,10 +296,9 @@ export const conjugationForms: ConjugationForm[] = [
     category: "Registre poli (敬語)",
     name: "Forme honorifique お + base -i + になる",
     formation: "お + base -i + になる.",
-    explanation: "Élève l'action de l'interlocuteur ou d'un tiers respecté (jamais sa propre action). Utilisé dans un cadre professionnel ou très formel.",
-    examples: [
-      { base: "読む", reading: "よむ", conjugated: "お読みになる", meaning: "lire (honorifique)" },
-    ],
+    explanation:
+      "Élève l'action de l'interlocuteur ou d'un tiers respecté (jamais sa propre action). Utilisé dans un cadre professionnel ou très formel.",
+    examples: [{ base: "読む", reading: "よむ", conjugated: "お読みになる", meaning: "lire (honorifique)" }],
   },
   {
     id: "n2-kenjougo-regular",
@@ -299,7 +306,8 @@ export const conjugationForms: ConjugationForm[] = [
     category: "Registre poli (敬語)",
     name: "Forme humble お + base -i + する",
     formation: "お + base -i + する (ou いたす, encore plus formel).",
-    explanation: "Abaisse sa propre action pour élever indirectement l'interlocuteur. Pendant honorifique du お...になる, mais pour soi-même.",
+    explanation:
+      "Abaisse sa propre action pour élever indirectement l'interlocuteur. Pendant honorifique du お...になる, mais pour soi-même.",
     examples: [
       { base: "持つ", reading: "もつ", conjugated: "お持ちします", meaning: "porter (humble)" },
       { base: "伝える", reading: "つたえる", conjugated: "お伝えいたします", meaning: "transmettre (très humble)" },
@@ -337,7 +345,8 @@ export const conjugationForms: ConjugationForm[] = [
     category: "Style littéraire",
     name: "Négation littéraire ~ぬ / ~ざる",
     formation: "Forme en ない : remplacer ない par ぬ (fin de phrase) ou par ざる (devant un nom).",
-    explanation: "Un style à l'écrit, plutôt formel, ou des expressions toutes faites ; ぬ remplace ない tel quel, ざる s'utilise devant un nom ou を得ない.",
+    explanation:
+      "Un style à l'écrit, plutôt formel, ou des expressions toutes faites ; ぬ remplace ない tel quel, ざる s'utilise devant un nom ou を得ない.",
     examples: [
       { base: "知る", reading: "しる", conjugated: "知らぬ", meaning: "ne pas savoir (littéraire)" },
       { base: "行く", reading: "いく", conjugated: "行かざるを得ない", meaning: "être obligé d'y aller" },
@@ -349,10 +358,9 @@ export const conjugationForms: ConjugationForm[] = [
     category: "Style littéraire",
     name: "~つつある (être en train de, style écrit)",
     formation: "Base -i + つつある.",
-    explanation: "Équivalent littéraire/formel de ~ている pour une évolution progressive, courant dans la presse ou les rapports.",
-    examples: [
-      { base: "増える", reading: "ふえる", conjugated: "増えつつある", meaning: "être en augmentation" },
-    ],
+    explanation:
+      "Équivalent littéraire/formel de ~ている pour une évolution progressive, courant dans la presse ou les rapports.",
+    examples: [{ base: "増える", reading: "ふえる", conjugated: "増えつつある", meaning: "être en augmentation" }],
   },
 ];
 
@@ -364,8 +372,7 @@ export function filterConjugationForms(
   level: GrammarLevel | "all",
   query: string,
 ): ConjugationForm[] {
-  const normalize = (value: string) =>
-    value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const normalize = (value: string) => value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const normalizedQuery = normalize(query.trim());
 
   return forms.filter((form) => {

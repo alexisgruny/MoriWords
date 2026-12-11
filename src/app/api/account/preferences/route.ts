@@ -12,8 +12,14 @@ export async function GET(request: Request) {
   }
 
   try {
-    const account = await prisma.user.findUnique({ where: { id: user.id }, select: { newCardsPerDay: true, dailyReminder: true } });
-    return Response.json({ newCardsPerDay: account?.newCardsPerDay ?? NEW_CARDS_PER_DAY, dailyReminder: account?.dailyReminder ?? false });
+    const account = await prisma.user.findUnique({
+      where: { id: user.id },
+      select: { newCardsPerDay: true, dailyReminder: true },
+    });
+    return Response.json({
+      newCardsPerDay: account?.newCardsPerDay ?? NEW_CARDS_PER_DAY,
+      dailyReminder: account?.dailyReminder ?? false,
+    });
   } catch (error) {
     console.error("Failed to load preferences:", error);
     return Response.json({ error: "Impossible de charger tes préférences." }, { status: 500 });
@@ -38,18 +44,24 @@ export async function PATCH(request: Request) {
     const data: { newCardsPerDay?: number; dailyReminder?: boolean } = {};
 
     if ("newCardsPerDay" in candidate) {
-      if (!isNewCardsChoice(candidate.newCardsPerDay)) return Response.json({ error: "Préférence invalide." }, { status: 400 });
+      if (!isNewCardsChoice(candidate.newCardsPerDay))
+        return Response.json({ error: "Préférence invalide." }, { status: 400 });
       data.newCardsPerDay = candidate.newCardsPerDay;
     }
     if ("dailyReminder" in candidate) {
-      if (typeof candidate.dailyReminder !== "boolean") return Response.json({ error: "Préférence invalide." }, { status: 400 });
+      if (typeof candidate.dailyReminder !== "boolean")
+        return Response.json({ error: "Préférence invalide." }, { status: 400 });
       data.dailyReminder = candidate.dailyReminder;
     }
     if (Object.keys(data).length === 0) {
       return Response.json({ error: "Préférence invalide." }, { status: 400 });
     }
 
-    const saved = await prisma.user.update({ where: { id: user.id }, data, select: { newCardsPerDay: true, dailyReminder: true } });
+    const saved = await prisma.user.update({
+      where: { id: user.id },
+      data,
+      select: { newCardsPerDay: true, dailyReminder: true },
+    });
     return Response.json(saved);
   } catch (error) {
     console.error("Failed to save preferences:", error);

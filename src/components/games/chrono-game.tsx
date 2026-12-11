@@ -82,8 +82,8 @@ export function ChronoGame() {
     return (
       <div className="panel flex flex-col items-start gap-3">
         <p className="text-[var(--ink)]">
-          Un mot japonais s&apos;affiche&nbsp;: touche son sens en français. Tu as {DURATION} secondes pour en trouver le plus
-          possible.
+          Un mot japonais s&apos;affiche&nbsp;: touche son sens en français. Tu as {DURATION} secondes pour en trouver
+          le plus possible.
         </p>
         {picker}
         <RecordLine record={record} unit="bonnes réponses" />
@@ -97,7 +97,12 @@ export function ChronoGame() {
   if (isOver) {
     return (
       <div className="fade-in-up panel flex flex-col gap-3" role="status">
-        <ScoreHeadline label="Temps écoulé" value={String(score)} unit={`bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} en 60 secondes`} isRecord={isRecord} />
+        <ScoreHeadline
+          label="Temps écoulé"
+          value={String(score)}
+          unit={`bonne${score > 1 ? "s" : ""} réponse${score > 1 ? "s" : ""} en 60 secondes`}
+          isRecord={isRecord}
+        />
         <RecordLine record={record} unit="bonnes réponses" />
         {mistakes.length > 0 ? (
           <div>
@@ -106,8 +111,9 @@ export function ChronoGame() {
               {mistakes.map((word) => (
                 <li key={word.kana} className="text-[var(--ink)]">
                   <span lang="ja">{word.written}</span>
-                  {word.written !== word.kana ? <span className="text-[var(--muted)]"> ({word.kana})</span> : null} :{" "}
-                  {word.fr}
+                  {word.written !== word.kana ? (
+                    <span className="text-[var(--muted)]"> ({word.kana})</span>
+                  ) : null} : {word.fr}
                 </li>
               ))}
             </ul>
@@ -119,7 +125,10 @@ export function ChronoGame() {
         <button type="button" onClick={start} className="primary-button self-start">
           Rejouer
         </button>
-        <SignupInvite place="chrono" reason="Crée un compte pour garder tes records, tes succès et les mots à revoir sur tous tes appareils." />
+        <SignupInvite
+          place="chrono"
+          reason="Crée un compte pour garder tes records, tes succès et les mots à revoir sur tous tes appareils."
+        />
       </div>
     );
   }
@@ -129,12 +138,17 @@ export function ChronoGame() {
       <div className="flex items-center justify-between text-sm">
         <span className="font-semibold text-[var(--ink)]">Score&nbsp;: {score}</span>
         <ComboBadge combo={combo} />
-        <span className={`font-bold tabular-nums ${secondsLeft <= 10 ? "text-[var(--accent-dark)]" : "text-[var(--ink)]"}`}>
+        <span
+          className={`font-bold tabular-nums ${secondsLeft <= 10 ? "text-[var(--accent-dark)]" : "text-[var(--ink)]"}`}
+        >
           ⏱ {secondsLeft} s
         </span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-[var(--line)]">
-        <div className="h-full bg-[var(--accent)] transition-all" style={{ width: `${(secondsLeft / DURATION) * 100}%` }} />
+        <div
+          className="h-full bg-[var(--accent)] transition-all"
+          style={{ width: `${(secondsLeft / DURATION) * 100}%` }}
+        />
       </div>
       <div className="panel flex justify-center py-8 text-[var(--ink)]">
         <GameWordLabel word={round.word} size="xl" />

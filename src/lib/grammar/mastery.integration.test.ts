@@ -5,14 +5,16 @@ const { testUser } = vi.hoisted(() => ({ testUser: { id: "", email: "" } }));
 
 vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
 import { POST as recordKanaAttempt } from "@/app/api/exercise-attempts/route";
 import { getMastery } from "./mastery";
 
 const record = (body: unknown) =>
-  recordKanaAttempt(new Request("http://localhost/api/exercise-attempts", { method: "POST", body: JSON.stringify(body) }));
+  recordKanaAttempt(
+    new Request("http://localhost/api/exercise-attempts", { method: "POST", body: JSON.stringify(body) }),
+  );
 
 beforeAll(async () => {
   Object.assign(testUser, await createTestUser("mastery"));

@@ -60,19 +60,20 @@ export async function POST(request: Request) {
     }
 
     // QCM : correction locale, jamais de Claude (même pour un mauvais choix).
-    const correction = candidate.format === "choice"
-      ? correctChoice({ exerciseId, reference: exercise.japanese, answer })
-      : isKanjiReadingExerciseId(exerciseId)
-      ? correctKanjiReadingAnswer({ reference: exercise.japanese, answer })
-      : isKanjiExerciseId(exerciseId)
-      ? correctKanjiMeaningAnswer({ reference: exercise.japanese, answer })
-      : await getTranslationCorrection({
-          exerciseId,
-          french: exercise.french,
-          reference: exercise.japanese,
-          focus: exercise.focus,
-          answer,
-        });
+    const correction =
+      candidate.format === "choice"
+        ? correctChoice({ exerciseId, reference: exercise.japanese, answer })
+        : isKanjiReadingExerciseId(exerciseId)
+          ? correctKanjiReadingAnswer({ reference: exercise.japanese, answer })
+          : isKanjiExerciseId(exerciseId)
+            ? correctKanjiMeaningAnswer({ reference: exercise.japanese, answer })
+            : await getTranslationCorrection({
+                exerciseId,
+                french: exercise.french,
+                reference: exercise.japanese,
+                focus: exercise.focus,
+                answer,
+              });
 
     await logExerciseAttempt({
       userId: user.id,

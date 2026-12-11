@@ -10,7 +10,7 @@ vi.mock("@/lib/feeds/claude-json-generator", () => ({
   generateJsonFromClaude: generateJsonFromClaudeMock,
 }));
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { conjugationForms } from "@/lib/conjugation/forms";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
@@ -291,9 +291,7 @@ describe("pickConjugationExercise and resolveExercise round-trip", () => {
   });
 
   it("returns null once every example has been excluded", async () => {
-    const allIds = conjugationForms.flatMap((form) =>
-      form.examples.map((_, index) => `conj:${form.id}:${index}`),
-    );
+    const allIds = conjugationForms.flatMap((form) => form.examples.map((_, index) => `conj:${form.id}:${index}`));
 
     await expect(pickConjugationExercise("all", allIds)).resolves.toBeNull();
   });
@@ -410,9 +408,7 @@ describe("correctKanjiMeaningAnswer", () => {
   });
 
   it("ignores accents, case and a leading article", () => {
-    expect(correctKanjiMeaningAnswer({ reference: "puits, communauté", answer: "UN PUITS" }).verdict).toBe(
-      "correct",
-    );
+    expect(correctKanjiMeaningAnswer({ reference: "puits, communauté", answer: "UN PUITS" }).verdict).toBe("correct");
     expect(correctKanjiMeaningAnswer({ reference: "âme, esprit", answer: "ame" }).verdict).toBe("correct");
   });
 
@@ -465,7 +461,9 @@ describe("getTranslationCorrection", () => {
   const exerciseId = `test-correction-cache:${Date.now()}`;
 
   afterEach(async () => {
-    await prisma.exerciseCorrectionCache.deleteMany({ where: { exerciseId: { startsWith: "test-correction-cache:" } } });
+    await prisma.exerciseCorrectionCache.deleteMany({
+      where: { exerciseId: { startsWith: "test-correction-cache:" } },
+    });
   });
 
   it("accepts an answer matching the reference exactly, without calling Claude", async () => {

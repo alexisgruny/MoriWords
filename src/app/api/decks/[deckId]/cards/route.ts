@@ -7,6 +7,7 @@ import { normalizeCardPayload } from "@/lib/decks/card-utils";
 import { autoTranslateLemma } from "@/lib/decks/auto-translate";
 import { getCachedLemmaExamples, saveExamples } from "@/lib/decks/card-examples";
 import { contextSentenceFor } from "@/lib/decks/context-sentences";
+import { dictionaryReading } from "@/lib/decks/dictionary-reading";
 import { writtenFormOf } from "@/lib/decks/written-form";
 import { MAX_LEMMA_LENGTH, MAX_MEANING_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
 import { limitByIp } from "@/lib/security/rate-limit";
@@ -17,10 +18,7 @@ export const maxDuration = 60;
 // Ajoute un mot au deck sous forme de carte. Si une carte existe déjà pour ce
 // mot dans ce deck, on ne crée pas de doublon : on ajoute simplement une
 // nouvelle occurrence (le texte où le mot a été rencontré) à la carte existante.
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string }> },
-) {
+export async function POST(request: Request, { params }: { params: Promise<{ deckId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
@@ -38,20 +36,14 @@ export async function POST(
     const body: unknown = await request.json();
 
     if (typeof body !== "object" || body === null) {
-      return Response.json(
-        { error: "Le payload de carte est requis." },
-        { status: 400 },
-      );
+      return Response.json({ error: "Le payload de carte est requis." }, { status: 400 });
     }
 
     const candidate = body as Record<string, unknown>;
     const lemma = typeof candidate.lemma === "string" ? candidate.lemma.trim() : "";
 
     if (!lemma) {
-      return Response.json(
-        { error: "Le lemme est requis." },
-        { status: 400 },
-      );
+      return Response.json({ error: "Le lemme est requis." }, { status: 400 });
     }
 
     if (lemma.length > MAX_LEMMA_LENGTH) {
@@ -68,9 +60,8 @@ export async function POST(
       requestedSourceTextId && (await findOwnedSourceText(requestedSourceTextId, user.id))
         ? requestedSourceTextId
         : null;
-    const position = typeof candidate.position === "number" && Number.isInteger(candidate.position)
-      ? candidate.position
-      : null;
+    const position =
+      typeof candidate.position === "number" && Number.isInteger(candidate.position) ? candidate.position : null;
 
     const normalized = normalizeCardPayload({
       lemma,
@@ -79,13 +70,17 @@ export async function POST(
       meaning: typeof candidate.meaning === "string" ? candidate.meaning : null,
     });
 
+    // Forme conjuguée (食べた pour le lemme 食べる) : la lecture reçue est celle
+    // de la forme rencontrée ; on enregistre celle de la forme du dictionnaire.
+    const reading =
+      normalized.surface && normalized.surface !== normalized.lemma
+        ? ((await dictionaryReading(normalized.lemma)) ?? normalized.reading)
+        : normalized.reading;
+
     const deck = await findOwnedDeck(deckId, user.id);
 
     if (!deck) {
-      return Response.json(
-        { error: "Deck introuvable." },
-        { status: 404 },
-      );
+      return Response.json({ error: "Deck introuvable." }, { status: 404 });
     }
 
     const locked = await rejectIfOfficialDeck(deckId);
@@ -134,14 +129,14 @@ export async function POST(
       // traduction précédente avait enregistré pour ce mot dans ce deck.
       update: {
         surface: normalized.surface ?? existingCard?.surface ?? null,
-        reading: normalized.reading ?? existingCard?.reading ?? null,
+        reading: reading ?? existingCard?.reading ?? null,
         meaning,
       },
       create: {
         deckId,
         lemma: normalized.lemma,
         surface: normalized.surface,
-        reading: normalized.reading,
+        reading,
         meaning,
         sourceLanguage: "ja",
         targetLanguage: "fr",
@@ -186,19 +181,13 @@ export async function POST(
     );
   } catch (error) {
     console.error("Failed to add card to deck:", error);
-    return Response.json(
-      { error: "Impossible d'ajouter la carte au deck." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible d'ajouter la carte au deck." }, { status: 500 });
   }
 }
 
 // Renvoie toutes les cartes d'un deck, avec les textes où chaque mot est
 // apparu (utilisé pour la gestion des cartes et le mode d'entraînement "Contexte").
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string }> },
-) {
+export async function GET(request: Request, { params }: { params: Promise<{ deckId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
@@ -221,12 +210,14 @@ export async function GET(
     });
 
     // context : phrase du site qui emploie le mot (une autre selon la révision).
-    return Response.json({ cards: cards.map((card) => ({ ...card, context: contextSentenceFor(card.lemma, writtenFormOf(card.lemma), card.repetitions) })) });
+    return Response.json({
+      cards: cards.map((card) => ({
+        ...card,
+        context: contextSentenceFor(card.lemma, writtenFormOf(card.lemma), card.repetitions),
+      })),
+    });
   } catch (error) {
     console.error("Failed to fetch deck cards:", error);
-    return Response.json(
-      { error: "Impossible de récupérer les cartes du deck." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de récupérer les cartes du deck." }, { status: 500 });
   }
 }

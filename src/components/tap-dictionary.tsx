@@ -7,12 +7,19 @@ import { AddWordsToDeck } from "@/components/add-words-to-deck";
 import { SpeakButton } from "@/components/speak-button";
 import { useToast } from "@/components/toast-provider";
 import { isJapaneseCharacter, isTapDictionaryPath, textWindow } from "@/lib/dictionary/tap";
+import { hasKanji } from "@/lib/japanese/script";
 import { jlptBadgeClass } from "@/lib/jlpt-badge";
 
-type Word = { surface: string; reading: string | null; lemma: string; kind: string; level: string; meaning: string | null };
+type Word = {
+  surface: string;
+  reading: string | null;
+  lemma: string;
+  kind: string;
+  level: string;
+  meaning: string | null;
+};
 type Bubble = { x: number; y: number; word: Word | null; loading: boolean };
 
-const KANJI = /[一-鿿々]/;
 // Astuce montrée une fois par navigateur (sinon personne ne pense à toucher).
 const HINT_KEY = "moriwords-astuce-dictionnaire";
 // Ce qui se touche déjà pour autre chose : pas de bulle.
@@ -24,7 +31,8 @@ const INTERACTIVE = "a, button, input, textarea, select, label, canvas, svg, [co
 // mauvais côté).
 function characterAt(root: Element, x: number, y: number): { text: string; offset: number } | null {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode: (candidate) => (candidate.parentElement?.closest("rt, rp") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    acceptNode: (candidate) =>
+      candidate.parentElement?.closest("rt, rp") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
   });
   const range = document.createRange();
   let text = "";
@@ -97,7 +105,8 @@ export function TapDictionary() {
           body: JSON.stringify(request),
         });
         const data = (await response.json()) as { word?: Word | null };
-        if (id === requestRef.current) setBubble((current) => current && { ...current, word: data.word ?? null, loading: false });
+        if (id === requestRef.current)
+          setBubble((current) => current && { ...current, word: data.word ?? null, loading: false });
       } catch {
         if (id === requestRef.current) setBubble((current) => current && { ...current, loading: false });
       }
@@ -149,7 +158,7 @@ export function TapDictionary() {
               <SpeakButton text={word.reading ?? word.surface} label="Écouter le mot" size="sm" />
             </div>
           </div>
-          {word.reading && KANJI.test(word.surface) ? (
+          {word.reading && hasKanji(word.surface) ? (
             <p className="text-sm text-[var(--muted)]" lang="ja">
               {word.reading}
             </p>
@@ -159,12 +168,17 @@ export function TapDictionary() {
               Forme de base&nbsp;: <span lang="ja">{word.lemma}</span>
             </p>
           ) : null}
-          <p className="mt-1 text-sm text-[var(--ink)]">{word.meaning ?? <span className="text-[var(--muted)]">Sens pas encore connu.</span>}</p>
+          <p className="mt-1 text-sm text-[var(--ink)]">
+            {word.meaning ?? <span className="text-[var(--muted)]">Sens pas encore connu.</span>}
+          </p>
           <p className="mt-1 text-xs text-[var(--muted)]">{word.kind}</p>
           {/* Sens connu seulement : l'ajout reste gratuit (pas de traduction par Claude). */}
           {word.meaning ? (
             <div className="mt-2">
-              <AddWordsToDeck key={word.lemma} words={[{ written: word.lemma, kana: word.reading ?? word.lemma, fr: word.meaning }]} />
+              <AddWordsToDeck
+                key={word.lemma}
+                words={[{ written: word.lemma, kana: word.reading ?? word.lemma, fr: word.meaning }]}
+              />
             </div>
           ) : null}
         </>

@@ -6,7 +6,7 @@ const { testUser } = vi.hoisted(() => ({ testUser: { id: "", email: "" } }));
 
 vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { findOfficialDeck, officialDeckCards } from "@/lib/decks/official-decks";
 import { GET as listDecks } from "@/app/api/decks/route";
@@ -17,7 +17,8 @@ import { POST as reviewCard } from "@/app/api/decks/[deckId]/cards/[cardId]/revi
 import { POST as followDeck } from "@/app/api/decks/officiels/[officialId]/route";
 import { jsonRequest } from "./test-helpers";
 
-const follow = (officialId: string) => followDeck(new Request("http://localhost", { method: "POST" }), { params: Promise.resolve({ officialId }) });
+const follow = (officialId: string) =>
+  followDeck(new Request("http://localhost", { method: "POST" }), { params: Promise.resolve({ officialId }) });
 
 beforeAll(async () => {
   Object.assign(testUser, await createTestUser("official-decks"));
@@ -37,7 +38,9 @@ describe("decks officiels JLPT", () => {
     expect(await prisma.card.count({ where: { deckId } })).toBe(expected);
 
     const card = await prisma.card.findFirstOrThrow({ where: { deckId } });
-    const review = await reviewCard(jsonRequest("http://localhost", { quality: 5 }), { params: Promise.resolve({ deckId, cardId: card.id }) });
+    const review = await reviewCard(jsonRequest("http://localhost", { quality: 5 }), {
+      params: Promise.resolve({ deckId, cardId: card.id }),
+    });
     expect(review.status).toBe(200);
 
     const second = (await (await follow("jlpt-n5")).json()) as { deckId: string };
@@ -52,12 +55,20 @@ describe("decks officiels JLPT", () => {
     const deckParams = { params: Promise.resolve({ deckId }) };
     const cardParams = { params: Promise.resolve({ deckId, cardId: card.id }) };
 
-    expect((await addCard(jsonRequest("http://localhost", { lemma: "猫", meaning: "chat" }), deckParams)).status).toBe(403);
-    expect((await patchCard(jsonRequest("http://localhost", { meaning: "autre" }, "PATCH"), cardParams)).status).toBe(403);
+    expect((await addCard(jsonRequest("http://localhost", { lemma: "猫", meaning: "chat" }), deckParams)).status).toBe(
+      403,
+    );
+    expect((await patchCard(jsonRequest("http://localhost", { meaning: "autre" }, "PATCH"), cardParams)).status).toBe(
+      403,
+    );
     expect((await deleteCard(new Request("http://localhost", { method: "DELETE" }), cardParams)).status).toBe(403);
-    expect((await patchDeck(jsonRequest("http://localhost", { name: "Mon deck" }, "PATCH"), deckParams)).status).toBe(403);
+    expect((await patchDeck(jsonRequest("http://localhost", { name: "Mon deck" }, "PATCH"), deckParams)).status).toBe(
+      403,
+    );
 
-    const editable = (await (await listDecks(new Request("http://localhost/api/decks?editable=1"))).json()) as { decks: Array<{ id: string }> };
+    const editable = (await (await listDecks(new Request("http://localhost/api/decks?editable=1"))).json()) as {
+      decks: Array<{ id: string }>;
+    };
     expect(editable.decks.map((deck) => deck.id)).not.toContain(deckId);
 
     // Ne plus suivre le deck reste possible.

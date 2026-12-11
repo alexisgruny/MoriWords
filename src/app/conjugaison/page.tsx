@@ -35,13 +35,18 @@ export default function ConjugationPage() {
             <p className="eyebrow mb-1 max-md:hidden">Référence</p>
             <h1 className="text-[var(--ink)] max-md:text-xl!">Conjugaison par niveau JLPT</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
-              Les formes verbales et adjectivales à connaître de N5 à N1, avec leur
-              règle de formation et des exemples traduits. Choisis un niveau ou
-              cherche un mot-clé (en japonais ou en français). Le
-              <Link href="/guides/conjugaison-japonaise" className="link-button text-sm!">guide de la conjugaison</Link> explique les trois groupes de verbes.
+              Les formes verbales et adjectivales à connaître de N5 à N1, avec leur règle de formation et des exemples
+              traduits. Choisis un niveau ou cherche un mot-clé (en japonais ou en français). Le
+              <Link href="/guides/conjugaison-japonaise" className="link-button text-sm!">
+                guide de la conjugaison
+              </Link>{" "}
+              explique les trois groupes de verbes.
             </p>
           </div>
-          <Link href="/exercices/conjugaison" className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!">
+          <Link
+            href="/exercices/conjugaison"
+            className="primary-button shrink-0 max-md:min-h-0! max-md:py-2! max-md:text-sm!"
+          >
             S&apos;exercer →
           </Link>
         </header>
@@ -82,7 +87,9 @@ export default function ConjugationPage() {
                         {form.category}
                         <MasteryNote stat={mastery[form.name]} />
                       </span>
-                      <span className="mt-1 block text-base font-semibold text-[var(--ink)] max-md:mt-0 max-md:truncate sm:text-lg">{form.name}</span>
+                      <span className="mt-1 block text-base font-semibold text-[var(--ink)] max-md:mt-0 max-md:truncate sm:text-lg">
+                        {form.name}
+                      </span>
                     </span>
                     <span className="flex shrink-0 items-center gap-2">
                       <span className={jlptBadgeClass(form.level)}>{form.level}</span>
@@ -118,7 +125,9 @@ export default function ConjugationPage() {
                         >
                           <p className="flex flex-wrap items-baseline gap-x-2 text-base text-[var(--ink)]" lang="ja">
                             <span className="text-sm text-[var(--muted)]">{example.base}</span>
-                            <span className="text-[var(--muted)]" aria-hidden="true">→</span>
+                            <span className="text-[var(--muted)]" aria-hidden="true">
+                              →
+                            </span>
                             <span className="font-semibold">{example.conjugated}</span>
                             {example.reading ? (
                               <span className="text-sm text-[var(--muted)]">({example.reading})</span>

@@ -119,7 +119,7 @@ Decisions et contraintes a connaitre
   /grammaire, /conjugaison, /exercices/kana. Vocabulaire par compte
   (VocabularyEntry.userId). Le cron nippon.com importe pour le compte
   OWNER_EMAIL. Connexion/inscription limitees a 20 essais / 15 min par IP.
-  Tests : un compte jetable par fichier (src/lib/auth/test-user.ts).
+  Tests : un compte jetable par fichier (src/test/test-user.ts).
 - Cout Claude par compte (Priorite 49) : quota de 150 appels reels / jour
   par compte (CLAUDE_MAX_CALLS_PER_USER_PER_DAY), verifie avant le budget
   global ; chaque appel reel enregistre ses tokens dans ClaudeUsage (compte,

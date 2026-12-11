@@ -17,9 +17,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "Au passé, たら marque aussi une découverte inattendue : 家に帰ったら、母がいました (en rentrant, j'ai trouvé ma mère à la maison).",
         ],
         examples: [
-          { ja: "家に着いた[ら]、電話します。", reading: "いえについた[ら]、でんわします。", romaji: "Ie ni tsuita[ra], denwa shimasu.", fr: "Je t'appellerai quand je serai arrivé·e chez moi." },
-          { ja: "時間があった[ら]、遊びに来てください。", reading: "じかんがあった[ら]、あそびにきてください。", romaji: "Jikan ga atta[ra], asobi ni kite kudasai.", fr: "Si tu as le temps, viens me voir." },
-          { ja: "夏休みになった[ら]、旅行したいです。", reading: "なつやすみになった[ら]、りょこうしたいです。", romaji: "Natsuyasumi ni natta[ra], ryokou shitai desu.", fr: "Quand les vacances d'été arriveront, je veux voyager." },
+          {
+            ja: "家に着いた[ら]、電話します。",
+            reading: "いえについた[ら]、でんわします。",
+            romaji: "Ie ni tsuita[ra], denwa shimasu.",
+            fr: "Je t'appellerai quand je serai arrivé·e chez moi.",
+          },
+          {
+            ja: "時間があった[ら]、遊びに来てください。",
+            reading: "じかんがあった[ら]、あそびにきてください。",
+            romaji: "Jikan ga atta[ra], asobi ni kite kudasai.",
+            fr: "Si tu as le temps, viens me voir.",
+          },
+          {
+            ja: "夏休みになった[ら]、旅行したいです。",
+            reading: "なつやすみになった[ら]、りょこうしたいです。",
+            romaji: "Natsuyasumi ni natta[ra], ryokou shitai desu.",
+            fr: "Quand les vacances d'été arriveront, je veux voyager.",
+          },
         ],
         tip: "たら peut vouloir dire « une fois que » : 家に着いたら = « quand je serai arrivé·e », pas forcément « si ».",
       },
@@ -31,9 +46,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "ば insiste sur la condition elle-même : « si (et seulement si)… ».",
         ],
         examples: [
-          { ja: "安[ければ]、買います。", reading: "やす[ければ]、かいます。", romaji: "Yasu[kereba], kaimasu.", fr: "Si c'est bon marché, je l'achète." },
-          { ja: "急げ[ば]、間に合います。", reading: "いそげ[ば]、まにあいます。", romaji: "Isoge[ba], maniaimasu.", fr: "Si tu te dépêches, tu seras à l'heure." },
-          { ja: "薬を飲め[ば]、すぐ治ります。", reading: "くすりをのめ[ば]、すぐなおります。", romaji: "Kusuri o nome[ba], sugu naorimasu.", fr: "Si tu prends ce médicament, tu guériras vite." },
+          {
+            ja: "安[ければ]、買います。",
+            reading: "やす[ければ]、かいます。",
+            romaji: "Yasu[kereba], kaimasu.",
+            fr: "Si c'est bon marché, je l'achète.",
+          },
+          {
+            ja: "急げ[ば]、間に合います。",
+            reading: "いそげ[ば]、まにあいます。",
+            romaji: "Isoge[ba], maniaimasu.",
+            fr: "Si tu te dépêches, tu seras à l'heure.",
+          },
+          {
+            ja: "薬を飲め[ば]、すぐ治ります。",
+            reading: "くすりをのめ[ば]、すぐなおります。",
+            romaji: "Kusuri o nome[ba], sugu naorimasu.",
+            fr: "Si tu prends ce médicament, tu guériras vite.",
+          },
         ],
         tip: "Pas de い devant ければ : 安[ければ], jamais 安いければ.",
       },
@@ -41,11 +71,29 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
         title: "« Même si… » : ～ても",
         tip: "Avec un nom ou un adjectif en な, on dit [でも] : 雨[でも]行きます (même s'il pleut).",
         formula: "Forme en て + [も]　（adjectif い : [くても]、nom : [でも]）",
-        paragraphs: ["Forme en て + [も] : 降って → 降って[も], 高くて → 高く[ても]. La suite se produit **malgré** la condition.", "Avec un mot interrogatif, ても veut dire « peu importe » : 何を食べても太らない (il ne grossit pas, quoi qu'il mange), いくら待っても来ない."],
+        paragraphs: [
+          "Forme en て + [も] : 降って → 降って[も], 高くて → 高く[ても]. La suite se produit **malgré** la condition.",
+          "Avec un mot interrogatif, ても veut dire « peu importe » : 何を食べても太らない (il ne grossit pas, quoi qu'il mange), いくら待っても来ない.",
+        ],
         examples: [
-          { ja: "雨が降って[も]、行きます。", reading: "あめがふって[も]、いきます。", romaji: "Ame ga futte [mo], ikimasu.", fr: "Même s'il pleut, j'y vais." },
-          { ja: "高く[ても]、買いたいです。", reading: "たかく[ても]、かいたいです。", romaji: "Takaku[te mo], kaitai desu.", fr: "Même si c'est cher, je veux l'acheter." },
-          { ja: "疲れて[も]、毎日走ります。", reading: "つかれて[も]、まいにちはしります。", romaji: "Tsukarete [mo], mainichi hashirimasu.", fr: "Même fatigué, je cours tous les jours." },
+          {
+            ja: "雨が降って[も]、行きます。",
+            reading: "あめがふって[も]、いきます。",
+            romaji: "Ame ga futte [mo], ikimasu.",
+            fr: "Même s'il pleut, j'y vais.",
+          },
+          {
+            ja: "高く[ても]、買いたいです。",
+            reading: "たかく[ても]、かいたいです。",
+            romaji: "Takaku[te mo], kaitai desu.",
+            fr: "Même si c'est cher, je veux l'acheter.",
+          },
+          {
+            ja: "疲れて[も]、毎日走ります。",
+            reading: "つかれて[も]、まいにちはしります。",
+            romaji: "Tsukarete [mo], mainichi hashirimasu.",
+            fr: "Même fatigué, je cours tous les jours.",
+          },
         ],
       },
       {
@@ -56,9 +104,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "Mais pas de demande ni d'intention après と : 駅に着くと、電話してください est faux, il faut ～たら.",
         ],
         examples: [
-          { ja: "このボタンを押す[と]、切符が出ます。", reading: "このボタンをおす[と]、きっぷがでます。", romaji: "Kono botan o osu [to], kippu ga demasu.", fr: "Quand on appuie sur ce bouton, le billet sort." },
-          { ja: "信号が赤になる[と]、車が止まります。", reading: "しんごうがあかになる[と]、くるまがとまります。", romaji: "Shingou ga aka ni naru [to], kuruma ga tomarimasu.", fr: "Quand le feu passe au rouge, les voitures s'arrêtent." },
-          { ja: "この道をまっすぐ行く[と]、駅があります。", reading: "このみちをまっすぐいく[と]、えきがあります。", romaji: "Kono michi o massugu iku [to], eki ga arimasu.", fr: "En allant tout droit dans cette rue, vous trouverez la gare." },
+          {
+            ja: "このボタンを押す[と]、切符が出ます。",
+            reading: "このボタンをおす[と]、きっぷがでます。",
+            romaji: "Kono botan o osu [to], kippu ga demasu.",
+            fr: "Quand on appuie sur ce bouton, le billet sort.",
+          },
+          {
+            ja: "信号が赤になる[と]、車が止まります。",
+            reading: "しんごうがあかになる[と]、くるまがとまります。",
+            romaji: "Shingou ga aka ni naru [to], kuruma ga tomarimasu.",
+            fr: "Quand le feu passe au rouge, les voitures s'arrêtent.",
+          },
+          {
+            ja: "この道をまっすぐ行く[と]、駅があります。",
+            reading: "このみちをまっすぐいく[と]、えきがあります。",
+            romaji: "Kono michi o massugu iku [to], eki ga arimasu.",
+            fr: "En allant tout droit dans cette rue, vous trouverez la gare.",
+          },
         ],
         tip: "En cas de doute, [たら] marche presque partout ; と ne s'emploie pas devant une demande ou une intention.",
       },
@@ -83,27 +146,109 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "S'il fait beau, allons au parc.", answer: "天気がよかったら、公園に行きましょう。", wrong: ["天気がよくても、公園に行きましょう。", "天気がいいながら、公園に行きましょう。", "天気がいいたら、公園に行きましょう。"] },
-        { fr: "Même s'il y a un typhon, le match a lieu.", answer: "台風が来ても、試合はあります。", wrong: ["台風が来たら、試合はあります。", "台風が来れば、試合はあります。", "台風が来ると、試合はあります。"] },
-        { fr: "Si c'est bon marché, je l'achète.", answer: "安ければ、買います。", wrong: ["安くても、買います。", "安いければ、買います。", "安かったら、買いません。"] },
-        { fr: "Même si j'ai de la fièvre, je vais au travail.", answer: "熱があっても、会社に行きます。", wrong: ["熱があったら、会社に行きます。", "熱があれば、会社に行きます。", "熱があると、会社に行きます。"] },
-        { fr: "Quand je serai rentré·e, je t'enverrai un message.", answer: "家に帰ったら、メッセージを送ります。", wrong: ["家に帰っても、メッセージを送ります。", "家に帰りながら、メッセージを送ります。", "家に帰るたら、メッセージを送ります。"] },
-        { fr: "Si tu te dépêches, tu seras à l'heure.", answer: "急げば、間に合います。", wrong: ["急いでも、間に合います。", "急ぐば、間に合います。", "急げば、間に合いません。"] },
-        { fr: "Même si c'est difficile, je n'abandonne pas.", answer: "難しくても、あきらめません。", wrong: ["難しければ、あきらめません。", "難しかったら、あきらめません。", "難しいても、あきらめません。"] },
-        { fr: "Si tu as le temps, viens me voir.", answer: "時間があったら、遊びに来てください。", wrong: ["時間があっても、遊びに来てください。", "時間がありながら、遊びに来てください。", "時間があると、遊びに来てください。"] },
-        { fr: "Quand on appuie sur ce bouton, le billet sort.", answer: "このボタンを押すと、切符が出ます。", wrong: ["このボタンを押しても、切符が出ます。", "このボタンを押したと、切符が出ます。", "このボタンを押すと、切符が出ません。"] },
-        { fr: "Quand le feu passe au rouge, on s'arrête.", answer: "信号が赤になると、止まります。", wrong: ["信号が赤になっても、止まります。", "信号が赤になるば、止まります。", "信号が赤になると、止まりません。"] },
+        {
+          fr: "S'il fait beau, allons au parc.",
+          answer: "天気がよかったら、公園に行きましょう。",
+          wrong: [
+            "天気がよくても、公園に行きましょう。",
+            "天気がいいながら、公園に行きましょう。",
+            "天気がいいたら、公園に行きましょう。",
+          ],
+        },
+        {
+          fr: "Même s'il y a un typhon, le match a lieu.",
+          answer: "台風が来ても、試合はあります。",
+          wrong: ["台風が来たら、試合はあります。", "台風が来れば、試合はあります。", "台風が来ると、試合はあります。"],
+        },
+        {
+          fr: "Si c'est bon marché, je l'achète.",
+          answer: "安ければ、買います。",
+          wrong: ["安くても、買います。", "安いければ、買います。", "安かったら、買いません。"],
+        },
+        {
+          fr: "Même si j'ai de la fièvre, je vais au travail.",
+          answer: "熱があっても、会社に行きます。",
+          wrong: ["熱があったら、会社に行きます。", "熱があれば、会社に行きます。", "熱があると、会社に行きます。"],
+        },
+        {
+          fr: "Quand je serai rentré·e, je t'enverrai un message.",
+          answer: "家に帰ったら、メッセージを送ります。",
+          wrong: [
+            "家に帰っても、メッセージを送ります。",
+            "家に帰りながら、メッセージを送ります。",
+            "家に帰るたら、メッセージを送ります。",
+          ],
+        },
+        {
+          fr: "Si tu te dépêches, tu seras à l'heure.",
+          answer: "急げば、間に合います。",
+          wrong: ["急いでも、間に合います。", "急ぐば、間に合います。", "急げば、間に合いません。"],
+        },
+        {
+          fr: "Même si c'est difficile, je n'abandonne pas.",
+          answer: "難しくても、あきらめません。",
+          wrong: ["難しければ、あきらめません。", "難しかったら、あきらめません。", "難しいても、あきらめません。"],
+        },
+        {
+          fr: "Si tu as le temps, viens me voir.",
+          answer: "時間があったら、遊びに来てください。",
+          wrong: [
+            "時間があっても、遊びに来てください。",
+            "時間がありながら、遊びに来てください。",
+            "時間があると、遊びに来てください。",
+          ],
+        },
+        {
+          fr: "Quand on appuie sur ce bouton, le billet sort.",
+          answer: "このボタンを押すと、切符が出ます。",
+          wrong: [
+            "このボタンを押しても、切符が出ます。",
+            "このボタンを押したと、切符が出ます。",
+            "このボタンを押すと、切符が出ません。",
+          ],
+        },
+        {
+          fr: "Quand le feu passe au rouge, on s'arrête.",
+          answer: "信号が赤になると、止まります。",
+          wrong: [
+            "信号が赤になっても、止まります。",
+            "信号が赤になるば、止まります。",
+            "信号が赤になると、止まりません。",
+          ],
+        },
       ],
     },
     goal: 7,
     writing: {
       goal: 4,
       questions: [
-        { fr: "Si tu as le temps, viens.", answers: ["時間があったら、来てください。", "じかんがあったら、きてください。"] },
+        {
+          fr: "Si tu as le temps, viens.",
+          answers: ["時間があったら、来てください。", "じかんがあったら、きてください。"],
+        },
         { fr: "Même s'il pleut, j'y vais.", answers: ["雨が降っても、行きます。", "あめがふっても、いきます。"] },
-        { fr: "Si c'est bon marché, je l'achète.", answers: ["安ければ、買います。", "やすければ、かいます。", "安かったら、買います。", "やすかったら、かいます。"] },
-        { fr: "Quand je serai arrivé·e, je t'appelle.", answers: ["着いたら、電話します。", "ついたら、でんわします。"] },
-        { fr: "Si tu te dépêches, tu seras à l'heure.", answers: ["急げば、間に合います。", "いそげば、まにあいます。", "急いだら、間に合います。", "いそいだら、まにあいます。"] },
+        {
+          fr: "Si c'est bon marché, je l'achète.",
+          answers: [
+            "安ければ、買います。",
+            "やすければ、かいます。",
+            "安かったら、買います。",
+            "やすかったら、かいます。",
+          ],
+        },
+        {
+          fr: "Quand je serai arrivé·e, je t'appelle.",
+          answers: ["着いたら、電話します。", "ついたら、でんわします。"],
+        },
+        {
+          fr: "Si tu te dépêches, tu seras à l'heure.",
+          answers: [
+            "急げば、間に合います。",
+            "いそげば、まにあいます。",
+            "急いだら、間に合います。",
+            "いそいだら、まにあいます。",
+          ],
+        },
         { fr: "Même si c'est cher, je l'achète.", answers: ["高くても、買います。", "たかくても、かいます。"] },
       ],
     },
@@ -123,9 +268,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "Le temps du verbe devant とき compte : 日本に行く[とき] (avant d'y aller, pendant le trajet), 日本に行った[とき] (une fois là-bas).",
         ],
         examples: [
-          { ja: "子ども[のとき]、よく川で泳ぎました。", reading: "こども[のとき]、よくかわでおよぎました。", romaji: "Kodomo [no toki], yoku kawa de oyogimashita.", fr: "Quand j'étais enfant, je nageais souvent dans la rivière." },
-          { ja: "日本に行く[とき]、カメラを買いました。", reading: "にほんにいく[とき]、カメラをかいました。", romaji: "Nihon ni iku [toki], kamera o kaimashita.", fr: "Avant de partir au Japon, j'ai acheté un appareil photo." },
-          { ja: "日本に行った[とき]、カメラを買いました。", reading: "にほんにいった[とき]、カメラをかいました。", romaji: "Nihon ni itta [toki], kamera o kaimashita.", fr: "Quand j'étais au Japon, j'y ai acheté un appareil photo." },
+          {
+            ja: "子ども[のとき]、よく川で泳ぎました。",
+            reading: "こども[のとき]、よくかわでおよぎました。",
+            romaji: "Kodomo [no toki], yoku kawa de oyogimashita.",
+            fr: "Quand j'étais enfant, je nageais souvent dans la rivière.",
+          },
+          {
+            ja: "日本に行く[とき]、カメラを買いました。",
+            reading: "にほんにいく[とき]、カメラをかいました。",
+            romaji: "Nihon ni iku [toki], kamera o kaimashita.",
+            fr: "Avant de partir au Japon, j'ai acheté un appareil photo.",
+          },
+          {
+            ja: "日本に行った[とき]、カメラを買いました。",
+            reading: "にほんにいった[とき]、カメラをかいました。",
+            romaji: "Nihon ni itta [toki], kamera o kaimashita.",
+            fr: "Quand j'étais au Japon, j'y ai acheté un appareil photo.",
+          },
         ],
         tip: "行くとき = avant d'y être ; [行ったとき] = une fois arrivé·e.",
       },
@@ -138,9 +298,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "[間に] (あいだに) : une action qui arrive **à un moment** de cette période : 母が寝ている[間に]、ケーキを作りました.",
         ],
         examples: [
-          { ja: "夏休みの[間]、ずっと国にいました。", reading: "なつやすみの[あいだ]、ずっとくににいました。", romaji: "Natsuyasumi no [aida], zutto kuni ni imashita.", fr: "Pendant toutes les vacances d'été, je suis resté·e dans mon pays." },
-          { ja: "母が寝ている[間に]、ケーキを作りました。", reading: "はははねている[あいだに]、ケーキをつくりました。", romaji: "Haha ga nete iru [aida ni], keeki o tsukurimashita.", fr: "Pendant que ma mère dormait, j'ai fait un gâteau." },
-          { ja: "日本にいる[間に]、富士山に登りたいです。", reading: "にほんにいる[あいだに]、ふじさんにのぼりたいです。", romaji: "Nihon ni iru [aida ni], Fujisan ni noboritai desu.", fr: "Pendant que je suis au Japon, je veux grimper sur le mont Fuji." },
+          {
+            ja: "夏休みの[間]、ずっと国にいました。",
+            reading: "なつやすみの[あいだ]、ずっとくににいました。",
+            romaji: "Natsuyasumi no [aida], zutto kuni ni imashita.",
+            fr: "Pendant toutes les vacances d'été, je suis resté·e dans mon pays.",
+          },
+          {
+            ja: "母が寝ている[間に]、ケーキを作りました。",
+            reading: "はははねている[あいだに]、ケーキをつくりました。",
+            romaji: "Haha ga nete iru [aida ni], keeki o tsukurimashita.",
+            fr: "Pendant que ma mère dormait, j'ai fait un gâteau.",
+          },
+          {
+            ja: "日本にいる[間に]、富士山に登りたいです。",
+            reading: "にほんにいる[あいだに]、ふじさんにのぼりたいです。",
+            romaji: "Nihon ni iru [aida ni], Fujisan ni noboritai desu.",
+            fr: "Pendant que je suis au Japon, je veux grimper sur le mont Fuji.",
+          },
         ],
       },
       {
@@ -151,9 +326,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "[たばかり] : « venir de », selon le **ressenti** ; ça peut dater d'une semaine : 先週日本に来た[ばかり]です.",
         ],
         examples: [
-          { ja: "今から出かける[ところです]。", reading: "いまからでかける[ところです]。", romaji: "Ima kara dekakeru [tokoro desu].", fr: "Je m'apprête à sortir." },
-          { ja: "今、晩ご飯を食べている[ところです]。", reading: "いま、ばんごはんをたべている[ところです]。", romaji: "Ima, bangohan o tabete iru [tokoro desu].", fr: "Je suis en plein dîner." },
-          { ja: "先週、日本に来た[ばかり]です。", reading: "せんしゅう、にほんにきた[ばかり]です。", romaji: "Senshuu, Nihon ni kita [bakari] desu.", fr: "Je viens d'arriver au Japon, la semaine dernière." },
+          {
+            ja: "今から出かける[ところです]。",
+            reading: "いまからでかける[ところです]。",
+            romaji: "Ima kara dekakeru [tokoro desu].",
+            fr: "Je m'apprête à sortir.",
+          },
+          {
+            ja: "今、晩ご飯を食べている[ところです]。",
+            reading: "いま、ばんごはんをたべている[ところです]。",
+            romaji: "Ima, bangohan o tabete iru [tokoro desu].",
+            fr: "Je suis en plein dîner.",
+          },
+          {
+            ja: "先週、日本に来た[ばかり]です。",
+            reading: "せんしゅう、にほんにきた[ばかり]です。",
+            romaji: "Senshuu, Nihon ni kita [bakari] desu.",
+            fr: "Je viens d'arriver au Japon, la semaine dernière.",
+          },
         ],
         tip: "帰ったところ = il y a quelques secondes ; 帰った[ばかり] peut couvrir plusieurs jours.",
       },
@@ -177,28 +367,94 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Quand j'étais enfant, j'aimais les chiens.", answer: "子どものとき、犬が好きでした。", wrong: ["子どもとき、犬が好きでした。", "子どもなとき、犬が好きでした。", "子どものとき、犬が好きです。"] },
-        { fr: "Quand je suis libre, je lis.", answer: "暇なとき、本を読みます。", wrong: ["暇のとき、本を読みます。", "暇だとき、本を読みます。", "暇なとき、本を読みました。"] },
-        { fr: "Quand j'étais au Japon, j'ai mangé des ramen.", answer: "日本に行ったとき、ラーメンを食べました。", wrong: ["日本に行くとき、ラーメンを食べました。", "日本に行ってとき、ラーメンを食べました。", "日本に行ったとき、ラーメンを食べます。"] },
-        { fr: "Pendant toutes les vacances, je suis resté·e à la maison.", answer: "休みの間、ずっと家にいました。", wrong: ["休みの間に、ずっと家にいました。", "休み間、ずっと家にいました。", "休みの間、ずっと家にいます。"] },
-        { fr: "Pendant que je dormais, un ami est venu.", answer: "寝ている間に、友達が来ました。", wrong: ["寝ている間、友達が来ました。", "寝る間に、友達が来ました。", "寝た間に、友達が来ました。"] },
-        { fr: "Je m'apprête à sortir.", answer: "今から出かけるところです。", wrong: ["今から出かけたところです。", "今から出かけているところです。", "今から出かけるばかりです。"] },
-        { fr: "Je viens tout juste de rentrer.", answer: "今、帰ったところです。", wrong: ["今、帰るところです。", "今、帰っているところです。", "今、帰るばかりです。"] },
-        { fr: "Je suis en plein repas.", answer: "今、食べているところです。", wrong: ["今、食べるところです。", "今、食べたところです。", "今、食べるばかりです。"] },
-        { fr: "Je viens d'arriver au Japon le mois dernier.", answer: "先月、日本に来たばかりです。", wrong: ["先月、日本に来るばかりです。", "先月、日本に来ているばかりです。", "先月、日本に来たところです。"] },
-        { fr: "Quand il fait froid, je bois du thé.", answer: "寒いとき、お茶を飲みます。", wrong: ["寒いのとき、お茶を飲みます。", "寒くとき、お茶を飲みます。", "寒いとき、お茶を飲みません。"] },
+        {
+          fr: "Quand j'étais enfant, j'aimais les chiens.",
+          answer: "子どものとき、犬が好きでした。",
+          wrong: ["子どもとき、犬が好きでした。", "子どもなとき、犬が好きでした。", "子どものとき、犬が好きです。"],
+        },
+        {
+          fr: "Quand je suis libre, je lis.",
+          answer: "暇なとき、本を読みます。",
+          wrong: ["暇のとき、本を読みます。", "暇だとき、本を読みます。", "暇なとき、本を読みました。"],
+        },
+        {
+          fr: "Quand j'étais au Japon, j'ai mangé des ramen.",
+          answer: "日本に行ったとき、ラーメンを食べました。",
+          wrong: [
+            "日本に行くとき、ラーメンを食べました。",
+            "日本に行ってとき、ラーメンを食べました。",
+            "日本に行ったとき、ラーメンを食べます。",
+          ],
+        },
+        {
+          fr: "Pendant toutes les vacances, je suis resté·e à la maison.",
+          answer: "休みの間、ずっと家にいました。",
+          wrong: ["休みの間に、ずっと家にいました。", "休み間、ずっと家にいました。", "休みの間、ずっと家にいます。"],
+        },
+        {
+          fr: "Pendant que je dormais, un ami est venu.",
+          answer: "寝ている間に、友達が来ました。",
+          wrong: ["寝ている間、友達が来ました。", "寝る間に、友達が来ました。", "寝た間に、友達が来ました。"],
+        },
+        {
+          fr: "Je m'apprête à sortir.",
+          answer: "今から出かけるところです。",
+          wrong: ["今から出かけたところです。", "今から出かけているところです。", "今から出かけるばかりです。"],
+        },
+        {
+          fr: "Je viens tout juste de rentrer.",
+          answer: "今、帰ったところです。",
+          wrong: ["今、帰るところです。", "今、帰っているところです。", "今、帰るばかりです。"],
+        },
+        {
+          fr: "Je suis en plein repas.",
+          answer: "今、食べているところです。",
+          wrong: ["今、食べるところです。", "今、食べたところです。", "今、食べるばかりです。"],
+        },
+        {
+          fr: "Je viens d'arriver au Japon le mois dernier.",
+          answer: "先月、日本に来たばかりです。",
+          wrong: ["先月、日本に来るばかりです。", "先月、日本に来ているばかりです。", "先月、日本に来たところです。"],
+        },
+        {
+          fr: "Quand il fait froid, je bois du thé.",
+          answer: "寒いとき、お茶を飲みます。",
+          wrong: ["寒いのとき、お茶を飲みます。", "寒くとき、お茶を飲みます。", "寒いとき、お茶を飲みません。"],
+        },
       ],
     },
     goal: 7,
     writing: {
       goal: 4,
       questions: [
-        { fr: "Quand j'étais enfant, je nageais.", answers: ["子どものとき、泳ぎました。", "こどものとき、およぎました。", "子供のとき、泳ぎました。"] },
+        {
+          fr: "Quand j'étais enfant, je nageais.",
+          answers: ["子どものとき、泳ぎました。", "こどものとき、およぎました。", "子供のとき、泳ぎました。"],
+        },
         { fr: "Quand je suis libre, je lis.", answers: ["暇なとき、本を読みます。", "ひまなとき、ほんをよみます。"] },
-        { fr: "Je viens de rentrer.", answers: ["帰ったところです。", "かえったところです。", "今、帰ったところです。", "いま、かえったところです。"] },
-        { fr: "Je m'apprête à sortir.", answers: ["出かけるところです。", "でかけるところです。", "今から出かけるところです。", "いまからでかけるところです。"] },
+        {
+          fr: "Je viens de rentrer.",
+          answers: [
+            "帰ったところです。",
+            "かえったところです。",
+            "今、帰ったところです。",
+            "いま、かえったところです。",
+          ],
+        },
+        {
+          fr: "Je m'apprête à sortir.",
+          answers: [
+            "出かけるところです。",
+            "でかけるところです。",
+            "今から出かけるところです。",
+            "いまからでかけるところです。",
+          ],
+        },
         { fr: "Je viens d'arriver au Japon.", answers: ["日本に来たばかりです。", "にほんにきたばかりです。"] },
-        { fr: "Pendant les vacances, je suis resté·e à la maison.", answers: ["休みの間、家にいました。", "やすみのあいだ、いえにいました。"] },
+        {
+          fr: "Pendant les vacances, je suis resté·e à la maison.",
+          answers: ["休みの間、家にいました。", "やすみのあいだ、いえにいました。"],
+        },
       ],
     },
   },
@@ -206,7 +462,8 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
     id: "n4-raisons",
     title: "Raisons et contrastes : ので, のに, ～し, けど",
     minutes: 15,
-    summary: "Donner une raison avec douceur, exprimer une surprise (« alors que »), énumérer des raisons, dire « mais ».",
+    summary:
+      "Donner une raison avec douceur, exprimer une surprise (« alors que »), énumérer des raisons, dire « mais ».",
     sections: [
       {
         title: "Parce que, en douceur : ので",
@@ -216,9 +473,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "Avec un nom ou un adjectif en な : [なので] (雨[なので], 静か[なので]).",
         ],
         examples: [
-          { ja: "頭が痛い[ので]、早く帰ってもいいですか。", reading: "あたまがいたい[ので]、はやくかえってもいいですか。", romaji: "Atama ga itai [node], hayaku kaette mo ii desu ka.", fr: "J'ai mal à la tête : puis-je rentrer tôt ?" },
-          { ja: "明日は休み[なので]、ゆっくり寝ます。", reading: "あしたはやすみ[なので]、ゆっくりねます。", romaji: "Ashita wa yasumi [na node], yukkuri nemasu.", fr: "Comme demain c'est congé, je vais faire la grasse matinée." },
-          { ja: "道が込んでいる[ので]、少し遅れます。", reading: "みちがこんでいる[ので]、すこしおくれます。", romaji: "Michi ga konde iru [node], sukoshi okuremasu.", fr: "Comme la route est encombrée, j'aurai un peu de retard." },
+          {
+            ja: "頭が痛い[ので]、早く帰ってもいいですか。",
+            reading: "あたまがいたい[ので]、はやくかえってもいいですか。",
+            romaji: "Atama ga itai [node], hayaku kaette mo ii desu ka.",
+            fr: "J'ai mal à la tête : puis-je rentrer tôt ?",
+          },
+          {
+            ja: "明日は休み[なので]、ゆっくり寝ます。",
+            reading: "あしたはやすみ[なので]、ゆっくりねます。",
+            romaji: "Ashita wa yasumi [na node], yukkuri nemasu.",
+            fr: "Comme demain c'est congé, je vais faire la grasse matinée.",
+          },
+          {
+            ja: "道が込んでいる[ので]、少し遅れます。",
+            reading: "みちがこんでいる[ので]、すこしおくれます。",
+            romaji: "Michi ga konde iru [node], sukoshi okuremasu.",
+            fr: "Comme la route est encombrée, j'aurai un peu de retard.",
+          },
         ],
         tip: "Pour donner un ordre ou un avis tranché, から va mieux ; pour s'excuser, [ので] est plus poli.",
       },
@@ -229,9 +501,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "[のに] marque une **surprise** ou un **regret** : le résultat n'est pas celui qu'on attendait. 勉強した[のに]、試験に落ちました (alors que j'avais étudié, j'ai raté l'examen).",
         ],
         examples: [
-          { ja: "約束した[のに]、彼は来ませんでした。", reading: "やくそくした[のに]、かれはきませんでした。", romaji: "Yakusoku shita [noni], kare wa kimasen deshita.", fr: "Alors qu'il avait promis, il n'est pas venu." },
-          { ja: "日曜日[なのに]、仕事に行きます。", reading: "にちようび[なのに]、しごとにいきます。", romaji: "Nichiyoubi [na noni], shigoto ni ikimasu.", fr: "Bien que ce soit dimanche, je vais au travail." },
-          { ja: "たくさん寝た[のに]、まだ眠いです。", reading: "たくさんねた[のに]、まだねむいです。", romaji: "Takusan neta [noni], mada nemui desu.", fr: "Alors que j'ai beaucoup dormi, j'ai encore sommeil." },
+          {
+            ja: "約束した[のに]、彼は来ませんでした。",
+            reading: "やくそくした[のに]、かれはきませんでした。",
+            romaji: "Yakusoku shita [noni], kare wa kimasen deshita.",
+            fr: "Alors qu'il avait promis, il n'est pas venu.",
+          },
+          {
+            ja: "日曜日[なのに]、仕事に行きます。",
+            reading: "にちようび[なのに]、しごとにいきます。",
+            romaji: "Nichiyoubi [na noni], shigoto ni ikimasu.",
+            fr: "Bien que ce soit dimanche, je vais au travail.",
+          },
+          {
+            ja: "たくさん寝た[のに]、まだ眠いです。",
+            reading: "たくさんねた[のに]、まだねむいです。",
+            romaji: "Takusan neta [noni], mada nemui desu.",
+            fr: "Alors que j'ai beaucoup dormi, j'ai encore sommeil.",
+          },
         ],
         tip: "Pas de demande après のに : pour « alors que…, fais ceci », on emploie ても ou けど.",
       },
@@ -243,9 +530,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "[けど] (plus poli : けれども) = « mais », comme が, en plus familier. Il sert aussi à adoucir une demande : ちょっと聞きたいんです[けど]…",
         ],
         examples: [
-          { ja: "この町は静かだ[し]、駅も近い[し]、住みやすいです。", reading: "このまちはしずかだ[し]、えきもちかい[し]、すみやすいです。", romaji: "Kono machi wa shizuka da [shi], eki mo chikai [shi], sumiyasui desu.", fr: "Cette ville est calme, la gare est proche… il fait bon y vivre." },
-          { ja: "高い[けど]、おいしいです。", reading: "たかい[けど]、おいしいです。", romaji: "Takai [kedo], oishii desu.", fr: "C'est cher, mais c'est bon." },
-          { ja: "日本語は難しい[けど]、楽しいです。", reading: "にほんごはむずかしい[けど]、たのしいです。", romaji: "Nihongo wa muzukashii [kedo], tanoshii desu.", fr: "Le japonais est difficile, mais c'est amusant." },
+          {
+            ja: "この町は静かだ[し]、駅も近い[し]、住みやすいです。",
+            reading: "このまちはしずかだ[し]、えきもちかい[し]、すみやすいです。",
+            romaji: "Kono machi wa shizuka da [shi], eki mo chikai [shi], sumiyasui desu.",
+            fr: "Cette ville est calme, la gare est proche… il fait bon y vivre.",
+          },
+          {
+            ja: "高い[けど]、おいしいです。",
+            reading: "たかい[けど]、おいしいです。",
+            romaji: "Takai [kedo], oishii desu.",
+            fr: "C'est cher, mais c'est bon.",
+          },
+          {
+            ja: "日本語は難しい[けど]、楽しいです。",
+            reading: "にほんごはむずかしい[けど]、たのしいです。",
+            romaji: "Nihongo wa muzukashii [kedo], tanoshii desu.",
+            fr: "Le japonais est difficile, mais c'est amusant.",
+          },
         ],
         tip: "Avec し, on met souvent [も] : 駅[も]近いし (la gare aussi est proche).",
       },
@@ -269,28 +571,97 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "Comme j'ai mal à la tête, puis-je rentrer ?", answer: "頭が痛いので、帰ってもいいですか。", wrong: ["頭が痛いなので、帰ってもいいですか。", "頭が痛いのに、帰ってもいいですか。", "頭が痛いけど、帰ってもいいですか。"] },
-        { fr: "Comme c'est congé demain, je dors longtemps.", answer: "明日は休みなので、ゆっくり寝ます。", wrong: ["明日は休みので、ゆっくり寝ます。", "明日は休みだので、ゆっくり寝ます。", "明日は休みなのに、ゆっくり寝ます。"] },
-        { fr: "Alors que j'ai étudié, j'ai raté l'examen.", answer: "勉強したのに、試験に落ちました。", wrong: ["勉強したので、試験に落ちました。", "勉強したなのに、試験に落ちました。", "勉強したし、試験に落ちました。"] },
-        { fr: "Bien que ce soit dimanche, je travaille.", answer: "日曜日なのに、働きます。", wrong: ["日曜日のに、働きます。", "日曜日なので、働きます。", "日曜日だのに、働きます。"] },
-        { fr: "Alors qu'il avait promis, il n'est pas venu.", answer: "約束したのに、来ませんでした。", wrong: ["約束したので、来ませんでした。", "約束したし、来ませんでした。", "約束したのに、来ました。"] },
-        { fr: "C'est bon marché, c'est délicieux : j'y vais souvent.", answer: "安いし、おいしいし、よく行きます。", wrong: ["安いのに、おいしいのに、よく行きます。", "安いけど、おいしいけど、よく行きます。", "安いので、おいしいので、よく行きます。"] },
-        { fr: "C'est cher, mais c'est bon.", answer: "高いけど、おいしいです。", wrong: ["高いので、おいしいです。", "高いし、おいしいです。", "高いけど、おいしくないです。"] },
-        { fr: "La chambre est petite, mais elle est propre.", answer: "部屋は狭いけど、きれいです。", wrong: ["部屋は狭いので、きれいです。", "部屋は狭いなのに、きれいです。", "部屋は狭いけど、きれいじゃないです。"] },
-        { fr: "Comme c'est calme, j'aime cette ville.", answer: "静かなので、この町が好きです。", wrong: ["静かので、この町が好きです。", "静かのに、この町が好きです。", "静かなので、この町が嫌いです。"] },
-        { fr: "Il fait beau, mais il fait froid.", answer: "天気はいいけど、寒いです。", wrong: ["天気はいいので、寒いです。", "天気はいいなのに、寒いです。", "天気はいいけど、暑いです。"] },
+        {
+          fr: "Comme j'ai mal à la tête, puis-je rentrer ?",
+          answer: "頭が痛いので、帰ってもいいですか。",
+          wrong: [
+            "頭が痛いなので、帰ってもいいですか。",
+            "頭が痛いのに、帰ってもいいですか。",
+            "頭が痛いけど、帰ってもいいですか。",
+          ],
+        },
+        {
+          fr: "Comme c'est congé demain, je dors longtemps.",
+          answer: "明日は休みなので、ゆっくり寝ます。",
+          wrong: [
+            "明日は休みので、ゆっくり寝ます。",
+            "明日は休みだので、ゆっくり寝ます。",
+            "明日は休みなのに、ゆっくり寝ます。",
+          ],
+        },
+        {
+          fr: "Alors que j'ai étudié, j'ai raté l'examen.",
+          answer: "勉強したのに、試験に落ちました。",
+          wrong: [
+            "勉強したので、試験に落ちました。",
+            "勉強したなのに、試験に落ちました。",
+            "勉強したし、試験に落ちました。",
+          ],
+        },
+        {
+          fr: "Bien que ce soit dimanche, je travaille.",
+          answer: "日曜日なのに、働きます。",
+          wrong: ["日曜日のに、働きます。", "日曜日なので、働きます。", "日曜日だのに、働きます。"],
+        },
+        {
+          fr: "Alors qu'il avait promis, il n'est pas venu.",
+          answer: "約束したのに、来ませんでした。",
+          wrong: ["約束したので、来ませんでした。", "約束したし、来ませんでした。", "約束したのに、来ました。"],
+        },
+        {
+          fr: "C'est bon marché, c'est délicieux : j'y vais souvent.",
+          answer: "安いし、おいしいし、よく行きます。",
+          wrong: [
+            "安いのに、おいしいのに、よく行きます。",
+            "安いけど、おいしいけど、よく行きます。",
+            "安いので、おいしいので、よく行きます。",
+          ],
+        },
+        {
+          fr: "C'est cher, mais c'est bon.",
+          answer: "高いけど、おいしいです。",
+          wrong: ["高いので、おいしいです。", "高いし、おいしいです。", "高いけど、おいしくないです。"],
+        },
+        {
+          fr: "La chambre est petite, mais elle est propre.",
+          answer: "部屋は狭いけど、きれいです。",
+          wrong: [
+            "部屋は狭いので、きれいです。",
+            "部屋は狭いなのに、きれいです。",
+            "部屋は狭いけど、きれいじゃないです。",
+          ],
+        },
+        {
+          fr: "Comme c'est calme, j'aime cette ville.",
+          answer: "静かなので、この町が好きです。",
+          wrong: ["静かので、この町が好きです。", "静かのに、この町が好きです。", "静かなので、この町が嫌いです。"],
+        },
+        {
+          fr: "Il fait beau, mais il fait froid.",
+          answer: "天気はいいけど、寒いです。",
+          wrong: ["天気はいいので、寒いです。", "天気はいいなのに、寒いです。", "天気はいいけど、暑いです。"],
+        },
       ],
     },
     goal: 7,
     writing: {
       goal: 4,
       questions: [
-        { fr: "Comme j'ai mal à la tête, je rentre.", answers: ["頭が痛いので、帰ります。", "あたまがいたいので、かえります。"] },
-        { fr: "Alors que j'ai étudié, j'ai raté.", answers: ["勉強したのに、落ちました。", "べんきょうしたのに、おちました。"] },
+        {
+          fr: "Comme j'ai mal à la tête, je rentre.",
+          answers: ["頭が痛いので、帰ります。", "あたまがいたいので、かえります。"],
+        },
+        {
+          fr: "Alors que j'ai étudié, j'ai raté.",
+          answers: ["勉強したのに、落ちました。", "べんきょうしたのに、おちました。"],
+        },
         { fr: "C'est cher, mais c'est bon.", answers: ["高いけど、おいしいです。", "たかいけど、おいしいです。"] },
         { fr: "Comme c'est congé, je dors.", answers: ["休みなので、寝ます。", "やすみなので、ねます。"] },
         { fr: "C'est bon marché et c'est bon.", answers: ["安いし、おいしいです。", "やすいし、おいしいです。"] },
-        { fr: "Bien que ce soit dimanche, je travaille.", answers: ["日曜日なのに、働きます。", "にちようびなのに、はたらきます。"] },
+        {
+          fr: "Bien que ce soit dimanche, je travaille.",
+          answers: ["日曜日なのに、働きます。", "にちようびなのに、はたらきます。"],
+        },
       ],
     },
     morePractice: { href: "/exercices/grammaire?point=n4-noni", label: "Plus de phrases avec ～のに" },
@@ -309,9 +680,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "Avec un nom : [のために] (pour quelqu'un, pour quelque chose) : 家族[のために]働きます.",
         ],
         examples: [
-          { ja: "車を買う[ために]、お金をためています。", reading: "くるまをかう[ために]、おかねをためています。", romaji: "Kuruma o kau [tame ni], okane o tamete imasu.", fr: "J'économise pour acheter une voiture." },
-          { ja: "家族[のために]働いています。", reading: "かぞく[のために]はたらいています。", romaji: "Kazoku [no tame ni] hataraite imasu.", fr: "Je travaille pour ma famille." },
-          { ja: "日本の大学に入る[ために]、日本語を勉強しています。", reading: "にほんのだいがくにはいる[ために]、にほんごをべんきょうしています。", romaji: "Nihon no daigaku ni hairu [tame ni], nihongo o benkyou shite imasu.", fr: "J'étudie le japonais pour entrer dans une université japonaise." },
+          {
+            ja: "車を買う[ために]、お金をためています。",
+            reading: "くるまをかう[ために]、おかねをためています。",
+            romaji: "Kuruma o kau [tame ni], okane o tamete imasu.",
+            fr: "J'économise pour acheter une voiture.",
+          },
+          {
+            ja: "家族[のために]働いています。",
+            reading: "かぞく[のために]はたらいています。",
+            romaji: "Kazoku [no tame ni] hataraite imasu.",
+            fr: "Je travaille pour ma famille.",
+          },
+          {
+            ja: "日本の大学に入る[ために]、日本語を勉強しています。",
+            reading: "にほんのだいがくにはいる[ために]、にほんごをべんきょうしています。",
+            romaji: "Nihon no daigaku ni hairu [tame ni], nihongo o benkyou shite imasu.",
+            fr: "J'étudie le japonais pour entrer dans une université japonaise.",
+          },
         ],
         tip: "ために demande un verbe **volontaire** (買う, 行く) ; pour « afin de pouvoir », on emploie ように.",
       },
@@ -324,9 +710,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "忘れない[ように]メモします (je note pour ne pas oublier), 後ろの人にも見える[ように]、大きく書きます.",
         ],
         examples: [
-          { ja: "忘れない[ように]、手帳に書きます。", reading: "わすれない[ように]、てちょうにかきます。", romaji: "Wasurenai [you ni], techou ni kakimasu.", fr: "Je l'écris dans mon agenda pour ne pas oublier." },
-          { ja: "日本語が話せる[ように]、毎日練習しています。", reading: "にほんごがはなせる[ように]、まいにちれんしゅうしています。", romaji: "Nihongo ga hanaseru [you ni], mainichi renshuu shite imasu.", fr: "Je m'entraîne tous les jours pour pouvoir parler japonais." },
-          { ja: "風邪をひかない[ように]、暖かい服を着ます。", reading: "かぜをひかない[ように]、あたたかいふくをきます。", romaji: "Kaze o hikanai [you ni], atatakai fuku o kimasu.", fr: "Je mets des vêtements chauds pour ne pas attraper froid." },
+          {
+            ja: "忘れない[ように]、手帳に書きます。",
+            reading: "わすれない[ように]、てちょうにかきます。",
+            romaji: "Wasurenai [you ni], techou ni kakimasu.",
+            fr: "Je l'écris dans mon agenda pour ne pas oublier.",
+          },
+          {
+            ja: "日本語が話せる[ように]、毎日練習しています。",
+            reading: "にほんごがはなせる[ように]、まいにちれんしゅうしています。",
+            romaji: "Nihongo ga hanaseru [you ni], mainichi renshuu shite imasu.",
+            fr: "Je m'entraîne tous les jours pour pouvoir parler japonais.",
+          },
+          {
+            ja: "風邪をひかない[ように]、暖かい服を着ます。",
+            reading: "かぜをひかない[ように]、あたたかいふくをきます。",
+            romaji: "Kaze o hikanai [you ni], atatakai fuku o kimasu.",
+            fr: "Je mets des vêtements chauds pour ne pas attraper froid.",
+          },
         ],
       },
       {
@@ -337,9 +738,24 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
           "[ことにする] : **je** décide : 会社を辞める[ことにしました]. [ことになる] : la décision vient **d'ailleurs** (l'entreprise, les circonstances) : 大阪で働く[ことになりました].",
         ],
         examples: [
-          { ja: "毎朝走る[ことにしました]。", reading: "まいあさはしる[ことにしました]。", romaji: "Maiasa hashiru [koto ni shimashita].", fr: "J'ai décidé de courir tous les matins." },
-          { ja: "来月から大阪で働く[ことになりました]。", reading: "らいげつからおおさかではたらく[ことになりました]。", romaji: "Raigetsu kara Oosaka de hataraku [koto ni narimashita].", fr: "Il a été décidé que je travaillerai à Osaka à partir du mois prochain." },
-          { ja: "子どもが野菜を食べる[ようになりました]。", reading: "こどもがやさいをたべる[ようになりました]。", romaji: "Kodomo ga yasai o taberu [you ni narimashita].", fr: "Mon enfant s'est mis à manger des légumes." },
+          {
+            ja: "毎朝走る[ことにしました]。",
+            reading: "まいあさはしる[ことにしました]。",
+            romaji: "Maiasa hashiru [koto ni shimashita].",
+            fr: "J'ai décidé de courir tous les matins.",
+          },
+          {
+            ja: "来月から大阪で働く[ことになりました]。",
+            reading: "らいげつからおおさかではたらく[ことになりました]。",
+            romaji: "Raigetsu kara Oosaka de hataraku [koto ni narimashita].",
+            fr: "Il a été décidé que je travaillerai à Osaka à partir du mois prochain.",
+          },
+          {
+            ja: "子どもが野菜を食べる[ようになりました]。",
+            reading: "こどもがやさいをたべる[ようになりました]。",
+            romaji: "Kodomo ga yasai o taberu [you ni narimashita].",
+            fr: "Mon enfant s'est mis à manger des légumes.",
+          },
         ],
         tip: "ことにしています = une règle qu'on s'est fixée : 毎日日記を書くことにしています.",
       },
@@ -363,28 +779,109 @@ export const N4_LIENS_LESSONS: Omit<Lesson, "number">[] = [
     exercise: {
       kind: "lesson-qcm",
       questions: [
-        { fr: "J'économise pour acheter une voiture.", answer: "車を買うために、お金をためています。", wrong: ["車を買ったために、お金をためています。", "車を買うことに、お金をためています。", "車を買うように、お金をためています。"] },
-        { fr: "Je travaille pour ma famille.", answer: "家族のために働いています。", wrong: ["家族ために働いています。", "家族のように働いています。", "家族に働いています。"] },
-        { fr: "Je note pour ne pas oublier.", answer: "忘れないように、メモします。", wrong: ["忘れないことに、メモします。", "忘れるように、メモします。", "忘れないので、メモします。"] },
-        { fr: "Je m'entraîne pour pouvoir parler japonais.", answer: "日本語が話せるように、練習しています。", wrong: ["日本語が話せるために、練習しています。", "日本語が話せることに、練習しています。", "日本語が話せるのに、練習しています。"] },
-        { fr: "J'ai décidé d'arrêter de fumer.", answer: "たばこをやめることにしました。", wrong: ["たばこをやめることになりました。", "たばこをやめるようになりました。", "たばこをやめるためにしました。"] },
-        { fr: "Il a été décidé que j'irai à Osaka.", answer: "大阪に行くことになりました。", wrong: ["大阪に行くことにしました。", "大阪に行くようになりました。", "大阪に行くためになりました。"] },
-        { fr: "Je me suis mis·e à manger des légumes.", answer: "野菜を食べるようになりました。", wrong: ["野菜を食べることになりました。", "野菜を食べるためになりました。", "野菜を食べるようにしました。"] },
-        { fr: "Je suis maintenant capable de nager.", answer: "泳げるようになりました。", wrong: ["泳げることになりました。", "泳ぐことにしました。", "泳げるようにしました。"] },
-        { fr: "Je cours tous les matins (règle que je me suis fixée).", answer: "毎朝走ることにしています。", wrong: ["毎朝走ることになっています。", "毎朝走るためにしています。", "毎朝走るようにしてあります。"] },
-        { fr: "Je vais au Japon pour étudier.", answer: "勉強するために、日本に行きます。", wrong: ["勉強したために、日本に行きます。", "勉強することに、日本に行きます。", "勉強するように、日本に行きます。"] },
+        {
+          fr: "J'économise pour acheter une voiture.",
+          answer: "車を買うために、お金をためています。",
+          wrong: [
+            "車を買ったために、お金をためています。",
+            "車を買うことに、お金をためています。",
+            "車を買うように、お金をためています。",
+          ],
+        },
+        {
+          fr: "Je travaille pour ma famille.",
+          answer: "家族のために働いています。",
+          wrong: ["家族ために働いています。", "家族のように働いています。", "家族に働いています。"],
+        },
+        {
+          fr: "Je note pour ne pas oublier.",
+          answer: "忘れないように、メモします。",
+          wrong: ["忘れないことに、メモします。", "忘れるように、メモします。", "忘れないので、メモします。"],
+        },
+        {
+          fr: "Je m'entraîne pour pouvoir parler japonais.",
+          answer: "日本語が話せるように、練習しています。",
+          wrong: [
+            "日本語が話せるために、練習しています。",
+            "日本語が話せることに、練習しています。",
+            "日本語が話せるのに、練習しています。",
+          ],
+        },
+        {
+          fr: "J'ai décidé d'arrêter de fumer.",
+          answer: "たばこをやめることにしました。",
+          wrong: [
+            "たばこをやめることになりました。",
+            "たばこをやめるようになりました。",
+            "たばこをやめるためにしました。",
+          ],
+        },
+        {
+          fr: "Il a été décidé que j'irai à Osaka.",
+          answer: "大阪に行くことになりました。",
+          wrong: ["大阪に行くことにしました。", "大阪に行くようになりました。", "大阪に行くためになりました。"],
+        },
+        {
+          fr: "Je me suis mis·e à manger des légumes.",
+          answer: "野菜を食べるようになりました。",
+          wrong: ["野菜を食べることになりました。", "野菜を食べるためになりました。", "野菜を食べるようにしました。"],
+        },
+        {
+          fr: "Je suis maintenant capable de nager.",
+          answer: "泳げるようになりました。",
+          wrong: ["泳げることになりました。", "泳ぐことにしました。", "泳げるようにしました。"],
+        },
+        {
+          fr: "Je cours tous les matins (règle que je me suis fixée).",
+          answer: "毎朝走ることにしています。",
+          wrong: ["毎朝走ることになっています。", "毎朝走るためにしています。", "毎朝走るようにしてあります。"],
+        },
+        {
+          fr: "Je vais au Japon pour étudier.",
+          answer: "勉強するために、日本に行きます。",
+          wrong: [
+            "勉強したために、日本に行きます。",
+            "勉強することに、日本に行きます。",
+            "勉強するように、日本に行きます。",
+          ],
+        },
       ],
     },
     goal: 7,
     writing: {
       goal: 4,
       questions: [
-        { fr: "Je travaille pour ma famille.", answers: ["家族のために働きます。", "かぞくのためにはたらきます。", "家族のために働いています。", "かぞくのためにはたらいています。"] },
-        { fr: "J'ai décidé d'aller au Japon.", answers: ["日本に行くことにしました。", "にほんにいくことにしました。"] },
-        { fr: "Il a été décidé que je travaille à Osaka.", answers: ["大阪で働くことになりました。", "おおさかではたらくことになりました。"] },
-        { fr: "Je suis maintenant capable de lire les kanji.", answers: ["漢字が読めるようになりました。", "かんじがよめるようになりました。"] },
+        {
+          fr: "Je travaille pour ma famille.",
+          answers: [
+            "家族のために働きます。",
+            "かぞくのためにはたらきます。",
+            "家族のために働いています。",
+            "かぞくのためにはたらいています。",
+          ],
+        },
+        {
+          fr: "J'ai décidé d'aller au Japon.",
+          answers: ["日本に行くことにしました。", "にほんにいくことにしました。"],
+        },
+        {
+          fr: "Il a été décidé que je travaille à Osaka.",
+          answers: ["大阪で働くことになりました。", "おおさかではたらくことになりました。"],
+        },
+        {
+          fr: "Je suis maintenant capable de lire les kanji.",
+          answers: ["漢字が読めるようになりました。", "かんじがよめるようになりました。"],
+        },
         { fr: "Je note pour ne pas oublier.", answers: ["忘れないようにメモします。", "わすれないようにメモします。"] },
-        { fr: "J'étudie pour aller au Japon.", answers: ["日本に行くために勉強しています。", "にほんにいくためにべんきょうしています。", "日本に行くために勉強します。", "にほんにいくためにべんきょうします。"] },
+        {
+          fr: "J'étudie pour aller au Japon.",
+          answers: [
+            "日本に行くために勉強しています。",
+            "にほんにいくためにべんきょうしています。",
+            "日本に行くために勉強します。",
+            "にほんにいくためにべんきょうします。",
+          ],
+        },
       ],
     },
     morePractice: { href: "/exercices/grammaire?point=n4-you-ni-suru", label: "Plus de phrases avec ～ようにする" },

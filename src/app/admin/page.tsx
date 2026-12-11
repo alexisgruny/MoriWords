@@ -7,8 +7,9 @@ import { AdminAccessToggle } from "@/components/admin-access-toggle";
 import { AdminFeedbackHandled } from "@/components/admin-feedback-handled";
 import { type AccountRow, listAccounts } from "@/lib/access/access";
 import { getSignupStats, type Rate, type SignupStats } from "@/lib/admin/signup-stats";
-import { getUsageStats, isAdminEmail, type UsageTotals } from "@/lib/admin/usage-stats";
+import { getUsageStats, type UsageTotals } from "@/lib/admin/usage-stats";
 import { auth } from "@/lib/auth/auth";
+import { isOwner } from "@/lib/auth/owner";
 import { type FeedbackEntry, listRecentFeedback } from "@/lib/feedback/feedback";
 import { PLATFORMS, type Platform } from "@/lib/platform/detect";
 import { getPlatformStats, type PlatformStats } from "@/lib/platform/visits";
@@ -37,8 +38,8 @@ function TotalsCard({ label, totals }: { label: string; totals: UsageTotals }) {
       <p className="text-sm text-[var(--muted)]">{label}</p>
       <p className="mt-1 text-2xl font-bold text-[var(--ink)]">{formatUsd(totals.costUsd)}</p>
       <p className="mt-1 text-xs text-[var(--muted)]">
-        {totals.calls} appel(s) · {formatTokens(totals.inputTokens)} tokens entrée ·{" "}
-        {formatTokens(totals.outputTokens)} sortie
+        {totals.calls} appel(s) · {formatTokens(totals.inputTokens)} tokens entrée · {formatTokens(totals.outputTokens)}{" "}
+        sortie
       </p>
     </div>
   );
@@ -81,14 +82,20 @@ function FeedbackItem({ entry, levels }: { entry: FeedbackEntry; levels: Map<str
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="text-xs text-[var(--muted)]">
           {entry.kind === "testeur" ? (
-            <span className="mr-2 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent-dark)]">Demande testeur</span>
+            <span className="mr-2 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent-dark)]">
+              Demande testeur
+            </span>
           ) : null}
-          {new Date(entry.createdAt).toLocaleString("fr-FR", { timeZone: "Europe/Paris" })} · {entry.page ?? "page inconnue"} ·{" "}
-          {entry.email ?? entry.contact ?? "anonyme"}
+          {new Date(entry.createdAt).toLocaleString("fr-FR", { timeZone: "Europe/Paris" })} ·{" "}
+          {entry.page ?? "page inconnue"} · {entry.email ?? entry.contact ?? "anonyme"}
         </p>
         <AdminFeedbackHandled id={entry.id} handled={entry.handled} />
       </div>
-      <p className={`mt-1 whitespace-pre-wrap text-[var(--ink)] ${entry.kind === "erreur" ? "font-mono text-xs break-all" : ""}`}>{entry.message}</p>
+      <p
+        className={`mt-1 whitespace-pre-wrap text-[var(--ink)] ${entry.kind === "erreur" ? "font-mono text-xs break-all" : ""}`}
+      >
+        {entry.message}
+      </p>
       {entry.kind === "testeur" && entry.userId && levels.has(entry.userId) ? (
         <div className="mt-2">
           <AdminAccessToggle userId={entry.userId} initialLevel={levels.get(entry.userId) ?? "demo"} />
@@ -100,7 +107,15 @@ function FeedbackItem({ entry, levels }: { entry: FeedbackEntry; levels: Map<str
 
 // Avis des testeurs : ceux à traiter en premier, les traités repliés dessous.
 // title : « Avis » ou « Erreurs relevées » (erreurs du navigateur des visiteurs).
-function FeedbackList({ entries, accounts, title }: { entries: FeedbackEntry[]; accounts: AccountRow[]; title: string }) {
+function FeedbackList({
+  entries,
+  accounts,
+  title,
+}: {
+  entries: FeedbackEntry[];
+  accounts: AccountRow[];
+  title: string;
+}) {
   const levels = new Map(accounts.map((account) => [account.id, account.level]));
   const pending = entries.filter((entry) => !entry.handled);
   const handled = entries.filter((entry) => entry.handled);
@@ -143,16 +158,21 @@ function AccountList({ accounts, usage }: { accounts: AccountRow[]; usage: Recor
       </h2>
       <ul className="mt-4 flex flex-col">
         {accounts.map((account) => (
-          <li key={account.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] py-2 text-sm">
+          <li
+            key={account.id}
+            className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] py-2 text-sm"
+          >
             <span className="min-w-0">
               <span className="font-semibold break-all text-[var(--ink)]">{account.email}</span>
-              {account.emailVerified ? null : <span className="ml-2 text-xs text-[var(--muted)]">(e-mail non confirmé)</span>}
+              {account.emailVerified ? null : (
+                <span className="ml-2 text-xs text-[var(--muted)]">(e-mail non confirmé)</span>
+              )}
               <span className="ml-2 text-xs text-[var(--muted)]">
                 {account.name} · {new Date(account.createdAt).toLocaleDateString("fr-FR")}
               </span>
               <span className="block text-xs text-[var(--muted)]">
-                Aujourd&apos;hui&nbsp;: {account.callsToday} / {account.dailyLimit} appel(s) · 30 jours&nbsp;: {formatUsd(usage[account.id]?.costUsd ?? 0)},{" "}
-                {usage[account.id]?.calls ?? 0} appel(s)
+                Aujourd&apos;hui&nbsp;: {account.callsToday} / {account.dailyLimit} appel(s) · 30 jours&nbsp;:{" "}
+                {formatUsd(usage[account.id]?.costUsd ?? 0)}, {usage[account.id]?.calls ?? 0} appel(s)
               </span>
             </span>
             <AdminAccessToggle userId={account.id} initialLevel={account.level} />
@@ -188,7 +208,11 @@ function SignupPanel({ stats }: { stats: SignupStats }) {
       </p>
       <ol className="mt-4 flex h-24 items-end gap-1" aria-label="Inscriptions par jour">
         {stats.daily.map((day) => (
-          <li key={day.day} className="flex h-full flex-1 items-end" title={`${day.day} : ${day.signups} inscription(s)`}>
+          <li
+            key={day.day}
+            className="flex h-full flex-1 items-end"
+            title={`${day.day} : ${day.signups} inscription(s)`}
+          >
             <span className="sr-only">{`${day.day} : ${day.signups} inscription(s)`}</span>
             <span
               aria-hidden="true"
@@ -205,7 +229,11 @@ function SignupPanel({ stats }: { stats: SignupStats }) {
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <RateCard label="Actifs le 1er jour" hint="carte, leçon ou exercice dans les 24 h" rate={stats.activated} />
         <RateCard label="Revenus un autre jour" hint="inscrits avant aujourd'hui" rate={stats.returnedLaterDay} />
-        <RateCard label="Revenus après 7 jours" hint="inscrits depuis 7 jours ou plus" rate={stats.returnedAfter7Days} />
+        <RateCard
+          label="Revenus après 7 jours"
+          hint="inscrits depuis 7 jours ou plus"
+          rate={stats.returnedAfter7Days}
+        />
       </div>
     </section>
   );
@@ -223,7 +251,8 @@ function PlatformCards({ stats }: { stats: PlatformStats }) {
     <section className="panel">
       <h2 className="text-[var(--ink)]">Appareils des comptes actifs</h2>
       <p className="mt-1 text-xs text-[var(--muted)]">
-        Comptes connectés au moins une fois depuis chaque type d&apos;appareil. Un même compte peut compter dans plusieurs colonnes.
+        Comptes connectés au moins une fois depuis chaque type d&apos;appareil. Un même compte peut compter dans
+        plusieurs colonnes.
       </p>
       <dl className="mt-4 grid gap-3 sm:grid-cols-3">
         {PLATFORMS.map((platform) => (
@@ -243,7 +272,7 @@ function PlatformCards({ stats }: { stats: PlatformStats }) {
 export default async function AdminPage() {
   const session = await auth.api.getSession({ headers: await headers() }).catch(() => null);
 
-  if (!session || !isAdminEmail(session.user.email)) {
+  if (!session || !isOwner(session.user.email)) {
     notFound();
   }
 
@@ -262,8 +291,8 @@ export default async function AdminPage() {
         <header className="fade-in-up">
           <h1 className="text-[var(--ink)]">Admin</h1>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Coût estimé des appels réels à Claude (hors cache), tarif Haiku 4.5. {stats.accounts.total} compte(s),
-            dont {stats.accounts.newLast7Days} nouveau(x) sur 7 jours.
+            Coût estimé des appels réels à Claude (hors cache), tarif Haiku 4.5. {stats.accounts.total} compte(s), dont{" "}
+            {stats.accounts.newLast7Days} nouveau(x) sur 7 jours.
           </p>
           <p className="mt-2 text-sm">
             <Link href="/admin/relecture" className="link-button text-sm!">
@@ -274,7 +303,11 @@ export default async function AdminPage() {
 
         <SignupPanel stats={signupStats} />
         <FeedbackList title="Avis" entries={feedback.filter((entry) => entry.kind !== "erreur")} accounts={accounts} />
-        <FeedbackList title="Erreurs relevées" entries={feedback.filter((entry) => entry.kind === "erreur")} accounts={accounts} />
+        <FeedbackList
+          title="Erreurs relevées"
+          entries={feedback.filter((entry) => entry.kind === "erreur")}
+          accounts={accounts}
+        />
         <AccountList accounts={accounts} usage={stats.byUserId} />
         <PlatformCards stats={platformStats} />
 
@@ -297,7 +330,10 @@ export default async function AdminPage() {
                 <span
                   aria-hidden="true"
                   className="w-full rounded-t bg-[var(--accent)]"
-                  style={{ height: maxDailyCost > 0 ? `${Math.max((day.costUsd / maxDailyCost) * 100, day.calls > 0 ? 2 : 0)}%` : 0 }}
+                  style={{
+                    height:
+                      maxDailyCost > 0 ? `${Math.max((day.costUsd / maxDailyCost) * 100, day.calls > 0 ? 2 : 0)}%` : 0,
+                  }}
                 />
               </li>
             ))}

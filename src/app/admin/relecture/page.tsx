@@ -3,8 +3,8 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { isAdminEmail } from "@/lib/admin/usage-stats";
 import { auth } from "@/lib/auth/auth";
+import { isOwner } from "@/lib/auth/owner";
 import { COURSES } from "@/lib/course/courses";
 import { type LessonExample, stripMarks } from "@/lib/course/lessons";
 
@@ -17,14 +17,15 @@ function Example({ example }: { example: LessonExample }) {
   return (
     <li>
       <span lang="ja">{stripMarks(example.ja)}</span>
-      {example.reading ? <span className="text-[var(--muted)]"> ({stripMarks(example.reading)})</span> : null} → {stripMarks(example.fr)}
+      {example.reading ? <span className="text-[var(--muted)]"> ({stripMarks(example.reading)})</span> : null} →{" "}
+      {stripMarks(example.fr)}
     </li>
   );
 }
 
 export default async function ReviewPage({ searchParams }: PageProps<"/admin/relecture">) {
   const session = await auth.api.getSession({ headers: await headers() }).catch(() => null);
-  if (!session || !isAdminEmail(session.user.email)) {
+  if (!session || !isOwner(session.user.email)) {
     notFound();
   }
 
@@ -37,8 +38,8 @@ export default async function ReviewPage({ searchParams }: PageProps<"/admin/rel
         <header className="print:hidden">
           <h1 className="text-[var(--ink)]">Relecture&nbsp;: {course.title}</h1>
           <p className="mt-2 text-[var(--muted)]">
-            Pour une personne de niveau N3 ou plus&nbsp;: vérifier japonais, lectures, traductions et réponses des QCM. Ctrl + P pour
-            enregistrer en PDF.
+            Pour une personne de niveau N3 ou plus&nbsp;: vérifier japonais, lectures, traductions et réponses des QCM.
+            Ctrl + P pour enregistrer en PDF.
           </p>
           <p className="mt-2 flex flex-wrap gap-2">
             {COURSES.map((candidate) => (
@@ -99,7 +100,8 @@ export default async function ReviewPage({ searchParams }: PageProps<"/admin/rel
                 <p>Traduction&nbsp;: {lesson.exercise.translation}</p>
               </section>
             ) : null}
-            {lesson.exercise.kind === "lesson-qcm" || (lesson.exercise.kind === "reading" && lesson.exercise.questions) ? (
+            {lesson.exercise.kind === "lesson-qcm" ||
+            (lesson.exercise.kind === "reading" && lesson.exercise.questions) ? (
               <section className="mt-2">
                 <h3 className="font-semibold">QCM (bonne réponse en premier)</h3>
                 <ol className="list-decimal pl-5">

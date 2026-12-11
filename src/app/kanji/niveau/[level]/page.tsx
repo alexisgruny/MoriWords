@@ -58,8 +58,9 @@ export default async function KanjiLevelPage({ params }: PageProps<"/kanji/nivea
             Les {entries.length} kanji du JLPT {level}
           </h1>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Sens en français, lectures on&apos;yomi (d&apos;origine chinoise) et kun&apos;yomi (japonaises) de chaque kanji du niveau{" "}
-            {level}. Touche un kanji pour sa fiche&nbsp;: ordre des traits, mots et phrases d&apos;exemple.
+            Sens en français, lectures on&apos;yomi (d&apos;origine chinoise) et kun&apos;yomi (japonaises) de chaque
+            kanji du niveau {level}. Touche un kanji pour sa fiche&nbsp;: ordre des traits, mots et phrases
+            d&apos;exemple.
           </p>
           <nav className="mt-3 flex flex-wrap gap-1.5" aria-label="Autres niveaux">
             {GRAMMAR_LEVELS.map((candidate) => (
@@ -99,7 +100,11 @@ export default async function KanjiLevelPage({ params }: PageProps<"/kanji/nivea
                 </>
               );
               return href ? (
-                <Link key={entry.kanji} href={href} className="token-card mb-0! block min-w-0 p-2! transition hover:border-[var(--accent)]">
+                <Link
+                  key={entry.kanji}
+                  href={href}
+                  className="token-card mb-0! block min-w-0 p-2! transition hover:border-[var(--accent)]"
+                >
                   {body}
                 </Link>
               ) : (

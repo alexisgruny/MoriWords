@@ -19,7 +19,9 @@ async function unsubscribe(request: Request) {
   }
   try {
     await prisma.user.updateMany({ where: { id: userId }, data: { dailyReminder: false } });
-    return page("C'est noté : tu ne recevras plus de rappel par e-mail. Tu peux le réactiver à tout moment depuis ton compte.");
+    return page(
+      "C'est noté : tu ne recevras plus de rappel par e-mail. Tu peux le réactiver à tout moment depuis ton compte.",
+    );
   } catch (error) {
     console.error("Reminder unsubscribe failed:", error);
     return page("Impossible d'enregistrer ton choix pour le moment. Réessaie plus tard ou passe par ton compte.", 500);

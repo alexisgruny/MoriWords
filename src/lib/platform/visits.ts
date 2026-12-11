@@ -27,7 +27,9 @@ export async function getPlatformStats(now: Date = new Date()): Promise<Platform
     select: { userId: true, platform: true, day: true },
   });
 
-  const stats = Object.fromEntries(PLATFORMS.map((platform) => [platform, { last7Days: 0, last30Days: 0 }])) as PlatformStats;
+  const stats = Object.fromEntries(
+    PLATFORMS.map((platform) => [platform, { last7Days: 0, last30Days: 0 }]),
+  ) as PlatformStats;
 
   for (const platform of PLATFORMS) {
     const rows = visits.filter((visit) => visit.platform === platform);

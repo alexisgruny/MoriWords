@@ -46,26 +46,39 @@ const frenchTexts = (lesson: Lesson) => [
   lesson.title,
   lesson.summary,
   ...(lesson.keyPoints ?? []),
-  ...lesson.sections.flatMap((section) => [section.title, section.formula ?? "", section.tip ?? "", ...section.paragraphs]),
+  ...lesson.sections.flatMap((section) => [
+    section.title,
+    section.formula ?? "",
+    section.tip ?? "",
+    ...section.paragraphs,
+  ]),
   ...lesson.sections.flatMap((section) => (section.examples ?? []).map((example) => example.fr)),
   ...(lesson.vocabulary ?? []).map((word) => word.fr),
   ...(lesson.exercise.kind === "lesson-qcm" ? lesson.exercise.questions.map((question) => question.fr) : []),
   ...(lesson.writing?.questions ?? []).map((question) => question.fr),
   ...(lesson.exercise.kind === "reading"
-    ? [lesson.exercise.translation, ...(lesson.exercise.questions ?? []).flatMap((question) => [question.fr, question.answer, ...question.wrong])]
+    ? [
+        lesson.exercise.translation,
+        ...(lesson.exercise.questions ?? []).flatMap((question) => [question.fr, question.answer, ...question.wrong]),
+      ]
     : []),
 ];
 
 describe.each(ENRICHED_COURSES)("cours $name (format enrichi)", ({ name, lessons, parts, wordLevels, allKanji }) => {
   it("teaches vocabulary of its level and kanji of its level, each once", () => {
     const words = lessons.flatMap((lesson) => lesson.vocabulary ?? []);
-    const offLevel = words.filter((word) => !(wordLevels as readonly string[]).includes(WORD_LEVELS[word.ja] ?? WORD_LEVELS[word.reading ?? ""] ?? ""));
+    const offLevel = words.filter(
+      (word) =>
+        !(wordLevels as readonly string[]).includes(WORD_LEVELS[word.ja] ?? WORD_LEVELS[word.reading ?? ""] ?? ""),
+    );
     expect(offLevel.map((word) => word.ja)).toEqual([]);
     const kanji = lessons.flatMap((lesson) => lesson.kanji ?? []);
     expect(kanji.filter((char) => JLPT_KANJI.find((entry) => entry.kanji === char)?.level !== name)).toEqual([]);
     expect(new Set(kanji).size).toBe(kanji.length);
     if (allKanji) {
-      const missing = JLPT_KANJI.filter((entry) => entry.level === name && !kanji.includes(entry.kanji)).map((entry) => entry.kanji);
+      const missing = JLPT_KANJI.filter((entry) => entry.level === name && !kanji.includes(entry.kanji)).map(
+        (entry) => entry.kanji,
+      );
       expect(missing).toEqual([]);
     }
   });
@@ -78,7 +91,9 @@ describe.each(ENRICHED_COURSES)("cours $name (format enrichi)", ({ name, lessons
     for (const lesson of lessons) {
       const texts = [
         ...frenchTexts(lesson),
-        ...lesson.sections.flatMap((section) => (section.examples ?? []).flatMap((example) => [example.ja, example.reading ?? "", example.romaji ?? ""])),
+        ...lesson.sections.flatMap((section) =>
+          (section.examples ?? []).flatMap((example) => [example.ja, example.reading ?? "", example.romaji ?? ""]),
+        ),
       ];
       for (const text of texts) {
         expect(stripMarks(text), text).not.toMatch(/[[\]]|\*\*/);
@@ -93,15 +108,23 @@ describe.each(ENRICHED_COURSES)("cours $name (format enrichi)", ({ name, lessons
   });
 
   it("has complete romaji, and a QCM plus a writing step for each grammar lesson", () => {
-    const entries = lessons.flatMap((lesson) => [...lesson.sections.flatMap((section) => section.examples ?? []), ...(lesson.vocabulary ?? [])]);
-    expect(entries.filter((entry) => /[぀-ヿ一-龯]/.test(stripMarks(romajiOf(entry)))).map((entry) => entry.ja)).toEqual([]);
+    const entries = lessons.flatMap((lesson) => [
+      ...lesson.sections.flatMap((section) => section.examples ?? []),
+      ...(lesson.vocabulary ?? []),
+    ]);
+    expect(entries.filter((entry) => /[぀-ヿ一-龯]/.test(stripMarks(romajiOf(entry)))).map((entry) => entry.ja)).toEqual(
+      [],
+    );
     for (const lesson of lessons.filter((candidate) => candidate.exercise.kind === "lesson-qcm")) {
       expect(lesson.writing, lesson.id).toBeDefined();
       const writing = lesson.writing!;
       expect(writing.questions.length, lesson.id).toBeGreaterThanOrEqual(writing.goal);
       for (const question of writing.questions) {
         // Au moins une réponse tapable au clavier sans kanji.
-        expect(question.answers.some((answer) => !/[一-龯]/.test(answer)), question.fr).toBe(true);
+        expect(
+          question.answers.some((answer) => !/[一-龯]/.test(answer)),
+          question.fr,
+        ).toBe(true);
       }
       if (lesson.exercise.kind === "lesson-qcm") {
         expect(lesson.exercise.questions.length, lesson.id).toBeGreaterThanOrEqual(lesson.goal);

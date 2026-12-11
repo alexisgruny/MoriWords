@@ -12,7 +12,7 @@ vi.mock("@/lib/translation/translate", async (importOriginal) => {
   return { ...actual, translateText: translateTextMock };
 });
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { POST as createDeck } from "@/app/api/decks/route";
 import { POST as addCard } from "@/app/api/decks/[deckId]/cards/route";
@@ -76,15 +76,13 @@ describe("auto-translation when adding a card", () => {
 
   it("does not translate again or overwrite when the card already has a meaning", async () => {
     const { deckId, params } = await createThrowawayDeck();
-    await addCard(
-      jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "見る", meaning: "regarder" }),
-      { params },
-    );
+    await addCard(jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "見る", meaning: "regarder" }), {
+      params,
+    });
 
-    const response = await addCard(
-      jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "見る" }),
-      { params },
-    );
+    const response = await addCard(jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "見る" }), {
+      params,
+    });
     const body = (await response.json()) as { card: { meaning: string | null } };
 
     expect(body.card.meaning).toBe("regarder");
@@ -95,10 +93,9 @@ describe("auto-translation when adding a card", () => {
     translateTextMock.mockRejectedValue(new Error("service down"));
     const { deckId, params } = await createThrowawayDeck();
 
-    const response = await addCard(
-      jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "行く" }),
-      { params },
-    );
+    const response = await addCard(jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "行く" }), {
+      params,
+    });
     const body = (await response.json()) as { card: { meaning: string | null } };
 
     expect(response.status).toBe(201);
@@ -113,10 +110,9 @@ describe("auto-translation when adding a card", () => {
     });
     const { deckId, params } = await createThrowawayDeck();
 
-    const response = await addCard(
-      jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "来る" }),
-      { params },
-    );
+    const response = await addCard(jsonRequest(`http://localhost/api/decks/${deckId}/cards`, { lemma: "来る" }), {
+      params,
+    });
     const body = (await response.json()) as { card: { meaning: string | null } };
 
     expect(body.card.meaning).toBeNull();

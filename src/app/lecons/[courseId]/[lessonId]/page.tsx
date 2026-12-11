@@ -16,7 +16,11 @@ export async function generateMetadata({ params }: PageProps<"/lecons/[courseId]
   const course = findCourse(courseId);
   const lesson = course?.lessons.find((candidate) => candidate.id === lessonId);
   return course && lesson
-    ? pageMetadata({ title: `${lesson.title} · ${course.title} de japonais · MoriWords`, description: lesson.summary, path: `${course.basePath}/${lesson.id}` })
+    ? pageMetadata({
+        title: `${lesson.title} · ${course.title} de japonais · MoriWords`,
+        description: lesson.summary,
+        path: `${course.basePath}/${lesson.id}`,
+      })
     : { title: "Leçons · MoriWords" };
 }
 

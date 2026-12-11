@@ -76,7 +76,17 @@ export const GRAMMAR_WORDS: Record<string, string> = {
 // Forme potentielle d'un verbe du premier groupe (読める → 読む) : le verbe
 // de base, ou null. Les verbes en る du second groupe (食べられる) passent par
 // られる, analysé à part.
-const POTENTIAL_ENDINGS: Record<string, string> = { え: "う", け: "く", げ: "ぐ", せ: "す", て: "つ", ね: "ぬ", べ: "ぶ", め: "む", れ: "る" };
+const POTENTIAL_ENDINGS: Record<string, string> = {
+  え: "う",
+  け: "く",
+  げ: "ぐ",
+  せ: "す",
+  て: "つ",
+  ね: "ぬ",
+  べ: "ぶ",
+  め: "む",
+  れ: "る",
+};
 
 export function potentialBase(lemma: string): string | null {
   const match = lemma.match(/^(.+)([えけげせてねべめれ])る$/);

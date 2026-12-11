@@ -34,9 +34,10 @@ export class NewsSummaryServiceError extends Error {
 // ne pas risquer de générer de la désinformation. recentTopics permet
 // d'éviter de répéter les mêmes sujets.
 export async function generateNewsSummary(recentTopics: string[] = []): Promise<NewsSummary> {
-  const exclusionText = recentTopics.length > 0
-    ? `\n\nN'utilise aucun de ces sujets déjà utilisés récemment :\n${recentTopics.map((topic) => `- ${topic}`).join("\n")}`
-    : "";
+  const exclusionText =
+    recentTopics.length > 0
+      ? `\n\nN'utilise aucun de ces sujets déjà utilisés récemment :\n${recentTopics.map((topic) => `- ${topic}`).join("\n")}`
+      : "";
 
   const payload = await generateJsonFromClaude({
     prompt: `Écris un court paragraphe en japonais simplifié, dans le style "NHK Easy News" (grammaire simple, vocabulaire accessible à un niveau intermédiaire), sur un sujet général et intemporel lié au Japon (culture, technologie, société, environnement, vie quotidienne). N'invente aucun événement précis, date, statistique ou fait qui pourrait être pris pour une vraie information d'actualité : reste sur du contenu explicatif et général. Réponds uniquement en JSON avec la structure suivante : {"text":"...paragraphe en japonais...","topic":"sujet en quelques mots"}.${exclusionText}`,

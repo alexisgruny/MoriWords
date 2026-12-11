@@ -2,7 +2,15 @@ import type { CardContext } from "@/types/shared";
 
 // Phrase de contexte d'une carte, le mot surligné, avec sa traduction (montrée
 // avec la réponse ; showTranslation=false pour la question du mode contexte).
-export function ContextExample({ context, showTranslation = true, label = "Exemple" }: { context: CardContext; showTranslation?: boolean; label?: string }) {
+export function ContextExample({
+  context,
+  showTranslation = true,
+  label = "Exemple",
+}: {
+  context: CardContext;
+  showTranslation?: boolean;
+  label?: string;
+}) {
   const index = context.surface ? context.ja.indexOf(context.surface) : -1;
   return (
     <div className="mt-3 text-center">

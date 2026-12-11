@@ -38,8 +38,8 @@ export function CrosswordGame() {
     return (
       <div className="panel flex flex-col items-start gap-3">
         <p className="text-[var(--ink)]">
-          Une petite grille de mots N5 ou N4 en hiragana. Choisis un indice (le sens en français), tape le mot en romaji ou en
-          kana, puis vérifie ta grille.
+          Une petite grille de mots N5 ou N4 en hiragana. Choisis un indice (le sens en français), tape le mot en romaji
+          ou en kana, puis vérifie ta grille.
         </p>
         <FilterChips
           options={[
@@ -73,7 +73,9 @@ export function CrosswordGame() {
   // Toucher une case : choisit un mot qui la contient (l'autre sens au 2e toucher).
   function selectCell(key: string) {
     if (!crossword) return;
-    const containing = crossword.words.map((placed, index) => ({ index, cells: wordCells(placed) })).filter((item) => item.cells.includes(key));
+    const containing = crossword.words
+      .map((placed, index) => ({ index, cells: wordCells(placed) }))
+      .filter((item) => item.cells.includes(key));
     const nextIndex = containing.find((item) => item.index !== selected)?.index ?? containing[0]?.index;
     if (nextIndex !== undefined) {
       select(nextIndex);
@@ -121,8 +123,12 @@ export function CrosswordGame() {
 
   // Grilles hautes un peu plus serrées : la saisie doit rester visible sur téléphone.
   const cellSize = crossword.cols > 8 ? "2rem" : crossword.rows > 6 ? "2.2rem" : "2.6rem";
-  const across = crossword.words.map((placed, index) => ({ placed, index })).filter((item) => item.placed.direction === "across");
-  const down = crossword.words.map((placed, index) => ({ placed, index })).filter((item) => item.placed.direction === "down");
+  const across = crossword.words
+    .map((placed, index) => ({ placed, index }))
+    .filter((item) => item.placed.direction === "across");
+  const down = crossword.words
+    .map((placed, index) => ({ placed, index }))
+    .filter((item) => item.placed.direction === "down");
   const numberAt = new Map(crossword.words.map((placed) => [cellKey(placed.row, placed.col), placed.number]));
 
   return (
@@ -206,7 +212,13 @@ export function CrosswordGame() {
             </button>
           </div>
           <div className="flex gap-2">
-            <KanaInput value={input} onChange={setInput} label="Mot en kana" inputRef={inputRef} maxLength={length + 2} />
+            <KanaInput
+              value={input}
+              onChange={setInput}
+              label="Mot en kana"
+              inputRef={inputRef}
+              maxLength={length + 2}
+            />
             <button type="submit" className="primary-button shrink-0">
               Placer
             </button>

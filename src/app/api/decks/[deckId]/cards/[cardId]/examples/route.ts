@@ -9,10 +9,7 @@ export const maxDuration = 60;
 
 // Génère les 5 phrases d'exemple d'une carte qui n'en a pas encore (cartes
 // ajoutées avant cette fonctionnalité, ou génération échouée à l'ajout).
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string; cardId: string }> },
-) {
+export async function POST(request: Request, { params }: { params: Promise<{ deckId: string; cardId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;

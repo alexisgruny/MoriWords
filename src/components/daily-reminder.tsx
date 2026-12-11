@@ -15,7 +15,12 @@ export function DailyReminder() {
     if (!Number.isInteger(hour) || !Number.isInteger(minute)) {
       return;
     }
-    const ics = buildDailyReminder({ hour, minute, now: new Date(), reviewUrl: `${window.location.origin}/decks/reviser` });
+    const ics = buildDailyReminder({
+      hour,
+      minute,
+      now: new Date(),
+      reviewUrl: `${window.location.origin}/decks/reviser`,
+    });
     const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;

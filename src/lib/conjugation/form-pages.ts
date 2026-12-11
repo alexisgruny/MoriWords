@@ -42,35 +42,85 @@ const TABLE_VERBS: Array<{ base: string; reading?: string; meaning: string; grou
 ];
 
 // Adjectifs : colonnes fixes (formes affirmative, négative, passées, en て).
-const ADJECTIVE_TABLES: Record<string, { headers: string[]; rows: Array<{ base: string; reading: string; meaning: string; forms: string[] }> }> = {
+const ADJECTIVE_TABLES: Record<
+  string,
+  { headers: string[]; rows: Array<{ base: string; reading: string; meaning: string; forms: string[] }> }
+> = {
   "n5-i-adjective": {
     headers: ["Négatif", "Passé", "Passé négatif", "En て"],
     rows: [
-      { base: "高い", reading: "たかい", meaning: "cher, haut", forms: ["高くない", "高かった", "高くなかった", "高くて"] },
-      { base: "楽しい", reading: "たのしい", meaning: "amusant", forms: ["楽しくない", "楽しかった", "楽しくなかった", "楽しくて"] },
-      { base: "大きい", reading: "おおきい", meaning: "grand", forms: ["大きくない", "大きかった", "大きくなかった", "大きくて"] },
-      { base: "いい", reading: "いい", meaning: "bien, bon", forms: ["よくない", "よかった", "よくなかった", "よくて"] },
+      {
+        base: "高い",
+        reading: "たかい",
+        meaning: "cher, haut",
+        forms: ["高くない", "高かった", "高くなかった", "高くて"],
+      },
+      {
+        base: "楽しい",
+        reading: "たのしい",
+        meaning: "amusant",
+        forms: ["楽しくない", "楽しかった", "楽しくなかった", "楽しくて"],
+      },
+      {
+        base: "大きい",
+        reading: "おおきい",
+        meaning: "grand",
+        forms: ["大きくない", "大きかった", "大きくなかった", "大きくて"],
+      },
+      {
+        base: "いい",
+        reading: "いい",
+        meaning: "bien, bon",
+        forms: ["よくない", "よかった", "よくなかった", "よくて"],
+      },
     ],
   },
   "n5-na-adjective": {
     headers: ["Négatif", "Passé", "Passé négatif", "En で"],
     rows: [
-      { base: "静か", reading: "しずか", meaning: "calme", forms: ["静かじゃない", "静かだった", "静かじゃなかった", "静かで"] },
-      { base: "好き", reading: "すき", meaning: "aimé", forms: ["好きじゃない", "好きだった", "好きじゃなかった", "好きで"] },
-      { base: "元気", reading: "げんき", meaning: "en forme", forms: ["元気じゃない", "元気だった", "元気じゃなかった", "元気で"] },
-      { base: "有名", reading: "ゆうめい", meaning: "célèbre", forms: ["有名じゃない", "有名だった", "有名じゃなかった", "有名で"] },
+      {
+        base: "静か",
+        reading: "しずか",
+        meaning: "calme",
+        forms: ["静かじゃない", "静かだった", "静かじゃなかった", "静かで"],
+      },
+      {
+        base: "好き",
+        reading: "すき",
+        meaning: "aimé",
+        forms: ["好きじゃない", "好きだった", "好きじゃなかった", "好きで"],
+      },
+      {
+        base: "元気",
+        reading: "げんき",
+        meaning: "en forme",
+        forms: ["元気じゃない", "元気だった", "元気じゃなかった", "元気で"],
+      },
+      {
+        base: "有名",
+        reading: "ゆうめい",
+        meaning: "célèbre",
+        forms: ["有名じゃない", "有名だった", "有名じゃなかった", "有名で"],
+      },
     ],
   },
 };
 
 export type ConjugationTable =
   | { kind: "verbes"; rows: Array<{ base: string; reading?: string; meaning: string; group: string; form: string }> }
-  | { kind: "adjectifs"; headers: string[]; rows: Array<{ base: string; reading: string; meaning: string; forms: string[] }> };
+  | {
+      kind: "adjectifs";
+      headers: string[];
+      rows: Array<{ base: string; reading: string; meaning: string; forms: string[] }>;
+    };
 
 export function conjugationTable(formId: string): ConjugationTable | null {
   const key = FORM_KEYS[formId];
   if (key) {
-    return { kind: "verbes", rows: TABLE_VERBS.map((verb) => ({ ...verb, form: verbForm(verb.base, verb.reading, key) })) };
+    return {
+      kind: "verbes",
+      rows: TABLE_VERBS.map((verb) => ({ ...verb, form: verbForm(verb.base, verb.reading, key) })),
+    };
   }
   const adjectives = ADJECTIVE_TABLES[formId];
   return adjectives ? { kind: "adjectifs", ...adjectives } : null;

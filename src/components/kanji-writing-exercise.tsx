@@ -60,12 +60,15 @@ export function KanjiWritingExercise() {
     <section className="panel">
       {/* Pendant une série, la consigne laisse la place au dessin sur téléphone. */}
       <p className={`mb-4 text-sm text-[var(--muted)] ${running ? "max-md:hidden" : ""}`}>
-        Lis le sens et les lectures, puis dessine le kanji trait par trait. Bloqué&#8239;? Affiche l&apos;ordre des traits
-        ou le modèle (l&apos;essai ne compte alors pas).
+        Lis le sens et les lectures, puis dessine le kanji trait par trait. Bloqué&#8239;? Affiche l&apos;ordre des
+        traits ou le modèle (l&apos;essai ne compte alors pas).
       </p>
 
       {running ? (
-        <SessionSummary summary={level === "all" ? "Tous niveaux" : `Niveau ${level}`} onChangeOptions={handleChangeOptions} />
+        <SessionSummary
+          summary={level === "all" ? "Tous niveaux" : `Niveau ${level}`}
+          onChangeOptions={handleChangeOptions}
+        />
       ) : (
         <div className="mb-4 max-md:flex max-md:justify-center">
           {/* Menu déroulant sur téléphone : une ligne au lieu de deux de pastilles. */}

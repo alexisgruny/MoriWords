@@ -1,7 +1,7 @@
 // Vraie DB Postgres : progression JLPT d'un compte jetable, sans Claude.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { WORD_LEVELS } from "@/lib/difficulty/classify";
 import { prisma } from "@/lib/db/prisma";
 import { getJlptProgress } from "./jlpt-progress";

@@ -348,6 +348,7 @@ model User {
   // Rappel quotidien par e-mail quand des cartes attendent (choisi sur /compte).
   dailyReminder Boolean   @default(false)
 
+  kanjiMarks       KanjiMark[]
   sessions         Session[]
   accounts         Account[]
   decks            Deck[]
@@ -454,6 +455,19 @@ model GameScore {
   @@index([game, score])
   @@index([userId, game])
   @@map("game_score")
+}
+
+// Le choix de l'élève sur un kanji (vert « Je connais », rouge « À revoir ») :
+// il passe avant la couleur calculée d'après ses exercices.
+model KanjiMark {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kanji     String
+  known     Boolean
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, kanji])
+  @@map("kanji_mark")
 }
 
 // Défi du jour figé à sa première demande : ajouter des questions au cours

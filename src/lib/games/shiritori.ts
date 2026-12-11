@@ -7,7 +7,16 @@ import { GAME_WORDS, GAME_WORDS_N4, type GameWord } from "@/lib/games/words";
 export const SHIRITORI_WORDS: GameWord[] = [...GAME_WORDS, ...GAME_WORDS_N4];
 
 const SMALL_TO_BIG: Record<string, string> = {
-  ぁ: "あ", ぃ: "い", ぅ: "う", ぇ: "え", ぉ: "お", っ: "つ", ゃ: "や", ゅ: "ゆ", ょ: "よ", ゎ: "わ",
+  ぁ: "あ",
+  ぃ: "い",
+  ぅ: "う",
+  ぇ: "え",
+  ぉ: "お",
+  っ: "つ",
+  ゃ: "や",
+  ゅ: "ゆ",
+  ょ: "よ",
+  ゎ: "わ",
 };
 
 // Kana par lequel le mot suivant doit commencer : le dernier, en ignorant le
@@ -40,7 +49,11 @@ export function playableWords(previous: string, used: Set<string>): GameWord[] {
 }
 
 // Coup de l'ordinateur : évite les mots en ん (qui font perdre) tant qu'il peut.
-export function computerMove(previous: string, used: Set<string>, pick: (words: GameWord[]) => GameWord): GameWord | null {
+export function computerMove(
+  previous: string,
+  used: Set<string>,
+  pick: (words: GameWord[]) => GameWord,
+): GameWord | null {
   const options = playableWords(previous, used);
   if (options.length === 0) {
     return null;
@@ -49,9 +62,7 @@ export function computerMove(previous: string, used: Set<string>, pick: (words: 
   return pick(safe.length > 0 ? safe : options);
 }
 
-type PlayerMoveResult =
-  | { ok: true; word: GameWord }
-  | { ok: false; reason: "inconnu" | "lettre" | "deja" };
+type PlayerMoveResult = { ok: true; word: GameWord } | { ok: false; reason: "inconnu" | "lettre" | "deja" };
 
 export function checkPlayerMove(input: string, previous: string, used: Set<string>): PlayerMoveResult {
   const word = findWord(input);

@@ -19,8 +19,7 @@ function isTranslateRequest(value: unknown): value is TranslateRequest {
   const candidate = value as Record<string, unknown>;
 
   return (
-    typeof candidate.text === "string" &&
-    (candidate.context === undefined || typeof candidate.context === "string")
+    typeof candidate.text === "string" && (candidate.context === undefined || typeof candidate.context === "string")
   );
 }
 
@@ -42,10 +41,7 @@ export async function POST(request: Request) {
     const body: unknown = await request.json();
 
     if (!isTranslateRequest(body) || body.text.trim().length === 0) {
-      return Response.json(
-        { error: "Le texte à traduire est requis." },
-        { status: 400 },
-      );
+      return Response.json({ error: "Le texte à traduire est requis." }, { status: 400 });
     }
 
     if (body.text.length > MAX_TRANSLATION_TEXT_LENGTH) {
@@ -73,9 +69,6 @@ export async function POST(request: Request) {
       return Response.json({ error: error.message }, { status: 502 });
     }
 
-    return Response.json(
-      { error: "Impossible de traduire le texte pour le moment." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de traduire le texte pour le moment." }, { status: 500 });
   }
 }

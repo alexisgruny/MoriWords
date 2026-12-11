@@ -69,8 +69,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～で",
     meaning: "à (lieu de l'action), avec / en (moyen)",
     formation: "Nom + で + Verbe",
-    explanation:
-      "で indique le lieu où se déroule une action, ou le moyen / l'outil utilisé pour la réaliser.",
+    explanation: "で indique le lieu où se déroule une action, ou le moyen / l'outil utilisé pour la réaliser.",
     examples: [
       { ja: "図書館で勉強します。", fr: "J'étudie à la bibliothèque." },
       { ja: "バスで行きます。", fr: "J'y vais en bus." },
@@ -120,8 +119,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～ている",
     meaning: "être en train de ～ / état résultant",
     formation: "Verbe (forme て) + いる",
-    explanation:
-      "Exprime une action en cours ou un état qui dure (habitude, résultat d'une action, situation).",
+    explanation: "Exprime une action en cours ou un état qui dure (habitude, résultat d'une action, situation).",
     examples: [
       { ja: "今、本を読んでいます。", fr: "Je suis en train de lire un livre." },
       { ja: "東京に住んでいます。", fr: "J'habite à Tokyo." },
@@ -208,8 +206,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～も",
     meaning: "aussi, non plus",
     formation: "Nom + も",
-    explanation:
-      "も remplace は, が ou を pour dire « aussi ». Avec un verbe négatif, il signifie « non plus ».",
+    explanation: "も remplace は, が ou を pour dire « aussi ». Avec un verbe négatif, il signifie « non plus ».",
     examples: [
       { ja: "私も学生です。", fr: "Moi aussi, je suis étudiant(e)." },
       { ja: "肉も魚も食べません。", fr: "Je ne mange ni viande ni poisson." },
@@ -286,8 +283,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～てから",
     meaning: "après avoir…",
     formation: "Verbe en forme て + から",
-    explanation:
-      "Indique qu'une action se fait une fois la première terminée, en insistant sur l'ordre.",
+    explanation: "Indique qu'une action se fait une fois la première terminée, en insistant sur l'ordre.",
     examples: [
       { ja: "手を洗ってから食べます。", fr: "Je mange après m'être lavé les mains." },
       { ja: "宿題をしてから遊びます。", fr: "Je joue après avoir fait mes devoirs." },
@@ -312,8 +308,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "AとB",
     meaning: "A et B, avec",
     formation: "Nom + と + Nom / Personne + と + Verbe",
-    explanation:
-      "と relie des noms dans une liste complète (« A et B ») ou indique avec qui l'on fait quelque chose.",
+    explanation: "と relie des noms dans une liste complète (« A et B ») ou indique avec qui l'on fait quelque chose.",
     examples: [
       { ja: "パンと牛乳を買いました。", fr: "J'ai acheté du pain et du lait." },
       { ja: "友達と映画を見ます。", fr: "Je regarde un film avec un ami." },
@@ -416,8 +411,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～じゃありません",
     meaning: "ne pas être",
     formation: "Nom / adjectif en な + じゃありません（ではありません）",
-    explanation:
-      "C'est la forme négative de です après un nom ou un adjectif en な. じゃ est la contraction de では.",
+    explanation: "C'est la forme négative de です après un nom ou un adjectif en な. じゃ est la contraction de では.",
     examples: [
       { ja: "私は先生じゃありません。", fr: "Je ne suis pas professeur." },
       { ja: "今日は休みではありません。", fr: "Aujourd'hui, ce n'est pas un jour de congé." },
@@ -609,8 +603,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～ことができる",
     meaning: "pouvoir ～, être capable de ～",
     formation: "Verbe (forme dictionnaire) + ことができる",
-    explanation:
-      "Exprime la capacité ou la possibilité. Équivalent de la forme potentielle du verbe (食べられる).",
+    explanation: "Exprime la capacité ou la possibilité. Équivalent de la forme potentielle du verbe (食べられる).",
     examples: [
       { ja: "日本語を話すことができます。", fr: "Je sais parler japonais." },
       { ja: "ここでは泳ぐことができません。", fr: "On ne peut pas nager ici." },
@@ -634,8 +627,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～のに",
     meaning: "bien que ～, alors que ～",
     formation: "Forme neutre (な-adj / nom : ～なのに) + のに",
-    explanation:
-      "Exprime un résultat contraire à l'attente, souvent avec une nuance de regret ou de surprise.",
+    explanation: "Exprime un résultat contraire à l'attente, souvent avec une nuance de regret ou de surprise.",
     examples: [
       { ja: "勉強したのに、テストが難しかったです。", fr: "J'ai étudié, et pourtant l'examen était difficile." },
       { ja: "春なのに、まだ寒いです。", fr: "C'est le printemps, mais il fait encore froid." },
@@ -674,8 +666,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～てみる",
     meaning: "essayer de faire (pour voir)",
     formation: "Verbe en forme て + みる",
-    explanation:
-      "Exprime l'idée de faire quelque chose pour voir ce que cela donne, comme une expérience.",
+    explanation: "Exprime l'idée de faire quelque chose pour voir ce que cela donne, comme une expérience.",
     examples: [
       { ja: "この服を着てみてもいいですか。", fr: "Je peux essayer ce vêtement ?" },
       { ja: "納豆を食べてみました。", fr: "J'ai goûté les haricots de soja fermentés, pour voir." },
@@ -700,8 +691,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～し",
     meaning: "et en plus (énumération de raisons)",
     formation: "Forme neutre + し",
-    explanation:
-      "Sert à énumérer plusieurs raisons ou qualités, en sous-entendant qu'il y en a d'autres.",
+    explanation: "Sert à énumérer plusieurs raisons ou qualités, en sous-entendant qu'il y en a d'autres.",
     examples: [
       { ja: "この店は安いし、おいしいです。", fr: "Ce restaurant est bon marché, et en plus c'est bon." },
       { ja: "雨だし、寒いし、出かけたくない。", fr: "Il pleut, il fait froid : je n'ai pas envie de sortir." },
@@ -713,11 +703,16 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～たり～たりする",
     meaning: "faire des choses comme… et…",
     formation: "Verbe au passé neutre + り, … + り + する",
-    explanation:
-      "Donne quelques exemples d'actions parmi d'autres, sans ordre précis.",
+    explanation: "Donne quelques exemples d'actions parmi d'autres, sans ordre précis.",
     examples: [
-      { ja: "週末は本を読んだり、映画を見たりします。", fr: "Le week-end, je lis, je regarde des films, ce genre de choses." },
-      { ja: "昨日は掃除をしたり、洗濯をしたりした。", fr: "Hier, j'ai fait le ménage, la lessive, ce genre de choses." },
+      {
+        ja: "週末は本を読んだり、映画を見たりします。",
+        fr: "Le week-end, je lis, je regarde des films, ce genre de choses.",
+      },
+      {
+        ja: "昨日は掃除をしたり、洗濯をしたりした。",
+        fr: "Hier, j'ai fait le ménage, la lessive, ce genre de choses.",
+      },
     ],
   },
   {
@@ -739,8 +734,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～かもしれない",
     meaning: "peut-être, il se peut que",
     formation: "Forme neutre (sans だ) + かもしれない",
-    explanation:
-      "Exprime une possibilité dont on est assez peu sûr. Forme polie : かもしれません.",
+    explanation: "Exprime une possibilité dont on est assez peu sûr. Forme polie : かもしれません.",
     examples: [
       { ja: "明日は雨かもしれない。", fr: "Il pleuvra peut-être demain." },
       { ja: "彼はもう帰ったかもしれません。", fr: "Il est peut-être déjà rentré." },
@@ -752,8 +746,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～やすい／～にくい",
     meaning: "facile à, difficile à",
     formation: "Verbe en ます sans ます + やすい／にくい",
-    explanation:
-      "Indique qu'une action est facile ou difficile à faire. Le tout se conjugue comme un adjectif en い.",
+    explanation: "Indique qu'une action est facile ou difficile à faire. Le tout se conjugue comme un adjectif en い.",
     examples: [
       { ja: "このペンは書きやすいです。", fr: "Ce stylo est agréable pour écrire." },
       { ja: "この漢字は覚えにくい。", fr: "Ce kanji est difficile à retenir." },
@@ -782,7 +775,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
       "Situe une action dans le temps. Le temps du verbe devant とき compte : 行くとき (en y allant), 行ったとき (une fois arrivé).",
     examples: [
       { ja: "子どものとき、犬を飼っていました。", fr: "Quand j'étais enfant, j'avais un chien." },
-      { ja: "日本に行ったとき、富士山に登りました。", fr: "Quand je suis allé au Japon, j'ai fait l'ascension du mont Fuji." },
+      {
+        ja: "日本に行ったとき、富士山に登りました。",
+        fr: "Quand je suis allé au Japon, j'ai fait l'ascension du mont Fuji.",
+      },
     ],
   },
   {
@@ -1016,7 +1012,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     formation: "Verbe (forme dictionnaire / ない) + ことにする",
     explanation: "Décision prise par le locuteur lui-même.",
     examples: [
-      { ja: "来月から日本語学校に通うことにしました。", fr: "J'ai décidé de suivre des cours de japonais dès le mois prochain." },
+      {
+        ja: "来月から日本語学校に通うことにしました。",
+        fr: "J'ai décidé de suivre des cours de japonais dès le mois prochain.",
+      },
       { ja: "お酒は飲まないことにした。", fr: "J'ai décidé de ne plus boire d'alcool." },
     ],
   },
@@ -1052,8 +1051,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～ようだ／みたいだ",
     meaning: "il semble que ～, on dirait que ～",
     formation: "Forme neutre (な-adj : ～な / nom : ～の) + ようだ",
-    explanation:
-      "Jugement du locuteur basé sur ce qu'il perçoit directement. みたいだ est la version plus familière.",
+    explanation: "Jugement du locuteur basé sur ce qu'il perçoit directement. みたいだ est la version plus familière.",
     examples: [
       { ja: "誰かいるようです。", fr: "Il semble y avoir quelqu'un." },
       { ja: "彼は疲れているみたいだ。", fr: "Il a l'air fatigué." },
@@ -1080,7 +1078,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     explanation: "Nie une conclusion qu'on pourrait tirer trop vite : nuance « pas forcément ».",
     examples: [
       { ja: "嫌いなわけではありません。", fr: "Ce n'est pas que je n'aime pas ça." },
-      { ja: "お金がないわけじゃないけど、買わない。", fr: "Ce n'est pas que je manque d'argent, mais je n'achète pas." },
+      {
+        ja: "お金がないわけじゃないけど、買わない。",
+        fr: "Ce n'est pas que je manque d'argent, mais je n'achète pas.",
+      },
     ],
   },
   {
@@ -1166,8 +1167,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～せいで",
     meaning: "à cause de ～ (reproche)",
     formation: "Nom + のせいで / Verbe (forme neutre) + せいで",
-    explanation:
-      "Cause d'un résultat négatif, sur laquelle on rejette la faute. C'est le contraire de おかげで.",
+    explanation: "Cause d'un résultat négatif, sur laquelle on rejette la faute. C'est le contraire de おかげで.",
     examples: [
       { ja: "雨のせいで、試合が中止になった。", fr: "À cause de la pluie, le match a été annulé." },
       { ja: "寝坊したせいで、バスに遅れました。", fr: "Je me suis levé trop tard, du coup j'ai raté le bus." },
@@ -1183,7 +1183,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
       "But qu'on ne contrôle pas directement : un état à atteindre (comprendre, ne pas oublier, pouvoir faire). Pour une action volontaire, on emploie ために.",
     examples: [
       { ja: "忘れないように、メモを書きます。", fr: "J'écris une note pour ne pas oublier." },
-      { ja: "子どもにも分かるように、ゆっくり話してください。", fr: "Parlez lentement pour que même les enfants comprennent." },
+      {
+        ja: "子どもにも分かるように、ゆっくり話してください。",
+        fr: "Parlez lentement pour que même les enfants comprennent.",
+      },
     ],
   },
   {
@@ -1205,10 +1208,12 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～わけだ",
     meaning: "c'est pour ça que ～, pas étonnant que ～",
     formation: "Forme neutre (な-adjectif + な) + わけだ",
-    explanation:
-      "Conclusion logique tirée d'une information : on comprend enfin pourquoi les choses sont ainsi.",
+    explanation: "Conclusion logique tirée d'une information : on comprend enfin pourquoi les choses sont ainsi.",
     examples: [
-      { ja: "毎日練習しているから、上手なわけだ。", fr: "Il s'entraîne tous les jours : pas étonnant qu'il soit doué." },
+      {
+        ja: "毎日練習しているから、上手なわけだ。",
+        fr: "Il s'entraîne tous les jours : pas étonnant qu'il soit doué.",
+      },
       { ja: "窓が開いているから、寒いわけです。", fr: "La fenêtre est ouverte, c'est pour ça qu'il fait froid." },
     ],
   },
@@ -1231,8 +1236,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～という",
     meaning: "appelé ～, un certain ～",
     formation: "Nom + という + Nom",
-    explanation:
-      "Présente un nom que l'interlocuteur ne connaît peut-être pas : une personne, un lieu, un mot.",
+    explanation: "Présente un nom que l'interlocuteur ne connaît peut-être pas : une personne, un lieu, un mot.",
     examples: [
       { ja: "田中という人から電話がありました。", fr: "Un certain Tanaka a téléphoné." },
       { ja: "これはおにぎりという食べ物です。", fr: "C'est un plat qu'on appelle onigiri." },
@@ -1244,8 +1248,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～って",
     meaning: "il paraît que ～, il a dit que ～ (oral)",
     formation: "Forme neutre + って",
-    explanation:
-      "Version orale et familière de と言った ou と聞いた : on rapporte ce qu'on a entendu.",
+    explanation: "Version orale et familière de と言った ou と聞いた : on rapporte ce qu'on a entendu.",
     examples: [
       { ja: "田中さんは来ないって。", fr: "Tanaka a dit qu'il ne viendrait pas." },
       { ja: "明日は休みだって聞いた。", fr: "On m'a dit que demain, c'est un jour de repos." },
@@ -1257,8 +1260,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～とは限らない",
     meaning: "pas forcément ～",
     formation: "Forme neutre + とは限らない",
-    explanation:
-      "Nuance une idée reçue : ce qui est vrai en général ne l'est pas toujours.",
+    explanation: "Nuance une idée reçue : ce qui est vrai en général ne l'est pas toujours.",
     examples: [
       { ja: "高い物がいい物だとは限らない。", fr: "Ce qui est cher n'est pas forcément bon." },
       { ja: "日本人がみんな寿司が好きだとは限りません。", fr: "Les Japonais n'aiment pas forcément tous les sushis." },
@@ -1283,8 +1285,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "たとえ～ても",
     meaning: "même si ～ (vraiment)",
     formation: "たとえ + Verbe (forme て) + も",
-    explanation:
-      "たとえ renforce ても : quelle que soit la situation, la suite reste vraie.",
+    explanation: "たとえ renforce ても : quelle que soit la situation, la suite reste vraie.",
     examples: [
       { ja: "たとえ雨が降っても、行きます。", fr: "Même s'il pleut, j'irai." },
       { ja: "たとえ失敗しても、あきらめない。", fr: "Même si j'échoue, je n'abandonnerai pas." },
@@ -1296,8 +1297,7 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～ばよかった",
     meaning: "j'aurais dû ～ (regret)",
     formation: "Verbe (forme en ば) + よかった",
-    explanation:
-      "Regret sur ce qu'on n'a pas fait : « si j'avais fait…, ça aurait été bien ».",
+    explanation: "Regret sur ce qu'on n'a pas fait : « si j'avais fait…, ça aurait été bien ».",
     examples: [
       { ja: "もっと早く起きればよかった。", fr: "J'aurais dû me lever plus tôt." },
       { ja: "あの時、彼に謝ればよかった。", fr: "J'aurais dû m'excuser auprès de lui à ce moment-là." },
@@ -1326,7 +1326,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     explanation:
       "Impossibilité liée aux circonstances ou aux convenances. Avec ない : ～ないわけにはいかない (on ne peut pas ne pas ～).",
     examples: [
-      { ja: "明日は試験だから、遊ぶわけにはいきません。", fr: "J'ai un examen demain, je ne peux pas me permettre de m'amuser." },
+      {
+        ja: "明日は試験だから、遊ぶわけにはいきません。",
+        fr: "J'ai un examen demain, je ne peux pas me permettre de m'amuser.",
+      },
       { ja: "約束したので、行かないわけにはいかない。", fr: "J'ai promis, je ne peux pas ne pas y aller." },
     ],
   },
@@ -1375,7 +1378,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     formation: "Nom + をはじめ(として)",
     explanation: "Cite le premier ou le plus représentatif d'un ensemble, les autres suivant.",
     examples: [
-      { ja: "社長をはじめ、社員全員が参加した。", fr: "Tous les employés, à commencer par le président, ont participé." },
+      {
+        ja: "社長をはじめ、社員全員が参加した。",
+        fr: "Tous les employés, à commencer par le président, ont participé.",
+      },
       { ja: "京都をはじめ、多くの都市を訪れた。", fr: "J'ai visité de nombreuses villes, Kyoto en tête." },
     ],
   },
@@ -1389,7 +1395,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
       "On admet un fait, mais ce qui suit ne va pas dans le sens attendu (proche de « certes ～, mais » en français). Plutôt utilisé à l'écrit.",
     examples: [
       { ja: "買ったものの、一度も使っていない。", fr: "Je l'ai acheté, mais je ne m'en suis jamais servi." },
-      { ja: "頭ではわかっているものの、行動に移せない。", fr: "Je comprends bien, mais je n'arrive pas à passer à l'action." },
+      {
+        ja: "頭ではわかっているものの、行動に移せない。",
+        fr: "Je comprends bien, mais je n'arrive pas à passer à l'action.",
+      },
     ],
   },
   {
@@ -1440,7 +1449,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     formation: "Nom + をよそに",
     explanation: "Indique qu'on ignore délibérément l'inquiétude, l'opinion ou l'attente de quelqu'un.",
     examples: [
-      { ja: "親の心配をよそに、彼は仕事を辞めた。", fr: "Sans se soucier de l'inquiétude de ses parents, il a quitté son travail." },
+      {
+        ja: "親の心配をよそに、彼は仕事を辞めた。",
+        fr: "Sans se soucier de l'inquiétude de ses parents, il a quitté son travail.",
+      },
       { ja: "周囲の反対をよそに、計画は進められた。", fr: "Le projet a avancé malgré l'opposition de l'entourage." },
     ],
   },
@@ -1452,8 +1464,14 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     formation: "Verbe (forme ない sans ない) + ずにはいられない (する → せずにはいられない)",
     explanation: "Une émotion ou une envie irrépressible pousse à agir, involontairement.",
     examples: [
-      { ja: "その映画を見て、泣かずにはいられなかった。", fr: "En voyant ce film, je n'ai pas pu m'empêcher de pleurer." },
-      { ja: "あのケーキを見ると、食べずにはいられない。", fr: "Devant ce gâteau, je ne peux pas m'empêcher d'en manger." },
+      {
+        ja: "その映画を見て、泣かずにはいられなかった。",
+        fr: "En voyant ce film, je n'ai pas pu m'empêcher de pleurer.",
+      },
+      {
+        ja: "あのケーキを見ると、食べずにはいられない。",
+        fr: "Devant ce gâteau, je ne peux pas m'empêcher d'en manger.",
+      },
     ],
   },
   {
@@ -1464,8 +1482,14 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     formation: "Nom + に至るまで",
     explanation: "Souligne l'étendue, jusqu'à un point extrême ou un détail minime.",
     examples: [
-      { ja: "細部に至るまで、丁寧に作られている。", fr: "Tout est fabriqué avec soin, jusque dans les moindres détails." },
-      { ja: "子どもから大人に至るまで、この歌を知っている。", fr: "Des enfants aux adultes, tout le monde connaît cette chanson." },
+      {
+        ja: "細部に至るまで、丁寧に作られている。",
+        fr: "Tout est fabriqué avec soin, jusque dans les moindres détails.",
+      },
+      {
+        ja: "子どもから大人に至るまで、この歌を知っている。",
+        fr: "Des enfants aux adultes, tout le monde connaît cette chanson.",
+      },
     ],
   },
   {
@@ -1477,7 +1501,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     explanation: "On est forcé par les circonstances, sans autre choix possible. Plutôt utilisé à l'écrit.",
     examples: [
       { ja: "台風のため、試合は中止を余儀なくされた。", fr: "À cause du typhon, le match a dû être annulé." },
-      { ja: "不況で、会社は縮小を余儀なくされた。", fr: "En raison de la récession, l'entreprise a dû réduire son activité." },
+      {
+        ja: "不況で、会社は縮小を余儀なくされた。",
+        fr: "En raison de la récession, l'entreprise a dû réduire son activité.",
+      },
     ],
   },
   {
@@ -1486,10 +1513,17 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～かたわら",
     meaning: "tout en ～ (activité menée en parallèle)",
     formation: "Verbe (forme du dictionnaire) / Nom + の + かたわら",
-    explanation: "Décrit deux activités menées en parallèle sur une longue période : une activité principale, et une autre à côté.",
+    explanation:
+      "Décrit deux activités menées en parallèle sur une longue période : une activité principale, et une autre à côté.",
     examples: [
-      { ja: "彼は会社で働くかたわら、小説を書いている。", fr: "Tout en travaillant en entreprise, il écrit des romans." },
-      { ja: "仕事のかたわら、大学院に通っている。", fr: "En parallèle de son travail, elle suit des études supérieures." },
+      {
+        ja: "彼は会社で働くかたわら、小説を書いている。",
+        fr: "Tout en travaillant en entreprise, il écrit des romans.",
+      },
+      {
+        ja: "仕事のかたわら、大学院に通っている。",
+        fr: "En parallèle de son travail, elle suit des études supérieures.",
+      },
     ],
   },
   {
@@ -1558,11 +1592,13 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     pattern: "～といえども",
     meaning: "même si ～, aussi ～ soit-il",
     formation: "Nom / Forme neutre + といえども",
-    explanation:
-      "Un « même si » très formel, presque littéraire : même dans le cas de ～, ce qui suit reste vrai.",
+    explanation: "Un « même si » très formel, presque littéraire : même dans le cas de ～, ce qui suit reste vrai.",
     examples: [
       { ja: "専門家といえども、間違えることはある。", fr: "Même un expert peut se tromper." },
-      { ja: "子どもといえども、責任は取らなければならない。", fr: "Tout enfant qu'il soit, il doit assumer ses responsabilités." },
+      {
+        ja: "子どもといえども、責任は取らなければならない。",
+        fr: "Tout enfant qu'il soit, il doit assumer ses responsabilités.",
+      },
     ],
   },
   {
@@ -1573,7 +1609,10 @@ const HAND_WRITTEN_POINTS: GrammarPoint[] = [
     formation: "Nom (statut, moment) + ともなると",
     explanation: "Quand on atteint un certain statut ou stade, il est naturel que la conséquence suive.",
     examples: [
-      { ja: "大学生ともなると、責任も重くなる。", fr: "Une fois à l'université, on a des responsabilités plus lourdes." },
+      {
+        ja: "大学生ともなると、責任も重くなる。",
+        fr: "Une fois à l'université, on a des responsabilités plus lourdes.",
+      },
       { ja: "年末ともなると、街は賑やかになる。", fr: "À la fin de l'année, la ville s'anime." },
     ],
   },
@@ -1589,8 +1628,7 @@ export function filterGrammarPoints(
   level: GrammarLevel | "all",
   query: string,
 ): GrammarPoint[] {
-  const normalize = (value: string) =>
-    value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const normalize = (value: string) => value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const normalizedQuery = normalize(query.trim());
 
   return points.filter((point) => {

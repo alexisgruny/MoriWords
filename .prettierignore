@@ -1,0 +1,21 @@
+# Code généré et dépendances
+src/generated/
+node_modules/
+.next/
+package-lock.json
+
+# Migrations Prisma : ne jamais modifier une migration existante
+prisma/migrations/
+
+# Gros jeux de données et documents hors code
+scripts/data/
+public/
+docs/
+*.txt
+*.md
+
+# Outils d'agents
+.agents/
+.claude/
+.windsurf/
+skills-lock.json

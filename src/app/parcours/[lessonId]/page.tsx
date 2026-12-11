@@ -13,7 +13,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/parcours/[lessonId]">): Promise<Metadata> {
   const lesson = findLesson((await params).lessonId);
   return lesson
-    ? pageMetadata({ title: `${lesson.title} · Japonais pour débutant · MoriWords`, description: lesson.summary, path: `/parcours/${lesson.id}` })
+    ? pageMetadata({
+        title: `${lesson.title} · Japonais pour débutant · MoriWords`,
+        description: lesson.summary,
+        path: `/parcours/${lesson.id}`,
+      })
     : { title: "Parcours débutant · MoriWords" };
 }
 

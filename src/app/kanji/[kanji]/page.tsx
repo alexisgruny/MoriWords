@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AddKanjiToDeck } from "@/components/add-kanji-to-deck";
+import { KanjiMarkPanel } from "@/components/mastery";
 import { StrokeAnimation } from "@/components/character-dialog";
 import { PagedBlocks, ScreenPager } from "@/components/paged-list";
 import { SignupInvite } from "@/components/signup-invite";
@@ -39,7 +40,9 @@ export async function generateMetadata({ params }: PageProps<"/kanji/[kanji]">):
     path: kanjiPagePath(entry.kanji),
   });
   // Sans mot ni phrase d'exemple, la fiche reste utile mais trop mince pour Google.
-  return content.words.length || content.examples.length ? metadata : { ...metadata, robots: { index: false, follow: true } };
+  return content.words.length || content.examples.length
+    ? metadata
+    : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">) {
@@ -118,8 +121,8 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
                       </p>
                     ) : null}
                     <p className="text-sm text-[var(--muted)]">
-                      L&apos;on&apos;yomi vient du chinois (souvent dans les mots composés), le kun&apos;yomi est la lecture japonaise (souvent quand le kanji
-                      est seul).
+                      L&apos;on&apos;yomi vient du chinois (souvent dans les mots composés), le kun&apos;yomi est la
+                      lecture japonaise (souvent quand le kanji est seul).
                     </p>
                   </div>
                 </section>
@@ -210,6 +213,7 @@ export default async function KanjiPage({ params }: PageProps<"/kanji/[kanji]">)
                       🗂️ Réviser les kanji du JLPT en répétition espacée
                     </Link>
                     {/* Avec un compte : garder ce kanji ; sans compte : l'invitation. */}
+                    <KanjiMarkPanel kanji={entry.kanji} />
                     <AddKanjiToDeck kanji={entry.kanji} inline />
                     <SignupInvite compact place="kanji" reason={`Réviser ${entry.kanji} en répétition espacée ?`} />
                   </section>

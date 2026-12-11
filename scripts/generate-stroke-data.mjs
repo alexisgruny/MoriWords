@@ -38,10 +38,19 @@ const kana = [...hiragana, ...hiragana.map((char) => String.fromCharCode(char.ch
 
 const kanjiSource = fs.readFileSync(path.join(here, "..", "src", "lib", "kanji", "jlpt-kanji-data.ts"), "utf8");
 const marker = "KANJI_DATA: Record<string, RawKanjiEntry> = ";
-const kanji = Object.keys(JSON.parse(kanjiSource.slice(kanjiSource.indexOf(marker) + marker.length).trim().replace(/;\s*$/, "")));
+const kanji = Object.keys(
+  JSON.parse(
+    kanjiSource
+      .slice(kanjiSource.indexOf(marker) + marker.length)
+      .trim()
+      .replace(/;\s*$/, ""),
+  ),
+);
 
 const sameTail = (a, b, n = 3) =>
-  a.length >= n && b.length >= n && a.slice(-n).every((point, i) => point[0] === b[b.length - n + i][0] && point[1] === b[b.length - n + i][1]);
+  a.length >= n &&
+  b.length >= n &&
+  a.slice(-n).every((point, i) => point[0] === b[b.length - n + i][0] && point[1] === b[b.length - n + i][1]);
 
 function mergeSplitStrokes(data) {
   const strokes = [];
@@ -79,6 +88,18 @@ for (const char of [...kana, ...kanji]) {
   written += 1;
 }
 
+// Liste des caractères qui ont un tracé, pour que l'exercice d'écriture le
+// sache sans requête (src/lib/writing/writing.ts, hasStrokeData).
+const strokeCharacters = fs
+  .readdirSync(outputDir)
+  .filter((name) => /^[0-9a-f]+\.json$/.test(name))
+  .map((name) => String.fromCodePoint(parseInt(name, 16)))
+  .sort((a, b) => a.codePointAt(0) - b.codePointAt(0));
+fs.writeFileSync(
+  path.join(here, "..", "src", "lib", "writing", "stroke-characters.ts"),
+  `// Généré par scripts/generate-stroke-data.mjs. Ne pas éditer à la main.\n// Caractères qui ont un tracé dans public/strokes (${strokeCharacters.length}).\nexport const STROKE_CHARACTERS =\n  ${JSON.stringify(strokeCharacters.join(""))};\n`,
+);
+
 for (const license of ["ARPHICPL.TXT", "LGPL.txt", "COPYING.txt"]) {
   const from = path.join(sourceDir, "licenses", license);
   if (fs.existsSync(from)) {
@@ -99,4 +120,6 @@ fs.writeFileSync(
   ].join("\n"),
 );
 
-console.log(`${written} tracés écrits dans public/strokes, ${missing.length} absents de la source : ${missing.join("")}`);
+console.log(
+  `${written} tracés écrits dans public/strokes, ${missing.length} absents de la source : ${missing.join("")}`,
+);

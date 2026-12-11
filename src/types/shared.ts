@@ -86,6 +86,8 @@ export type DueCard = {
   dueAt: string;
   // Écriture en kanji d'un mot noté en kana (がくせい → 学生), si connue.
   written?: string | null;
+  // Pièges du QCM : sens de mots ou de kanji qui ressemblent à celui-ci.
+  lures?: string[];
 };
 
 // Les statistiques de révision d'un deck.

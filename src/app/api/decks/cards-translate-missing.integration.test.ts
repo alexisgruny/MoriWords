@@ -12,7 +12,7 @@ vi.mock("@/lib/translation/translate", async (importOriginal) => {
   return { ...actual, translateText: translateTextMock };
 });
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { POST as translateMissing } from "@/app/api/decks/[deckId]/cards/translate-missing/route";
 import { POST as translateMissingAll } from "@/app/api/decks/translate-missing/route";
@@ -20,7 +20,9 @@ import { POST as translateMissingAll } from "@/app/api/decks/translate-missing/r
 const deckIdsToCleanUp: string[] = [];
 
 async function createDeckWithCards(cards: Array<{ lemma: string; meaning: string | null }>) {
-  const deck = await prisma.deck.create({ data: { userId: testUser.id, name: `Translate-missing test deck ${Date.now()}` } });
+  const deck = await prisma.deck.create({
+    data: { userId: testUser.id, name: `Translate-missing test deck ${Date.now()}` },
+  });
   deckIdsToCleanUp.push(deck.id);
 
   for (const card of cards) {

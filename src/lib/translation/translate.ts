@@ -208,7 +208,11 @@ async function saveTranslation(
 // nécessaire, et enregistre le résultat pour la prochaine fois. Sans clé API
 // configurée, renvoie un texte de remplacement plutôt que d'échouer.
 // Sens général d'un mot, sans Claude : cache partagé, puis contenu du site.
-async function genericMeaning(lemma: string, sourceLanguage: string, targetLanguage: string): Promise<TranslationResult | null> {
+async function genericMeaning(
+  lemma: string,
+  sourceLanguage: string,
+  targetLanguage: string,
+): Promise<TranslationResult | null> {
   const cached = await getCachedTranslation(lemma, sourceLanguage, targetLanguage);
   if (cached) return cached;
   const local = sourceLanguage === "ja" && targetLanguage === "fr" ? lookupLocalMeaning(lemma) : null;
@@ -251,7 +255,10 @@ export async function translateText(
     // Mot déjà défini dans le contenu du site (cours, jeux, kanji) : pas
     // besoin de Claude. Le sens d'un mot isolé, pas celui d'une phrase.
     // Phrase déjà traduite dans le contenu (réplique, exemple de leçon) : idem.
-    const local = sourceLanguage === "ja" && targetLanguage === "fr" ? (lookupLocalMeaning(cacheKey) ?? lookupLocalSentence(cacheKey)) : null;
+    const local =
+      sourceLanguage === "ja" && targetLanguage === "fr"
+        ? (lookupLocalMeaning(cacheKey) ?? lookupLocalSentence(cacheKey))
+        : null;
     if (local) {
       return { ...local, difficulty: classifyDifficulty(cleanedText, null, null) };
     }
@@ -274,7 +281,10 @@ export async function translateText(
     // épuisé) : le sens général du mot, s'il est connu, vaut mieux que rien.
     const fallback = useCache ? null : await genericMeaning(cacheKey, sourceLanguage, targetLanguage);
     if (fallback) {
-      return { ...fallback, explanation: `${fallback.explanation} (Sens général du mot : son sens précis dans la phrase demande l'IA.)` };
+      return {
+        ...fallback,
+        explanation: `${fallback.explanation} (Sens général du mot : son sens précis dans la phrase demande l'IA.)`,
+      };
     }
     throw new TranslationServiceError(refusal);
   }
@@ -319,16 +329,17 @@ export async function translateText(
       // Comme pour un quota atteint : le sens général du mot vaut mieux que rien.
       const fallback = useCache ? null : await genericMeaning(cacheKey, sourceLanguage, targetLanguage);
       if (fallback) {
-        return { ...fallback, explanation: `${fallback.explanation} (Sens général du mot : son sens précis dans la phrase demande l'IA.)` };
+        return {
+          ...fallback,
+          explanation: `${fallback.explanation} (Sens général du mot : son sens précis dans la phrase demande l'IA.)`,
+        };
       }
       throw new TranslationServiceError(CLAUDE_CREDIT_EXHAUSTED_MESSAGE);
     }
 
     if (apiError instanceof Anthropic.APIError) {
       console.error(`Anthropic API error (${apiError.status}):`, apiError.message);
-      throw new TranslationServiceError(
-        "Le service de traduction est momentanément indisponible. Réessaie plus tard.",
-      );
+      throw new TranslationServiceError("Le service de traduction est momentanément indisponible. Réessaie plus tard.");
     }
 
     throw apiError;
@@ -409,7 +420,8 @@ export async function findFreeMeanings(lemmas: string[]): Promise<Map<string, st
     select: { lemma: true, translation: true },
   });
   for (const row of cached) {
-    if (row.translation && row.translation !== MISSING_TRANSLATION_PLACEHOLDER) meanings.set(row.lemma, row.translation);
+    if (row.translation && row.translation !== MISSING_TRANSLATION_PLACEHOLDER)
+      meanings.set(row.lemma, row.translation);
   }
 
   for (const lemma of unique) {

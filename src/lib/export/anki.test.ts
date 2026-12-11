@@ -29,9 +29,7 @@ describe("cardsToAnkiTsv", () => {
   });
 
   it("strips tabs and newlines from fields so they cannot break the TSV structure", () => {
-    const result = cardsToAnkiTsv([
-      { lemma: "test", reading: "a\tb", meaning: "line1\nline2\r\nline3" },
-    ]);
+    const result = cardsToAnkiTsv([{ lemma: "test", reading: "a\tb", meaning: "line1\nline2\r\nline3" }]);
     const dataLine = result.split("\n").slice(3).join("\n");
 
     expect(dataLine.split("\t")).toHaveLength(2);

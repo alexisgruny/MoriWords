@@ -6,7 +6,7 @@ const { testUser } = vi.hoisted(() => ({ testUser: { id: "", email: "" } }));
 
 vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { reuseSharedText } from "@/lib/feeds/shared-texts";
 import { POST as createSourceText } from "@/app/api/source-texts/route";
@@ -56,7 +56,10 @@ describe("POST /api/source-texts", () => {
 
   it("refuses a title that is not text", async () => {
     const response = await createSourceText(
-      new Request("http://localhost/api/source-texts", { method: "POST", body: JSON.stringify({ content: "猫", title: 42 }) }),
+      new Request("http://localhost/api/source-texts", {
+        method: "POST",
+        body: JSON.stringify({ content: "猫", title: 42 }),
+      }),
     );
     expect(response.status).toBe(400);
   });

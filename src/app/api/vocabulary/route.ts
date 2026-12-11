@@ -33,10 +33,7 @@ export async function GET(request: Request) {
 
     return Response.json({ entries: normalizedEntries });
   } catch {
-    return Response.json(
-      { error: "Impossible de récupérer le vocabulaire." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de récupérer le vocabulaire." }, { status: 500 });
   }
 }
 
@@ -55,7 +52,9 @@ export async function POST(request: Request) {
 
   try {
     const body: unknown = await request.json();
-    const tokens = parseTokenList(typeof body === "object" && body !== null ? (body as Record<string, unknown>).tokens : null);
+    const tokens = parseTokenList(
+      typeof body === "object" && body !== null ? (body as Record<string, unknown>).tokens : null,
+    );
 
     if (!tokens) {
       return Response.json({ error: "tokens est requis." }, { status: 400 });
@@ -101,9 +100,6 @@ export async function POST(request: Request) {
 
     return Response.json({ saved }, { status: 201 });
   } catch {
-    return Response.json(
-      { error: "Impossible de sauvegarder le vocabulaire." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de sauvegarder le vocabulaire." }, { status: 500 });
   }
 }

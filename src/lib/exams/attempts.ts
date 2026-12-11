@@ -12,10 +12,6 @@ const EXAM_DURATION_MS = 3 * HOUR;
 // Délai avant de repasser un palier raté (évite le « par cœur »).
 const RETRY_DELAY_MS = 24 * HOUR;
 
-export function isExamLevel(value: unknown): value is GrammarLevel {
-  return typeof value === "string" && (EXAM_LEVELS as string[]).includes(value);
-}
-
 // Palier complet (« N5 ») ou examen d'une partie du cours (« N5-p2 ») qui existe.
 export function parseExam(value: unknown): ExamRef | null {
   const ref = parseExamId(value);
@@ -27,16 +23,26 @@ export function parseExam(value: unknown): ExamRef | null {
 // suite (nouvelles questions à chaque fois). Le palier complet garde 24 h.
 const retryDelayOf = (ref: ExamRef) => (ref.part === null ? RETRY_DELAY_MS : 0);
 
-type Attempt = { level: string; startedAt: Date; finishedAt: Date | null; score: number | null; total: number; passed: boolean | null };
+type Attempt = {
+  level: string;
+  startedAt: Date;
+  finishedAt: Date | null;
+  score: number | null;
+  total: number;
+  passed: boolean | null;
+};
 
 function statusOf(attempts: Attempt[], ref: ExamRef, now: Date) {
   const forExam = attempts.filter((attempt) => attempt.level === examIdOf(ref));
   const best = forExam.reduce<Attempt | null>(
-    (current, attempt) => (attempt.score !== null && (current === null || attempt.score > (current.score ?? -1)) ? attempt : current),
+    (current, attempt) =>
+      attempt.score !== null && (current === null || attempt.score > (current.score ?? -1)) ? attempt : current,
     null,
   );
   const latest = forExam[0];
-  const inProgress = Boolean(latest && !latest.finishedAt && now.getTime() - latest.startedAt.getTime() < EXAM_DURATION_MS);
+  const inProgress = Boolean(
+    latest && !latest.finishedAt && now.getTime() - latest.startedAt.getTime() < EXAM_DURATION_MS,
+  );
   const delay = retryDelayOf(ref);
   const retryAt =
     latest && !inProgress && latest.passed !== true && now.getTime() - latest.startedAt.getTime() < delay
@@ -99,9 +105,7 @@ export async function getExamStatuses(userId: string, now = new Date()): Promise
   }));
 }
 
-type StartResult =
-  | { ok: true; attemptId: string; questions: ExamQuestion[] }
-  | { ok: false; retryAt: string };
+type StartResult = { ok: true; attemptId: string; questions: ExamQuestion[] } | { ok: false; retryAt: string };
 
 // Commence un examen, ou reprend celui en cours (mêmes questions : on ne peut
 // pas relancer le tirage). Après un échec au palier complet, il faut attendre 24 h.
@@ -128,11 +132,23 @@ export async function startExam(userId: string, ref: ExamRef, now = new Date()):
 }
 
 type SubmitResult =
-  | { ok: true; score: number; total: number; passed: boolean; byCategory: ReturnType<typeof gradeExam>["byCategory"]; answers: number[] }
+  | {
+      ok: true;
+      score: number;
+      total: number;
+      passed: boolean;
+      byCategory: ReturnType<typeof gradeExam>["byCategory"];
+      answers: number[];
+    }
   | { ok: false; status: 404 | 409 | 400; error: string };
 
 // Corrige un examen du compte (regénéré à partir de sa graine).
-export async function submitExam(userId: string, attemptId: string, given: number[], now = new Date()): Promise<SubmitResult> {
+export async function submitExam(
+  userId: string,
+  attemptId: string,
+  given: number[],
+  now = new Date(),
+): Promise<SubmitResult> {
   const attempt = await prisma.examAttempt.findFirst({ where: { id: attemptId, userId } });
   const ref = attempt ? parseExam(attempt.level) : null;
   if (!attempt || !ref) {

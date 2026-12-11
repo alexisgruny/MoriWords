@@ -29,7 +29,10 @@ export default async function SignInPage({ searchParams }: PageProps<"/connexion
           <p className="mt-2 text-sm text-[var(--muted)]">Retrouve tes decks et ta progression.</p>
         </header>
         {justReset ? (
-          <p className="mb-4 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] p-3 text-center text-sm text-[var(--ink)]" role="status">
+          <p
+            className="mb-4 rounded-xl border border-[var(--success)] bg-[var(--success-soft)] p-3 text-center text-sm text-[var(--ink)]"
+            role="status"
+          >
             Mot de passe changé&nbsp;: connecte-toi avec le nouveau.
           </p>
         ) : null}

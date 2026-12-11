@@ -22,8 +22,7 @@ export function runWithClaudeContext<T>(context: ClaudeContext, fn: () => Promis
   return storage.run(context, fn);
 }
 
-export const USER_QUOTA_EXCEEDED_MESSAGE =
-  "Tu as atteint ta limite de générations pour aujourd'hui. Réessaie demain.";
+export const USER_QUOTA_EXCEEDED_MESSAGE = "Tu as atteint ta limite de générations pour aujourd'hui. Réessaie demain.";
 
 // Compte un appel réel à Claude dans le quota quotidien du compte, selon son
 // niveau d'accès (voir src/lib/access/access.ts). Renvoie null si l'appel est

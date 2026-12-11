@@ -1,7 +1,7 @@
 // Vraie DB Postgres : première action et visites d'un compte jetable.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { loadSignupInputs } from "./signup-stats";
 
@@ -18,7 +18,9 @@ beforeAll(async () => {
       { deckId: deck.id, lemma: "犬", createdAt: new Date("2026-10-10T09:00:00Z") },
     ],
   });
-  await prisma.lessonProgress.create({ data: { userId: active.id, lessonId: "test-lesson", completedAt: new Date("2026-10-11T09:00:00Z") } });
+  await prisma.lessonProgress.create({
+    data: { userId: active.id, lessonId: "test-lesson", completedAt: new Date("2026-10-11T09:00:00Z") },
+  });
   await prisma.platformVisit.createMany({
     data: [
       { userId: active.id, platform: "desktop", day: "2026-10-10" },
@@ -44,6 +46,11 @@ describe("loadSignupInputs", () => {
     const activeInput = inputs.find((input) => input.id === active.id);
     expect(activeInput?.firstActionAt?.toISOString()).toBe("2026-10-10T09:00:00.000Z");
     expect(activeInput?.visitDays.sort()).toEqual(["2026-10-10", "2026-10-18"]);
-    expect(inputs.find((input) => input.id === idle.id)).toEqual({ id: idle.id, createdAt, firstActionAt: null, visitDays: [] });
+    expect(inputs.find((input) => input.id === idle.id)).toEqual({
+      id: idle.id,
+      createdAt,
+      firstActionAt: null,
+      visitDays: [],
+    });
   });
 });

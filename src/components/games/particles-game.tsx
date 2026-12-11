@@ -42,8 +42,8 @@ export function ParticlesGame() {
     return (
       <div className="panel flex flex-col items-start gap-3">
         <p className="text-[var(--ink)]">
-          {ROUNDS} phrases simples avec un trou&nbsp;: choisis la bonne particule (は, を, に, で, が, と, の…). La traduction
-          t&apos;aide à comprendre le sens.
+          {ROUNDS} phrases simples avec un trou&nbsp;: choisis la bonne particule (は, を, に, で, が, と, の…). La
+          traduction t&apos;aide à comprendre le sens.
         </p>
         <RecordLine record={record} unit={`/ ${ROUNDS}`} />
         <button type="button" onClick={start} className="primary-button">

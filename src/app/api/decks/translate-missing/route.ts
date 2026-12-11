@@ -21,18 +21,12 @@ export async function POST(request: Request) {
 
   try {
     const body: unknown = await request.json().catch(() => ({}));
-    const rawExcluded =
-      typeof body === "object" && body !== null && "excludeIds" in body ? body.excludeIds : [];
+    const rawExcluded = typeof body === "object" && body !== null && "excludeIds" in body ? body.excludeIds : [];
     const excludeIds = boundedStringList(rawExcluded, 1000);
 
-    return Response.json(
-      await translateMissingBatch({ deck: { userId: user.id, officialId: null } }, excludeIds),
-    );
+    return Response.json(await translateMissingBatch({ deck: { userId: user.id, officialId: null } }, excludeIds));
   } catch (error) {
     console.error("Failed to translate cards without meaning in all decks:", error);
-    return Response.json(
-      { error: "Impossible de traduire les mots sans sens." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de traduire les mots sans sens." }, { status: 500 });
   }
 }

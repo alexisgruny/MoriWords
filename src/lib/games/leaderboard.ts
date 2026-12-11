@@ -34,7 +34,11 @@ export function startOfWeek(now: Date): Date {
   return start;
 }
 
-export async function getLeaderboard(game: LeaderboardGame, userId: string | null, now: Date = new Date()): Promise<Leaderboard> {
+export async function getLeaderboard(
+  game: LeaderboardGame,
+  userId: string | null,
+  now: Date = new Date(),
+): Promise<Leaderboard> {
   const [allTime, week] = await Promise.all([ranking(game, userId), ranking(game, userId, startOfWeek(now))]);
   return { ...allTime, week };
 }

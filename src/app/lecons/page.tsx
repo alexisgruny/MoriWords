@@ -6,7 +6,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cours de japonais en français, du débutant au JLPT N1 · MoriWords",
-  description: "Des cours de japonais gratuits en français, du débutant au JLPT N1\u00A0: grammaire, vocabulaire, kanji et exercices corrigés, leçon par leçon.",
+  description:
+    "Des cours de japonais gratuits en français, du débutant au JLPT N1\u00A0: grammaire, vocabulaire, kanji et exercices corrigés, leçon par leçon.",
   path: "/lecons",
 });
 
@@ -19,10 +20,11 @@ export default function CoursesPage() {
           <p className="eyebrow mb-1 max-md:hidden">Apprendre</p>
           <h1 className="text-[var(--ink)]">Leçons par niveau</h1>
           <p className="mt-2 text-sm leading-6 text-[var(--muted)] sm:mt-3">
-            Des cours courts en français, de plus en plus avancés&nbsp;: à chaque leçon, une règle de grammaire expliquée,
-            du vocabulaire, des exemples à écouter et un exercice pour la valider. Lisibles sans compte.
+            Des cours courts en français, de plus en plus avancés&nbsp;: à chaque leçon, une règle de grammaire
+            expliquée, du vocabulaire, des exemples à écouter et un exercice pour la valider. Lisibles sans compte.
             <span className="max-md:hidden">
-              {" "}Pour choisir ton niveau, lis le{" "}
+              {" "}
+              Pour choisir ton niveau, lis le{" "}
               <Link href="/guides/niveaux-jlpt" className="link-button text-sm!">
                 guide des niveaux du JLPT
               </Link>
@@ -34,7 +36,10 @@ export default function CoursesPage() {
         <ol className="flex flex-col gap-3">
           {COURSES.map((course, index) => (
             <li key={course.id}>
-              <Link href={course.basePath} className="panel flex items-center gap-4 transition hover:border-[var(--ink)] max-md:py-3! sm:items-start">
+              <Link
+                href={course.basePath}
+                className="panel flex items-center gap-4 transition hover:border-[var(--ink)] max-md:py-3! sm:items-start"
+              >
                 <span className="step-number shrink-0" aria-hidden="true">
                   {index + 1}
                 </span>

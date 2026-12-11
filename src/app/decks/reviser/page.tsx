@@ -2,15 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { z } from "zod";
 
 import { ContextExample } from "@/components/context-example";
 import { FollowOfficialDeck } from "@/components/follow-official-deck";
+import { LoadError } from "@/components/load-error";
 import { GradeButtons, ReviewDone, SessionProgress, qualityForKey } from "@/components/review-controls";
 import { SpeakButton } from "@/components/speak-button";
 import { type WordWritingResult, WriteWord, hasKanjiToWrite } from "@/components/write-word";
 import { useToast } from "@/components/toast-provider";
-import { buildQuizChoices } from "@/lib/decks/card-utils";
+import { buildQuizChoices, completeLures } from "@/lib/decks/card-utils";
+import { hasKanji } from "@/lib/japanese/script";
 import { QCM_CORRECT_QUALITY, QCM_WRONG_QUALITY, isLearningCard } from "@/lib/srs/new-cards";
+import { apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
+import { dueCardsResponseSchema } from "@/shared/api/decks";
 import type { DueCard } from "@/types/shared";
 
 // Page « Réviser tout » : enchaîne les cartes dues de tous les decks, sans
@@ -30,6 +35,7 @@ export default function ReviewAllDuePage() {
   const [undoableCard, setUndoableCard] = useState<{ id: string; deckId: string } | null>(null);
   const [isUndoing, setIsUndoing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [sessionReviewed, setSessionReviewed] = useState(0);
   // Sens d'autres cartes du compte : les pièges du QCM.
   const [distractors, setDistractors] = useState<string[]>([]);
@@ -56,26 +62,32 @@ export default function ReviewAllDuePage() {
 
   async function loadDueCards() {
     try {
-      const response = await fetch("/api/decks/due");
-      const data: unknown = await response.json();
-
-      if (response.ok && typeof data === "object" && data !== null && "cards" in data && Array.isArray(data.cards)) {
-        setDueCards(data.cards as DueCard[]);
-        if ("distractors" in data && Array.isArray(data.distractors)) setDistractors(data.distractors as string[]);
-      } else {
-        setError("Impossible de charger les cartes à réviser.");
-      }
-    } catch {
-      setError("Impossible de charger les cartes à réviser.");
+      const data = await apiJson("/api/decks/due", undefined, dueCardsResponseSchema, {
+        errorMessage: "Impossible de charger les cartes à réviser.",
+      });
+      setDueCards(data.cards);
+      if (data.distractors) setDistractors(data.distractors);
+      setLoadError(null);
+    } catch (requestError) {
+      logLoadError("Chargement des cartes à réviser", requestError);
+      setLoadError(errorMessageOf(requestError, "Impossible de charger les cartes à réviser."));
     } finally {
       setIsLoading(false);
     }
   }
 
+  function retryLoad() {
+    setIsLoading(true);
+    void loadDueCards();
+  }
+
   const activeCard = dueCards[0];
   // QCM pour un mot en découverte, s'il y a assez de sens pour les pièges.
   const quizChoices = useMemo(
-    () => (activeCard && isLearningCard(activeCard) && activeCard.meaning ? buildQuizChoices(activeCard.meaning, distractors) : []),
+    () =>
+      activeCard && isLearningCard(activeCard) && activeCard.meaning
+        ? buildQuizChoices(activeCard.meaning, completeLures(activeCard.lures ?? [], distractors, activeCard.meaning))
+        : [],
     // Une fois par carte : les choix ne se mélangent pas à chaque rendu.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeCard?.id, distractors.length],
@@ -149,30 +161,18 @@ export default function ReviewAllDuePage() {
     setError(null);
 
     try {
-      const response = await fetch(`/api/decks/${card.deckId}/cards/${card.id}/review`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quality }),
+      // Carte mise à jour non utilisée : la liste est rechargée.
+      await apiJson(`/api/decks/${card.deckId}/cards/${card.id}/review`, { method: "POST" }, z.unknown(), {
+        json: { quality },
+        errorMessage: "Impossible de mettre à jour la révision",
       });
-      const data: unknown = await response.json();
-
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible de mettre à jour la révision");
-      }
-
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
-      }
-
       await loadDueCards();
       setShowAnswer(false);
       setQuizChoice(null);
       setUndoableCard({ id: card.id, deckId: card.deckId });
       setSessionReviewed((count) => count + 1);
     } catch (requestError) {
-      setError(
-        requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la révision.",
-      );
+      setError(errorMessageOf(requestError, "Une erreur est survenue pendant la révision."));
     } finally {
       setIsReviewing(false);
     }
@@ -182,25 +182,15 @@ export default function ReviewAllDuePage() {
     setIsUndoing(true);
 
     try {
-      const response = await fetch(`/api/decks/${card.deckId}/cards/${card.id}/undo-review`, {
-        method: "POST",
+      await apiJson(`/api/decks/${card.deckId}/cards/${card.id}/undo-review`, { method: "POST" }, z.unknown(), {
+        errorMessage: "Impossible d'annuler la révision",
       });
-      const data: unknown = await response.json();
-
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible d'annuler la révision");
-      }
-
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
-      }
-
       await loadDueCards();
       setUndoableCard(null);
       setSessionReviewed((count) => Math.max(0, count - 1));
       showToast("Révision annulée.");
     } catch (requestError) {
-      showToast(requestError instanceof Error ? requestError.message : "L'annulation a échoué.", "error");
+      showToast(errorMessageOf(requestError, "L'annulation a échoué."), "error");
     } finally {
       setIsUndoing(false);
     }
@@ -219,9 +209,8 @@ export default function ReviewAllDuePage() {
           </p>
         </header>
 
-        {error ? (
-          <p className="error-banner mb-6">{error}</p>
-        ) : null}
+        {error ? <p className="error-banner mb-6">{error}</p> : null}
+        {loadError && !isLoading ? <LoadError message={loadError} onRetry={retryLoad} /> : null}
 
         <section className="panel">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -263,7 +252,9 @@ export default function ReviewAllDuePage() {
                   ) : (
                     // Téléphone : libellé court, sur la ligne du titre (il passait à la ligne).
                     <>
-                      <span className="md:hidden" aria-hidden="true">↶ Annuler</span>
+                      <span className="md:hidden" aria-hidden="true">
+                        ↶ Annuler
+                      </span>
                       <span className="max-md:sr-only">Annuler la dernière réponse</span>
                     </>
                   )}
@@ -286,7 +277,9 @@ export default function ReviewAllDuePage() {
                 <Link href={`/decks/${activeCard.deckId}`} className="link-button text-sm!">
                   {activeCard.deck.name}
                 </Link>
-                {isQuiz ? <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Nouveau mot · choisis son sens</p> : null}
+                {isQuiz ? (
+                  <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Nouveau mot · choisis son sens</p>
+                ) : null}
                 {isWriting ? (
                   <>
                     <p className="mt-1 text-xs font-semibold text-[var(--accent-dark)]">Écris ce mot en kanji</p>
@@ -340,7 +333,7 @@ export default function ReviewAllDuePage() {
                     <p className="mt-2 text-sm text-[var(--muted)]">
                       {!isQuiz && activeCard.written
                         ? activeCard.lemma
-                        : (activeCard.reading ?? (/[一-龯]/.test(activeCard.lemma) ? "lecture inconnue" : ""))}
+                        : (activeCard.reading ?? (hasKanji(activeCard.lemma) ? "lecture inconnue" : ""))}
                     </p>
                   </>
                 )}
@@ -348,9 +341,9 @@ export default function ReviewAllDuePage() {
                 {showAnswer && !isWriting ? (
                   <div className="fade-in-up mt-5 border-t border-dashed border-[var(--line-strong)] pt-5">
                     <p className="flex items-center justify-center gap-2 text-sm font-semibold text-[var(--accent-dark)]">
-                    Réponse
-                    <SpeakButton text={activeCard.reading ?? activeCard.lemma} label="Écouter le mot" size="sm" />
-                  </p>
+                      Réponse
+                      <SpeakButton text={activeCard.reading ?? activeCard.lemma} label="Écouter le mot" size="sm" />
+                    </p>
                     <p className="mt-1 text-lg font-medium text-[var(--ink)]">
                       {activeCard.meaning ?? "Sens à compléter"}
                     </p>
@@ -371,7 +364,9 @@ export default function ReviewAllDuePage() {
                         }`}
                         role="status"
                       >
-                        {quizChoice === activeCard.meaning ? "✓ Bonne réponse\u202F!" : `✗ C'était\u00A0: ${activeCard.meaning}`}
+                        {quizChoice === activeCard.meaning
+                          ? "✓ Bonne réponse\u202F!"
+                          : `✗ C'était\u00A0: ${activeCard.meaning}`}
                       </p>
                     ) : null}
                     <div className="grid w-full gap-2 sm:grid-cols-2">
@@ -407,7 +402,12 @@ export default function ReviewAllDuePage() {
                   // Noté comme un QCM : réussi (au plus une erreur par kanji, sans le modèle) ou à revoir.
                   <button
                     type="button"
-                    onClick={() => void submitReview(activeCard, cardWriteResult.success && !cardWriteResult.assisted ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY)}
+                    onClick={() =>
+                      void submitReview(
+                        activeCard,
+                        cardWriteResult.success && !cardWriteResult.assisted ? QCM_CORRECT_QUALITY : QCM_WRONG_QUALITY,
+                      )
+                    }
                     disabled={isReviewing}
                     className="primary-button w-full sm:w-auto"
                   >
@@ -415,14 +415,15 @@ export default function ReviewAllDuePage() {
                   </button>
                 ) : !showAnswer ? (
                   <button type="button" onClick={() => setShowAnswer(true)} className="primary-button w-full sm:w-auto">
-                    Afficher la réponse <span className="kbd ml-1.5 border-white/40! bg-transparent! text-white">espace</span>
+                    Afficher la réponse{" "}
+                    <span className="kbd ml-1.5 border-white/40! bg-transparent! text-white">espace</span>
                   </button>
                 ) : (
                   <GradeButtons onGrade={(quality) => void submitReview(activeCard, quality)} disabled={isReviewing} />
                 )}
               </div>
             </>
-          ) : (
+          ) : loadError ? null : (
             <ReviewDone
               reviewed={sessionReviewed}
               emptyHint="Aucun deck n'a de carte due. Reviens plus tard, ou ajoute de nouveaux mots."

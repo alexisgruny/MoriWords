@@ -18,16 +18,45 @@ const LEVELS = ["N5", "N4", "N3", "N2", "N1"];
 const KANA_ONLY = /^[ぁ-ゖー]+$/;
 
 const tokenizer = getJapaneseTokenizer();
-const meanings = Object.entries(JLPT_MEANINGS as Record<string, string>).filter(([word]) => /[一-龯]/.test(word) && [...word].length <= 4);
+const meanings = Object.entries(JLPT_MEANINGS as Record<string, string>).filter(
+  ([word]) => /[一-龯]/.test(word) && [...word].length <= 4,
+);
 
 // Lectures relues à la main : kuromoji choisit parfois une autre lecture que
 // celle du sens retenu (大勢 : たいせい au lieu de おおぜい « beaucoup de monde »).
 const READING_FIXES: Record<string, string> = {
-  万: "まん", 出口: "でぐち", 土: "つち", 大勢: "おおぜい", 山道: "やまみち", 後: "あと", 木綿: "もめん",
-  語: "ご", 金: "かね", 長: "ちょう", 間: "あいだ", 主: "ぬし", 歩: "ほ", 居る: "いる", 過ぎる: "すぎる",
-  低: "てい", 硬: "こう", 毛: "け", 汚す: "よごす", 温い: "ぬるい", 破れる: "やぶれる", 預ける: "あずける",
-  仮名: "かな", 通帳: "つうちょう", 柄: "がら", 米: "こめ", 角: "かど", 様: "さま", 方: "かた", 抱く: "だく",
-  鶏肉: "とりにく", 明後日: "あさって",
+  万: "まん",
+  出口: "でぐち",
+  土: "つち",
+  大勢: "おおぜい",
+  山道: "やまみち",
+  後: "あと",
+  木綿: "もめん",
+  語: "ご",
+  金: "かね",
+  長: "ちょう",
+  間: "あいだ",
+  主: "ぬし",
+  歩: "ほ",
+  居る: "いる",
+  過ぎる: "すぎる",
+  低: "てい",
+  硬: "こう",
+  毛: "け",
+  汚す: "よごす",
+  温い: "ぬるい",
+  破れる: "やぶれる",
+  預ける: "あずける",
+  仮名: "かな",
+  通帳: "つうちょう",
+  柄: "がら",
+  米: "こめ",
+  角: "かど",
+  様: "さま",
+  方: "かた",
+  抱く: "だく",
+  鶏肉: "とりにく",
+  明後日: "あさって",
 };
 // Pas des mots qu'on emploie seuls.
 const SKIPPED = new Set(["堅"]);

@@ -27,13 +27,15 @@ const collected: Array<{ ja: string; fr: string }> = [];
 const seen = new Set<string>();
 const add = (ja: string, fr: string) => {
   const sentence = ja.trim();
-  if (!sentence || !fr.trim() || sentence.length > MAX_LENGTH || sentence.length < MIN_LENGTH || seen.has(sentence)) return;
+  if (!sentence || !fr.trim() || sentence.length > MAX_LENGTH || sentence.length < MIN_LENGTH || seen.has(sentence))
+    return;
   seen.add(sentence);
   collected.push({ ja: sentence, fr: fr.trim() });
 };
 
 for (const lesson of COURSES.flatMap((course) => course.lessons)) {
-  for (const example of lesson.sections.flatMap((section) => section.examples ?? [])) add(stripMarks(example.ja), example.fr);
+  for (const example of lesson.sections.flatMap((section) => section.examples ?? []))
+    add(stripMarks(example.ja), example.fr);
 }
 for (const point of grammarPoints) for (const example of point.examples) add(example.ja, example.fr);
 for (const quote of ANIME_QUOTES) add(quote.ja, quote.fr);
@@ -51,7 +53,8 @@ for (const [position, sentence] of collected.entries()) {
     if (SKIPPED.test(token.partOfSpeech)) continue;
     const lemma = token.baseForm || token.surface;
     const entries = (index[lemma] ??= []);
-    if (entries.length < SENTENCES_PER_WORD && !entries.some(([other]) => other === position)) entries.push([position, token.surface]);
+    if (entries.length < SENTENCES_PER_WORD && !entries.some(([other]) => other === position))
+      entries.push([position, token.surface]);
   }
 }
 

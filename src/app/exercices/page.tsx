@@ -38,7 +38,12 @@ const EXERCISE_TYPES = [
 
 // Autres façons de s'entraîner, regroupées ici plutôt que dispersées.
 const MORE_PRACTICE = [
-  { href: "/exercices/revision", icon: "🎯", title: "Mes points faibles", description: "Ce que tu rates le plus, en priorité." },
+  {
+    href: "/exercices/revision",
+    icon: "🎯",
+    title: "Mes points faibles",
+    description: "Ce que tu rates le plus, en priorité.",
+  },
   { href: "/jeux", icon: "🎮", title: "Mini-jeux", description: "Memory, shiritori, répliques d'animes…" },
   { href: "/paliers", icon: "🏅", title: "Examen blanc", description: "40 questions pour valider un niveau." },
 ];
@@ -54,8 +59,8 @@ export default function ExercisesPage() {
             <p className="eyebrow mb-1 max-md:hidden">S&apos;entraîner</p>
             <h1 className="text-[var(--ink)]">Exercices</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)] max-md:hidden sm:mt-3">
-              Choisis un exercice. Pour commencer en douceur, prends le mode QCM&#8239;; ensuite, écris
-              tes réponses toi-même.
+              Choisis un exercice. Pour commencer en douceur, prends le mode QCM&#8239;; ensuite, écris tes réponses
+              toi-même.
             </p>
           </div>
         </header>
@@ -86,8 +91,12 @@ export default function ExercisesPage() {
                         {type.glyph}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-lg font-semibold text-[var(--ink)] max-md:text-base">{type.title}</span>
-                        <span className="mt-1 block text-sm leading-6 text-[var(--muted)] max-md:mt-0 max-md:text-xs max-md:leading-5">{type.description}</span>
+                        <span className="block text-lg font-semibold text-[var(--ink)] max-md:text-base">
+                          {type.title}
+                        </span>
+                        <span className="mt-1 block text-sm leading-6 text-[var(--muted)] max-md:mt-0 max-md:text-xs max-md:leading-5">
+                          {type.description}
+                        </span>
                       </span>
                       <span
                         className="shrink-0 text-xl text-[var(--muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent-dark)]"
@@ -110,7 +119,11 @@ export default function ExercisesPage() {
                   </h2>
                   <div className="grid gap-3 sm:grid-cols-3">
                     {MORE_PRACTICE.map((item) => (
-                      <Link key={item.href} href={item.href} className="token-card mb-0! flex items-center gap-3 transition hover:border-[var(--accent)] max-md:py-2.5!">
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="token-card mb-0! flex items-center gap-3 transition hover:border-[var(--accent)] max-md:py-2.5!"
+                      >
                         <span className="text-2xl" aria-hidden="true">
                           {item.icon}
                         </span>

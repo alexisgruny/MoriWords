@@ -1,7 +1,7 @@
 // Vraie DB Postgres : avis d'un compte jetable, et effacement avec le compte.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { listRecentFeedback, saveFeedback, setFeedbackHandled } from "./feedback";
 
@@ -21,14 +21,20 @@ afterAll(async () => {
 
 describe("avis des testeurs", () => {
   it("enregistre un avis rattaché au compte et le liste avec son email", async () => {
-    const { id } = await saveFeedback({ message: "safe to delete : avis de test", page: "/kana", contact: null }, userId);
+    const { id } = await saveFeedback(
+      { message: "safe to delete : avis de test", page: "/kana", contact: null },
+      userId,
+    );
 
     const entry = (await listRecentFeedback(200)).find((candidate) => candidate.id === id);
     expect(entry).toMatchObject({ message: "safe to delete : avis de test", page: "/kana", email });
   });
 
   it("accepte un avis sans compte, avec un email de contact", async () => {
-    const { id } = await saveFeedback({ message: "safe to delete : avis anonyme", page: null, contact: "lea@example.com" }, null);
+    const { id } = await saveFeedback(
+      { message: "safe to delete : avis anonyme", page: null, contact: "lea@example.com" },
+      null,
+    );
     anonymousIds.push(id);
 
     const entry = (await listRecentFeedback(200)).find((candidate) => candidate.id === id);
@@ -48,7 +54,10 @@ describe("avis des testeurs", () => {
 
   it("efface les avis d'un compte supprimé", async () => {
     const other = await createTestUser("feedback-deleted");
-    const { id } = await saveFeedback({ message: "safe to delete : avant suppression", page: null, contact: null }, other.id);
+    const { id } = await saveFeedback(
+      { message: "safe to delete : avant suppression", page: null, contact: null },
+      other.id,
+    );
 
     await deleteTestUser(other.id);
 

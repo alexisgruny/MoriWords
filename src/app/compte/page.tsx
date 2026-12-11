@@ -3,16 +3,26 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
+import { z } from "zod";
 
 import { AccessPanel } from "@/components/access-panel";
 import { ScreenPager } from "@/components/paged-list";
 import { InstallAppSection, useInstallMode } from "@/components/install-app";
+import { LoadError } from "@/components/load-error";
 import { useToast } from "@/components/toast-provider";
-import { readApiError } from "@/lib/api-error";
 import { forgetCourseStatus } from "@/lib/course/course-status";
 import { NEW_CARDS_CHOICES } from "@/lib/srs/new-cards";
 import { DELETE_ACCOUNT_CONFIRMATION } from "@/lib/auth/account";
 import { authClient } from "@/lib/auth/auth-client";
+import { apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
+
+// GET /api/account/preferences et GET /api/course.
+const preferencesSchema = z.looseObject({
+  newCardsPerDay: z.number().optional(),
+  dailyReminder: z.boolean().optional(),
+});
+const courseSchema = z.looseObject({ hideCourse: z.boolean().optional() });
+const SAVE_FAILED = "Impossible d'enregistrer ta préférence.";
 
 // Page du compte : informations, export des données (portabilité) et
 // suppression définitive (droit à l'effacement).
@@ -30,23 +40,17 @@ export default function AccountPage() {
     setIsDeleting(true);
 
     try {
-      const response = await fetch("/api/account", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ confirmation }),
+      await apiJson("/api/account", { method: "DELETE" }, z.unknown(), {
+        json: { confirmation },
+        errorMessage: "Impossible de supprimer le compte.",
       });
-
-      if (!response.ok) {
-        setError(await readApiError(response, "Impossible de supprimer le compte."));
-        return;
-      }
 
       // La session a disparu avec le compte : on nettoie aussi le cookie.
       await authClient.signOut().catch(() => undefined);
       router.push("/inscription");
       router.refresh();
-    } catch {
-      setError("Impossible de supprimer le compte pour le moment.");
+    } catch (requestError) {
+      setError(errorMessageOf(requestError, "Impossible de supprimer le compte pour le moment."));
     } finally {
       setIsDeleting(false);
     }
@@ -108,8 +112,9 @@ export default function AccountPage() {
                 <section className="panel">
                   <h2 className="text-[var(--ink)]">Mes données</h2>
                   <p className="mt-2 text-sm text-[var(--muted)]">
-                    Télécharge tout ce que MoriWords garde pour ton compte (decks, cartes et révisions, textes, vocabulaire, exercices) dans un fichier JSON.
-                    Pour un deck seul au format Anki, passe par la page du deck.
+                    Télécharge tout ce que MoriWords garde pour ton compte (decks, cartes et révisions, textes,
+                    vocabulaire, exercices) dans un fichier JSON. Pour un deck seul au format Anki, passe par la page du
+                    deck.
                   </p>
                   <a href="/api/account" download className="secondary-button mt-4 inline-flex">
                     Télécharger mes données
@@ -131,8 +136,8 @@ export default function AccountPage() {
                 <section className="panel border-[color-mix(in_srgb,var(--danger)_45%,var(--line))]">
                   <h2 className="text-[var(--ink)]">Supprimer mon compte</h2>
                   <p className="mt-2 text-sm text-[var(--muted)]">
-                    Supprime définitivement ton compte et toutes ses données&nbsp;: decks, cartes, historique de révision, textes, vocabulaire et exercices.
-                    Impossible à annuler.
+                    Supprime définitivement ton compte et toutes ses données&nbsp;: decks, cartes, historique de
+                    révision, textes, vocabulaire et exercices. Impossible à annuler.
                   </p>
                   <form onSubmit={(event) => void handleDelete(event)} className="mt-4 flex flex-col gap-3">
                     <label className="flex flex-col gap-1.5 text-sm font-semibold text-[var(--ink)]">
@@ -152,7 +157,11 @@ export default function AccountPage() {
                       </p>
                     ) : null}
 
-                    <button type="submit" disabled={confirmation !== DELETE_ACCOUNT_CONFIRMATION || isDeleting} className="danger-button self-start">
+                    <button
+                      type="submit"
+                      disabled={confirmation !== DELETE_ACCOUNT_CONFIRMATION || isDeleting}
+                      className="danger-button self-start"
+                    >
                       {isDeleting ? "Suppression..." : "Supprimer définitivement"}
                     </button>
                   </form>
@@ -173,22 +182,33 @@ function NewCardsPreference() {
   const [reminder, setReminder] = useState<boolean | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  // Relancé par « Réessayer ».
+  const [attempt, setAttempt] = useState(0);
   const { showToast } = useToast();
 
   useEffect(() => {
     let isCancelled = false;
-    void fetch("/api/account/preferences")
-      .then((response) => (response.ok ? (response.json() as Promise<{ newCardsPerDay?: number; dailyReminder?: boolean }>) : null))
-      .then((data) => {
-        if (isCancelled || !data) return;
-        if (typeof data.newCardsPerDay === "number") setLimit(data.newCardsPerDay);
+    async function load() {
+      try {
+        const data = await apiJson("/api/account/preferences", undefined, preferencesSchema, {
+          errorMessage: "Impossible de charger tes préférences.",
+        });
+        if (isCancelled) return;
+        if (data.newCardsPerDay !== undefined) setLimit(data.newCardsPerDay);
         setReminder(data.dailyReminder === true);
-      })
-      .catch(() => undefined);
+        setLoadError(null);
+      } catch (requestError) {
+        if (isCancelled) return;
+        logLoadError("Chargement des préférences", requestError);
+        setLoadError(errorMessageOf(requestError, "Impossible de charger tes préférences."));
+      }
+    }
+    void load();
     return () => {
       isCancelled = true;
     };
-  }, []);
+  }, [attempt]);
 
   async function choose(next: number) {
     const previous = limit;
@@ -196,20 +216,14 @@ function NewCardsPreference() {
     setIsSaving(true);
     setError(null);
     try {
-      const response = await fetch("/api/account/preferences", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ newCardsPerDay: next }),
+      await apiJson("/api/account/preferences", { method: "PATCH" }, z.unknown(), {
+        json: { newCardsPerDay: next },
+        errorMessage: SAVE_FAILED,
       });
-      if (!response.ok) {
-        setLimit(previous);
-        setError(await readApiError(response, "Impossible d'enregistrer ta préférence."));
-        return;
-      }
       showToast(`C'est noté\u00A0: ${next} nouveaux mots par jour.`);
-    } catch {
+    } catch (requestError) {
       setLimit(previous);
-      setError("Impossible d'enregistrer ta préférence pour le moment.");
+      setError(errorMessageOf(requestError, "Impossible d'enregistrer ta préférence pour le moment."));
     } finally {
       setIsSaving(false);
     }
@@ -220,20 +234,18 @@ function NewCardsPreference() {
     setIsSaving(true);
     setError(null);
     try {
-      const response = await fetch("/api/account/preferences", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ dailyReminder: next }),
+      await apiJson("/api/account/preferences", { method: "PATCH" }, z.unknown(), {
+        json: { dailyReminder: next },
+        errorMessage: SAVE_FAILED,
       });
-      if (!response.ok) {
-        setReminder(!next);
-        setError(await readApiError(response, "Impossible d'enregistrer ta préférence."));
-        return;
-      }
-      showToast(next ? "C'est noté\u00A0: un rappel par e-mail quand des cartes t'attendent." : "C'est noté\u00A0: plus de rappel par e-mail.");
-    } catch {
+      showToast(
+        next
+          ? "C'est noté\u00A0: un rappel par e-mail quand des cartes t'attendent."
+          : "C'est noté\u00A0: plus de rappel par e-mail.",
+      );
+    } catch (requestError) {
       setReminder(!next);
-      setError("Impossible d'enregistrer ta préférence pour le moment.");
+      setError(errorMessageOf(requestError, "Impossible d'enregistrer ta préférence pour le moment."));
     } finally {
       setIsSaving(false);
     }
@@ -243,8 +255,14 @@ function NewCardsPreference() {
     <section className="panel">
       <h2 className="text-[var(--ink)]">Révisions</h2>
       <p className="mt-2 text-sm text-[var(--muted)]">
-        Nombre de nouveaux mots qui entrent en révision chaque jour, tous decks confondus. Les mots déjà vus reviennent toujours à leur date.
+        Nombre de nouveaux mots qui entrent en révision chaque jour, tous decks confondus. Les mots déjà vus reviennent
+        toujours à leur date.
       </p>
+      {loadError ? (
+        <div className="mt-3">
+          <LoadError message={loadError} onRetry={() => setAttempt((count) => count + 1)} />
+        </div>
+      ) : null}
       <div className="mt-3 grid max-w-sm grid-cols-5 gap-2" role="radiogroup" aria-label="Nouveaux mots par jour">
         {NEW_CARDS_CHOICES.map((choice) => (
           <button
@@ -271,7 +289,8 @@ function NewCardsPreference() {
         <span>
           <span className="font-semibold">Rappel par e-mail</span>
           <span className="block text-[var(--muted)]">
-            Un e-mail vers 18 h quand des cartes t&apos;attendent et que tu n&apos;as pas encore révisé dans la journée. Adresse confirmée nécessaire.
+            Un e-mail vers 18 h quand des cartes t&apos;attendent et que tu n&apos;as pas encore révisé dans la journée.
+            Adresse confirmée nécessaire.
           </span>
         </span>
       </label>
@@ -292,20 +311,32 @@ function CoursePreference() {
   const [error, setError] = useState<string | null>(null);
   // Confirmation affichée sous la case après un enregistrement réussi.
   const [saved, setSaved] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  // Relancé par « Réessayer ».
+  const [attempt, setAttempt] = useState(0);
   const { showToast } = useToast();
 
   useEffect(() => {
     let isCancelled = false;
-    void fetch("/api/course")
-      .then((response) => (response.ok ? (response.json() as Promise<{ hideCourse?: boolean }>) : null))
-      .then((data) => {
-        if (!isCancelled && data) setHideCourse(data.hideCourse === true);
-      })
-      .catch(() => undefined);
+    async function load() {
+      try {
+        const data = await apiJson("/api/course", undefined, courseSchema, {
+          errorMessage: "Impossible de charger ton niveau.",
+        });
+        if (isCancelled) return;
+        setHideCourse(data.hideCourse === true);
+        setLoadError(null);
+      } catch (requestError) {
+        if (isCancelled) return;
+        logLoadError("Chargement du niveau (parcours débutant)", requestError);
+        setLoadError(errorMessageOf(requestError, "Impossible de charger ton niveau."));
+      }
+    }
+    void load();
     return () => {
       isCancelled = true;
     };
-  }, []);
+  }, [attempt]);
 
   async function toggle(next: boolean) {
     // Coché tout de suite ; remis comme avant si l'enregistrement échoue.
@@ -314,25 +345,19 @@ function CoursePreference() {
     setError(null);
     setSaved(null);
     try {
-      const response = await fetch("/api/course", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ hideCourse: next }),
+      await apiJson("/api/course", { method: "PATCH" }, z.unknown(), {
+        json: { hideCourse: next },
+        errorMessage: SAVE_FAILED,
       });
-      if (!response.ok) {
-        setHideCourse(!next);
-        setError(await readApiError(response, "Impossible d'enregistrer ta préférence."));
-        return;
-      }
       forgetCourseStatus();
       const message = next
         ? "C'est noté\u00A0: le parcours débutant n'apparaît plus dans le menu."
         : "C'est noté\u00A0: le parcours débutant est de retour dans le menu.";
       setSaved(message);
       showToast(message);
-    } catch {
+    } catch (requestError) {
       setHideCourse(!next);
-      setError("Impossible d'enregistrer ta préférence pour le moment.");
+      setError(errorMessageOf(requestError, "Impossible d'enregistrer ta préférence pour le moment."));
     } finally {
       setIsSaving(false);
     }
@@ -341,6 +366,11 @@ function CoursePreference() {
   return (
     <section className="panel">
       <h2 className="text-[var(--ink)]">Mon niveau</h2>
+      {loadError ? (
+        <div className="mt-3">
+          <LoadError message={loadError} onRetry={() => setAttempt((count) => count + 1)} />
+        </div>
+      ) : null}
       <label className="mt-3 flex cursor-pointer items-start gap-3 text-sm text-[var(--ink)]">
         <input
           type="checkbox"

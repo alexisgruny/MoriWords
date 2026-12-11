@@ -26,7 +26,9 @@ export function LessonKanaTable({
     <section className="panel" aria-label="Les kana de la leçon">
       {/* Pas de lien vers la page Kana : on quittait la leçon sans moyen simple d'y revenir. */}
       <h2 className="text-lg font-bold text-[var(--ink)]">Les kana de la leçon</h2>
-      <p className="mt-1 text-sm text-[var(--muted)]">Touche un kana pour voir comment il s&apos;écrit, trait par trait.</p>
+      <p className="mt-1 text-sm text-[var(--muted)]">
+        Touche un kana pour voir comment il s&apos;écrit, trait par trait.
+      </p>
 
       {groups.map((group) => {
         const entries = KANA.filter((entry) => entry.script === script && entry.group === group && shown.has(entry));
@@ -39,18 +41,18 @@ export function LessonKanaTable({
                 entry === null ? (
                   <span key={`vide-${index}`} aria-hidden="true" />
                 ) : (
-                <button
-                  key={entry.kana}
-                  type="button"
-                  onClick={() => setOpened(entry)}
-                  aria-label={`${entry.kana} (${entry.romaji})\u00A0: voir l'ordre des traits`}
-                  className="flex cursor-pointer flex-col items-center rounded-xl border border-[var(--line)] bg-[var(--paper)] py-2 transition hover:border-[var(--accent)]"
-                >
-                  <span className="text-2xl font-bold leading-tight text-[var(--ink)]" lang="ja">
-                    {entry.kana}
-                  </span>
-                  <span className="text-xs font-semibold text-[var(--accent-dark)]">{entry.romaji}</span>
-                </button>
+                  <button
+                    key={entry.kana}
+                    type="button"
+                    onClick={() => setOpened(entry)}
+                    aria-label={`${entry.kana} (${entry.romaji})\u00A0: voir l'ordre des traits`}
+                    className="flex cursor-pointer flex-col items-center rounded-xl border border-[var(--line)] bg-[var(--paper)] py-2 transition hover:border-[var(--accent)]"
+                  >
+                    <span className="text-2xl font-bold leading-tight text-[var(--ink)]" lang="ja">
+                      {entry.kana}
+                    </span>
+                    <span className="text-xs font-semibold text-[var(--accent-dark)]">{entry.romaji}</span>
+                  </button>
                 ),
               )}
             </div>

@@ -8,7 +8,8 @@ import { JsonLd, pageMetadata, organizationJsonLd, websiteJsonLd } from "@/lib/s
 
 export const metadata: Metadata = pageMetadata({
   title: "MoriWords · Apprendre le japonais en français, mot par mot",
-  description: "Colle une phrase en japonais\u00A0: MoriWords t'explique chaque mot en français et en fait des fiches de révision. Cours gratuits du débutant au N1.",
+  description:
+    "Colle une phrase en japonais\u00A0: MoriWords t'explique chaque mot en français et en fait des fiches de révision. Cours gratuits du débutant au N1.",
   // Servie aussi à la racine pour les visiteurs (src/proxy.ts) : une seule
   // adresse de référence pour Google.
   path: "/",
@@ -49,7 +50,10 @@ function HeroPreview() {
     { surface: "頑張ろう", reading: "がんばろう", selected: true },
   ];
   return (
-    <figure className="panel mt-5 md:hidden" aria-label="Exemple : chaque mot d'une phrase japonaise expliqué en français">
+    <figure
+      className="panel mt-5 md:hidden"
+      aria-label="Exemple : chaque mot d'une phrase japonaise expliqué en français"
+    >
       <p className="flex flex-wrap items-end gap-1.5" lang="ja">
         {words.map((word) => (
           <span
@@ -93,8 +97,8 @@ export default function WelcomePage() {
                     <p className="eyebrow mb-2">Du débutant au JLPT N1</p>
                     <h1 className="text-[var(--ink)]">Comprends chaque mot de japonais, en français.</h1>
                     <p className="mt-4 text-lg text-[var(--muted)] max-md:mt-2 max-md:text-base">
-                      Colle une phrase, MoriWords t&apos;explique chaque mot en français et en fait des fiches de révision. Aucun réglage&nbsp;: ta première fiche
-                      est prête en moins d&apos;une minute.
+                      Colle une phrase, MoriWords t&apos;explique chaque mot en français et en fait des fiches de
+                      révision. Aucun réglage&nbsp;: ta première fiche est prête en moins d&apos;une minute.
                     </p>
                     <AccountCtas variant="hero" />
                     <HeroPreview />
@@ -160,7 +164,9 @@ export default function WelcomePage() {
                 <section className="panel flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <h2 className="text-[var(--ink)]">Envie de jouer d&apos;abord&#8239;?</h2>
-                    <p className="mt-1 text-[var(--muted)]">Memory, shiritori, mots croisés en kana… Des mini-jeux sur le vocabulaire N5, sans compte.</p>
+                    <p className="mt-1 text-[var(--muted)]">
+                      Memory, shiritori, mots croisés en kana… Des mini-jeux sur le vocabulaire N5, sans compte.
+                    </p>
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-2">
                     <Link href="/defi" className="primary-button">
@@ -198,7 +204,8 @@ function ZeroPanel() {
     <div className="panel">
       <h2 className="text-[var(--ink)]">Tu pars de zéro&#8239;?</h2>
       <p className="mt-3 text-[var(--muted)]">
-        Le parcours débutant gratuit t&apos;emmène des hiragana à ton premier texte en 10 leçons de 5 à 10 minutes. Les leçons se lisent sans compte.
+        Le parcours débutant gratuit t&apos;emmène des hiragana à ton premier texte en 10 leçons de 5 à 10 minutes. Les
+        leçons se lisent sans compte.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <Link href="/parcours" className="primary-button">

@@ -8,7 +8,7 @@ vi.mock("@/lib/security/rate-limit", () => ({ limitUserWrites: async () => null 
 
 import { GET, PUT } from "@/app/api/progression/route";
 import { EMPTY_STATE } from "@/lib/achievements/achievements";
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 
 beforeAll(async () => {
@@ -25,8 +25,14 @@ const put = (body: unknown) =>
 
 describe("/api/progression", () => {
   it("merges two devices without losing anything", async () => {
-    const phone = { achievements: { stats: { ...EMPTY_STATE.stats, correct: 30, lessons: ["a"] }, unlocked: {} }, records: { chrono: 12 } };
-    const laptop = { achievements: { stats: { ...EMPTY_STATE.stats, correct: 5, lessons: ["b"] }, unlocked: {} }, records: { chrono: 9, memory: 20 } };
+    const phone = {
+      achievements: { stats: { ...EMPTY_STATE.stats, correct: 30, lessons: ["a"] }, unlocked: {} },
+      records: { chrono: 12 },
+    };
+    const laptop = {
+      achievements: { stats: { ...EMPTY_STATE.stats, correct: 5, lessons: ["b"] }, unlocked: {} },
+      records: { chrono: 9, memory: 20 },
+    };
 
     expect((await put(phone)).status).toBe(200);
     const merged = (await (await put(laptop)).json()) as typeof phone;

@@ -27,7 +27,10 @@ describe("examens de palier", () => {
     expect(perfect.score).toBe(exam.questions.length);
     expect(perfect.passed).toBe(true);
 
-    const allWrong = gradeExam(exam, exam.answers.map((answer) => (answer + 1) % 4));
+    const allWrong = gradeExam(
+      exam,
+      exam.answers.map((answer) => (answer + 1) % 4),
+    );
     expect(allWrong.score).toBe(0);
     expect(allWrong.passed).toBe(false);
     expect(allWrong.byCategory["kanji-sens"]?.total).toBeGreaterThan(0);
@@ -42,8 +45,8 @@ describe("questions sans indice visible", () => {
   it("never shows the conjugated ending in the conjugation prompt", () => {
     for (const level of EXAM_LEVELS) {
       for (const seed of [1, 2, 3, 4, 5]) {
-        buildExam(level, seed).questions
-          .filter((question) => question.category === "conjugaison")
+        buildExam(level, seed)
+          .questions.filter((question) => question.category === "conjugaison")
           .forEach((question) => {
             // Seuls le mot de base et sa lecture sont en japonais.
             const japanese = question.prompt.match(/[\u3040-\u30ff\u4e00-\u9faf]+/g) ?? [];
@@ -54,7 +57,9 @@ describe("questions sans indice visible", () => {
   });
 
   it("asks kun'yomi readings whose choices all share the word's okurigana", () => {
-    const questions = [1, 2, 3].flatMap((seed) => buildExam("N5", seed).questions).filter((question) => question.category === "kanji-lecture");
+    const questions = [1, 2, 3]
+      .flatMap((seed) => buildExam("N5", seed).questions)
+      .filter((question) => question.category === "kanji-lecture");
     expect(questions.length).toBeGreaterThan(0);
     for (const question of questions) {
       const okurigana = (question.subject ?? "").slice(1);

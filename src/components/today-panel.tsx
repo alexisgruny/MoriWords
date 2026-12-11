@@ -81,9 +81,7 @@ export function TodayPanel() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 id="today-title" className="text-lg font-bold text-[var(--ink)]">
-            {dueCount > 0
-              ? `${plural(dueCount, "carte")} à revoir aujourd'hui`
-              : "Tout est révisé pour aujourd'hui ✓"}
+            {dueCount > 0 ? `${plural(dueCount, "carte")} à revoir aujourd'hui` : "Tout est révisé pour aujourd'hui ✓"}
           </h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
             {dueCount > 0 ? `Environ ${plural(minutes, "minute")}. ` : "Ajoute de nouveaux mots ci-dessous. "}
@@ -149,7 +147,8 @@ function WeeklyProgressChart({ weeks }: { weeks: WeekProgress[] }) {
             title={`Semaine jusqu'au ${formatDate(week.weekEnd)} : ${week.mastered} mot(s) bien ancré(s), ${week.reviews} révision(s)`}
           >
             <span className="sr-only">
-              Semaine finissant le {formatDate(week.weekEnd)} : {week.mastered} mot(s) bien ancré(s), {week.reviews} révision(s)
+              Semaine finissant le {formatDate(week.weekEnd)} : {week.mastered} mot(s) bien ancré(s), {week.reviews}{" "}
+              révision(s)
             </span>
           </li>
         ))}
@@ -171,14 +170,22 @@ function StartPanel() {
         <li className="flex flex-col gap-2 rounded-xl border border-[var(--line)] p-2.5 sm:flex-row sm:p-3 sm:items-center sm:justify-between">
           <span>
             <span className="block font-semibold text-[var(--ink)]">📚 Les mots essentiels du N5</span>
-            <span className="block text-sm text-[var(--muted)]">Un deck tout prêt, à réviser quelques minutes par jour.</span>
+            <span className="block text-sm text-[var(--muted)]">
+              Un deck tout prêt, à réviser quelques minutes par jour.
+            </span>
           </span>
-          <FollowOfficialDeck officialId="jlpt-n5" label="Commencer ce deck →" className="primary-button shrink-0 text-center" />
+          <FollowOfficialDeck
+            officialId="jlpt-n5"
+            label="Commencer ce deck →"
+            className="primary-button shrink-0 text-center"
+          />
         </li>
         <li className="flex flex-col gap-2 rounded-xl border border-[var(--line)] p-2.5 sm:flex-row sm:p-3 sm:items-center sm:justify-between">
           <span>
             <span className="block font-semibold text-[var(--ink)]">🔍 Une réplique d&apos;anime</span>
-            <span className="block text-sm text-[var(--muted)]">Colle-la, chaque mot est expliqué et devient une fiche.</span>
+            <span className="block text-sm text-[var(--muted)]">
+              Colle-la, chaque mot est expliqué et devient une fiche.
+            </span>
           </span>
           <Link href="/" className="secondary-button shrink-0 text-center">
             Analyser une réplique

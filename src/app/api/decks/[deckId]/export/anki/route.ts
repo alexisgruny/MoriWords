@@ -17,10 +17,7 @@ function slugify(value: string): string {
 
 // Génère et renvoie en téléchargement un fichier texte au format d'import
 // d'Anki, contenant toutes les cartes du deck.
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string }> },
-) {
+export async function GET(request: Request, { params }: { params: Promise<{ deckId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
@@ -49,9 +46,6 @@ export async function GET(
     });
   } catch (error) {
     console.error("Failed to export deck to Anki format:", error);
-    return Response.json(
-      { error: "Impossible d'exporter le deck." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible d'exporter le deck." }, { status: 500 });
   }
 }

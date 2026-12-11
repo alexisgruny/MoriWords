@@ -18,7 +18,10 @@ export default function ForgotPasswordPage() {
     event.preventDefault();
     setSending(true);
     setError(null);
-    const { error: requestError } = await authClient.requestPasswordReset({ email, redirectTo: "/nouveau-mot-de-passe" });
+    const { error: requestError } = await authClient.requestPasswordReset({
+      email,
+      redirectTo: "/nouveau-mot-de-passe",
+    });
     setSending(false);
     if (requestError) {
       setError("L'envoi a échoué. Réessaie dans quelques minutes.");
@@ -32,13 +35,15 @@ export default function ForgotPasswordPage() {
       <div className="mx-auto max-w-md">
         <header className="fade-in-up mb-6 text-center">
           <h1 className="text-[var(--ink)]">Mot de passe oublié</h1>
-          <p className="mt-2 text-sm text-[var(--muted)]">Indique ton email&nbsp;: tu recevras un lien pour en choisir un nouveau.</p>
+          <p className="mt-2 text-sm text-[var(--muted)]">
+            Indique ton email&nbsp;: tu recevras un lien pour en choisir un nouveau.
+          </p>
         </header>
         <section className="panel">
           {sent ? (
             <p className="text-[var(--ink)]" role="status">
-              Si un compte existe avec cette adresse, un email vient de partir. Pense à regarder dans les indésirables. Le lien est
-              valable une heure.
+              Si un compte existe avec cette adresse, un email vient de partir. Pense à regarder dans les indésirables.
+              Le lien est valable une heure.
             </p>
           ) : (
             <form onSubmit={submit} className="flex flex-col gap-3">

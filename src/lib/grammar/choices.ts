@@ -1,7 +1,9 @@
 import { prisma } from "@/lib/db/prisma";
 import { conjugationsOf } from "@/lib/conjugation/conjugate";
 import { conjugationForms } from "@/lib/conjugation/forms";
+import { pickDistinctMeanings } from "@/lib/decks/card-utils";
 import { JLPT_KANJI } from "@/lib/kanji/kanji";
+import { rankedKanjiLures } from "@/lib/kanji/similar";
 import { shuffle } from "@/lib/shuffle";
 
 import {
@@ -30,7 +32,9 @@ const displayReading = (reading: string) => reading.replace(/[.-]/g, "");
 const isKatakana = (value: string) => /^[゠-ヿ]+$/.test(value);
 
 function pickDistractors(candidates: string[], answer: string, closeTo = answer): string[] {
-  const unique = [...new Set(candidates)].filter((candidate) => normalizeAnswerKey(candidate) !== normalizeAnswerKey(answer));
+  const unique = [...new Set(candidates)].filter(
+    (candidate) => normalizeAnswerKey(candidate) !== normalizeAnswerKey(answer),
+  );
   // Parmi les plus proches en longueur, un tirage au hasard.
   const closest = unique.sort((a, b) => Math.abs(a.length - closeTo.length) - Math.abs(b.length - closeTo.length));
   return shuffle(closest.slice(0, DISTRACTOR_COUNT * 3)).slice(0, DISTRACTOR_COUNT);
@@ -46,12 +50,31 @@ async function grammarSentencesOfLevel(level: string | null, excludeFocus?: stri
     select: { japanese: true },
     take: 200,
   });
-  const sentences = [...points.flatMap((point) => point.examples.map((example) => example.ja)), ...generated.map((row) => row.japanese)];
+  const sentences = [
+    ...points.flatMap((point) => point.examples.map((example) => example.ja)),
+    ...generated.map((row) => row.japanese),
+  ];
   if (!level) {
     return sentences;
   }
   const fits = await Promise.all(sentences.map((sentence) => fitsGrammarLevel(sentence, level as GrammarLevel)));
   return sentences.filter((_, index) => fits[index]);
+}
+
+// Lectures qui piègent : celles des kanji les plus proches, une par kanji pour
+// varier, dans la même écriture que la réponse.
+function kanjiReadingLures(kanji: string, readings: string[], answer: string): string[] {
+  const entry = JLPT_KANJI.find((candidate) => candidate.kanji === kanji);
+  if (!entry) return [];
+  const lures = new Set<string>();
+  for (const candidate of rankedKanjiLures(entry)) {
+    const usable = [...candidate.onReadings, ...candidate.kunReadings]
+      .map(displayReading)
+      .filter((reading) => isKatakana(reading) === isKatakana(answer) && !readings.includes(reading));
+    if (usable.length > 0) lures.add(shuffle(usable)[0]);
+    if (lures.size === DISTRACTOR_COUNT) break;
+  }
+  return [...lures];
 }
 
 // Choix proposés pour un exercice (bonne réponse comprise, mélangés), ou null
@@ -66,21 +89,29 @@ export async function buildChoices(exerciseId: string, userId: string): Promise<
   let distractors: string[];
 
   if (exerciseId.startsWith(KANJI_READING_PREFIX)) {
-    // Une des lectures du kanji ; leurres : lectures d'autres kanji du même
-    // niveau, dans la même écriture (on en katakana, kun en hiragana).
+    // Une des lectures du kanji ; leurres : lectures des kanji qui lui
+    // ressemblent, puis du même niveau, dans la même écriture (on en katakana,
+    // kun en hiragana).
     const readings = exercise.japanese.split("・").map(displayReading);
     answer = shuffle(readings)[0];
     const sameScript = (reading: string) => isKatakana(reading) === isKatakana(answer);
-    distractors = pickDistractors(
-      JLPT_KANJI.filter((entry) => entry.level === exercise.level && entry.kanji !== exercise.focus)
-        .flatMap((entry) => [...entry.onReadings, ...entry.kunReadings].map(displayReading))
-        .filter((reading) => sameScript(reading) && !readings.includes(reading)),
-      answer,
-    );
+    const close = kanjiReadingLures(exercise.focus, readings, answer);
+    distractors = [
+      ...close,
+      ...pickDistractors(
+        JLPT_KANJI.filter((entry) => entry.level === exercise.level && entry.kanji !== exercise.focus)
+          .flatMap((entry) => [...entry.onReadings, ...entry.kunReadings].map(displayReading))
+          .filter((reading) => sameScript(reading) && !readings.includes(reading) && !close.includes(reading)),
+        answer,
+      ),
+    ].slice(0, DISTRACTOR_COUNT);
   } else if (exerciseId.startsWith(KANJI_PREFIX)) {
-    distractors = pickDistractors(
-      JLPT_KANJI.filter((entry) => entry.level === exercise.level && entry.kanji !== exercise.focus).map((entry) => entry.meaning),
+    // Sens des kanji qui ressemblent à celui-ci, puis du même niveau.
+    const entry = JLPT_KANJI.find((candidate) => candidate.kanji === exercise.focus);
+    distractors = pickDistinctMeanings(
+      entry ? rankedKanjiLures(entry).map((candidate) => candidate.meaning) : [],
       answer,
+      DISTRACTOR_COUNT,
     );
   } else if (exerciseId.startsWith(CONJUGATION_PREFIX)) {
     // Uniquement le même mot à d'autres formes (食べます / 食べない / 食べて) :
@@ -91,7 +122,9 @@ export async function buildChoices(exerciseId: string, userId: string): Promise<
     const examples = conjugationForms
       .filter((form) => !IRREGULAR_POLITE_FORMS.has(form.id))
       .flatMap((form) => form.examples);
-    const example = conjugationForms.flatMap((form) => form.examples).find((candidate) => candidate.conjugated === answer);
+    const example = conjugationForms
+      .flatMap((form) => form.examples)
+      .find((candidate) => candidate.conjugated === answer);
     const sameWord = example
       ? [
           ...examples.filter((candidate) => candidate.base === example.base).map((candidate) => candidate.conjugated),

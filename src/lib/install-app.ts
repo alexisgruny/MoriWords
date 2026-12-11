@@ -36,7 +36,10 @@ export function subscribeInstall(listener: () => void) {
 
 function isAppleMobile(): boolean {
   // iPadOS se présente comme un Mac : on le reconnaît à l'écran tactile.
-  return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
+  return (
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1)
+  );
 }
 
 export function getInstallMode(): InstallMode {

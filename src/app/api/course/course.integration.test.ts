@@ -6,7 +6,7 @@ const { testUser } = vi.hoisted(() => ({ testUser: { id: "", email: "" } }));
 vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
 import { GET, PATCH } from "@/app/api/course/route";
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { LESSON_IDS } from "@/lib/course/lessons";
 import { prisma } from "@/lib/db/prisma";
 
@@ -20,7 +20,10 @@ afterAll(async () => {
 });
 
 async function status() {
-  return (await (await GET(new Request("http://localhost/api/course"))).json()) as { completed: string[]; finished: boolean };
+  return (await (await GET(new Request("http://localhost/api/course"))).json()) as {
+    completed: string[];
+    finished: boolean;
+  };
 }
 
 describe("GET /api/course", () => {

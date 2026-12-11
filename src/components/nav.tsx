@@ -21,8 +21,20 @@ const allGroups: NavGroup[] = [
   {
     title: "Apprendre",
     links: [
-      { href: "/parcours", label: "Parcours débutant", description: "10 leçons pour bien commencer", icon: "🧭", isPublic: true },
-      { href: "/lecons", label: "Leçons par niveau", description: "Cours du N5 au N1\u00A0: grammaire, écrit, kanji", icon: "📖", isPublic: true },
+      {
+        href: "/parcours",
+        label: "Parcours débutant",
+        description: "10 leçons pour bien commencer",
+        icon: "🧭",
+        isPublic: true,
+      },
+      {
+        href: "/lecons",
+        label: "Leçons par niveau",
+        description: "Cours du N5 au N1\u00A0: grammaire, écrit, kanji",
+        icon: "📖",
+        isPublic: true,
+      },
       { href: "/", label: "Analyser un texte", description: "Colle du japonais, découvre ses mots", icon: "🔍" },
       { href: "/historique", label: "Mes textes", description: "Les textes déjà analysés", icon: "📄" },
       { href: "/decks", label: "Mes decks", description: "Tes cartes à réviser chaque jour", icon: "🗂️" },
@@ -33,8 +45,20 @@ const allGroups: NavGroup[] = [
     title: "S'entraîner",
     links: [
       { href: "/exercices", label: "Exercices", description: "Grammaire, conjugaison, kanji, kana", icon: "✍️" },
-      { href: "/defi", label: "Défi du jour", description: "10 questions, un score à partager", icon: "📅", isPublic: true },
-      { href: "/jeux", label: "Mini-jeux", description: "Memory, shiritori, mots croisés…", icon: "🎮", isPublic: true },
+      {
+        href: "/defi",
+        label: "Défi du jour",
+        description: "10 questions, un score à partager",
+        icon: "📅",
+        isPublic: true,
+      },
+      {
+        href: "/jeux",
+        label: "Mini-jeux",
+        description: "Memory, shiritori, mots croisés…",
+        icon: "🎮",
+        isPublic: true,
+      },
       { href: "/paliers", label: "Paliers", description: "Un examen blanc par niveau", icon: "🏅" },
     ],
   },
@@ -43,9 +67,27 @@ const allGroups: NavGroup[] = [
     links: [
       { href: "/kana", label: "Kana", description: "Hiragana et katakana", icon: "あ", isPublic: true },
       { href: "/kanji", label: "Kanji", description: "Classés par niveau, du N5 au N1", icon: "漢", isPublic: true },
-      { href: "/grammaire", label: "Grammaire", description: "Les points expliqués avec exemples", icon: "文", isPublic: true },
-      { href: "/conjugaison", label: "Conjugaison", description: "Les formes des verbes et adjectifs", icon: "変", isPublic: true },
-      { href: "/guides", label: "Guides", description: "Débuter, particules, kanji, JLPT N5 et N4", icon: "🧭", isPublic: true },
+      {
+        href: "/grammaire",
+        label: "Grammaire",
+        description: "Les points expliqués avec exemples",
+        icon: "文",
+        isPublic: true,
+      },
+      {
+        href: "/conjugaison",
+        label: "Conjugaison",
+        description: "Les formes des verbes et adjectifs",
+        icon: "変",
+        isPublic: true,
+      },
+      {
+        href: "/guides",
+        label: "Guides",
+        description: "Débuter, particules, kanji, JLPT N5 et N4",
+        icon: "🧭",
+        isPublic: true,
+      },
     ],
   },
 ];
@@ -84,7 +126,9 @@ function LinkItem({ link, pathname }: { link: NavLink; pathname: string }) {
         {link.icon}
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className={`font-semibold ${isActive ? "text-[var(--accent-dark)]" : "text-[var(--ink)]"}`}>{link.label}</span>
+        <span className={`font-semibold ${isActive ? "text-[var(--accent-dark)]" : "text-[var(--ink)]"}`}>
+          {link.label}
+        </span>
         <span className="text-xs text-[var(--muted)]">{link.description}</span>
       </span>
     </Link>
@@ -165,7 +209,10 @@ export default function Nav() {
   const activeLabel = groups.flatMap((group) => group.links).find((link) => isActiveLink(link.href, pathname))?.label;
 
   return (
-    <header ref={navRef} className="relative z-30 border-b border-[var(--line)] bg-[var(--paper)] px-4 sm:px-8 lg:px-12">
+    <header
+      ref={navRef}
+      className="relative z-30 border-b border-[var(--line)] bg-[var(--paper)] px-4 sm:px-8 lg:px-12"
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 py-2 sm:gap-4 md:py-3">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-[var(--ink)]">
           <span className="seal" aria-hidden="true">
@@ -187,7 +234,9 @@ export default function Nav() {
                   onClick={() => setOpenMenu(isOpen ? null : group.title)}
                   aria-expanded={isOpen}
                   className={`flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-4 text-base font-semibold transition-colors ${
-                    isOpen || hasActive ? "bg-[var(--tint)] text-[var(--ink)]" : "text-[var(--muted)] hover:text-[var(--ink)]"
+                    isOpen || hasActive
+                      ? "bg-[var(--tint)] text-[var(--ink)]"
+                      : "text-[var(--muted)] hover:text-[var(--ink)]"
                   }`}
                 >
                   {group.title}
@@ -233,7 +282,16 @@ export default function Nav() {
             aria-controls="mobile-menu"
             className="flex h-9 cursor-pointer items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--paper)] px-3.5 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--ink)] max-sm:px-2.5 md:hidden"
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
               {openMenu === "mobile" ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
             {/* Sur téléphone, icône seule : avec le bouton Connexion, le libellé

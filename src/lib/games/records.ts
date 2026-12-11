@@ -6,7 +6,8 @@ import { celebrate, reportAchievement } from "@/lib/achievements/achievement-sto
 import { shuffle } from "@/lib/shuffle";
 import { GAME_WORDS, type GameWord } from "@/lib/games/words";
 
-export type GameId = "memory" | "chrono" | "particules" | "shiritori" | "mots-croises" | "mots-meles" | "anime" | "repliques" | "tri";
+export type GameId =
+  "memory" | "chrono" | "particules" | "shiritori" | "mots-croises" | "mots-meles" | "anime" | "repliques" | "tri";
 
 // Records gardés dans le navigateur : les jeux marchent sans compte et un
 // record perdu n'est pas grave. Tout accès au stockage peut échouer
@@ -46,7 +47,9 @@ export const RECORDS_CHANGE_EVENT = CHANGE_EVENT;
 
 export function readAllRecords(): Record<string, number> {
   const all = parse(readRaw());
-  return Object.fromEntries(Object.entries(all).filter((entry): entry is [string, number] => typeof entry[1] === "number"));
+  return Object.fromEntries(
+    Object.entries(all).filter((entry): entry is [string, number] => typeof entry[1] === "number"),
+  );
 }
 
 export function writeAllRecords(records: Record<string, number>) {
@@ -67,28 +70,31 @@ export function useRecord(game: GameId, lowerIsBetter = false) {
 
   // Renvoie true si le score bat le record (relu dans le stockage : fonction
   // stable, utilisable dans les effets).
-  const submit = useCallback((score: number): boolean => {
-    const all = parse(readRaw());
-    const previous = all[game] ?? null;
-    const isBetter = previous === null || (lowerIsBetter ? score < previous : score > previous);
-    // Un vrai record bat un score précédent (pas la toute première partie).
-    // Les mots croisés comptent les grilles finies : pas de record à battre.
-    const beatsRecord = isBetter && previous !== null && game !== "mots-croises";
-    reportAchievement({ type: "game-finished", game, record: beatsRecord });
-    if (beatsRecord) {
-      celebrate();
-    }
-    if (!isBetter) {
-      return false;
-    }
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...all, [game]: score }));
-      window.dispatchEvent(new Event(CHANGE_EVENT));
-    } catch {
-      // Stockage indisponible : le record ne vaut que pour cette partie.
-    }
-    return true;
-  }, [game, lowerIsBetter]);
+  const submit = useCallback(
+    (score: number): boolean => {
+      const all = parse(readRaw());
+      const previous = all[game] ?? null;
+      const isBetter = previous === null || (lowerIsBetter ? score < previous : score > previous);
+      // Un vrai record bat un score précédent (pas la toute première partie).
+      // Les mots croisés comptent les grilles finies : pas de record à battre.
+      const beatsRecord = isBetter && previous !== null && game !== "mots-croises";
+      reportAchievement({ type: "game-finished", game, record: beatsRecord });
+      if (beatsRecord) {
+        celebrate();
+      }
+      if (!isBetter) {
+        return false;
+      }
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...all, [game]: score }));
+        window.dispatchEvent(new Event(CHANGE_EVENT));
+      } catch {
+        // Stockage indisponible : le record ne vaut que pour cette partie.
+      }
+      return true;
+    },
+    [game, lowerIsBetter],
+  );
 
   return { record, submit };
 }
@@ -102,7 +108,8 @@ export function pickWords(count: number, exclude: GameWord[] = [], pool: GameWor
 // même liste, complétée par les mots N5 si elle est trop courte).
 export function meaningChoices(word: GameWord, pool: GameWord[] = GAME_WORDS): string[] {
   const candidates = pool.filter((other) => other.fr !== word.fr);
-  const source = candidates.length >= 3 ? candidates : [...candidates, ...GAME_WORDS.filter((other) => other.fr !== word.fr)];
+  const source =
+    candidates.length >= 3 ? candidates : [...candidates, ...GAME_WORDS.filter((other) => other.fr !== word.fr)];
   const others = [...new Set(shuffle(source).map((other) => other.fr))].slice(0, 3);
   return shuffle([word.fr, ...others]);
 }

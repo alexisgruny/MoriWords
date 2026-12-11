@@ -103,9 +103,7 @@ export function ConfirmDialog({
         <p id="confirm-dialog-title" className="text-lg font-semibold text-[var(--ink)]">
           {title}
         </p>
-        {description ? (
-          <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{description}</p>
-        ) : null}
+        {description ? <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{description}</p> : null}
         <div className="mt-5 flex justify-end gap-3">
           <button ref={cancelButtonRef} type="button" onClick={onCancel} className="secondary-button">
             {cancelLabel}

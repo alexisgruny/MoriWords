@@ -1,6 +1,18 @@
 "use client";
 
-import { createContext, type ReactNode, type RefObject, type TouchEvent, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  createContext,
+  type ReactNode,
+  type RefObject,
+  type TouchEvent,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
 
 // Sur téléphone, une page doit tenir sur un écran : les longues listes sont
@@ -222,7 +234,10 @@ export function PagedList<T>({
     setPage(next);
     topRef.current?.scrollIntoView({ block: "nearest" });
   }
-  const swipe = useSwipe(ownBar && current < pageCount - 1 ? () => go(current + 1) : null, ownBar && current > 0 ? () => go(current - 1) : null);
+  const swipe = useSwipe(
+    ownBar && current < pageCount - 1 ? () => go(current + 1) : null,
+    ownBar && current > 0 ? () => go(current - 1) : null,
+  );
 
   useEffect(() => {
     if (!nested?.active) return;
@@ -237,7 +252,10 @@ export function PagedList<T>({
         <div className={className}>
           {items.map((item, index) => (
             // display: contents : l'élément garde sa place dans la grille.
-            <div key={index} className={Math.floor(index / pageSize) === current ? "contents" : "contents max-md:hidden"}>
+            <div
+              key={index}
+              className={Math.floor(index / pageSize) === current ? "contents" : "contents max-md:hidden"}
+            >
               {render(item, index)}
             </div>
           ))}
@@ -323,8 +341,14 @@ export function ScreenPager({
   // Une lettre par écran (p : téléphone, d : ordinateur seulement) : clé stable
   // pour les effets, le tableau screens étant recréé à chaque rendu.
   const screenKinds = screens.map((screen) => (screen.desktopOnly ? "d" : "p")).join("");
-  const phoneScreens = useMemo(() => [...screenKinds].flatMap((kind, screenIndex) => (kind === "p" ? [screenIndex] : [])), [screenKinds]);
-  const groups = useMemo(() => measuredGroups ?? phoneScreens.map((screenIndex) => [screenIndex]), [measuredGroups, phoneScreens]);
+  const phoneScreens = useMemo(
+    () => [...screenKinds].flatMap((kind, screenIndex) => (kind === "p" ? [screenIndex] : [])),
+    [screenKinds],
+  );
+  const groups = useMemo(
+    () => measuredGroups ?? phoneScreens.map((screenIndex) => [screenIndex]),
+    [measuredGroups, phoneScreens],
+  );
   const current = Math.min(index, groups.length - 1);
   const shown = groups[current];
   const paged = groups.length > 1;
@@ -339,7 +363,9 @@ export function ScreenPager({
   useLayoutEffect(() => {
     const fill = fillRef.current;
     if (!isPhone || !fill || phoneScreens.length < 2) return;
-    const elements = Array.from(fill.children).filter((child): child is HTMLElement => child instanceof HTMLElement && child.dataset.screen !== undefined);
+    const elements = Array.from(fill.children).filter(
+      (child): child is HTMLElement => child instanceof HTMLElement && child.dataset.screen !== undefined,
+    );
     const heights = elements.map((element) => {
       const previous = element.style.display;
       element.style.display = "flex";
@@ -357,7 +383,8 @@ export function ScreenPager({
     heights.forEach((screenHeight, position) => {
       const screenIndex = phoneScreens[position];
       const last = next[next.length - 1];
-      const canJoin = last && !alone[position] && !alone[position - 1] && height + SCREENS_GAP + screenHeight <= available;
+      const canJoin =
+        last && !alone[position] && !alone[position - 1] && height + SCREENS_GAP + screenHeight <= available;
       if (canJoin) {
         last.push(screenIndex);
         height += SCREENS_GAP + screenHeight;
@@ -411,18 +438,27 @@ export function ScreenPager({
 
   return (
     // data-fill : la zone s'étire jusqu'à la barre du bas (CSS, globals.css).
-    <div ref={fillRef} data-fill={paged ? "" : undefined} className={`max-md:flex max-md:flex-col max-md:gap-3 ${desktopClassName}`} {...swipe}>
+    <div
+      ref={fillRef}
+      data-fill={paged ? "" : undefined}
+      className={`max-md:flex max-md:flex-col max-md:gap-3 ${desktopClassName}`}
+      {...swipe}
+    >
       {screens.map((screen, screenIndex) => {
         const isShown = shown.includes(screenIndex);
         // Le groupe affiché est centré : marge auto avant le premier écran et après le dernier.
-        const margins = isShown ? `${screenIndex === shown[0] ? "max-md:mt-auto" : ""} ${screenIndex === shown[shown.length - 1] ? "max-md:mb-auto" : ""}` : "max-md:hidden";
+        const margins = isShown
+          ? `${screenIndex === shown[0] ? "max-md:mt-auto" : ""} ${screenIndex === shown[shown.length - 1] ? "max-md:mb-auto" : ""}`
+          : "max-md:hidden";
         return (
           <div
             key={screen.key}
             data-screen={screen.desktopOnly ? undefined : ""}
             className={`flex min-w-0 flex-col gap-3 ${screen.phoneOnly ? "md:hidden" : ""} ${screen.desktopOnly ? "max-md:hidden" : margins}`}
           >
-            <NestedPagerContext.Provider value={isShown ? activeScreen : hiddenScreen}>{screen.content}</NestedPagerContext.Provider>
+            <NestedPagerContext.Provider value={isShown ? activeScreen : hiddenScreen}>
+              {screen.content}
+            </NestedPagerContext.Provider>
           </div>
         );
       })}
@@ -454,6 +490,16 @@ function pagerBarReserve(element: HTMLElement): number {
 }
 
 // Variante pour les pages serveur : les éléments arrivent déjà rendus.
-export function PagedBlocks({ blocks, pageSize, className, label }: { blocks: ReactNode[]; pageSize: number; className?: string; label?: string }) {
+export function PagedBlocks({
+  blocks,
+  pageSize,
+  className,
+  label,
+}: {
+  blocks: ReactNode[];
+  pageSize: number;
+  className?: string;
+  label?: string;
+}) {
   return <PagedList items={blocks} pageSize={pageSize} className={className} label={label} render={(block) => block} />;
 }

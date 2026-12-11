@@ -44,7 +44,13 @@ export function ReferenceToolbar({
     <div className="-mx-1 mb-2 bg-[var(--paper)] px-1 pt-1 pb-2 sm:mb-4 sm:pb-3 md:sticky md:top-0 md:z-10">
       <div className="flex items-center gap-2 md:gap-3">
         <div className="min-w-0 flex-1">
-          <SearchField value={query} onChange={onQueryChange} placeholder={placeholder} label={searchLabel} lang={searchLang} />
+          <SearchField
+            value={query}
+            onChange={onQueryChange}
+            placeholder={placeholder}
+            label={searchLabel}
+            lang={searchLang}
+          />
         </div>
         <div className="md:hidden">
           <CompactSelect options={options} value={level} onChange={onLevelChange} label="Niveau JLPT" />
@@ -127,7 +133,11 @@ export function FilterChips<T extends string>({
 }) {
   return (
     <div
-      className={scrollOnPhone ? "flex gap-1.5 max-md:-mx-1 max-md:overflow-x-auto max-md:px-1 max-md:pb-1 md:flex-wrap" : "flex flex-wrap gap-1.5 max-md:justify-center"}
+      className={
+        scrollOnPhone
+          ? "flex gap-1.5 max-md:-mx-1 max-md:overflow-x-auto max-md:px-1 max-md:pb-1 md:flex-wrap"
+          : "flex flex-wrap gap-1.5 max-md:justify-center"
+      }
       role="group"
       aria-label={label}
     >
@@ -231,7 +241,15 @@ export function NoResults({ title, onReset }: { title: string; onReset: () => vo
   return (
     <div className="empty-state min-h-48">
       <span className="empty-state-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
           <circle cx="11" cy="11" r="6.5" />
           <path d="m20 20-4.2-4.2" />
         </svg>

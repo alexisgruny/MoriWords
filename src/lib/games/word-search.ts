@@ -17,9 +17,11 @@ const DIRECTIONS: Cell[] = [
 
 // Kana de remplissage : les plus courants, pour que les fausses pistes
 // ressemblent à de vrais mots.
-const FILLER = [..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだでどばびぶべぼ"];
+const FILLER = [
+  ..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだでどばびぶべぼ",
+];
 
-const pick = <T,>(items: T[], random: () => number): T => items[Math.floor(random() * items.length)];
+const pick = <T>(items: T[], random: () => number): T => items[Math.floor(random() * items.length)];
 
 // Kana d'un mot, un par case (les petits kana ゃ, っ… occupent leur propre case).
 export const kanaOf = (word: GameWord) => [...word.kana];
@@ -28,7 +30,9 @@ export function buildWordSearch(pool: GameWord[], random: () => number, size = 8
   const grid: string[][] = Array.from({ length: size }, () => Array.from({ length: size }, () => ""));
   const placed: PlacedWord[] = [];
   // Mots de 2 à 6 kana, en hiragana seulement (les katakana se mêleraient mal).
-  const candidates = pool.filter((word) => /^[ぁ-ゖー]+$/.test(word.kana) && kanaOf(word).length >= 2 && kanaOf(word).length <= Math.min(6, size));
+  const candidates = pool.filter(
+    (word) => /^[ぁ-ゖー]+$/.test(word.kana) && kanaOf(word).length >= 2 && kanaOf(word).length <= Math.min(6, size),
+  );
 
   for (let attempt = 0; attempt < 400 && placed.length < count; attempt += 1) {
     const word = pick(candidates, random);
@@ -61,10 +65,14 @@ export function cellsBetween(start: Cell, end: Cell): Cell[] | null {
   const length = Math.max(Math.abs(dRow), Math.abs(dColumn));
   const stepRow = Math.sign(dRow);
   const stepColumn = Math.sign(dColumn);
-  return Array.from({ length: length + 1 }, (_, index): Cell => [start[0] + stepRow * index, start[1] + stepColumn * index]);
+  return Array.from({ length: length + 1 }, (_, index): Cell => [
+    start[0] + stepRow * index,
+    start[1] + stepColumn * index,
+  ]);
 }
 
-const sameCells = (a: Cell[], b: Cell[]) => a.length === b.length && a.every(([r, c], index) => r === b[index][0] && c === b[index][1]);
+const sameCells = (a: Cell[], b: Cell[]) =>
+  a.length === b.length && a.every(([r, c], index) => r === b[index][0] && c === b[index][1]);
 
 // Le mot désigné par une sélection (lue dans un sens ou dans l'autre).
 export function findWord(search: WordSearch, selection: Cell[]): PlacedWord | null {

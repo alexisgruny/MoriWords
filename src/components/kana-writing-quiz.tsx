@@ -99,40 +99,40 @@ export function KanaWritingQuiz() {
       {running ? (
         <SessionSummary summary={summary} onChangeOptions={reset} />
       ) : (
-      <>
-      <div className="mr-3 mb-2 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Écriture">
-        {SCRIPT_CHOICES.map((choice) => (
-          <button
-            key={choice.value}
-            type="button"
-            aria-pressed={scriptChoice === choice.value}
-            onClick={() => {
-              setScriptChoice(choice.value);
-              reset();
-            }}
-            className={chipClass(scriptChoice === choice.value)}
-          >
-            {choice.label}
-          </button>
-        ))}
-      </div>
-      <div className="mb-4 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Groupe de kana">
-        {GROUPS.map((candidate) => (
-          <button
-            key={candidate}
-            type="button"
-            aria-pressed={group === candidate}
-            onClick={() => {
-              setGroup(candidate);
-              reset();
-            }}
-            className={chipClass(group === candidate)}
-          >
-            {KANA_GROUP_LABELS[candidate]}
-          </button>
-        ))}
-      </div>
-      </>
+        <>
+          <div className="mr-3 mb-2 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Écriture">
+            {SCRIPT_CHOICES.map((choice) => (
+              <button
+                key={choice.value}
+                type="button"
+                aria-pressed={scriptChoice === choice.value}
+                onClick={() => {
+                  setScriptChoice(choice.value);
+                  reset();
+                }}
+                className={chipClass(scriptChoice === choice.value)}
+              >
+                {choice.label}
+              </button>
+            ))}
+          </div>
+          <div className="mb-4 inline-flex flex-wrap gap-1.5 align-top" role="group" aria-label="Groupe de kana">
+            {GROUPS.map((candidate) => (
+              <button
+                key={candidate}
+                type="button"
+                aria-pressed={group === candidate}
+                onClick={() => {
+                  setGroup(candidate);
+                  reset();
+                }}
+                className={chipClass(group === candidate)}
+              >
+                {KANA_GROUP_LABELS[candidate]}
+              </button>
+            ))}
+          </div>
+        </>
       )}
 
       {queue.length === 0 ? (

@@ -6,7 +6,11 @@ const voice = (name: string, lang = "ja-JP", localService = true) => ({ name, la
 
 describe("pickJapaneseVoice", () => {
   it("prefers a natural voice over a basic local one", () => {
-    const voices = [voice("Microsoft Haruka"), voice("Microsoft Nanami Online (Natural)", "ja-JP", false), voice("Thomas", "fr-FR")];
+    const voices = [
+      voice("Microsoft Haruka"),
+      voice("Microsoft Nanami Online (Natural)", "ja-JP", false),
+      voice("Thomas", "fr-FR"),
+    ];
     expect(pickJapaneseVoice(voices)?.name).toBe("Microsoft Nanami Online (Natural)");
   });
 

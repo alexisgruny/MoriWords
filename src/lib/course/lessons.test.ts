@@ -9,12 +9,40 @@ import { LESSONS, romajiOf } from "./lessons";
 // Écriture du dictionnaire des mots donnés en kana (がくせい -> 学生), pour
 // trouver leur niveau dans les listes JLPT.
 const DICTIONARY_FORMS: Record<string, string> = {
-  わたし: "私", がくせい: "学生", せんせい: "先生", ともだち: "友達", ほん: "本", ねこ: "猫", いぬ: "犬",
-  すき: "好き", たべます: "食べる", のみます: "飲む", いきます: "行く", みます: "見る", えいが: "映画",
-  おちゃ: "お茶", みず: "水", よみます: "読む", かえります: "帰る", がっこう: "学校", いえ: "家", こうえん: "公園",
-  としょかん: "図書館", でんしゃ: "電車", かきます: "書く", ねます: "寝る", おきます: "起きる",
-  きのう: "昨日", きょう: "今日", あした: "明日", たかい: "高い", やすい: "安い",
-  おおきい: "大きい", ちいさい: "小さい", しずか: "静か", げんき: "元気",
+  わたし: "私",
+  がくせい: "学生",
+  せんせい: "先生",
+  ともだち: "友達",
+  ほん: "本",
+  ねこ: "猫",
+  いぬ: "犬",
+  すき: "好き",
+  たべます: "食べる",
+  のみます: "飲む",
+  いきます: "行く",
+  みます: "見る",
+  えいが: "映画",
+  おちゃ: "お茶",
+  みず: "水",
+  よみます: "読む",
+  かえります: "帰る",
+  がっこう: "学校",
+  いえ: "家",
+  こうえん: "公園",
+  としょかん: "図書館",
+  でんしゃ: "電車",
+  かきます: "書く",
+  ねます: "寝る",
+  おきます: "起きる",
+  きのう: "昨日",
+  きょう: "今日",
+  あした: "明日",
+  たかい: "高い",
+  やすい: "安い",
+  おおきい: "大きい",
+  ちいさい: "小さい",
+  しずか: "静か",
+  げんき: "元気",
 };
 
 // Hors liste N5 mais connus d'un débutant francophone : emprunts passés en
@@ -35,7 +63,8 @@ describe("parcours débutant", () => {
 
     for (const lesson of LESSONS) {
       const exercise = lesson.exercise;
-      if (exercise.kind === "grammar") exercise.patterns.forEach((pattern) => expect(patterns, lesson.id).toContain(pattern));
+      if (exercise.kind === "grammar")
+        exercise.patterns.forEach((pattern) => expect(patterns, lesson.id).toContain(pattern));
       if (exercise.kind === "conjugation") exercise.forms.forEach((form) => expect(forms, lesson.id).toContain(form));
       if (exercise.kind === "kanji") exercise.kanji.forEach((char) => expect(kanji, lesson.id).toContain(char));
     }
@@ -61,7 +90,10 @@ describe("parcours débutant", () => {
         word.ja === "いい" ? "よ" : word.ja.replace(/ます$/, "").replace(/い$/, ""),
       );
       for (const question of lesson.exercise.questions) {
-        expect(stems.some((stem) => question.answer.includes(stem)), `${lesson.id} : ${question.answer}`).toBe(true);
+        expect(
+          stems.some((stem) => question.answer.includes(stem)),
+          `${lesson.id} : ${question.answer}`,
+        ).toBe(true);
       }
     }
   });
@@ -85,7 +117,10 @@ describe("parcours débutant", () => {
       expect(lesson.writing, lesson.id).toBeDefined();
       expect(lesson.writing!.questions.length, lesson.id).toBeGreaterThanOrEqual(lesson.writing!.goal);
       for (const question of lesson.writing!.questions) {
-        expect(question.answers.some((answer) => !/[一-龯]/.test(answer)), question.fr).toBe(true);
+        expect(
+          question.answers.some((answer) => !/[一-龯]/.test(answer)),
+          question.fr,
+        ).toBe(true);
         expect(new Set(question.answers).size, question.fr).toBe(question.answers.length);
       }
     }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { SpeakButton } from "@/components/speak-button";
+import { hasKanji } from "@/lib/japanese/script";
 import { furiganaParts, segmentText } from "@/lib/tokenizer/furigana";
 import type { TokenResult } from "@/lib/tokenizer/types";
 
@@ -25,8 +26,6 @@ function tokenize(text: string): Promise<TokenResult[] | null> {
   return pending;
 }
 
-const HAS_KANJI = /\p{Script=Han}/u;
-
 // Phrase japonaise avec sa lecture au-dessus des kanji (furigana). interactive :
 // les mots se touchent pour voir leur sens (dans une zone de réponse, laisser
 // à false : le toucher doit choisir la réponse, pas ouvrir un mot).
@@ -37,7 +36,7 @@ export function JapaneseText({ text, interactive = false }: { text: string; inte
   useEffect(() => {
     let cancelled = false;
     // Sans kanji, rien à annoter : pas de requête.
-    if (!HAS_KANJI.test(text) && !interactive) {
+    if (!hasKanji(text) && !interactive) {
       return;
     }
     void tokenize(text).then((result) => {
@@ -63,7 +62,10 @@ export function JapaneseText({ text, interactive = false }: { text: string; inte
         body: JSON.stringify({ text: token.baseForm || token.surface }),
       });
       const data = (await response.json()) as { result?: { translation?: string } };
-      setOpened({ token, meaning: response.ok ? (data.result?.translation ?? "Sens indisponible.") : "Sens indisponible." });
+      setOpened({
+        token,
+        meaning: response.ok ? (data.result?.translation ?? "Sens indisponible.") : "Sens indisponible.",
+      });
     } catch {
       setOpened({ token, meaning: "Sens indisponible." });
     }

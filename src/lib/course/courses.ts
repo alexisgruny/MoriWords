@@ -38,7 +38,8 @@ export const COURSES: Course[] = [
     id: "n5",
     title: "Cours N5",
     level: "N5",
-    summary: "Tout le programme du JLPT N5 en 16 leçons : nombres, heure, particules, adjectifs, formes des verbes, ～ている, permission, comparaisons, compteurs… avec exercices écrits et les 79 kanji N5.",
+    summary:
+      "Tout le programme du JLPT N5 en 16 leçons : nombres, heure, particules, adjectifs, formes des verbes, ～ている, permission, comparaisons, compteurs… avec exercices écrits et les 79 kanji N5.",
     parts: N5_PARTS,
     goal: "Objectif : être capable de passer le JLPT N5 à la fin du cours.",
     basePath: "/lecons/n5",
@@ -49,7 +50,8 @@ export const COURSES: Course[] = [
     id: "n4",
     title: "Cours N4",
     level: "N4",
-    summary: "Tout le programme du JLPT N4 en 19 leçons : style familier, potentiel, passif, causatif, conditions, buts, donner et recevoir, suppositions, politesse… avec exercices écrits et les 166 kanji N4.",
+    summary:
+      "Tout le programme du JLPT N4 en 19 leçons : style familier, potentiel, passif, causatif, conditions, buts, donner et recevoir, suppositions, politesse… avec exercices écrits et les 166 kanji N4.",
     parts: N4_PARTS,
     goal: "Objectif : être capable de passer le JLPT N4 à la fin du cours.",
     basePath: "/lecons/n4",
@@ -60,7 +62,8 @@ export const COURSES: Course[] = [
     id: "n3",
     title: "Cours N3",
     level: "N3",
-    summary: "Le programme du JLPT N3 en 17 leçons : certitude et apparences, citations, moments, « seulement », changements, causes, conditions, concessions, causatif-passif, politesse au travail… avec exercices écrits et les 367 kanji N3.",
+    summary:
+      "Le programme du JLPT N3 en 17 leçons : certitude et apparences, citations, moments, « seulement », changements, causes, conditions, concessions, causatif-passif, politesse au travail… avec exercices écrits et les 367 kanji N3.",
     parts: N3_PARTS,
     goal: "Objectif : être capable de passer le JLPT N3 à la fin du cours.",
     basePath: "/lecons/n3",
@@ -71,7 +74,8 @@ export const COURSES: Course[] = [
     id: "n2",
     title: "Cours N2",
     level: "N2",
-    summary: "Le programme du JLPT N2 en 17 leçons : ざるを得ない, かねない, に決まっている, 次第, において, 一方だ, 末に, ものの, ばかりか, にしては, だけに, ないことには, ものだ, に基づいて, てたまらない… avec exercices écrits et les 367 kanji N2.",
+    summary:
+      "Le programme du JLPT N2 en 17 leçons : ざるを得ない, かねない, に決まっている, 次第, において, 一方だ, 末に, ものの, ばかりか, にしては, だけに, ないことには, ものだ, に基づいて, てたまらない… avec exercices écrits et les 367 kanji N2.",
     parts: N2_PARTS,
     goal: "Objectif : être capable de passer le JLPT N2 à la fin du cours.",
     basePath: "/lecons/n2",
@@ -82,7 +86,8 @@ export const COURSES: Course[] = [
     id: "n1",
     title: "Cours N1",
     level: "N1",
-    summary: "La grammaire et la lecture du JLPT N1 en 17 leçons : たりとも, ならでは, に至るまで, ともなると, といえども, をよそに, ものを, が最後, を余儀なくされる, てやまない, かたわら, や否や, に即して, べく, に値する, とあって… avec un article de presse en bilan et les kanji clés de chaque leçon.",
+    summary:
+      "La grammaire et la lecture du JLPT N1 en 17 leçons : たりとも, ならでは, に至るまで, ともなると, といえども, をよそに, ものを, が最後, を余儀なくされる, てやまない, かたわら, や否や, に即して, べく, に値する, とあって… avec un article de presse en bilan et les kanji clés de chaque leçon.",
     parts: N1_PARTS,
     goal: "Objectif : maîtriser la grammaire et la lecture du JLPT N1.",
     basePath: "/lecons/n1",

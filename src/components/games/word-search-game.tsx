@@ -60,8 +60,8 @@ export function WordSearchGame() {
     return (
       <div className="panel flex flex-col items-start gap-3">
         <p className="text-[var(--ink)]">
-          Des mots en hiragana se cachent dans la grille, en ligne, en colonne ou en diagonale. Lis leur sens en français, puis touche la
-          première et la dernière case de chaque mot.
+          Des mots en hiragana se cachent dans la grille, en ligne, en colonne ou en diagonale. Lis leur sens en
+          français, puis touche la première et la dernière case de chaque mot.
         </p>
         <FilterChips
           options={[
@@ -82,7 +82,9 @@ export function WordSearchGame() {
 
   const seconds = Math.max(0, Math.round((now - startedAt) / 1000));
   // Case → couleur du mot trouvé qui la contient.
-  const foundCells = new Set(search.words.filter((placed) => found.includes(placed.word.kana)).flatMap((placed) => placed.cells.map(keyOf)));
+  const foundCells = new Set(
+    search.words.filter((placed) => found.includes(placed.word.kana)).flatMap((placed) => placed.cells.map(keyOf)),
+  );
 
   function tap(cell: Cell) {
     if (!search || isDone) return;
@@ -100,7 +102,9 @@ export function WordSearchGame() {
     }
     const next = [...found, placed.word.kana];
     setFound(next);
-    setMessage(`✓ ${placed.word.kana}${placed.word.written !== placed.word.kana ? ` (${placed.word.written})` : ""} : ${placed.word.fr}`);
+    setMessage(
+      `✓ ${placed.word.kana}${placed.word.written !== placed.word.kana ? ` (${placed.word.written})` : ""} : ${placed.word.fr}`,
+    );
     if (next.length === search.words.length) {
       const end = currentTime();
       setNow(end);
@@ -161,12 +165,20 @@ export function WordSearchGame() {
 
       {isDone ? (
         <div ref={donePanelRef} className="fade-in-up panel flex flex-col gap-2" role="status">
-          <ScoreHeadline label="Grille terminée" value={formatTime(seconds)} unit="pour trouver tous les mots" isRecord={isRecord} />
+          <ScoreHeadline
+            label="Grille terminée"
+            value={formatTime(seconds)}
+            unit="pour trouver tous les mots"
+            isRecord={isRecord}
+          />
           <RecordLine record={record} unit="secondes" />
           <button type="button" onClick={begin} className="primary-button self-start">
             Nouvelle grille
           </button>
-          <SignupInvite place="mots-meles" reason="Crée un compte pour garder ton meilleur temps et tes succès sur tous tes appareils." />
+          <SignupInvite
+            place="mots-meles"
+            reason="Crée un compte pour garder ton meilleur temps et tes succès sur tous tes appareils."
+          />
         </div>
       ) : null}
 

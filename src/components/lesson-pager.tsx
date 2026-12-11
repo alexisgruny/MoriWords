@@ -12,7 +12,13 @@ import { PagerBar, spaceBelow, useIsPhone, useSwipe } from "@/components/paged-l
 // les deux tiennent ensemble sur le téléphone.
 // phoneOnly : écrans affichés seulement sur téléphone (morceaux d'une règle
 // que l'ordinateur montre entière dans le premier écran).
-export type LessonModule = { id: string; title: string; screens: ReactNode[]; joinable?: number[]; phoneOnly?: number[] };
+export type LessonModule = {
+  id: string;
+  title: string;
+  screens: ReactNode[];
+  joinable?: number[];
+  phoneOnly?: number[];
+};
 
 // Écart entre deux blocs d'un écran (gap-3).
 const SCREEN_GAP = 12;
@@ -40,10 +46,7 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
   const introRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
 
-  const groups = useMemo(
-    () => modules.map((module, index) => groupScreens(module, index, joined)),
-    [modules, joined],
-  );
+  const groups = useMemo(() => modules.map((module, index) => groupScreens(module, index, joined)), [modules, joined]);
 
   const current = modules[position.module];
   const screenCount = groups[position.module].length;
@@ -125,7 +128,11 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
 
   // Sur ordinateur, la suite est annoncée au milieu de la barre. Sur
   // téléphone, la barre ne garde que les boutons : l'avancée est déjà en haut.
-  const nextModuleName = isLastModule ? "fin de la leçon" : position.module + 1 === modules.length - 1 ? "exercices" : modules[position.module + 1].title;
+  const nextModuleName = isLastModule
+    ? "fin de la leçon"
+    : position.module + 1 === modules.length - 1
+      ? "exercices"
+      : modules[position.module + 1].title;
 
   return (
     <div className="relative flex flex-col gap-3 sm:gap-5">
@@ -139,7 +146,8 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
       <nav ref={topRef} className="scroll-mt-4" aria-label="Modules de la leçon">
         {/* Une seule ligne : le haut de l'écran garde la même hauteur d'un module à l'autre. */}
         <p className="truncate text-sm text-[var(--muted)]">
-          Module {position.module + 1} / {modules.length} · <strong className="text-[var(--ink)]">{current.title}</strong>
+          Module {position.module + 1} / {modules.length} ·{" "}
+          <strong className="text-[var(--ink)]">{current.title}</strong>
           {screenCount > 1 ? (
             <span className="ml-1 text-xs md:hidden">
               ({screen + 1}/{screenCount})
@@ -158,7 +166,11 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
               >
                 <span
                   className={`block h-2 rounded-full transition ${
-                    index === position.module ? "bg-[var(--accent)]" : index < position.module ? "bg-[var(--success)]" : "bg-[var(--tint)]"
+                    index === position.module
+                      ? "bg-[var(--accent)]"
+                      : index < position.module
+                        ? "bg-[var(--success)]"
+                        : "bg-[var(--tint)]"
                   }`}
                 />
               </button>
@@ -179,9 +191,16 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
             className={moduleIndex === position.module ? "my-auto flex min-w-0 flex-col gap-3 sm:gap-5" : "hidden"}
           >
             {groups[moduleIndex].map((group, groupIndex) => (
-              <div key={group[0]} data-screen-group="" className={`flex flex-col gap-3 sm:gap-5 ${groupIndex === screen ? "" : "max-md:hidden"}`}>
+              <div
+                key={group[0]}
+                data-screen-group=""
+                className={`flex flex-col gap-3 sm:gap-5 ${groupIndex === screen ? "" : "max-md:hidden"}`}
+              >
                 {group.map((index) => (
-                  <div key={index} className={`flex flex-col gap-3 sm:gap-5 ${module.phoneOnly?.includes(index) ? "md:hidden" : ""}`}>
+                  <div
+                    key={index}
+                    className={`flex flex-col gap-3 sm:gap-5 ${module.phoneOnly?.includes(index) ? "md:hidden" : ""}`}
+                  >
                     {module.screens[index]}
                   </div>
                 ))}
@@ -193,10 +212,21 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
 
       {/* Copies invisibles pour la mesure, retirées aussitôt. */}
       {isPhone && !measured ? (
-        <div ref={measureRef} aria-hidden="true" inert className="pointer-events-none invisible absolute inset-x-0 top-0">
+        <div
+          ref={measureRef}
+          aria-hidden="true"
+          inert
+          className="pointer-events-none invisible absolute inset-x-0 top-0"
+        >
           {modules.flatMap((module, moduleIndex) =>
-            [...new Set((module.joinable ?? []).filter((index) => index > 0).flatMap((index) => [index - 1, index]))].map((index) => (
-              <div key={`${moduleIndex}-${index}`} data-screen={`${moduleIndex}-${index}`} className="flex flex-col gap-3">
+            [
+              ...new Set((module.joinable ?? []).filter((index) => index > 0).flatMap((index) => [index - 1, index])),
+            ].map((index) => (
+              <div
+                key={`${moduleIndex}-${index}`}
+                data-screen={`${moduleIndex}-${index}`}
+                className="flex flex-col gap-3"
+              >
                 {module.screens[index]}
               </div>
             )),
@@ -223,7 +253,13 @@ export function LessonPager({ modules, intro }: { modules: LessonModule[]; intro
           canNext={!isLastModule}
           onPrevious={() => go({ module: position.module - 1, screen: 0 })}
           onNext={() => go({ module: position.module + 1, screen: 0 })}
-          nextLabel={isLastModule ? "Suivant →" : position.module + 1 === modules.length - 1 ? "Passer aux exercices →" : "Module suivant →"}
+          nextLabel={
+            isLastModule
+              ? "Suivant →"
+              : position.module + 1 === modules.length - 1
+                ? "Passer aux exercices →"
+                : "Module suivant →"
+          }
           fixed={false}
         />
       </div>

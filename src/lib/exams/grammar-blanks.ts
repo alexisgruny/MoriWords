@@ -275,7 +275,9 @@ export function blankOf(marked: string): string {
 }
 
 const LESSON_BLANKS = Object.fromEntries(
-  Object.values(LESSON_GRAMMAR_DETAILS).flatMap((details) => details.examples.map((example) => [stripMarks(example.ja), blankOf(example.ja)])),
+  Object.values(LESSON_GRAMMAR_DETAILS).flatMap((details) =>
+    details.examples.map((example) => [stripMarks(example.ja), blankOf(example.ja)]),
+  ),
 );
 
 export const GRAMMAR_BLANKS: Record<string, string> = { ...LESSON_BLANKS, ...HAND_WRITTEN_BLANKS };

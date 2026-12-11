@@ -104,7 +104,10 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
       ) : (
         <>
           <div className="mt-3 rounded-2xl bg-[var(--tint)] p-4">
-            <p className={`${item.promptLang === "ja" ? "text-xl" : "text-lg"} font-semibold text-[var(--ink)]`} lang={item.promptLang}>
+            <p
+              className={`${item.promptLang === "ja" ? "text-xl" : "text-lg"} font-semibold text-[var(--ink)]`}
+              lang={item.promptLang}
+            >
               {item.prompt}
             </p>
             <p className="mt-1 text-sm text-[var(--muted)]">{item.hint}</p>
@@ -130,8 +133,8 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
                 >
                   <span className="flex items-center gap-2">
                     <span className="kbd shrink-0 max-md:hidden" aria-hidden="true">
-                    {index + 1}
-                  </span>
+                      {index + 1}
+                    </span>
                     {choice}
                   </span>
                   <ChoiceMark right={isRight} wrong={isWrongPick} />
@@ -147,8 +150,15 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
                     "Bonne réponse\u202F!"
                   ) : (
                     <>
-                      Il fallait <span lang={item.choicesLang} className="font-bold text-[var(--success-dark)]">{item.answer}</span>, pas{" "}
-                      <span lang={item.choicesLang} className="line-through decoration-[var(--accent)]">{chosen}</span>.
+                      Il fallait{" "}
+                      <span lang={item.choicesLang} className="font-bold text-[var(--success-dark)]">
+                        {item.answer}
+                      </span>
+                      , pas{" "}
+                      <span lang={item.choicesLang} className="line-through decoration-[var(--accent)]">
+                        {chosen}
+                      </span>
+                      .
                     </>
                   )}
                 </p>
@@ -163,9 +173,15 @@ export function ModuleQuiz({ title, items }: { title: string; items: ModuleQuizI
                   <>
                     <p className="mt-1 flex items-center gap-2 text-[var(--ink)]" lang="ja">
                       {item.solution.ja}
-                      <SpeakButton text={item.solution.reading ?? item.solution.ja} label="Écouter la phrase" size="sm" />
+                      <SpeakButton
+                        text={item.solution.reading ?? item.solution.ja}
+                        label="Écouter la phrase"
+                        size="sm"
+                      />
                     </p>
-                    {item.solution.romaji ? <p className="text-sm text-[var(--accent-dark)] italic">{item.solution.romaji}</p> : null}
+                    {item.solution.romaji ? (
+                      <p className="text-sm text-[var(--accent-dark)] italic">{item.solution.romaji}</p>
+                    ) : null}
                   </>
                 ) : null}
               </div>

@@ -22,7 +22,11 @@ export function SignupInvite({ reason, place, compact = false }: { reason: strin
     return (
       <p className="rounded-lg bg-[var(--accent-soft)] px-3 py-2 text-sm text-[var(--ink)]">
         {reason}{" "}
-        <Link href={signupHref} onClick={() => trackEvent("invitation_compte_clic", { lieu: place })} className="link-button text-sm!">
+        <Link
+          href={signupHref}
+          onClick={() => trackEvent("invitation_compte_clic", { lieu: place })}
+          className="link-button text-sm!"
+        >
           Créer un compte gratuit
         </Link>
       </p>
@@ -32,7 +36,11 @@ export function SignupInvite({ reason, place, compact = false }: { reason: strin
     <div className="rounded-xl border border-[var(--accent)] bg-[var(--accent-soft)] p-3 text-left">
       <p className="text-sm text-[var(--ink)]">{reason}</p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
-        <Link href={signupHref} onClick={() => trackEvent("invitation_compte_clic", { lieu: place })} className="secondary-button text-sm!">
+        <Link
+          href={signupHref}
+          onClick={() => trackEvent("invitation_compte_clic", { lieu: place })}
+          className="secondary-button text-sm!"
+        >
           Créer un compte gratuit
         </Link>
         <Link href={`/connexion?suivant=${next}`} className="link-button text-sm!">

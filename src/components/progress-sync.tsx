@@ -43,7 +43,8 @@ export function ProgressSync() {
         if (!response.ok || cancelled) return;
         const merged = (await response.json()) as Progress;
         lastSynced = JSON.stringify(merged);
-        if (JSON.stringify(merged.achievements) !== JSON.stringify(local.achievements)) writeAchievementState(merged.achievements);
+        if (JSON.stringify(merged.achievements) !== JSON.stringify(local.achievements))
+          writeAchievementState(merged.achievements);
         if (JSON.stringify(merged.records) !== JSON.stringify(local.records)) writeAllRecords(merged.records);
       } catch {
         // Hors ligne ou serveur indisponible : on réessaiera au prochain changement.

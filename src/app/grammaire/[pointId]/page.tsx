@@ -48,7 +48,11 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
   const previous = sameLevel[index - 1];
   const next = sameLevel[index + 1];
   const inLesson = lessonSectionFor(point.id);
-  const course = inLesson?.course ?? (details?.lessonId ? COURSES.find((candidate) => candidate.lessons.some((lesson) => lesson.id === details.lessonId)) : undefined);
+  const course =
+    inLesson?.course ??
+    (details?.lessonId
+      ? COURSES.find((candidate) => candidate.lessons.some((lesson) => lesson.id === details.lessonId))
+      : undefined);
   const lesson = inLesson?.lesson ?? course?.lessons.find((candidate) => candidate.id === details?.lessonId);
   // Points tirés d'une leçon : leur explication est celle de la leçon. On garde
   // ses paragraphes (avec la mise en couleur), sans la répéter plus bas.
@@ -105,7 +109,11 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
             ...exampleScreens("examples", section.examples),
             ...(section.tip ? [{ key: "tip", title: "Piège", content: <SectionTip tip={section.tip} /> }] : []),
             ...(inLesson && lessonParagraphs
-              ? ruleScreens({ title: `Dans la leçon : ${inLesson.section.title}`, paragraphs: lessonParagraphs }, "lesson", "Dans la leçon")
+              ? ruleScreens(
+                  { title: `Dans la leçon : ${inLesson.section.title}`, paragraphs: lessonParagraphs },
+                  "lesson",
+                  "Dans la leçon",
+                )
               : []),
             ...(lessonTip ? [{ key: "lesson-tip", title: "Piège", content: <SectionTip tip={lessonTip} /> }] : []),
             ...exampleScreens("lesson-examples", lessonExamples),
@@ -121,7 +129,10 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
                         📖 La leçon complète&nbsp;: {course.title}, leçon {lesson.number} →
                       </Link>
                     ) : null}
-                    <Link href={`/exercices/grammaire?point=${encodeURIComponent(point.id)}`} className="secondary-button text-center">
+                    <Link
+                      href={`/exercices/grammaire?point=${encodeURIComponent(point.id)}`}
+                      className="secondary-button text-center"
+                    >
                       ✍️ S&apos;entraîner sur ce point →
                     </Link>
                     {PARTICLE_POINTS.has(point.id) ? (
@@ -129,7 +140,11 @@ export default async function GrammarPointPage({ params }: PageProps<"/grammaire
                         🧭 Le guide des particules japonaises
                       </Link>
                     ) : null}
-                    <SignupInvite compact place="grammaire" reason={"T'entraîner avec des phrases corrigées et suivre ta progression ?"} />
+                    <SignupInvite
+                      compact
+                      place="grammaire"
+                      reason={"T'entraîner avec des phrases corrigées et suivre ta progression ?"}
+                    />
                   </section>
                 </>
               ),

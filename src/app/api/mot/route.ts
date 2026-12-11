@@ -2,7 +2,8 @@ import { isCrossSiteWrite } from "@/lib/auth/session";
 import { classifyDifficulty } from "@/lib/difficulty/classify";
 import { MAX_TAP_TEXT, tokenAt } from "@/lib/dictionary/tap";
 import { limitByIp } from "@/lib/security/rate-limit";
-import { toHiragana, getJapaneseTokenizer } from "@/lib/tokenizer/japanese-tokenizer";
+import { katakanaToHiragana } from "@/lib/japanese/script";
+import { getJapaneseTokenizer } from "@/lib/tokenizer/japanese-tokenizer";
 import { translatePartOfSpeech } from "@/lib/tokenizer/part-of-speech-labels";
 import { findFreeMeanings } from "@/lib/translation/translate";
 
@@ -25,7 +26,14 @@ export async function POST(request: Request) {
   const text = typeof candidate.text === "string" ? candidate.text : "";
   const offset = candidate.offset;
 
-  if (!text.trim() || text.length > MAX_TAP_TEXT || typeof offset !== "number" || !Number.isInteger(offset) || offset < 0 || offset >= text.length) {
+  if (
+    !text.trim() ||
+    text.length > MAX_TAP_TEXT ||
+    typeof offset !== "number" ||
+    !Number.isInteger(offset) ||
+    offset < 0 ||
+    offset >= text.length
+  ) {
     return Response.json({ error: "Mot introuvable." }, { status: 400 });
   }
 
@@ -40,7 +48,7 @@ export async function POST(request: Request) {
     return Response.json({
       word: {
         surface: token.surface,
-        reading: token.reading ? toHiragana(token.reading) : null,
+        reading: token.reading ? katakanaToHiragana(token.reading) : null,
         lemma,
         kind: translatePartOfSpeech(token.partOfSpeech),
         level: classifyDifficulty(lemma, token.reading ?? null, token.partOfSpeech),

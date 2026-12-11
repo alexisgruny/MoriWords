@@ -1,6 +1,11 @@
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
-import { MAX_ANALYSIS_TEXT_LENGTH, MAX_SEARCH_LENGTH, MAX_TITLE_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
+import {
+  MAX_ANALYSIS_TEXT_LENGTH,
+  MAX_SEARCH_LENGTH,
+  MAX_TITLE_LENGTH,
+  tooLongResponse,
+} from "@/lib/security/input-limits";
 import { limitUserWrites } from "@/lib/security/rate-limit";
 
 // Forme attendue du corps de la requête pour créer un texte source.
@@ -10,9 +15,7 @@ type CreateSourceTextBody = {
 };
 
 // Vérifie que le corps de la requête a au moins un champ "content".
-function isCreateSourceTextBody(
-  value: unknown,
-): value is CreateSourceTextBody {
+function isCreateSourceTextBody(value: unknown): value is CreateSourceTextBody {
   return typeof value === "object" && value !== null && "content" in value;
 }
 
@@ -31,15 +34,8 @@ export async function POST(request: Request) {
   try {
     const body: unknown = await request.json();
 
-    if (
-      !isCreateSourceTextBody(body) ||
-      typeof body.content !== "string" ||
-      body.content.trim().length === 0
-    ) {
-      return Response.json(
-        { error: "Le contenu du texte est requis." },
-        { status: 400 },
-      );
+    if (!isCreateSourceTextBody(body) || typeof body.content !== "string" || body.content.trim().length === 0) {
+      return Response.json({ error: "Le contenu du texte est requis." }, { status: 400 });
     }
 
     if (body.content.length > MAX_ANALYSIS_TEXT_LENGTH) {
@@ -71,10 +67,7 @@ export async function POST(request: Request) {
 
     return Response.json({ sourceText }, { status: 201 });
   } catch {
-    return Response.json(
-      { error: "Impossible de sauvegarder le texte." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de sauvegarder le texte." }, { status: 500 });
   }
 }
 
@@ -99,9 +92,7 @@ export async function GET(request: Request) {
     const query = (searchParams.get("q")?.trim() ?? "").slice(0, MAX_SEARCH_LENGTH);
 
     const limitParam = Number(searchParams.get("limit"));
-    const limit = Number.isInteger(limitParam) && limitParam > 0
-      ? Math.min(limitParam, MAX_LIMIT)
-      : DEFAULT_LIMIT;
+    const limit = Number.isInteger(limitParam) && limitParam > 0 ? Math.min(limitParam, MAX_LIMIT) : DEFAULT_LIMIT;
 
     const offsetParam = Number(searchParams.get("offset"));
     const offset = Number.isInteger(offsetParam) && offsetParam > 0 ? offsetParam : 0;
@@ -128,9 +119,6 @@ export async function GET(request: Request) {
 
     return Response.json({ sourceTexts, total, hasMore: offset + sourceTexts.length < total });
   } catch {
-    return Response.json(
-      { error: "Impossible de récupérer les textes." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de récupérer les textes." }, { status: 500 });
   }
 }

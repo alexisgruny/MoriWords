@@ -4,13 +4,11 @@ import { useEffect, useRef, useState } from "react";
 
 import { useIsPhone } from "@/components/paged-list";
 import { WritingCanvas } from "@/components/writing-canvas";
-import { isWritingSuccess, type WritingResult } from "@/lib/writing/writing";
+import { isWritingSuccess, kanjiToDraw, type WritingResult } from "@/lib/writing/writing";
 
-// Kanji (et 々) d'un mot : les caractères à dessiner ; les kana restent écrits.
-const KANJI = /[一-鿿々]/;
-
+// Un mot à écrire a au moins un kanji avec un tracé (voir kanjiToDraw).
 export function hasKanjiToWrite(word: string): boolean {
-  return KANJI.test(word);
+  return kanjiToDraw(word).length > 0;
 }
 
 export type WordWritingResult = { success: boolean; mistakes: number; assisted: boolean };
@@ -21,7 +19,7 @@ export type WordWritingResult = { success: boolean; mistakes: number; assisted: 
 export function WriteWord({ word, onDone }: { word: string; onDone: (result: WordWritingResult) => void }) {
   const isPhone = useIsPhone();
   const characters = [...word];
-  const kanjiPositions = characters.flatMap((character, index) => (KANJI.test(character) ? [index] : []));
+  const kanjiPositions = kanjiToDraw(word);
   const [results, setResults] = useState<WritingResult[]>([]);
   const current = kanjiPositions[results.length];
   const rootRef = useRef<HTMLDivElement>(null);
@@ -57,7 +55,9 @@ export function WriteWord({ word, onDone }: { word: string; onDone: (result: Wor
             <span
               key={index}
               className={`mx-0.5 inline-block h-[1.1em] w-[1.1em] rounded-md border-2 align-middle ${
-                index === current ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-dashed border-[var(--line-strong)]"
+                index === current
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                  : "border-dashed border-[var(--line-strong)]"
               }`}
               aria-hidden="true"
             />
@@ -71,7 +71,12 @@ export function WriteWord({ word, onDone }: { word: string; onDone: (result: Wor
               Kanji {results.length + 1} sur {kanjiPositions.length}
             </p>
           ) : null}
-          <WritingCanvas key={`${current}-${characters[current]}`} character={characters[current]} size={isPhone ? 186 : 240} onComplete={handleComplete} />
+          <WritingCanvas
+            key={`${current}-${characters[current]}`}
+            character={characters[current]}
+            size={isPhone ? 186 : 240}
+            onComplete={handleComplete}
+          />
         </>
       ) : null}
     </div>

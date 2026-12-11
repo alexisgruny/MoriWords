@@ -1,7 +1,7 @@
 // Vraie DB Postgres : résumé du jour d'un compte jetable, aucun appel à Claude.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { getTodaySummary } from "./today";
 

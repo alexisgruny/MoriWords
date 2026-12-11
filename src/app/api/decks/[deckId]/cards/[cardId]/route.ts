@@ -9,10 +9,7 @@ import { limitUserWrites } from "@/lib/security/rate-limit";
 // deck. Un déplacement est refusé si le deck cible a déjà ce mot (la
 // contrainte @@unique([deckId, lemma, ...]) l'empêcherait de toute façon,
 // mais on le détecte avant pour renvoyer un message clair).
-export async function PATCH(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string; cardId: string }> },
-) {
+export async function PATCH(request: Request, { params }: { params: Promise<{ deckId: string; cardId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
@@ -53,10 +50,10 @@ export async function PATCH(
         return Response.json({ error: "Deck de destination introuvable." }, { status: 404 });
       }
 
-    const locked = await rejectIfOfficialDeck(targetDeckId);
-    if (locked) {
-      return locked;
-    }
+      const locked = await rejectIfOfficialDeck(targetDeckId);
+      if (locked) {
+        return locked;
+      }
 
       const conflict = await prisma.card.findUnique({
         where: {
@@ -70,10 +67,7 @@ export async function PATCH(
       });
 
       if (conflict) {
-        return Response.json(
-          { error: `« ${card.lemma} » existe déjà dans « ${targetDeck.name} ».` },
-          { status: 409 },
-        );
+        return Response.json({ error: `« ${card.lemma} » existe déjà dans « ${targetDeck.name} ».` }, { status: 409 });
       }
 
       const moved = await prisma.card.update({ where: { id: cardId }, data: { deckId: targetDeckId } });
@@ -108,10 +102,7 @@ export async function PATCH(
 }
 
 // Supprime définitivement une carte (et ses occurrences/révisions liées) d'un deck.
-export async function DELETE(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string; cardId: string }> },
-) {
+export async function DELETE(request: Request, { params }: { params: Promise<{ deckId: string; cardId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;
@@ -128,10 +119,7 @@ export async function DELETE(
     const card = await findOwnedCard(deckId, cardId, user.id);
 
     if (!card) {
-      return Response.json(
-        { error: "Carte introuvable pour ce deck." },
-        { status: 404 },
-      );
+      return Response.json({ error: "Carte introuvable pour ce deck." }, { status: 404 });
     }
 
     const locked = await rejectIfOfficialDeck(deckId);
@@ -144,9 +132,6 @@ export async function DELETE(
     return Response.json({ success: true });
   } catch (error) {
     console.error("Failed to delete card:", error);
-    return Response.json(
-      { error: "Impossible de supprimer la carte." },
-      { status: 500 },
-    );
+    return Response.json({ error: "Impossible de supprimer la carte." }, { status: 500 });
   }
 }

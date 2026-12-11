@@ -28,7 +28,11 @@ export function ComboBadge({ combo }: { combo: number }) {
   }
   const message = comboMessage(combo);
   return (
-    <span key={combo} className="combo-pop inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-dark)]" aria-live="polite">
+    <span
+      key={combo}
+      className="combo-pop inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-dark)]"
+      aria-live="polite"
+    >
       <span aria-hidden="true">🔥</span>
       {combo} d&apos;affilée
       {message ? <span className="font-semibold">· {message}</span> : null}

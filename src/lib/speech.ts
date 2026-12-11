@@ -26,7 +26,9 @@ type VoiceLike = Pick<SpeechSynthesisVoice, "lang" | "name" | "localService">;
 export function pickJapaneseVoice<T extends VoiceLike>(voices: T[]): T | undefined {
   const japanese = voices.filter((voice) => voice.lang.replace("_", "-").toLowerCase().startsWith("ja"));
   // D'abord une bonne voix, puis une voix locale (sans délai réseau), puis la première venue.
-  return japanese.find((voice) => GOOD_VOICE.test(voice.name)) ?? japanese.find((voice) => voice.localService) ?? japanese[0];
+  return (
+    japanese.find((voice) => GOOD_VOICE.test(voice.name)) ?? japanese.find((voice) => voice.localService) ?? japanese[0]
+  );
 }
 
 export function speakJapanese(text: string, rate = LEARNER_RATE) {

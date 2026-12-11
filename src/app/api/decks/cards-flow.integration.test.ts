@@ -1,4 +1,4 @@
-// Runs against the real local Postgres DB (same DATABASE_URL as `npm run dev`),
+// Runs against the real local Postgres test DB (moriwords_test, see vitest.config.mts),
 // exercising the actual route handlers end to end instead of mocked Prisma calls.
 // This mirrors the manual flow already validated by hand during development.
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -7,7 +7,7 @@ const { testUser } = vi.hoisted(() => ({ testUser: { id: "", email: "" } }));
 
 vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { POST as createSourceText } from "@/app/api/source-texts/route";
 import { POST as createDeck } from "@/app/api/decks/route";
@@ -92,7 +92,11 @@ describe("card lifecycle (integration, real DB)", () => {
       }),
       { params },
     );
-    const add2 = (await add2Response.json()) as { card: { id: string }; alreadyExisted: boolean; occurrenceCount: number };
+    const add2 = (await add2Response.json()) as {
+      card: { id: string };
+      alreadyExisted: boolean;
+      occurrenceCount: number;
+    };
     expect(add2.alreadyExisted).toBe(true);
     expect(add2.card.id).toBe(cardId);
     expect(add2.occurrenceCount).toBe(2);
@@ -127,15 +131,17 @@ describe("card lifecycle (integration, real DB)", () => {
     expect(stats.totalReviews).toBe(1);
     expect(stats.successRate).toBe(1);
 
-    const deleteResponse = await deleteCard(new Request(`http://localhost/api/decks/${deckId}/cards/${cardId}`, {
-      method: "DELETE",
-    }), { params: reviewParams });
+    const deleteResponse = await deleteCard(
+      new Request(`http://localhost/api/decks/${deckId}/cards/${cardId}`, {
+        method: "DELETE",
+      }),
+      { params: reviewParams },
+    );
     expect(deleteResponse.status).toBe(200);
 
-    const cardsAfterDeleteResponse = await getDeckCards(
-      new Request(`http://localhost/api/decks/${deckId}/cards`),
-      { params },
-    );
+    const cardsAfterDeleteResponse = await getDeckCards(new Request(`http://localhost/api/decks/${deckId}/cards`), {
+      params,
+    });
     const cardsAfterDelete = (await cardsAfterDeleteResponse.json()) as { cards: unknown[] };
     expect(cardsAfterDelete.cards).toHaveLength(0);
   });
@@ -180,5 +186,27 @@ describe("card lifecycle (integration, real DB)", () => {
     expect(bulk.alreadyExisted).toBe(true);
     expect(bulk.card.id).toBe(translated.card.id);
     expect(bulk.card.meaning).toBe("manger");
+  });
+
+  it("enregistre la lecture de la forme du dictionnaire pour une forme conjuguée", async () => {
+    const deckResponse = await createDeck(
+      jsonRequest("http://localhost/api/decks", { name: `Integration test deck ${Date.now()}` }),
+    );
+    const deck = (await deckResponse.json()) as { deck: { id: string } };
+    deckIdsToCleanUp.push(deck.deck.id);
+    const params = Promise.resolve({ deckId: deck.deck.id });
+
+    // Le texte contenait 食べた : kuromoji donne la lecture de cette forme.
+    const response = await addCard(
+      jsonRequest(`http://localhost/api/decks/${deck.deck.id}/cards`, {
+        lemma: "食べる",
+        surface: "食べ",
+        reading: "たべ",
+        meaning: "manger",
+      }),
+      { params },
+    );
+    const added = (await response.json()) as { card: { reading: string | null } };
+    expect(added.card.reading).toBe("たべる");
   });
 });

@@ -7,14 +7,7 @@ import { FadeIn } from "@/components/fade-in";
 import { ProgressBar } from "@/components/progress-bar";
 
 type ExerciseSource =
-  | "kana"
-  | "kana-writing"
-  | "grammar"
-  | "conjugation"
-  | "kanji"
-  | "kanji-reading"
-  | "kanji-writing"
-  | "examples";
+  "kana" | "kana-writing" | "grammar" | "conjugation" | "kanji" | "kanji-reading" | "kanji-writing" | "examples";
 
 type SourceStats = { source: ExerciseSource; total: number; correct: number; rate: number };
 
@@ -99,7 +92,8 @@ export function ExerciseStatsPanel() {
           Mes statistiques
         </h2>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          {error ?? "Ton taux de réussite par exercice et les points à revoir apparaîtront ici après quelques exercices."}
+          {error ??
+            "Ton taux de réussite par exercice et les points à revoir apparaîtront ici après quelques exercices."}
         </p>
       </section>
     );
@@ -143,8 +137,8 @@ export function ExerciseStatsPanel() {
 
         {stats.weakPoints.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">
-            Rien à signaler pour l&apos;instant&nbsp;: un point apparaît ici à partir de 2 tentatives
-            et sous 80 % de bonnes réponses.
+            Rien à signaler pour l&apos;instant&nbsp;: un point apparaît ici à partir de 2 tentatives et sous 80 % de
+            bonnes réponses.
           </p>
         ) : (
           <ul className="flex flex-col gap-2">

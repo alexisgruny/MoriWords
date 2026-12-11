@@ -10,7 +10,7 @@ vi.mock("@/lib/auth/session", () => ({
 vi.mock("@/lib/security/rate-limit", () => ({ limitUserWrites: async () => null }));
 
 import { GET, POST } from "@/app/api/classement/route";
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { displayName, startOfWeek } from "./leaderboard";
 
@@ -30,7 +30,8 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-const post = (body: unknown) => POST(new Request("http://localhost/api/classement", { method: "POST", body: JSON.stringify(body) }));
+const post = (body: unknown) =>
+  POST(new Request("http://localhost/api/classement", { method: "POST", body: JSON.stringify(body) }));
 const get = () => GET(new Request("http://localhost/api/classement?jeu=tri"));
 
 describe("classement du grand tri", () => {
@@ -40,7 +41,10 @@ describe("classement du grand tri", () => {
     expect((await post({ jeu: "tri", score: 800 })).status).toBe(201);
     current.user = bob;
     const response = await post({ jeu: "tri", score: 2500 });
-    const data = (await response.json()) as { top: { score: number; isMe: boolean }[]; me: { rank: number; score: number } };
+    const data = (await response.json()) as {
+      top: { score: number; isMe: boolean }[];
+      me: { rank: number; score: number };
+    };
     expect(data.top.map((row) => row.score)).toEqual([2500, 1200]);
     expect(data.top[0].isMe).toBe(true);
     expect(data.me).toEqual({ rank: 1, score: 2500 });
@@ -59,9 +63,14 @@ describe("classement du grand tri", () => {
 
   it("ranks the current week on its own", async () => {
     // Un score d'il y a deux semaines compte au classement général seulement.
-    await prisma.gameScore.create({ data: { userId: alice.id, game: "tri", score: 9000, createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000) } });
+    await prisma.gameScore.create({
+      data: { userId: alice.id, game: "tri", score: 9000, createdAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000) },
+    });
     current.user = alice;
-    const data = (await (await get()).json()) as { top: { score: number }[]; week: { top: { score: number }[]; me: { rank: number; score: number } } };
+    const data = (await (await get()).json()) as {
+      top: { score: number }[];
+      week: { top: { score: number }[]; me: { rank: number; score: number } };
+    };
     expect(data.top.map((row) => row.score)).toEqual([9000, 2500]);
     expect(data.week.top.map((row) => row.score)).toEqual([2500, 1200]);
     expect(data.week.me).toEqual({ rank: 2, score: 1200 });

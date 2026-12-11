@@ -95,19 +95,28 @@ describe("translateText", () => {
   it("reads and writes the cache under the normalized key, and still finds older entries", async () => {
     process.env.ANTHROPIC_API_KEY = "test-key";
     lookupLocalMeaningMock.mockReturnValue(null);
-    vi.mocked(prisma.translationCache.findUnique).mockImplementation((async (args: { where: { lemma_sourceLanguage_targetLanguage: { lemma: string } } }) =>
-      args.where.lemma_sourceLanguage_targetLanguage.lemma === "ありがとう。" ? { lemma: "ありがとう。", translation: "merci", explanation: "" } : null) as never);
+    vi.mocked(prisma.translationCache.findUnique).mockImplementation((async (args: {
+      where: { lemma_sourceLanguage_targetLanguage: { lemma: string } };
+    }) =>
+      args.where.lemma_sourceLanguage_targetLanguage.lemma === "ありがとう。"
+        ? { lemma: "ありがとう。", translation: "merci", explanation: "" }
+        : null) as never);
 
     // Entrée ancienne, enregistrée avec son 。 : retrouvée sans appel.
     await expect(translateText("ありがとう。", "ja", "fr")).resolves.toMatchObject({ translation: "merci" });
-    expect(vi.mocked(prisma.translationCache.findUnique).mock.calls[0][0]).toMatchObject({ where: { lemma_sourceLanguage_targetLanguage: { lemma: "ありがとう" } } });
+    expect(vi.mocked(prisma.translationCache.findUnique).mock.calls[0][0]).toMatchObject({
+      where: { lemma_sourceLanguage_targetLanguage: { lemma: "ありがとう" } },
+    });
     expect(messagesCreateMock).not.toHaveBeenCalled();
     vi.mocked(prisma.translationCache.findUnique).mockReset();
   });
 
   it("uses the local dictionary before Claude, without writing to the cache", async () => {
     process.env.ANTHROPIC_API_KEY = "test-key";
-    lookupLocalMeaningMock.mockReturnValue({ translation: "je, moi", explanation: "Sens tiré du vocabulaire des cours MoriWords." });
+    lookupLocalMeaningMock.mockReturnValue({
+      translation: "je, moi",
+      explanation: "Sens tiré du vocabulaire des cours MoriWords.",
+    });
 
     const result = await translateText("私", "ja", "fr");
 
@@ -128,7 +137,10 @@ describe("translateText", () => {
   it("falls back to the generic meaning when Claude is refused for a word in context", async () => {
     process.env.ANTHROPIC_API_KEY = "test-key";
     quotaMock.mockResolvedValue("Réservé aux testeurs.");
-    lookupLocalMeaningMock.mockReturnValue({ translation: "je, moi", explanation: "Sens tiré du vocabulaire des cours MoriWords." });
+    lookupLocalMeaningMock.mockReturnValue({
+      translation: "je, moi",
+      explanation: "Sens tiré du vocabulaire des cours MoriWords.",
+    });
 
     const result = await translateText("私", "ja", "fr", "私は毎朝コーヒーを飲みます。");
 
@@ -223,7 +235,7 @@ describe("translateText", () => {
       content: [
         {
           type: "text",
-          text: "```json\n{\"translation\":\"moi\",\"explanation\":\"Le mot 私 signifie ‘moi’.\"}\n```",
+          text: '```json\n{"translation":"moi","explanation":"Le mot 私 signifie ‘moi’."}\n```',
         },
       ],
     });

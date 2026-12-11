@@ -3,7 +3,14 @@
 import { useSyncExternalStore } from "react";
 
 import { trackEvent } from "@/lib/analytics/track";
-import { type Achievement, type AchievementEvent, type AchievementState, EMPTY_STATE, applyEvent, parseState } from "@/lib/achievements/achievements";
+import {
+  type Achievement,
+  type AchievementEvent,
+  type AchievementState,
+  EMPTY_STATE,
+  applyEvent,
+  parseState,
+} from "@/lib/achievements/achievements";
 
 // Stockage navigateur des succès. Tout accès peut échouer (navigation privée,
 // stockage bloqué) : on continue alors sans rien garder.

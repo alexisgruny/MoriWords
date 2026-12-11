@@ -4,34 +4,26 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { authClient } from "@/lib/auth/auth-client";
+import { WORDS_DECK_KEY, rememberDeck, rememberedDeck } from "@/lib/decks/remembered-deck";
 import type { DeckSummary } from "@/types/shared";
 
-// Dernier deck choisi, pour ne pas le redemander à chaque partie.
-const STORAGE_KEY = "moriwords-words-deck";
-
-function rememberedDeck(): string | null {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function rememberDeck(deckId: string) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, deckId);
-  } catch {
-    // Stockage indisponible : on redemandera le deck la prochaine fois.
-  }
-}
-
-type WordToAdd = { written: string; kana: string; fr: string };
+type WordToAdd = { written: string; kana: string | null; fr: string };
 type State = "idle" | "loading" | "choosing" | "added" | "error";
 
-// Bouton « Ajouter ces mots à un deck » en fin de jeu (les mots ratés). Le
-// sens et la lecture viennent du jeu : pas de traduction par Claude. Les mots
-// déjà dans le deck sont laissés tels quels.
-export function AddWordsToDeck({ words }: { words: WordToAdd[] }) {
+// Bouton « Ajouter ces mots à un deck » : en fin de jeu (les mots ratés), dans
+// une leçon (son vocabulaire, ses kanji). Le sens et la lecture sont déjà
+// connus : pas de traduction par Claude. Les mots déjà dans le deck sont
+// laissés tels quels.
+// label, newDeck : libellé du bouton et deck créé si l'élève n'en a aucun.
+export function AddWordsToDeck({
+  words,
+  label,
+  newDeck = { name: "Mots à revoir", description: "Les mots ratés dans les mini-jeux." },
+}: {
+  words: WordToAdd[];
+  label?: string;
+  newDeck?: { name: string; description: string };
+}) {
   const { data: session } = authClient.useSession();
   const [state, setState] = useState<State>("idle");
   const [decks, setDecks] = useState<DeckSummary[]>([]);
@@ -47,16 +39,17 @@ export function AddWordsToDeck({ words }: { words: WordToAdd[] }) {
   async function add(targetId: string, loaded: DeckSummary[]) {
     setState("loading");
     setDeckId(targetId);
-    rememberDeck(targetId);
+    rememberDeck(WORDS_DECK_KEY, targetId);
     const known = new Set(loaded.find((deck) => deck.id === targetId)?.cards.map((card) => card.lemma) ?? []);
     const missing = words.filter((word) => !known.has(word.written));
     try {
-      // Un par un : la route d'ajout traite un mot à la fois.
-      for (const word of missing) {
-        const response = await fetch(`/api/decks/${targetId}/cards`, {
+      if (missing.length > 0) {
+        const response = await fetch(`/api/decks/${targetId}/cards/bulk`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ lemma: word.written, reading: word.kana, meaning: word.fr }),
+          body: JSON.stringify({
+            cards: missing.map((word) => ({ lemma: word.written, reading: word.kana, meaning: word.fr })),
+          }),
         });
         if (!response.ok) {
           setState("error");
@@ -70,13 +63,13 @@ export function AddWordsToDeck({ words }: { words: WordToAdd[] }) {
     }
   }
 
-  // Pas encore de deck : on en crée un (« Mots à revoir ») et on y ajoute les mots.
+  // Pas encore de deck : on en crée un et on y ajoute les mots.
   async function createAndAdd() {
     try {
       const response = await fetch("/api/decks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: "Mots à revoir", description: "Les mots ratés dans les mini-jeux." }),
+        body: JSON.stringify(newDeck),
       });
       const data = (await response.json()) as { deck?: DeckSummary };
       if (!response.ok || !data.deck) {
@@ -106,7 +99,7 @@ export function AddWordsToDeck({ words }: { words: WordToAdd[] }) {
         await createAndAdd();
         return;
       }
-      const remembered = rememberedDeck();
+      const remembered = rememberedDeck(WORDS_DECK_KEY);
       const initial = loaded.find((deck) => deck.id === remembered)?.id ?? loaded[0].id;
       if (loaded.length === 1) {
         await add(initial, loaded);
@@ -161,8 +154,13 @@ export function AddWordsToDeck({ words }: { words: WordToAdd[] }) {
 
   return (
     <div className={box}>
-      <button type="button" onClick={() => void open()} disabled={state === "loading"} className="secondary-button text-sm!">
-        {state === "loading" ? "Ajout…" : `＋ Ajouter ${words.length > 1 ? "ces mots" : "ce mot"} à un deck`}
+      <button
+        type="button"
+        onClick={() => void open()}
+        disabled={state === "loading"}
+        className="secondary-button text-sm!"
+      >
+        {state === "loading" ? "Ajout…" : (label ?? `＋ Ajouter ${words.length > 1 ? "ces mots" : "ce mot"} à un deck`)}
       </button>
       {state === "error" ? (
         <span className="text-[var(--accent-dark)]" role="alert">

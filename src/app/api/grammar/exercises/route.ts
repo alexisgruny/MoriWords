@@ -46,9 +46,7 @@ export async function POST(request: Request) {
     const candidate = typeof body === "object" && body !== null ? (body as Record<string, unknown>) : {};
 
     const source: Source = SOURCES.includes(candidate.source as Source) ? (candidate.source as Source) : "grammar";
-    const level = GRAMMAR_LEVELS.includes(candidate.level as GrammarLevel)
-      ? (candidate.level as GrammarLevel)
-      : "all";
+    const level = GRAMMAR_LEVELS.includes(candidate.level as GrammarLevel) ? (candidate.level as GrammarLevel) : "all";
     const excludeIds = boundedStringList(candidate.excludeIds);
     // "choice" : QCM, les choix (bonne réponse comprise) sont renvoyés avec l'exercice.
     const isChoice = candidate.format === "choice";

@@ -1,9 +1,8 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { buildChallenge } from "@/lib/daily-challenge/challenge";
 import { prisma } from "@/lib/db/prisma";
+import { hasKanji } from "@/lib/japanese/script";
 import { getJapaneseTokenizer } from "@/lib/tokenizer/japanese-tokenizer";
-
-const HAS_KANJI = /\p{Script=Han}/u;
 
 // Lecture en kana d'une phrase (découpage local, sans Claude), pour qu'un
 // débutant puisse lire les choix écrits en kanji à la correction.
@@ -20,7 +19,7 @@ async function readingOf(text: string): Promise<string> {
     result += text.slice(cursor, at);
     const next = tokens[index + 1]?.surface ?? "";
     const reading = token.surface === "何" && /^[とでだの]/.test(next) ? "なん" : token.reading;
-    result += HAS_KANJI.test(token.surface) && reading ? reading : token.surface;
+    result += hasKanji(token.surface) && reading ? reading : token.surface;
     cursor = at + token.surface.length;
   });
   return result + text.slice(cursor);
@@ -46,14 +45,19 @@ export async function GET(request: Request) {
     if (!Array.isArray(items)) {
       const built = await Promise.all(
         buildChallenge(day).map(async (item) => {
-          const withKanji = item.choices.filter((choice) => HAS_KANJI.test(choice));
-          const readings = Object.fromEntries(await Promise.all(withKanji.map(async (choice) => [choice, await readingOf(choice)] as const)));
+          const withKanji = item.choices.filter((choice) => hasKanji(choice));
+          const readings = Object.fromEntries(
+            await Promise.all(withKanji.map(async (choice) => [choice, await readingOf(choice)] as const)),
+          );
           return { ...item, readings };
         }),
       );
       // Deux premières demandes simultanées : la première écrite gagne, et
       // les deux renvoient celle-là.
-      await prisma.dailyChallenge.createMany({ data: [{ day, items: built as unknown as Prisma.InputJsonValue }], skipDuplicates: true });
+      await prisma.dailyChallenge.createMany({
+        data: [{ day, items: built as unknown as Prisma.InputJsonValue }],
+        skipDuplicates: true,
+      });
       items = (await prisma.dailyChallenge.findUniqueOrThrow({ where: { day } })).items;
     }
     return Response.json({ day, items }, { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400" } });

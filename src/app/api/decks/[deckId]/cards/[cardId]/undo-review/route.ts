@@ -8,10 +8,7 @@ import { limitUserWrites } from "@/lib/security/rate-limit";
 // l'entrée d'historique correspondante. Ne remonte que d'un cran (pas de pile
 // d'annulations multiples) : si on annule à nouveau, on annule la révision
 // précédente, et ainsi de suite.
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ deckId: string; cardId: string }> },
-) {
+export async function POST(request: Request, { params }: { params: Promise<{ deckId: string; cardId: string }> }) {
   const user = await requireUser(request);
   if (user instanceof Response) {
     return user;

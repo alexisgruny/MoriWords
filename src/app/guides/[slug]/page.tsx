@@ -16,7 +16,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const guide = findGuide((await params).slug);
-  return guide ? pageMetadata({ title: guide.seoTitle, description: guide.description, path: `/guides/${guide.slug}` }) : { title: "Guides · MoriWords" };
+  return guide
+    ? pageMetadata({ title: guide.seoTitle, description: guide.description, path: `/guides/${guide.slug}` })
+    : { title: "Guides · MoriWords" };
 }
 
 export default async function GuidePage({ params }: PageProps<"/guides/[slug]">) {
@@ -86,22 +88,31 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                       pageSize={1}
                       label="partie"
                       className="flex flex-col"
-                      blocks={groupAnnouncements([
-                        ...section.paragraphs.map((paragraph) => (
-                          <p key={paragraph} className="mt-2 leading-[1.6] text-[var(--ink)] max-md:text-[0.95rem] max-md:leading-[1.5] sm:mt-3">
-                            {paragraph}
-                          </p>
-                        )),
-                        ...(section.list
-                          ? [
-                              <ListTag key="liste" className={`mt-2 flex flex-col gap-1 pl-5 leading-[1.45] max-md:text-[0.95rem] sm:gap-1.5 sm:leading-[1.5] text-[var(--ink)] sm:mt-3 ${section.ordered ? "list-decimal" : "list-disc"}`}>
-                                {section.list.map((item) => (
-                                  <li key={item}>{item}</li>
-                                ))}
-                              </ListTag>,
-                            ]
-                          : []),
-                      ], [...section.paragraphs.map((paragraph) => paragraph.trimEnd().endsWith(":")), false])}
+                      blocks={groupAnnouncements(
+                        [
+                          ...section.paragraphs.map((paragraph) => (
+                            <p
+                              key={paragraph}
+                              className="mt-2 leading-[1.6] text-[var(--ink)] max-md:text-[0.95rem] max-md:leading-[1.5] sm:mt-3"
+                            >
+                              {paragraph}
+                            </p>
+                          )),
+                          ...(section.list
+                            ? [
+                                <ListTag
+                                  key="liste"
+                                  className={`mt-2 flex flex-col gap-1 pl-5 leading-[1.45] max-md:text-[0.95rem] sm:gap-1.5 sm:leading-[1.5] text-[var(--ink)] sm:mt-3 ${section.ordered ? "list-decimal" : "list-disc"}`}
+                                >
+                                  {section.list.map((item) => (
+                                    <li key={item}>{item}</li>
+                                  ))}
+                                </ListTag>,
+                              ]
+                            : []),
+                        ],
+                        [...section.paragraphs.map((paragraph) => paragraph.trimEnd().endsWith(":")), false],
+                      )}
                     />
                   </section>
                 ),
@@ -114,7 +125,11 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                 <section className="panel flex flex-col gap-3">
                   <h2 className="text-lg font-bold text-[var(--ink)]">Pour continuer</h2>
                   {guide.links.map((link, index) => (
-                    <Link key={link.href} href={link.href} className={`${index === 0 ? "primary-button" : "secondary-button"} text-center`}>
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`${index === 0 ? "primary-button" : "secondary-button"} text-center`}
+                    >
                       {link.label} →
                     </Link>
                   ))}

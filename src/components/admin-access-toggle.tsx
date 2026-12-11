@@ -5,7 +5,13 @@ import { useState } from "react";
 import { readApiError } from "@/lib/api-error";
 
 // Bouton de /admin : passe un compte de démo à testeur (ou l'inverse).
-export function AdminAccessToggle({ userId, initialLevel }: { userId: string; initialLevel: "demo" | "tester" | "owner" }) {
+export function AdminAccessToggle({
+  userId,
+  initialLevel,
+}: {
+  userId: string;
+  initialLevel: "demo" | "tester" | "owner";
+}) {
   const [level, setLevel] = useState(initialLevel);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -38,7 +44,9 @@ export function AdminAccessToggle({ userId, initialLevel }: { userId: string; in
 
   return (
     <span className="flex items-center gap-2">
-      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${level === "tester" ? "bg-[var(--success-soft)] text-[var(--success-dark)]" : "bg-[var(--tint)]"}`}>
+      <span
+        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${level === "tester" ? "bg-[var(--success-soft)] text-[var(--success-dark)]" : "bg-[var(--tint)]"}`}
+      >
         {level === "tester" ? "Testeur" : "Démo"}
       </span>
       <button type="button" onClick={toggle} disabled={saving} className="link-button text-xs!">

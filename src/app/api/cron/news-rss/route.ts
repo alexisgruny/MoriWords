@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 
+import { ownerEmail } from "@/lib/auth/owner";
 import { prisma } from "@/lib/db/prisma";
 import { NewsRssServiceError, ingestNextNewsArticle } from "@/lib/feeds/news-rss";
 
@@ -32,8 +33,8 @@ export async function GET(request: Request) {
   try {
     // Les textes appartiennent à un compte : l'import automatique alimente
     // celui du propriétaire du site (OWNER_EMAIL).
-    const ownerEmail = process.env.OWNER_EMAIL?.trim().toLowerCase();
-    const owner = ownerEmail ? await prisma.user.findUnique({ where: { email: ownerEmail } }) : null;
+    const email = ownerEmail();
+    const owner = email ? await prisma.user.findUnique({ where: { email } }) : null;
 
     if (!owner) {
       return Response.json({ imported: 0, sourceTextIds: [] });

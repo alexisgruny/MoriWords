@@ -1,5 +1,5 @@
-import { isAdminEmail } from "@/lib/admin/usage-stats";
 import { DELETE_ACCOUNT_CONFIRMATION } from "@/lib/auth/account";
+import { isOwner } from "@/lib/auth/owner";
 import { requireUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/prisma";
 
@@ -12,10 +12,28 @@ export async function GET(request: Request) {
   }
 
   try {
-    const [account, decks, sourceTexts, vocabulary, exerciseAttempts, lessonProgress, examAttempts, feedback] = await Promise.all([
+    const [
+      account,
+      decks,
+      sourceTexts,
+      vocabulary,
+      exerciseAttempts,
+      lessonProgress,
+      examAttempts,
+      feedback,
+      kanjiMarks,
+    ] = await Promise.all([
       prisma.user.findUnique({
         where: { id: user.id },
-        select: { name: true, email: true, createdAt: true, hideCourse: true, newCardsPerDay: true, access: true, accounts: { select: { providerId: true } } },
+        select: {
+          name: true,
+          email: true,
+          createdAt: true,
+          hideCourse: true,
+          newCardsPerDay: true,
+          access: true,
+          accounts: { select: { providerId: true } },
+        },
       }),
       prisma.deck.findMany({
         where: { userId: user.id },
@@ -65,12 +83,25 @@ export async function GET(request: Request) {
       prisma.examAttempt.findMany({
         where: { userId: user.id },
         orderBy: { startedAt: "asc" },
-        select: { level: true, startedAt: true, finishedAt: true, score: true, total: true, passed: true, results: true },
+        select: {
+          level: true,
+          startedAt: true,
+          finishedAt: true,
+          score: true,
+          total: true,
+          passed: true,
+          results: true,
+        },
       }),
       prisma.feedback.findMany({
         where: { userId: user.id },
         orderBy: { createdAt: "asc" },
         select: { message: true, page: true, createdAt: true },
+      }),
+      prisma.kanjiMark.findMany({
+        where: { userId: user.id },
+        orderBy: { updatedAt: "asc" },
+        select: { kanji: true, known: true, updatedAt: true },
       }),
     ]);
 
@@ -91,6 +122,7 @@ export async function GET(request: Request) {
       lessonProgress,
       examAttempts,
       feedback,
+      kanjiMarks,
     };
 
     return new Response(JSON.stringify(payload, null, 2), {
@@ -117,8 +149,7 @@ export async function DELETE(request: Request) {
 
   try {
     const body: unknown = await request.json().catch(() => null);
-    const confirmation =
-      typeof body === "object" && body !== null && "confirmation" in body ? body.confirmation : null;
+    const confirmation = typeof body === "object" && body !== null && "confirmation" in body ? body.confirmation : null;
 
     if (confirmation !== DELETE_ACCOUNT_CONFIRMATION) {
       return Response.json(
@@ -130,7 +161,7 @@ export async function DELETE(request: Request) {
     // Le compte propriétaire ne se supprime pas d'ici : les emails n'étant
     // pas vérifiés, l'adresse OWNER_EMAIL libérée pourrait être réinscrite
     // par quelqu'un d'autre, qui obtiendrait alors l'accès à /admin.
-    if (isAdminEmail(user.email)) {
+    if (isOwner(user.email)) {
       return Response.json(
         { error: "Le compte propriétaire du site ne peut pas être supprimé depuis cette page." },
         { status: 403 },

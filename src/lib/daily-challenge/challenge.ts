@@ -1,5 +1,6 @@
 import { COURSES } from "@/lib/course/courses";
 import type { ChallengeItem } from "@/lib/daily-challenge/challenge-share";
+import { seededRandom, seededShuffle } from "@/lib/seeded-random";
 
 // Défi du jour : 10 questions, les mêmes pour tout le monde ce jour-là, tirées
 // des QCM écrits à la main des cours (débutant à N3). Aucun appel à Claude.
@@ -15,7 +16,13 @@ const MIX: Array<[courseId: string, label: string, count: number]> = [
   ["n3", "N3", 2],
 ];
 
-type PoolQuestion = { fr: string; answer: string; wrong: string[]; level: string; lesson: { title: string; href: string } };
+type PoolQuestion = {
+  fr: string;
+  answer: string;
+  wrong: string[];
+  level: string;
+  lesson: { title: string; href: string };
+};
 
 let pools: Map<string, PoolQuestion[]> | null = null;
 
@@ -28,31 +35,15 @@ function poolFor(courseId: string, label: string): PoolQuestion[] {
     lesson.exercise.kind === "lesson-qcm"
       ? lesson.exercise.questions
           .filter((question) => question.wrong.length >= 3)
-          .map((question) => ({ ...question, level: label, lesson: { title: lesson.title, href: `${course!.basePath}/${lesson.id}` } }))
+          .map((question) => ({
+            ...question,
+            level: label,
+            lesson: { title: lesson.title, href: `${course!.basePath}/${lesson.id}` },
+          }))
       : [],
   );
   pools.set(courseId, pool);
   return pool;
-}
-
-// Générateur pseudo-aléatoire à graine (mulberry32) : même graine, même suite.
-export function seededRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let value = Math.imul(state ^ (state >>> 15), 1 | state);
-    value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function seededShuffle<T>(items: T[], random: () => number): T[] {
-  const copy = [...items];
-  for (let index = copy.length - 1; index > 0; index--) {
-    const other = Math.floor(random() * (index + 1));
-    [copy[index], copy[other]] = [copy[other], copy[index]];
-  }
-  return copy;
 }
 
 // Empreinte d'un texte pour un jour donné (FNV-1a) : chaque question reçoit un
@@ -80,7 +71,10 @@ export function buildChallenge(day: number): ChallengeItem[] {
         answer: question.answer,
         level: question.level,
         lesson: question.lesson,
-        choices: seededShuffle([question.answer, ...question.wrong.slice(0, 3)], seededRandom(hashFor(day, question.answer))),
+        choices: seededShuffle(
+          [question.answer, ...question.wrong.slice(0, 3)],
+          seededRandom(hashFor(day, question.answer)),
+        ),
       })),
   );
 }

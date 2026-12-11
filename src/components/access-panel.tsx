@@ -58,7 +58,9 @@ export function AccessPanel() {
       setStatus(next);
       setCode("");
       showToast(
-        next.awaitingEmailVerification ? "Code accepté\u202F! Confirme ton adresse e-mail pour activer l'IA." : "Bienvenue parmi les testeurs\u202F!",
+        next.awaitingEmailVerification
+          ? "Code accepté\u202F! Confirme ton adresse e-mail pour activer l'IA."
+          : "Bienvenue parmi les testeurs\u202F!",
         "success",
       );
     } catch {
@@ -72,7 +74,10 @@ export function AccessPanel() {
   async function resendVerification() {
     if (!session?.user.email) return;
     setResending(true);
-    const { error: resendError } = await authClient.sendVerificationEmail({ email: session.user.email, callbackURL: "/compte" });
+    const { error: resendError } = await authClient.sendVerificationEmail({
+      email: session.user.email,
+      callbackURL: "/compte",
+    });
     setResending(false);
     if (resendError) {
       showToast("Impossible de renvoyer l'e-mail pour le moment.", "error");
@@ -99,7 +104,12 @@ export function AccessPanel() {
             Ton code testeur est accepté. L&apos;accès à l&apos;IA s&apos;active dès que tu confirmes ton adresse e-mail
             {session?.user.email ? <> ({session.user.email})</> : null}, avec le lien que tu as reçu.
           </p>
-          <button type="button" onClick={() => void resendVerification()} disabled={resending} className="secondary-button self-start text-sm!">
+          <button
+            type="button"
+            onClick={() => void resendVerification()}
+            disabled={resending}
+            className="secondary-button self-start text-sm!"
+          >
             {resending ? "Envoi…" : "Renvoyer l'e-mail de confirmation"}
           </button>
         </>
@@ -107,8 +117,9 @@ export function AccessPanel() {
         <>
           <p className="text-sm text-[var(--ink)]">
             <span className="mr-2 rounded-full bg-[var(--tint)] px-2 py-0.5 text-xs font-semibold">Compte démo</span>
-            Tout le contenu est à toi&nbsp;: cours, références, jeux, paliers, révisions. Les fonctions qui génèrent avec l&apos;IA
-            (traduire un mot jamais vu, exemples, corrections libres) sont réservées aux testeurs pendant la démo.
+            Tout le contenu est à toi&nbsp;: cours, références, jeux, paliers, révisions. Les fonctions qui génèrent
+            avec l&apos;IA (traduire un mot jamais vu, exemples, corrections libres) sont réservées aux testeurs pendant
+            la démo.
           </p>
           <form onSubmit={redeem} className="flex flex-wrap items-end gap-2">
             <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-semibold">
@@ -133,8 +144,8 @@ export function AccessPanel() {
           <span className="mr-2 rounded-full bg-[var(--success-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--success-dark)]">
             {status.level === "owner" ? "Propriétaire" : "Testeur"}
           </span>
-          {status.used} / {status.limit} générations IA utilisées aujourd&apos;hui. Ce qui est déjà en cache (mots déjà traduits,
-          exemples déjà générés) ne compte pas.
+          {status.used} / {status.limit} générations IA utilisées aujourd&apos;hui. Ce qui est déjà en cache (mots déjà
+          traduits, exemples déjà générés) ne compte pas.
           {status.level === "tester" ? " Merci de tester MoriWords\u202F!" : null}
         </p>
       )}

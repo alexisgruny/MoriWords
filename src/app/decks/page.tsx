@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import { z } from "zod";
 
 import { PagedList, ScreenPager } from "@/components/paged-list";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -11,14 +12,26 @@ import { DailySentenceCard } from "@/components/daily-sentence-card";
 import { JlptProgressPanel } from "@/components/jlpt-progress-panel";
 import { TodayPanel } from "@/components/today-panel";
 import { useToast } from "@/components/toast-provider";
-import { readApiError } from "@/lib/api-error";
 import { runTranslateMissing } from "@/lib/decks/translate-missing-client";
+import { LoadError } from "@/components/load-error";
+import { ApiError, apiJson, errorMessageOf, logLoadError } from "@/shared/api/client";
+import { createdDeckResponseSchema, deckListResponseSchema } from "@/shared/api/decks";
 import type { DeckSummary } from "@/types/shared";
 
 // Une carte est due si elle n'a jamais été révisée, ou si sa date
 // d'échéance est passée (même logique que la page de détail d'un deck).
 function isCardDue(dueAt?: string | null): boolean {
   return !dueAt || new Date(dueAt).getTime() <= Date.now();
+}
+
+// Messages de la création : celui de la route s'il existe (via errorMessage,
+// repli « Impossible de créer le deck »), message propre si la réponse est
+// hors schéma.
+function createDeckErrorMessage(error: unknown): string {
+  if (error instanceof ApiError) {
+    return error.kind === "invalid-response" ? "Réponse inattendue lors de la création du deck" : error.message;
+  }
+  return "Une erreur est survenue pendant la création du deck.";
 }
 
 // Page qui liste tous les decks de l'utilisateur et permet d'en créer un nouveau.
@@ -32,22 +45,28 @@ export default function DecksPage() {
   // Sans cet état, "Aucun deck pour le moment" s'affichait une fraction de
   // seconde avant l'arrivée de la vraie liste.
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [translateProgress, setTranslateProgress] = useState<{ done: number; total: number } | null>(null);
 
   // Va chercher la liste de tous les decks sur le serveur.
   async function fetchDecks() {
     try {
-      const response = await fetch("/api/decks");
-      const data: unknown = await response.json();
-
-      if (response.ok && typeof data === "object" && data !== null && "decks" in data && Array.isArray(data.decks)) {
-        setDecks(data.decks as DeckSummary[]);
-      }
-    } catch {
-      // The deck list can be refreshed again later.
+      const { decks: nextDecks } = await apiJson("/api/decks", undefined, deckListResponseSchema, {
+        errorMessage: "Impossible de charger tes decks.",
+      });
+      setDecks(nextDecks);
+      setLoadError(null);
+    } catch (requestError) {
+      logLoadError("Chargement des decks", requestError);
+      setLoadError(errorMessageOf(requestError, "Impossible de charger tes decks."));
     } finally {
       setIsLoading(false);
     }
+  }
+
+  function retryLoad() {
+    setIsLoading(true);
+    void fetchDecks();
   }
 
   // Charge la liste des decks dès l'affichage de la page.
@@ -73,31 +92,15 @@ export default function DecksPage() {
     setIsCreatingDeck(true);
 
     try {
-      const response = await fetch("/api/decks", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: trimmedName }),
+      const { deck: nextDeck } = await apiJson("/api/decks", { method: "POST" }, createdDeckResponseSchema, {
+        json: { name: trimmedName },
+        errorMessage: "Impossible de créer le deck",
       });
-      const data: unknown = await response.json();
-
-      if (!response.ok || typeof data !== "object" || data === null) {
-        throw new Error("Impossible de créer le deck");
-      }
-
-      if ("error" in data && typeof data.error === "string") {
-        throw new Error(data.error);
-      }
-
-      if (!("deck" in data) || typeof data.deck !== "object" || data.deck === null) {
-        throw new Error("Réponse inattendue lors de la création du deck");
-      }
-
-      const nextDeck = data.deck as DeckSummary;
       setDecks((current) => [nextDeck, ...current.filter((deck) => deck.id !== nextDeck.id)]);
       setError(null);
       showToast(`Deck «\u00A0${nextDeck.name}\u00A0» créé.`);
     } catch (requestError) {
-      setError(requestError instanceof Error ? requestError.message : "Une erreur est survenue pendant la création du deck.");
+      setError(createDeckErrorMessage(requestError));
     } finally {
       setIsCreatingDeck(false);
     }
@@ -106,12 +109,10 @@ export default function DecksPage() {
   // Supprime un deck (et ses cartes) après confirmation, puis rafraîchit la liste.
   async function handleDeleteDeck(deckId: string) {
     try {
-      const response = await fetch(`/api/decks/${deckId}`, { method: "DELETE" });
-
-      if (!response.ok) {
-        throw new Error(await readApiError(response, "La suppression du deck a échoué."));
-      }
-
+      // Corps de la réponse non utilisé (il ne l'était pas avant).
+      await apiJson(`/api/decks/${deckId}`, { method: "DELETE" }, z.unknown(), {
+        errorMessage: "La suppression du deck a échoué.",
+      });
       setDecks((current) => current.filter((deck) => deck.id !== deckId));
       showToast("Deck supprimé.");
     } catch (requestError) {
@@ -194,13 +195,18 @@ export default function DecksPage() {
                     </p>
                   </header>
 
-                  <Link href="/decks/officiels" className="token-card mb-3! flex items-center gap-4 sm:mb-8! transition hover:border-[var(--accent)]">
+                  <Link
+                    href="/decks/officiels"
+                    className="token-card mb-3! flex items-center gap-4 sm:mb-8! transition hover:border-[var(--accent)]"
+                  >
                     <span className="text-3xl" aria-hidden="true">
                       📚
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-bold text-[var(--ink)]">Decks officiels JLPT N5 à N1</span>
-                      <span className="block text-sm text-[var(--muted)] max-md:hidden">Le vocabulaire et les kanji des leçons, prêts à réviser.</span>
+                      <span className="block text-sm text-[var(--muted)] max-md:hidden">
+                        Le vocabulaire et les kanji des leçons, prêts à réviser.
+                      </span>
                     </span>
                     <span className="text-[var(--muted)]" aria-hidden="true">
                       →
@@ -238,7 +244,9 @@ export default function DecksPage() {
                           ))}
                         </ul>
                       ) : (
-                        <p className="text-sm text-[var(--muted)]">Rien à réviser pour le moment dans tes {decks.length} deck(s).</p>
+                        <p className="text-sm text-[var(--muted)]">
+                          Rien à réviser pour le moment dans tes {decks.length} deck(s).
+                        </p>
                       )}
                     </section>
                   ) : null}
@@ -255,7 +263,10 @@ export default function DecksPage() {
                     <span className="mono text-xs text-[var(--muted)]">{decks.length} deck(s)</span>
                   </div>
 
-                  <form onSubmit={(event) => void handleCreateDeck(event)} className="mb-3 flex sm:mb-6 flex-col gap-3 sm:flex-row">
+                  <form
+                    onSubmit={(event) => void handleCreateDeck(event)}
+                    className="mb-3 flex sm:mb-6 flex-col gap-3 sm:flex-row"
+                  >
                     <input
                       value={deckName}
                       onChange={(event) => setDeckName(event.target.value)}
@@ -287,6 +298,8 @@ export default function DecksPage() {
                       </button>
                     </div>
                   ) : null}
+
+                  {loadError && !isLoading ? <LoadError message={loadError} onRetry={retryLoad} /> : null}
 
                   {isLoading ? (
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -352,13 +365,15 @@ export default function DecksPage() {
                                 <ProgressBar rate={upToDate / deck.cards.length} />
                               </div>
                             ) : (
-                              <p className="text-xs text-[var(--muted)]">Encore vide&nbsp;: ajoute des mots depuis Analyser.</p>
+                              <p className="text-xs text-[var(--muted)]">
+                                Encore vide&nbsp;: ajoute des mots depuis Analyser.
+                              </p>
                             )}
                           </div>
                         );
                       }}
                     />
-                  ) : (
+                  ) : loadError ? null : (
                     <div className="empty-state">
                       <span className="empty-state-icon" aria-hidden="true">
                         <svg
@@ -376,7 +391,9 @@ export default function DecksPage() {
                         </svg>
                       </span>
                       <p className="font-medium text-[var(--ink)]">Pas encore de deck.</p>
-                      <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">Analyse une réplique et ajoute un mot&nbsp;: ton premier deck se crée tout seul.</p>
+                      <p className="mt-1 max-w-sm text-sm text-[var(--muted)]">
+                        Analyse une réplique et ajoute un mot&nbsp;: ton premier deck se crée tout seul.
+                      </p>
                       <Link href="/" className="primary-button mt-4">
                         Analyser une réplique
                       </Link>

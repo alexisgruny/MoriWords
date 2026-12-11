@@ -10,7 +10,12 @@ import { InstallAppHint } from "@/components/install-app";
 import { SpeakButton } from "@/components/speak-button";
 import { useChoiceKeys } from "@/components/use-choice-keys";
 import { celebrate, reportAchievement, useAchievementState } from "@/lib/achievements/achievement-store";
-import { type ChallengeItem, FIRST_CHALLENGE_DAY, challengeStreak, shareText } from "@/lib/daily-challenge/challenge-share";
+import {
+  type ChallengeItem,
+  FIRST_CHALLENGE_DAY,
+  challengeStreak,
+  shareText,
+} from "@/lib/daily-challenge/challenge-share";
 import { dayNumber } from "@/lib/daily/day-number";
 
 // Partie du jour gardée dans le navigateur : on la reprend après un
@@ -130,7 +135,13 @@ export function DailyChallenge() {
           {score} / {items.length}
         </h2>
         <p className="mt-2 text-lg text-[var(--ink)]">
-          {score === items.length ? "Journée parfaite 🌸" : score >= 8 ? "Excellent\u202F!" : score >= 5 ? "Bien joué\u202F!" : "Demain sera meilleur\u202F!"}
+          {score === items.length
+            ? "Journée parfaite 🌸"
+            : score >= 8
+              ? "Excellent\u202F!"
+              : score >= 5
+                ? "Bien joué\u202F!"
+                : "Demain sera meilleur\u202F!"}
         </p>
         <p className="mt-3 text-2xl tracking-widest" aria-label={`${score} bonnes réponses sur ${items.length}`}>
           {results.map((correct) => (correct ? "🟩" : "🟥")).join("")}
@@ -155,7 +166,10 @@ export function DailyChallenge() {
 
         {/* Suite pour un visiteur venu d'un lien partagé : garder sa série, ou apprendre. */}
         <div className="mt-4 flex flex-col gap-2 rounded-xl border border-[var(--line)] p-3 text-left">
-          <SignupInvite place="defi" reason="Crée un compte pour garder ta série de défis et tes succès sur tous tes appareils." />
+          <SignupInvite
+            place="defi"
+            reason="Crée un compte pour garder ta série de défis et tes succès sur tous tes appareils."
+          />
           <p className="text-sm text-[var(--ink)]">
             Envie d&apos;aller plus loin&#8239;?{" "}
             <Link href="/parcours" className="link-button text-sm!">
@@ -167,7 +181,9 @@ export function DailyChallenge() {
 
         {/* Ouvert d'emblée : la correction sert de mini-cours (différence, lecture, leçon à revoir). */}
         <details className="mt-4 text-left" open>
-          <summary className="cursor-pointer text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)]">Comprendre mes réponses</summary>
+          <summary className="cursor-pointer text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)]">
+            Comprendre mes réponses
+          </summary>
           <ol className="mt-3 flex flex-col gap-2">
             {items.map((item, index) => (
               <li key={item.fr} className="rounded-xl border border-[var(--line)] p-3">
@@ -217,7 +233,13 @@ export function DailyChallenge() {
           <li
             key={entry.fr}
             className={`h-2 flex-1 rounded-full ${
-              index < picks.length ? (results[index] ? "bg-[var(--success)]" : "bg-[var(--accent)]") : index === position ? "bg-[var(--ink)]" : "bg-[var(--tint)]"
+              index < picks.length
+                ? results[index]
+                  ? "bg-[var(--success)]"
+                  : "bg-[var(--accent)]"
+                : index === position
+                  ? "bg-[var(--ink)]"
+                  : "bg-[var(--tint)]"
             }`}
           />
         ))}
@@ -244,7 +266,9 @@ export function DailyChallenge() {
               <span className="flex flex-col">
                 {choice}
                 {/* Lecture en kana : un débutant peut lire les kanji sans que ça donne la réponse. */}
-                {item.readings?.[choice] ? <span className="text-xs text-[var(--muted)]">{item.readings[choice]}</span> : null}
+                {item.readings?.[choice] ? (
+                  <span className="text-xs text-[var(--muted)]">{item.readings[choice]}</span>
+                ) : null}
               </span>
             </span>
           </button>

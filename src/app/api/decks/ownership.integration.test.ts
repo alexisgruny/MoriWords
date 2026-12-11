@@ -6,7 +6,7 @@ const { testUser } = vi.hoisted(() => ({ testUser: { id: "", email: "" } }));
 
 vi.mock("@/lib/auth/session", () => ({ requireUser: async () => testUser }));
 
-import { createTestUser, deleteTestUser } from "@/lib/auth/test-user";
+import { createTestUser, deleteTestUser } from "@/test/test-user";
 import { prisma } from "@/lib/db/prisma";
 import { GET as listDecks } from "@/app/api/decks/route";
 import { DELETE as deleteDeck, GET as getDeck } from "@/app/api/decks/[deckId]/route";

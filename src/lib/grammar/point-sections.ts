@@ -109,7 +109,10 @@ const HAND_CHECKED_SECTIONS: Record<string, { lessonId: string; section: string 
   "n1-to-mo-naru-to": { lessonId: "n1-statut", section: "Quand on en arrive là : ともなると" },
 };
 
-export const GRAMMAR_POINT_SECTIONS: Record<string, { lessonId: string; section: string }> = { ...HAND_CHECKED_SECTIONS, ...LESSON_GRAMMAR_SECTIONS };
+export const GRAMMAR_POINT_SECTIONS: Record<string, { lessonId: string; section: string }> = {
+  ...HAND_CHECKED_SECTIONS,
+  ...LESSON_GRAMMAR_SECTIONS,
+};
 
 export function lessonSectionFor(pointId: string) {
   return findLessonSection(GRAMMAR_POINT_SECTIONS[pointId]);

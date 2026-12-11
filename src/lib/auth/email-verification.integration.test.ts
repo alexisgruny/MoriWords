@@ -35,7 +35,9 @@ afterAll(async () => {
 // processeur) : sous la charge de toute la suite, 30 s ne suffisaient pas.
 describe("confirmation de l'adresse e-mail", { timeout: 120_000 }, () => {
   it("envoie un lien à l'inscription ; le code testeur n'ouvre l'IA qu'après le clic", async () => {
-    const { user } = await auth.api.signUpEmail({ body: { email, password: "mot-de-passe-jetable", name: "Confirmation jetable" } });
+    const { user } = await auth.api.signUpEmail({
+      body: { email, password: "mot-de-passe-jetable", name: "Confirmation jetable" },
+    });
 
     // La connexion reste possible sans confirmation.
     await expect(auth.api.signInEmail({ body: { email, password: "mot-de-passe-jetable" } })).resolves.toBeTruthy();
@@ -51,11 +53,17 @@ describe("confirmation de l'adresse e-mail", { timeout: 120_000 }, () => {
     await auth.api.verifyEmail({ query: { token } });
 
     expect((await prisma.user.findUnique({ where: { id: user.id } }))?.emailVerified).toBe(true);
-    expect(await getAccessStatus(user.id)).toMatchObject({ level: "tester", limit: 20, awaitingEmailVerification: false });
+    expect(await getAccessStatus(user.id)).toMatchObject({
+      level: "tester",
+      limit: 20,
+      awaitingEmailVerification: false,
+    });
   });
 
   it("un testeur choisi dans /admin a l'IA tout de suite, sans confirmation", async () => {
-    const { user } = await auth.api.signUpEmail({ body: { email: adminPicked, password: "mot-de-passe-jetable", name: "Admin jetable" } });
+    const { user } = await auth.api.signUpEmail({
+      body: { email: adminPicked, password: "mot-de-passe-jetable", name: "Admin jetable" },
+    });
     await setAccess(user.id, "tester");
     expect(await getAccessStatus(user.id)).toMatchObject({ level: "tester", awaitingEmailVerification: false });
   });

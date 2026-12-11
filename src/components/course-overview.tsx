@@ -65,7 +65,11 @@ export function CourseOverview({
     }
     let cancelled = false;
     void fetch("/api/exams")
-      .then((response) => (response.ok ? (response.json() as Promise<{ levels: { level: string; parts?: (PartScore & { id: string })[] }[] }>) : null))
+      .then((response) =>
+        response.ok
+          ? (response.json() as Promise<{ levels: { level: string; parts?: (PartScore & { id: string })[] }[] }>)
+          : null,
+      )
       .then((data) => {
         const parts = data?.levels.find((status) => status.level === examLevel)?.parts ?? [];
         if (!cancelled) setPartScores(new Map(parts.map((part) => [part.id, part])));
@@ -79,7 +83,9 @@ export function CourseOverview({
   const nextId = lessons.find((lesson) => !completed.has(lesson.id))?.id;
   const doneCount = lessons.filter((lesson) => completed.has(lesson.id)).length;
   const kanjiTotal = new Set(lessons.flatMap((lesson) => lesson.kanji ?? [])).size;
-  const kanjiSeen = new Set(lessons.filter((lesson) => completed.has(lesson.id)).flatMap((lesson) => lesson.kanji ?? [])).size;
+  const kanjiSeen = new Set(
+    lessons.filter((lesson) => completed.has(lesson.id)).flatMap((lesson) => lesson.kanji ?? []),
+  ).size;
   // Sans parties (parcours débutant) : par groupes de cinq leçons.
   const groups = parts
     ? parts.map((part, index) => ({
@@ -99,7 +105,8 @@ export function CourseOverview({
   const cta = nextLesson ? (
     <span className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[var(--accent)] px-4 py-2.5 font-semibold text-white">
       <span className="min-w-0">
-        {doneCount === 0 ? "Commencer" : doneCount === lessons.length ? "Revoir" : "Continuer"} : leçon {nextLesson.number}
+        {doneCount === 0 ? "Commencer" : doneCount === lessons.length ? "Revoir" : "Continuer"} : leçon{" "}
+        {nextLesson.number}
         <span className="block text-sm font-normal">{nextLesson.title}</span>
       </span>
       <span aria-hidden="true">→</span>
@@ -121,7 +128,10 @@ export function CourseOverview({
         </p>
       </div>
       <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[var(--tint)]" aria-hidden="true">
-        <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${(doneCount / lessons.length) * 100}%` }} />
+        <div
+          className="h-full rounded-full bg-[var(--success)]"
+          style={{ width: `${(doneCount / lessons.length) * 100}%` }}
+        />
       </div>
       {kanjiTotal > 0 ? (
         <p className="mt-2 text-sm text-[var(--muted)]">
@@ -178,7 +188,9 @@ export function CourseOverview({
                       <span className="block font-semibold leading-snug text-[var(--ink)]">{lesson.title}</span>
                       <span className="hidden text-sm text-[var(--muted)] sm:block">{lesson.summary}</span>
                     </span>
-                    <span className="shrink-0 text-xs text-[var(--muted)]">{isDone ? "validée" : isNext ? "à faire" : `${lesson.minutes} min`}</span>
+                    <span className="shrink-0 text-xs text-[var(--muted)]">
+                      {isDone ? "validée" : isNext ? "à faire" : `${lesson.minutes} min`}
+                    </span>
                   </Link>
                 </li>
               );

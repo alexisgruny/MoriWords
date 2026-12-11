@@ -2,7 +2,8 @@
 
 import { type RefObject, useEffect } from "react";
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 // Fenêtre modale : Tab et Maj+Tab tournent dans la fenêtre au lieu de
 // partir vers la page cachée derrière, et le focus revient où il était à la

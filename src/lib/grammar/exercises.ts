@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/db/prisma";
 import { WORD_LEVELS, classifyDifficulty } from "@/lib/difficulty/classify";
+import { hasKanji, katakanaToHiragana } from "@/lib/japanese/script";
 import { getJapaneseTokenizer } from "@/lib/tokenizer/japanese-tokenizer";
 import { isNoiseToken } from "@/lib/tokenizer/token-filters";
 import { generateJsonFromClaude } from "@/lib/feeds/claude-json-generator";
@@ -39,9 +40,7 @@ export class ExerciseServiceError extends Error {
 }
 
 const generatedExercisesSchema = z.object({
-  exercises: z
-    .array(z.object({ french: z.string().min(1), japanese: z.string().min(1) }))
-    .min(1),
+  exercises: z.array(z.object({ french: z.string().min(1), japanese: z.string().min(1) })).min(1),
 });
 
 // Version actuelle de la consigne (voir GrammarExercise.generation) : 3 =
@@ -70,7 +69,6 @@ const KANJI_LEVELS = new Map(JLPT_KANJI.map((entry) => [entry.kanji, entry.level
 // niveau ne compte pas, c'est le point de grammaire qui les introduit.
 const FUNCTION_WORD_CATEGORIES = new Set(["助動詞", "助詞", "記号", "フィラー"]);
 
-
 // Noms propres absents des listes JLPT mais présents dès les premières leçons.
 const BEGINNER_PROPER_NOUNS = ["日本", "日本語", "東京", "フランス", "フランス語"];
 
@@ -85,7 +83,12 @@ export function allowedVocabulary(level: GrammarLevel): string[] | null {
 
 // Niveau le plus facile trouvé pour un mot : sa forme de base, ou sa forme
 // écrite (ください est N5 même si sa base くださる ne l'est pas).
-function wordLevelIndex(token: { surface: string; baseForm: string; reading?: string; partOfSpeech: string }): number | null {
+function wordLevelIndex(token: {
+  surface: string;
+  baseForm: string;
+  reading?: string;
+  partOfSpeech: string;
+}): number | null {
   if (BEGINNER_PROPER_NOUNS.includes(token.surface)) {
     return 0;
   }
@@ -143,11 +146,13 @@ async function checkGrammarLevel(japanese: string, level: GrammarLevel): Promise
     // (猫, 一緒 sont des mots N5 même si leurs kanji sont classés plus haut) ;
     // sinon, chaque kanji au plus un niveau au-dessus du point.
     const writtenLevels = [WORD_LEVELS[token.surface], WORD_LEVELS[token.baseForm]].filter(Boolean);
-    const isListedSpelling = writtenLevels.some((written) => LEVEL_ORDER.indexOf(written as GrammarLevel) <= levelIndex);
+    const isListedSpelling = writtenLevels.some(
+      (written) => LEVEL_ORDER.indexOf(written as GrammarLevel) <= levelIndex,
+    );
     return (
       isListedSpelling ||
       [...token.surface]
-        .filter((char) => /\p{Script=Han}/u.test(char))
+        .filter((char) => hasKanji(char))
         .every((char) => {
           const kanjiLevel = KANJI_LEVELS.get(char);
           return kanjiLevel !== undefined && LEVEL_ORDER.indexOf(kanjiLevel) <= levelIndex + 1;
@@ -232,7 +237,9 @@ async function getPointPool(point: GrammarPoint, generate: ExerciseGenerator): P
   }
 
   // Les exemples écrits à la main passent le même contrôle de niveau.
-  const staticFits = await Promise.all(point.examples.map((example) => fitsGrammarLevel(example.ja, point.level as GrammarLevel)));
+  const staticFits = await Promise.all(
+    point.examples.map((example) => fitsGrammarLevel(example.ja, point.level as GrammarLevel)),
+  );
 
   return [
     ...point.examples
@@ -462,14 +469,7 @@ export async function resolveExercise(
 }
 
 export type ExerciseSource =
-  | "grammar"
-  | "conjugation"
-  | "kanji"
-  | "kanji-reading"
-  | "kanji-writing"
-  | "examples"
-  | "kana"
-  | "kana-writing";
+  "grammar" | "conjugation" | "kanji" | "kanji-reading" | "kanji-writing" | "examples" | "kana" | "kana-writing";
 
 // Déduit le type d'exercice à partir de son identifiant (même logique que
 // resolveExercise), pour l'enregistrer dans les statistiques de progression.
@@ -553,12 +553,7 @@ export function isKanjiReadingExerciseId(id: string): boolean {
   return id.startsWith(KANJI_READING_PREFIX);
 }
 
-// Katakana -> hiragana (même décalage Unicode que toKatakana, en sens inverse).
-function toHiragana(value: string): string {
-  return value.replace(/[\u30a1-\u30f6]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60));
-}
-
-const normalizeReading = (value: string) => toHiragana(value.normalize("NFKC").replace(/[\s.\-・]/g, ""));
+const normalizeReading = (value: string) => katakanaToHiragana(value.normalize("NFKC").replace(/[\s.\-・]/g, ""));
 
 // Lecture d'un kanji : on (katakana) ou kun (hiragana, "." avant l'okurigana,
 // "-" pour un préfixe/suffixe). Acceptées en hiragana ou katakana, en entier
