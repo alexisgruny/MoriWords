@@ -187,4 +187,26 @@ describe("card lifecycle (integration, real DB)", () => {
     expect(bulk.card.id).toBe(translated.card.id);
     expect(bulk.card.meaning).toBe("manger");
   });
+
+  it("enregistre la lecture de la forme du dictionnaire pour une forme conjuguée", async () => {
+    const deckResponse = await createDeck(
+      jsonRequest("http://localhost/api/decks", { name: `Integration test deck ${Date.now()}` }),
+    );
+    const deck = (await deckResponse.json()) as { deck: { id: string } };
+    deckIdsToCleanUp.push(deck.deck.id);
+    const params = Promise.resolve({ deckId: deck.deck.id });
+
+    // Le texte contenait 食べた : kuromoji donne la lecture de cette forme.
+    const response = await addCard(
+      jsonRequest(`http://localhost/api/decks/${deck.deck.id}/cards`, {
+        lemma: "食べる",
+        surface: "食べ",
+        reading: "たべ",
+        meaning: "manger",
+      }),
+      { params },
+    );
+    const added = (await response.json()) as { card: { reading: string | null } };
+    expect(added.card.reading).toBe("たべる");
+  });
 });

@@ -4,6 +4,7 @@
 // niveau + texte libre), sur un jeu de données bien plus grand (~2200 kanji).
 import { type GrammarLevel } from "@/lib/grammar/points";
 
+import MAIN_READINGS from "./data/main-readings.json";
 import { KANJI_DATA } from "./jlpt-kanji-data";
 
 export type KanjiEntry = {
@@ -30,11 +31,21 @@ export const JLPT_KANJI: KanjiEntry[] = Object.entries(KANJI_DATA)
   }))
   .sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
 
-// Une carte de deck pour un kanji : toutes ses lectures, sans le point ni le
-// tiret du dictionnaire (た.べる → たべる).
+// Une carte de deck pour un kanji : sa lecture principale (voir kanjiCardReading).
 export function kanjiCardFields(entry: KanjiEntry): { lemma: string; reading: string | null; meaning: string } {
-  const readings = [...entry.onReadings, ...entry.kunReadings.map((reading) => reading.replace(/[.-]/g, ""))];
-  return { lemma: entry.kanji, reading: [...new Set(readings)].join("、") || null, meaning: entry.meaning };
+  return { lemma: entry.kanji, reading: kanjiCardReading(entry), meaning: entry.meaning };
+}
+
+// Lecture d'une carte de kanji : on'yomi principal · kun courant, okurigana
+// entre parenthèses (食 : ショク · た(べる)). Toutes les lectures, rares
+// comprises, restent sur la fiche du kanji. Choix générés par
+// scripts/generate-main-readings.mjs.
+export function kanjiCardReading(entry: KanjiEntry): string | null {
+  const main = (MAIN_READINGS as Record<string, { on?: string; kun?: string }>)[entry.kanji];
+  const on = main?.on ?? entry.onReadings[0];
+  const kun = main ? main.kun : entry.kunReadings.find((reading) => !reading.includes("-"));
+  const kunLabel = kun?.includes(".") ? kun.replace(/\.(.+)$/, "($1)") : kun;
+  return [on, kunLabel].filter(Boolean).join(" · ") || null;
 }
 
 // Filtre les kanji par niveau JLPT (ou tous) et par texte libre, cherché dans

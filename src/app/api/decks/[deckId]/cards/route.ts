@@ -7,6 +7,7 @@ import { normalizeCardPayload } from "@/lib/decks/card-utils";
 import { autoTranslateLemma } from "@/lib/decks/auto-translate";
 import { getCachedLemmaExamples, saveExamples } from "@/lib/decks/card-examples";
 import { contextSentenceFor } from "@/lib/decks/context-sentences";
+import { dictionaryReading } from "@/lib/decks/dictionary-reading";
 import { writtenFormOf } from "@/lib/decks/written-form";
 import { MAX_LEMMA_LENGTH, MAX_MEANING_LENGTH, tooLongResponse } from "@/lib/security/input-limits";
 import { limitByIp } from "@/lib/security/rate-limit";
@@ -69,6 +70,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ dec
       meaning: typeof candidate.meaning === "string" ? candidate.meaning : null,
     });
 
+    // Forme conjuguée (食べた pour le lemme 食べる) : la lecture reçue est celle
+    // de la forme rencontrée ; on enregistre celle de la forme du dictionnaire.
+    const reading =
+      normalized.surface && normalized.surface !== normalized.lemma
+        ? ((await dictionaryReading(normalized.lemma)) ?? normalized.reading)
+        : normalized.reading;
+
     const deck = await findOwnedDeck(deckId, user.id);
 
     if (!deck) {
@@ -121,14 +129,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ dec
       // traduction précédente avait enregistré pour ce mot dans ce deck.
       update: {
         surface: normalized.surface ?? existingCard?.surface ?? null,
-        reading: normalized.reading ?? existingCard?.reading ?? null,
+        reading: reading ?? existingCard?.reading ?? null,
         meaning,
       },
       create: {
         deckId,
         lemma: normalized.lemma,
         surface: normalized.surface,
-        reading: normalized.reading,
+        reading,
         meaning,
         sourceLanguage: "ja",
         targetLanguage: "fr",
