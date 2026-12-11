@@ -8,18 +8,19 @@ const entry = (kanji: string) => {
   return found;
 };
 
-// Carte d'un kanji : on'yomi principal · kun courant (okurigana entre parenthèses).
+// Carte d'un kanji : le mot courant en entier (forme du dictionnaire), puis l'on'yomi.
 describe("kanjiCardFields", () => {
-  it("donne l'on'yomi principal et le kun courant", () => {
-    expect(kanjiCardFields(entry("食")).reading).toBe("ショク · た(べる)");
-    expect(kanjiCardFields(entry("日")).reading).toBe("ニチ · ひ");
-    expect(kanjiCardFields(entry("来")).reading).toBe("ライ · く(る)");
-    expect(kanjiCardFields(entry("見")).reading).toBe("ケン · み(る)");
+  it("donne le mot courant en entier, puis l'on'yomi principal", () => {
+    expect(kanjiCardFields(entry("食")).reading).toBe("たべる · ショク");
+    expect(kanjiCardFields(entry("重")).reading).toBe("おもい · ジュウ");
+    expect(kanjiCardFields(entry("日")).reading).toBe("ひ · ニチ");
+    expect(kanjiCardFields(entry("来")).reading).toBe("くる · ライ");
+    expect(kanjiCardFields(entry("見")).reading).toBe("みる · ケン");
   });
 
   it("n'affiche qu'une lecture quand l'autre n'existe pas", () => {
     expect(kanjiCardFields(entry("気")).reading).toBe("キ");
-    expect(kanjiCardFields(entry("込")).reading).toBe("こ(む)");
+    expect(kanjiCardFields(entry("込")).reading).toBe("こむ");
   });
 
   it("garde le kanji et son sens", () => {

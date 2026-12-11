@@ -36,16 +36,16 @@ export function kanjiCardFields(entry: KanjiEntry): { lemma: string; reading: st
   return { lemma: entry.kanji, reading: kanjiCardReading(entry), meaning: entry.meaning };
 }
 
-// Lecture d'une carte de kanji : on'yomi principal · kun courant, okurigana
-// entre parenthèses (食 : ショク · た(べる)). Toutes les lectures, rares
-// comprises, restent sur la fiche du kanji. Choix générés par
-// scripts/generate-main-readings.mjs.
+// Lecture d'une carte de kanji : le mot courant en entier, sous sa forme du
+// dictionnaire (食 : たべる, 重 : おもい), puis l'on'yomi principal
+// (たべる · ショク). Un bout de lecture seul (« た ») ne disait pas de quel mot
+// il s'agissait. Toutes les lectures, rares comprises, restent sur la fiche du
+// kanji. Choix générés par scripts/generate-main-readings.mjs.
 export function kanjiCardReading(entry: KanjiEntry): string | null {
   const main = (MAIN_READINGS as Record<string, { on?: string; kun?: string }>)[entry.kanji];
   const on = main?.on ?? entry.onReadings[0];
   const kun = main ? main.kun : entry.kunReadings.find((reading) => !reading.includes("-"));
-  const kunLabel = kun?.includes(".") ? kun.replace(/\.(.+)$/, "($1)") : kun;
-  return [on, kunLabel].filter(Boolean).join(" · ") || null;
+  return [kun?.replace(".", ""), on].filter(Boolean).join(" · ") || null;
 }
 
 // Filtre les kanji par niveau JLPT (ou tous) et par texte libre, cherché dans

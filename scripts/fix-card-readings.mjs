@@ -2,9 +2,9 @@
 // dictionary-reading.ts et kanjiCardReading dans src/lib/kanji/kanji.ts) :
 // - mot ajouté depuis une forme conjuguée (surface ≠ lemme) : lecture de la
 //   forme du dictionnaire (食べる : たべ → たべる) ;
-// - kanji seul dont la lecture est encore l'ancienne liste complète :
-//   on'yomi principal · kun courant (食 : ショク · た(べる)). Une lecture
-//   modifiée à la main n'est jamais touchée.
+// - kanji seul dont la lecture est encore dans un ancien format (liste
+//   complète, ou ショク · た(べる)) : le mot courant en entier puis l'on'yomi
+//   (食 : たべる · ショク). Une lecture modifiée à la main n'est jamais touchée.
 //
 // Usage (Node 24) :
 //   node scripts/fix-card-readings.mjs            simulation, n'écrit rien
@@ -34,12 +34,23 @@ function oldKanjiReading(entry) {
   const readings = [...entry.on, ...entry.kun.map((reading) => reading.replace(/[.-]/g, ""))];
   return [...new Set(readings)].join("、") || null;
 }
-function newKanjiReading(kanji, entry) {
+function mainReadings(kanji, entry) {
   const main = MAIN_READINGS[kanji];
-  const on = main?.on ?? entry.on[0];
-  const kun = main ? main.kun : entry.kun.find((reading) => !reading.includes("-"));
+  return {
+    on: main?.on ?? entry.on[0],
+    kun: main ? main.kun : entry.kun.find((reading) => !reading.includes("-")),
+  };
+}
+// Format du 11/12/2026, remplacé le jour même : ショク · た(べる).
+function parenthesesKanjiReading(kanji, entry) {
+  const { on, kun } = mainReadings(kanji, entry);
   const kunLabel = kun?.includes(".") ? kun.replace(/\.(.+)$/, "($1)") : kun;
   return [on, kunLabel].filter(Boolean).join(" · ") || null;
+}
+// Format actuel : le mot courant en entier, puis l'on'yomi (たべる · ショク).
+function newKanjiReading(kanji, entry) {
+  const { on, kun } = mainReadings(kanji, entry);
+  return [kun?.replace(".", ""), on].filter(Boolean).join(" · ") || null;
 }
 
 const tokenizer = await new Promise((resolve, reject) =>
@@ -69,7 +80,12 @@ try {
   for (const card of rows) {
     const kanjiEntry = [...card.lemma].length === 1 ? KANJI_DATA[card.lemma] : undefined;
     if (kanjiEntry) {
-      if (card.reading === oldKanjiReading(kanjiEntry)) {
+      // Seulement une lecture encore dans un ancien format (jamais une lecture
+      // modifiée à la main).
+      if (
+        card.reading === oldKanjiReading(kanjiEntry) ||
+        card.reading === parenthesesKanjiReading(card.lemma, kanjiEntry)
+      ) {
         const next = newKanjiReading(card.lemma, kanjiEntry);
         if (next && next !== card.reading) changes.push({ ...card, kind: "kanji", next });
       }
